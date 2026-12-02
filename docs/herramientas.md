@@ -28,6 +28,11 @@ Los comandos se corren desde la raíz del proyecto.
 
 Vistas: `celular` (390 px), `tableta` (768 px), `compu` (1440 px).
 
+**Arreglo del servidor de desarrollo** (`herramientas/arreglar-next-dev.mjs`, corre solo antes de `npm run dev`): Next.js
+16.4.6 reescribe `.next/dev/prerender-manifest.json` sin cuidado y, si se abren varias páginas a la vez, el archivo
+queda roto y todo da error 500. El script hace que esas escrituras vayan en fila y se reemplacen de un solo golpe. Si
+una versión nueva de Next cambia ese código, avisa y no toca nada (revisar entonces si Next ya lo corrigió).
+
 ## Scripts que hacen algo en el sitio en vivo
 
 Si un script hace algo más que mirar (por ejemplo, agregar al carrito), abre las páginas con

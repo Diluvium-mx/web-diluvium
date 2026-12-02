@@ -88,9 +88,9 @@ export function ContactoVersion({ seccion }: PropsSeccion) {
           {texto(a, "form_text") && <p className="m-0 mt-2 mb-6 text-[16px] leading-[1.5] text-texto-suave">{formato(textoVersion(a, "form_text"))}</p>}
           <FormularioVersion prueba={process.env.SITIO_PRUEBA === "1"}
             textos={{
-              nombre: tx(a, "name_label", "Tu nombre"),
-              correo: tx(a, "email_label", "Tu correo"),
-              mensaje: tx(a, "message_label", "Tu mensaje"),
+              nombre: tx(a, "name_label", "Su nombre"),
+              correo: tx(a, "email_label", "Su correo"),
+              mensaje: tx(a, "message_label", "Su mensaje"),
               boton: tx(a, "button_label", "Enviar"),
               enviando: tx(a, "sending_text", "Enviando…"),
               gracias: tx(a, "thanks_text", "Gracias por contactarnos. Nos pondremos en contacto con usted lo antes posible."),

@@ -9,8 +9,8 @@
     "subheading": "Nuestra historia",
     "heading": "Protegiendo hogares, ==un desafío a la vez==",
     "text": "El problema era evidente: cada año, miles de hogares y negocios sufrían por inundaciones. Viviendo en México, es imposible ignorar el daño que causan las lluvias intensas.",
-    "image": "/media/files/Frame_700.jpg",
-    "alt": "Una sala inundada, con los muebles flotando",
+    "image": "/media/arcads/aprobadas/g10-nosotros-despues-inundacion.webp",
+    "alt": "Sala y comedor de una casa después de una inundación, con lodo en el piso y los muebles amontonados",
     "focal": "50% 50%",
     "zoom": 1
    },
@@ -67,8 +67,8 @@
       "subheading": "El camino",
       "heading": "Aprendimos en el camino",
       "text": "Nos enfrentamos a retos de diseño y producción, dificultades para explicar el producto sin imágenes ni videos de calidad, limitaciones económicas, temas logísticos… La lista sigue.\n\nPero nunca nos detuvimos. **Aprendimos en el camino y seguimos adelante.**",
-      "image": "/media/files/IMG_2103.jpg",
-      "alt": "Prueba de la compuerta con agua de un lado"
+      "image": "/media/arcads/aprobadas/nosotros-prueba-lodo-6736.jpg",
+      "alt": "Prueba de la Mini compuerta con agua de lodo"
      }
     }
    ]
@@ -126,7 +126,7 @@
       "focal": "50% 15%",
       "alt": "Luis en el set de Shark Tank México",
       "heading": "Temporada 10 Shark Tank México",
-      "text": "Nadando con tiburones, sin dejar pasar el agua."
+      "video": "https://www.youtube.com/watch?v=BZDYqZTzlzo"
      }
     },
     {
@@ -196,7 +196,7 @@
      "id": "chapter_entrevista",
      "tipo": "chapter",
      "ajustes": {
-      "subheading": "Aquí puedes ver nuestra",
+      "subheading": "Aquí puede ver nuestra",
       "heading": "Entrevista con ==Wortev==",
       "text": "En su podcast «The talk para emprender».",
       "image": "/media/files/Captura_de_pantalla_2025-05-09_a_la_s_11.49.55_a.m..jpg",
@@ -227,11 +227,11 @@
    "tipo": "landing-cierre",
    "ajustes": {
     "heading": "La temporada de lluvias no espera",
-    "text": "Protege tu entrada antes de la próxima tormenta.",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
     "rating_text": "más de 200 reseñas",
     "button_text": "Proteger mi casa",
     "button_link": "/products/compuerta-anti-inundaciones",
-    "whatsapp_text": "¿Tienes otra duda? Te contestamos por WhatsApp.",
+    "whatsapp_text": "¿Tiene otra duda? Le contestamos por WhatsApp.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20le%C3%AD%20su%20historia%20en%20la%20p%C3%A1gina%2C%20%C2%BFme%20pueden%20dar%20informaci%C3%B3n%20sobre%20la%20compuerta%3F",
     "whatsapp_icon_end": true
    },
@@ -240,7 +240,7 @@
      "id": "point_1",
      "tipo": "point",
      "ajustes": {
-      "text": "Detiene hasta 50 cm de agua en tu puerta"
+      "text": "Detiene hasta 50 cm de agua en su puerta"
      }
     },
     {

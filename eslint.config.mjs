@@ -5,7 +5,7 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores([".next/**", ".open-next/**", ".wrangler/**", "out/**", "build/**", "next-env.d.ts", "cloudflare-env.d.ts", "src/migrations/**", "herramientas/**", "docs/**", "public/**"]),
+  globalIgnores([".claude/**", ".next/**", ".open-next/**", ".wrangler/**", "out/**", "build/**", "next-env.d.ts", "cloudflare-env.d.ts", "src/migrations/**", "herramientas/**", "docs/**", "public/**", "_para-borrar/**"]),
 ]);
 
 export default eslintConfig;

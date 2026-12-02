@@ -24,7 +24,7 @@ export function EncabezadoD({ seccion }: PropsSeccion) {
         menu: tx(a, "menu_text", "Menú"),
         cerrar: tx(a, "close_text", "Cerrar"),
         whatsapp: tx(a, "whatsapp_text", "WhatsApp"),
-        whatsappMenu: tx(a, "whatsapp_menu_text", "Escríbenos por WhatsApp"),
+        whatsappMenu: tx(a, "whatsapp_menu_text", "Escríbanos por WhatsApp"),
         productos: tx(a, "products_heading", "Productos"),
         ayuda: tx(a, "pages_heading", "Diluvium"),
       }}

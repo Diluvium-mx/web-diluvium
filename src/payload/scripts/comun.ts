@@ -97,6 +97,19 @@ export const PLANTILLAS: Record<string, string> = {
   "page.nosotros.d1": "Nosotros · versión D1 (prueba)",
   "blog.d1": "Blog · versión D1 (prueba)",
   "article.d1": "Artículo del blog · versión D1 (prueba)",
+  "index.e1": "Portada · versión E1 (prueba)",
+  "product.e1": "Producto · versión E1 (prueba)",
+  "collection.e1": "Productos · versión E1 (prueba)",
+  "product.e1.mini-compuerta": "Mini compuerta · versión E1 (prueba)",
+  "product.e1.medida-especial": "Compuerta a la medida · versión E1 (prueba)",
+  "product.e1.tapon-inflable": "Tapón inflable · versión E1 (prueba)",
+  "product.e1.funda": "Funda de repuesto · versión E1 (prueba)",
+  "product.e1.tira": "Tira de hule · versión E1 (prueba)",
+  "product.e1.plastilina": "Plastilina de secado rápido · versión E1 (prueba)",
+  "page.contact.e1": "Contacto · versión E1 (prueba)",
+  "page.nosotros.e1": "Nosotros · versión E1 (prueba)",
+  "blog.e1": "Blog · versión E1 (prueba)",
+  "article.e1": "Artículo del blog · versión E1 (prueba)",
 };
 
 const POR_TIPO = new Map(ESQUEMA.secciones.map((s) => [s.tipo, s]));

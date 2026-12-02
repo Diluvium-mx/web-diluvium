@@ -36,8 +36,6 @@ export function EncabezadoVersion({ seccion }: PropsSeccion) {
       logoMedidas={texto(a, "logo") ? medidasImagen(texto(a, "logo")) : undefined}
       logoEstilo={estiloFoto(a, "logo")}
       logoMarca={marcaEditar(seccion.id, "", "logo")}
-      botonTexto={texto(a, "button_text")}
-      botonEnlace={texto(a, "button_link")}
       menuTexto={texto(a, "menu_text")}
       whatsapp={texto(a, "whatsapp_link")}
       enPagina={enPagina}

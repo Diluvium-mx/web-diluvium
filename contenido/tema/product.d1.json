@@ -9,7 +9,7 @@
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, vi su página, ¿me pueden dar información sobre la compuerta anti-inundaciones?",
     "whatsapp_text": "WhatsApp",
-    "whatsapp_menu_text": "Escríbenos por WhatsApp",
+    "whatsapp_menu_text": "Escríbanos por WhatsApp",
     "menu_text": "Menú",
     "close_text": "Cerrar",
     "products_heading": "Productos",
@@ -71,7 +71,7 @@
      "id": "link_producto_4",
      "tipo": "link",
      "ajustes": {
-      "text": "Compuerta XXL a tu medida",
+      "text": "Compuerta XXL a su medida",
       "url": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
       "group": "productos"
      }
@@ -167,22 +167,24 @@
     "badge": "Más de 2,000 vendidas",
     "rating_text": "más de 200 reseñas",
     "heading": "",
+    "months_text": "Hasta 6 meses sin intereses de {mensual}",
     "text": "",
     "photo_text": "Foto {n} de {total}",
     "zoom_text": "Ampliar",
     "close_text": "Cerrar",
-    "size_question": "¿Qué tan ancha es tu entrada?",
-    "size_help": "Mídela de marco a marco y toca la que corresponda.",
+    "size_question": "¿Qué tan ancha es su entrada?",
+    "size_help": "Mídala de marco a marco y toque la que corresponda.",
     "wider_text": "Más de {hasta} cm",
-    "wider_subtext": "Te la hacemos a la medida",
+    "wider_subtext": "Se la hacemos a la medida",
     "wider_link": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
-    "chosen_text": "Elegiste la",
+    "chosen_text": "Eligió la",
     "add_button": "Añadir al carrito",
     "sold_out": "Agotado",
-    "missing_text": "Primero elige tu tamaño.",
+    "missing_text": "Primero elija su tamaño.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_heading": "¿Dudas con su medida?",
     "whatsapp_message": "Hola, estoy viendo la {producto} en su página, ¿me ayudan con una duda antes de comprar?",
-    "whatsapp_text": "Pregúntanos por WhatsApp"
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {
@@ -197,8 +199,8 @@
      "id": "foto_2",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/editor/2026-11-23-img-6626-ihxe.jpg",
-      "alt": "Compuerta Anti-Inundaciones"
+      "image": "/media/arcads/aprobadas/g07-galeria-un-pie-real.webp",
+      "alt": "Vista desde arriba, un pie en seco y el otro en el agua, con la compuerta en medio deteniéndola"
      }
     },
     {
@@ -234,14 +236,6 @@
      }
     },
     {
-     "id": "chip_2",
-     "tipo": "chip",
-     "ajustes": {
-      "icon": "meses",
-      "text": "Hasta 6 meses sin intereses con tarjeta de crédito"
-     }
-    },
-    {
      "id": "chip_3",
      "tipo": "chip",
      "ajustes": {
@@ -257,8 +251,7 @@
    "ajustes": {
     "fondo": "blanco",
     "subheading": "Ficha técnica",
-    "heading": "Medidas y materiales",
-    "note": "¿Tu entrada es diferente? Mándanos una foto por WhatsApp y te decimos si se puede."
+    "heading": "Medidas y materiales"
    },
    "bloques": [
     {
@@ -382,9 +375,8 @@
     "fondo": "blanco",
     "subheading": "Antes de comprar",
     "heading": "Las {n} dudas más comunes",
-    "text": "Toca una pregunta para ver la respuesta.",
-    "other_question": "¿No está tu duda?",
-    "other_text": "Escríbenos: te contesta una persona del equipo.",
+    "other_question": "¿No está su duda?",
+    "other_text": "Escríbanos y le contesta una persona del equipo.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
     "whatsapp_text": "Preguntar por WhatsApp"
@@ -395,7 +387,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Me va a quedar en mi puerta?",
-      "description": "<p>Mide el ancho de tu entrada de marco a marco o de pared a pared. Si mide de {desde} a {hasta} cm hay un tamaño estándar; si es más ancha, la hacemos a la medida (hasta 2.5 m). Necesitas un marco firme de 4 cm donde la compuerta haga presión.</p>"
+      "description": "<p>Mida el ancho de su entrada de marco a marco o de pared a pared. Si mide de {desde} a {hasta} cm hay un tamaño estándar; si es más ancha, la hacemos a la medida (hasta 2.5 m). Necesita un marco firme de 4 cm donde la compuerta haga presión.</p>"
      }
     },
     {
@@ -403,7 +395,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Hay que perforar o hacer obra?",
-      "description": "<p>No. La entrada se queda tal como está: la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puedes quitar cuando quieras o dejarla puesta por meses.</p>"
+      "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puede quitar cuando quiera o dejarla puesta por meses.</p>"
      }
     },
     {
@@ -415,11 +407,11 @@
      }
     },
     {
-     "id": "question_4",
+     "id": "question_envio",
      "tipo": "question",
      "ajustes": {
-      "heading": "¿Y si mi piso o mi marco están chuecos?",
-      "description": "<p>La tira de hule absorbe imperfecciones como pequeñas grietas y ligeros desniveles. Si el marco es muy irregular, habría que arreglarlo antes de colocar la compuerta.</p>"
+      "heading": "¿Cuándo llega y si no me convence?",
+      "description": "<p>Llega en 3 a 5 días hábiles a cualquier parte de México (puede variar en zona extendida) y el envío es gratis. Si no está satisfecho, tiene 1 año para devolverla en su estado original y sin daños. Escríbanos y le decimos cómo.</p>"
      }
     },
     {
@@ -427,23 +419,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Qué garantía tiene?",
-      "description": "<p>1 año de garantía: si quieres cambiar de tamaño o pedir un reembolso, te ayudamos. Su vida útil es de 5 a 7 años.</p>"
-     }
-    },
-    {
-     "id": "question_envio",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Cuándo llega y si no me convence?",
-      "description": "<p>Llega en 3 a 5 días hábiles a cualquier parte de México (puede variar en zona extendida) y el envío es gratis. Si no estás satisfecho, tienes 1 año para devolverla en su estado original y sin daños: escríbenos y te decimos cómo.</p>"
-     }
-    },
-    {
-     "id": "question_factura",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Me dan factura?",
-      "description": "<p>Sí. Mándanos tus datos fiscales y tu constancia de situación fiscal por WhatsApp o a contacto@diluvium.com.mx y te enviamos tu factura.</p>"
+      "description": "<p>1 año de garantía. Si quiere cambiar de tamaño o pedir un reembolso, le ayudamos. Su vida útil es de 5 a 7 años.</p>"
      }
     },
     {
@@ -451,23 +427,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Cómo pago?",
-      "description": "<p>Con tarjeta de crédito o débito (hasta 6 meses sin intereses con tarjeta de crédito) o con PayPal. Si prefieres transferencia o depósito, escríbenos por WhatsApp.</p>"
-     }
-    },
-    {
-     "id": "question_7",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Qué incluye?",
-      "description": "<p>La compuerta de acero expandible, su funda hecha a la medida, la tira de hule para el contorno, una llave para girar los tornillos de abajo y plastilina de secado rápido.</p>"
-     }
-    },
-    {
-     "id": "question_peso",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Cuánto pesa?",
-      "description": "<p>Las estándar pesan alrededor de 13 kg; las hechas a la medida pueden llegar a 16 o 17 kg, según qué tan anchas sean.</p>"
+      "description": "<p>Con tarjeta de crédito o débito (hasta 6 meses sin intereses con tarjeta de crédito) o con PayPal. Si prefiere transferencia o depósito, escríbanos por WhatsApp.</p>"
      }
     },
     {
@@ -477,14 +437,6 @@
       "heading": "¿Ustedes la instalan?",
       "description": "<p>No la instalamos nosotros, pero es muy fácil: está hecha para colocarse en unos 10 minutos cuando va a llover y quitarse en 5 cuando pasa la lluvia.</p>"
      }
-    },
-    {
-     "id": "question_varias",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "Tengo varias entradas, ¿cuántas necesito?",
-      "description": "<p>Una por cada entrada. Mide cada una, agrega cada tamaño al carrito y el envío sigue siendo gratis.</p>"
-     }
     }
    ]
   },
@@ -493,9 +445,9 @@
    "tipo": "d-confianza",
    "ajustes": {
     "fondo": "gris",
-    "subheading": "Compra con confianza",
+    "subheading": "Compre con confianza",
     "heading": "Más de 2,000 familias ya la tienen",
-    "text": "Somos una empresa mexicana: fabricamos cada compuerta en Los Mochis, Sinaloa, y te atiende una persona, no un robot.",
+    "text": "Somos una empresa mexicana. Fabricamos cada compuerta en Los Mochis, Sinaloa, y le atiende una persona, no un robot.",
     "image_shark": "/media/files/Frame_864.jpg",
     "alt_shark": "Luis en el set de Shark Tank México",
     "focal_shark": "50% 15%",
@@ -504,9 +456,9 @@
     "shark_text": "En la temporada 10 presentamos nuestra compuerta frente a los tiburones. Así fue presentar una solución contra inundaciones frente a expertos.",
     "shark_link": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
     "shark_link_text": "Ver el video en YouTube",
-    "stores_heading": "Dónde más nos encuentras",
+    "stores_heading": "Dónde más nos encuentra",
     "guarantee_heading": "1 año de garantía",
-    "guarantee_text": "Por defectos de fábrica: si algo falla, te ayudamos. Y si no te convence, tienes 1 año para devolverla en su estado original y sin daños."
+    "guarantee_text": "Por defectos de fábrica. Si algo falla, le ayudamos. Y si no le convence, tiene 1 año para devolverla en su estado original y sin daños."
    },
    "bloques": [
     {
@@ -525,7 +477,7 @@
      "ajustes": {
       "name": "Amazon",
       "image": "/media/files/Amazon_icon-icons.com_66787.svg",
-      "text": "Si prefieres comprar ahí, también nos encuentras.",
+      "text": "Si prefiere comprar ahí, también nos encuentra.",
       "link": "https://a.co/d/02c3Uywk"
      }
     }
@@ -536,7 +488,7 @@
    "tipo": "d-otros",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "También te puede servir",
+    "subheading": "También le puede servir",
     "heading": "Otros productos",
     "from_text": "Desde",
     "button_text": "Ver producto"
@@ -567,9 +519,9 @@
      "tipo": "product",
      "ajustes": {
       "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
-      "heading": "Compuerta XXL a tu medida",
+      "heading": "Compuerta XXL a su medida",
       "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
-      "alt": "Compuerta XXL a tu medida"
+      "alt": "Compuerta XXL a su medida"
      }
     },
     {
@@ -620,11 +572,11 @@
    "ajustes": {
     "fondo": "gris",
     "subheading": "Formas de pago",
-    "heading": "Paga como prefieras",
+    "heading": "Pague como prefiera",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, quiero pagar mi compuerta por transferencia o depósito, ¿me pasan los datos?",
     "whatsapp_text": "Pagar por transferencia o depósito",
-    "invoice_text": "¿Necesitas factura? Mándanos tu constancia de situación fiscal y te la enviamos."
+    "invoice_text": "¿Necesita factura? Mándenos sus datos, y facturamos al momento"
    },
    "bloques": [
     {
@@ -632,8 +584,7 @@
      "tipo": "method",
      "ajustes": {
       "icon": "meses",
-      "heading": "Tarjeta de crédito o débito",
-      "text": "Con Mercado Pago. Hasta 6 meses sin intereses con tarjeta de crédito."
+      "heading": "Tarjeta, hasta 6 meses sin intereses"
      }
     },
     {
@@ -641,8 +592,7 @@
      "tipo": "method",
      "ajustes": {
       "icon": "pago",
-      "heading": "PayPal",
-      "text": "Paga con tu cuenta de PayPal."
+      "heading": "PayPal"
      }
     },
     {
@@ -650,8 +600,7 @@
      "tipo": "method",
      "ajustes": {
       "icon": "banco",
-      "heading": "Transferencia o depósito",
-      "text": "Escríbenos por WhatsApp y te mandamos los datos para pagar."
+      "heading": "Transferencia o depósito"
      }
     }
    ]
@@ -660,15 +609,15 @@
    "id": "d_cierre_producto",
    "tipo": "d-cierre",
    "ajustes": {
-    "heading": "Protege tu casa antes de la próxima lluvia",
-    "text": "Elige tu tamaño, paga como prefieras y recíbela en 3 a 5 días hábiles.",
-    "image": "/media/files/IMG_1499.jpg",
-    "alt": "Un hombre coloca la compuerta en la puerta de su casa",
+    "heading": "Proteja su casa antes de la próxima lluvia",
+    "text": "Elija su tamaño, pague como prefiera y recíbala en 3 a 5 días hábiles.",
+    "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
+    "alt": "Puerta roja con marco de cantera y la compuerta Diluvium puesta",
     "button_text": "Elegir mi tamaño",
     "button_link": "#comprar",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una duda antes de comprar la compuerta, ¿me pueden ayudar?",
-    "whatsapp_text": "Pregúntanos por WhatsApp"
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {
@@ -719,7 +668,7 @@
      "id": "contact_telefono",
      "tipo": "contact",
      "ajustes": {
-      "text": "Llámanos al (668) 241 9579",
+      "text": "Llámenos al (668) 241 9579",
       "link": "tel:+526682419579"
      }
     },
@@ -753,7 +702,7 @@
      "id": "link_producto_3",
      "tipo": "link",
      "ajustes": {
-      "text": "Compuerta XXL a tu medida",
+      "text": "Compuerta XXL a su medida",
       "url": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
       "group": "productos"
      }
@@ -838,7 +787,7 @@
    "ajustes": {
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, vi su página, ¿me pueden dar información sobre la compuerta anti-inundaciones?",
-    "whatsapp_text": "¿Dudas? Escríbenos"
+    "whatsapp_text": "¿Dudas? Escríbanos"
    },
    "bloques": []
   }

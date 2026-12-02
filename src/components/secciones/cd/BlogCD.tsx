@@ -59,9 +59,9 @@ export function BlogCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo }) {
             const grande = !d || i === 0;
             return (
               <li key={art.slug} className={`flex ${d && i === 0 ? "lg:row-span-3" : ""}`}>
-                <a href={art.url} className={`group flex w-full overflow-hidden text-[#06182f] ${e.tarjeta} ${grande ? "flex-col" : "flex-row"}`}>
+                <a href={art.url} className={`group flex w-full overflow-hidden text-(--c-tinta) ${e.tarjeta} ${grande ? "flex-col" : "flex-row"}`}>
                   {foto && (
-                    <div className={`relative shrink-0 overflow-hidden bg-[#f3f8fd] ${grande ? "aspect-[16/9]" : "w-[38%] md:w-48"}`}>
+                    <div className={`relative shrink-0 overflow-hidden bg-(--c-fondo) ${grande ? "aspect-[16/9]" : "w-[38%] md:w-48"}`}>
                       <Image
                         src={foto}
                         alt=""
@@ -79,7 +79,7 @@ export function BlogCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo }) {
                       <IconoCalendario />
                       <time dateTime={art.publicado}>{art.fecha}</time>
                     </p>
-                    <h3 className={`m-0 mt-2 font-titulo leading-tight font-semibold ${grande ? "text-[23px] md:text-[26px]" : "text-[19px]"}`}>{art.titulo}</h3>
+                    <h3 className={`m-0 mt-2 font-titulo leading-tight font-semibold ${e.fuerte} ${grande ? "text-[23px] md:text-[26px]" : "text-[19px]"}`}>{art.titulo}</h3>
                     {grande && <p className={`m-0 mt-2 line-clamp-3 text-[17px] leading-[1.5] ${e.suave}`}>{art.resumen}</p>}
                     <span className={`mt-auto inline-flex min-h-12 items-center gap-1.5 pt-3 text-[18px] ${e.enlace}`}>
                       {tx(a, "read_more", "Leer artículo")}
@@ -151,13 +151,13 @@ export function ArticuloCD({ seccion, slugArticulo, estilo }: PropsSeccion & { e
       )}
       <div className="marco-version mt-8 max-w-[50rem] md:mt-12">
         <div
-          className={`articulo-version articulo-grande text-[#1f2d3d] ${d ? "articulo-d" : ""}`}
+          className={`articulo-version articulo-grande text-(--c-texto) ${d ? "articulo-d" : ""}`}
           dangerouslySetInnerHTML={{ __html: nombrarEnlacesDeFoto(enlacesSinProtocolo(fotosDelCuerpo(sinVaciosArriba(limpiarCuerpo(art.cuerpo)), seccion.id, piezaArticulo))) }}
         />
         {whatsapp && (
-          <aside className={`mt-12 p-6 md:p-8 ${d ? "rounded-xl bg-[#0b2545] text-white" : "rounded-3xl bg-[#f3f8fd]"}`}>
-            <p className={`m-0 font-titulo text-[24px] leading-tight font-semibold ${d ? "text-white" : "text-[#06182f]"}`}>{formato(tx(a, "help_heading", "¿Tienes dudas sobre cómo proteger tu casa?"))}</p>
-            <p className={`m-0 mt-2 text-[18px] leading-[1.5] ${d ? "text-white/85" : "text-[#45566a]"}`}>{formato(tx(a, "help_text", "Te atiende una persona por WhatsApp, sin compromiso."))}</p>
+          <aside className={`mt-12 p-6 md:p-8 ${d ? "rounded-xl bg-[#0b2545] text-white" : "rounded-3xl bg-(--c-fondo)"}`}>
+            <p className={`m-0 font-titulo text-[24px] leading-tight font-semibold ${d ? "text-white" : e.fuerte}`}>{formato(tx(a, "help_heading", "¿Tiene dudas sobre cómo proteger su casa?"))}</p>
+            <p className={`m-0 mt-2 text-[18px] leading-[1.5] ${d ? "text-white/85" : "text-(--c-suave)"}`}>{formato(tx(a, "help_text", "Le atiende una persona por WhatsApp, sin compromiso."))}</p>
             <a
               href={conMensaje(whatsapp, tx(a, "whatsapp_message", "Hola, leí el artículo «{articulo}» y quiero proteger mi casa, ¿qué me recomiendan?").replace("{articulo}", art.titulo))}
               target="_blank"
@@ -166,7 +166,7 @@ export function ArticuloCD({ seccion, slugArticulo, estilo }: PropsSeccion & { e
               className={`${e.whatsapp} mt-5`}
             >
               <IconoWhatsapp className="size-6" />
-              {tx(a, "whatsapp_text", "Pregúntanos por WhatsApp")}
+              {tx(a, "whatsapp_text", "Pregúntenos por WhatsApp")}
             </a>
           </aside>
         )}
@@ -174,7 +174,7 @@ export function ArticuloCD({ seccion, slugArticulo, estilo }: PropsSeccion & { e
       {otros.length > 0 && (
         <nav aria-labelledby="titulo-otros" className="marco-version mt-14 max-w-[62rem] border-t border-[#d9e2ec] pt-10 md:mt-20">
           <h2 id="titulo-otros" className={e.h3}>
-            {tx(a, "related_heading", "Sigue leyendo")}
+            {tx(a, "related_heading", "Siga leyendo")}
           </h2>
           <Raya estilo={estilo} />
           <ul className="m-0 mt-6 grid list-none gap-4 p-0 md:grid-cols-2">
@@ -182,13 +182,13 @@ export function ArticuloCD({ seccion, slugArticulo, estilo }: PropsSeccion & { e
               const mini = fotoDe(o, seccion.bloques);
               return (
                 <li key={o.slug}>
-                  <a href={o.url} className={`group flex h-full items-center gap-4 p-3 pr-5 text-[#06182f] ${d ? e.borde : "rounded-3xl bg-[#f3f8fd]"}`}>
+                  <a href={o.url} className={`group flex h-full items-center gap-4 p-3 pr-5 text-(--c-tinta) ${d ? e.borde : "rounded-3xl bg-(--c-fondo)"}`}>
                     {mini && (
                       <span className={`relative block aspect-[4/3] w-28 shrink-0 overflow-hidden bg-white ${d ? "rounded-lg" : "rounded-2xl"}`}>
                         <Image src={mini.src} alt="" fill sizes="112px" className="object-cover" />
                       </span>
                     )}
-                    <span className="font-titulo text-[18px] leading-tight font-semibold group-hover:underline">{o.titulo}</span>
+                    <span className={`font-titulo text-[18px] leading-tight font-semibold group-hover:underline ${e.fuerte}`}>{o.titulo}</span>
                   </a>
                 </li>
               );

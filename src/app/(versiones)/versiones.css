@@ -24,6 +24,29 @@
   --breakpoint-2xl: 1536px;
 }
 
+/* Colores de la versión C (25-nov-2026): todas sus piezas los toman de aquí, así que para cambiarle el color basta con
+   cambiar estos valores. Hoy: azul marino casi negro con los títulos en azul profundo (color 1, elegido por el dueño
+   el 26-nov-2026). Las piezas que C y D comparten usan estos mismos valores en D, que no cambia. El verde de WhatsApp,
+   el naranja de comprar y el negro de la compuerta no van aquí: no cambian con el color. */
+:root {
+  --c-titulo: #123f77; /* títulos (h1, h2 y los pasos): azul profundo, aparte de los fondos (dueño, 26-nov-2026: color 1) */
+  --c-tinta: #06182f; /* texto fuerte, franjas oscuras y botones de contorno */
+  --c-texto: #1f2d3d; /* texto para leer */
+  --c-suave: #45566a; /* texto secundario */
+  --c-acento: #1663a8; /* lo elegido, enlaces, etiquetas y la línea de medida */
+  --c-acento-hondo: #16467d; /* el acento más oscuro (degradado del cierre) */
+  --c-acento-claro: #eaf4fd; /* fondo de lo elegido y de los íconos */
+  --c-fondo: #f3f8fd; /* fondo de las partes claras */
+  --c-linea: #dbe7f3; /* bordes */
+  --c-linea-media: #c9d9ea;
+  --c-linea-fuerte: #9fb3c8;
+  --c-luz: #9fd2fb; /* acento claro sobre fondo oscuro y el agua del dibujo */
+  --c-pie: #041122; /* pie de página */
+}
+
+/* Títulos de C: su propio color, sin tocar los fondos. */
+.titulo-c { color: var(--c-titulo); }
+
 /* Títulos: la misma letra de la tienda de hoy (Archivo, grosor 500, ancho normal, interlineado 1.25). Antes era
    Archivo extra gruesa y ancha; el dueño pidió la de la tienda (23-nov-2026). */
 .titulo-version {
@@ -175,15 +198,106 @@ html:has(.version dialog[open]) { overflow: hidden; }
 .articulo-d :is(h2, h3) { padding-left: 14px; border-left: 5px solid #ffc83d; }
 .articulo-d a { text-decoration-color: #ffc83d; text-decoration-thickness: 3px; }
 /* Descripción del producto en C y D (repuestos y accesorios): letra grande. */
-.descripcion-grande { font-size: 18px; color: #1f2d3d; }
+.descripcion-grande { font-size: 18px; color: var(--c-texto); }
 
-/* Dudas de D (25-nov-2026): la flecha de la primera pregunta baja y sube (apunta a donde sale la respuesta) para que se
-   note que se abre; deja de moverse en cuanto la persona abre cualquier pregunta. */
-@keyframes duda-asoma {
-  0%, 55%, 100% { transform: translateY(0); }
-  25% { transform: translateY(5px); }
-  40% { transform: translateY(1px); }
+/* Temas de las reseñas de C (dueño, 26-nov-2026): una sola fila que gira sola de derecha a izquierda sin detenerse,
+   ni al pasar el ratón ni al tocar un tema; las orillas se desvanecen. Quien pide menos movimiento la desliza a mano. */
+@keyframes cinta-c { to { transform: translateX(-50%); } }
+.cinta-c { animation: cinta-c 38s linear infinite; }
+.cinta-c-marco { mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .cinta-c { animation: none; }
+  .cinta-c-marco { overflow-x: auto; }
 }
-.dudas-d .flecha-duda { animation: duda-asoma 1.8s ease-in-out infinite; }
-.dudas-d:has(details[open]) .flecha-duda { animation: none; }
-@media (prefers-reduced-motion: reduce) { .dudas-d .flecha-duda { animation: none; } }
+
+/* Tarjetas con enlace de C (dueño, 26-nov-2026): la flecha se asoma a la derecha cada pocos segundos para que en el
+   celular se note que la tarjeta lleva a algún lado. */
+@keyframes empuje-c {
+  0%, 70%, 100% { transform: translateX(0); }
+  80% { transform: translateX(5px); }
+  90% { transform: translateX(0); }
+  95% { transform: translateX(3px); }
+}
+.empuje-c { animation: empuje-c 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .empuje-c { animation: none; } }
+
+/* Primera pantalla de la portada de C (dueño, 26-nov-2026, P1): el título, enseguida la vitrina, la calificación y el
+   texto; luego envío y meses, las palomitas y el botón. En el celular van una debajo de otra en este orden; en la
+   computadora, el texto a la izquierda y la vitrina a la derecha. La etiqueta (subtítulo) se quitó; si se vuelve a
+   escribir en el editor, sale arriba del título como píldora. */
+.portada-c > * { order: 10; }
+.portada-c .pc-etiqueta {
+  order: 1; width: fit-content; padding: 6px 14px; border-radius: 999px; background: var(--c-acento-claro); font-size: 17px; font-weight: 700;
+}
+.portada-c .pc-titulo { order: 2; } .portada-c .pc-vitrina { order: 3; } .portada-c .pc-calif { order: 4; }
+.portada-c .pc-texto { order: 5; } .portada-c .pc-datos { order: 6; } .portada-c .pc-puntos { order: 7; }
+.portada-c .pc-boton { order: 8; }
+@media (min-width: 1024px) { .portada-c .pc-vitrina { grid-column: 2; grid-row: 1 / span 8; } }
+
+/* Pista de más fotos en el Producto de C (dueño, 27-nov-2026; GaleriasProductoC): solo la mano, sin flecha ni texto.
+   El dedo toca la foto cada 2.4 s y donde toca sale una onda, hasta que la persona toca la foto. Sin movimiento si la
+   persona lo pidió. */
+@keyframes pista-c-dedo { 0%, 70%, 100% { transform: translate(12px, 14px); } 25% { transform: translate(0, 0); } 35% { transform: scale(0.86); } 45% { transform: translate(0, 0); } }
+.pista-c-dedo { animation: pista-c-dedo 2.4s ease-in-out infinite; }
+@keyframes pista-c-onda { 0%, 33% { transform: scale(0.4); opacity: 0; } 37% { transform: scale(0.6); opacity: 0.95; } 70%, 100% { transform: scale(2); opacity: 0; } }
+.pista-c-onda { animation: pista-c-onda 2.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .pista-c-onda, .pista-c-dedo { animation: none; } .pista-c-onda { opacity: 0; } }
+
+/* D: con la barra de compra fija abajo a la vista (ElegirTamanoD, data-barra-compra en <html>), el botón flotante de
+   WhatsApp sube para no taparla (celular y tableta; en la computadora no hay barra). */
+@media (max-width: 1023.98px) {
+  [data-seccion="d-barra"] { transition: bottom 0.3s; }
+  [data-barra-compra] [data-seccion="d-barra"] { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 76px); }
+}
+
+/* Ninguna página de las versiones se mueve de lado en el celular (dueño, 27-nov-2026: en D la portada y el producto se
+   corrían 12 px porque las páginas del mazo de reseñas asoman a los lados). «clip» recorta sin crear una caja con su
+   propio desplazamiento, así que lo fijo («sticky») sigue funcionando. */
+html, body { overflow-x: clip; }
+
+/* D, reseñas: la mano que enseña a deslizar el mazo (ResenasDCliente). Baja, se desliza hacia la izquierda (como se
+   pasa a la página siguiente), se levanta y repite una vez más suave mientras el mazo va a la página 2 y regresa. */
+@keyframes mano-d {
+  0% { opacity: 0; transform: translate(0, 12px) scale(1.1); }
+  12% { opacity: 1; transform: translate(0, 0) scale(1); }
+  45% { opacity: 1; transform: translate(-150px, 0) rotate(-8deg); }
+  55% { opacity: 1; transform: translate(-150px, -6px); }
+  70% { opacity: 1; transform: translate(-10px, 0); }
+  90% { opacity: 1; transform: translate(-150px, 0) rotate(-8deg); }
+  100% { opacity: 0; transform: translate(-160px, -10px); }
+}
+.mano-d { animation: mano-d 3s ease-in-out forwards; }
+
+/* Foto en grande de la vitrina de C (CarruselGiratorioC, 30-nov-2026): entra con un desvanecido corto. */
+@keyframes ventana-foto-c { from { opacity: 0; transform: scale(0.97); } }
+@keyframes fondo-foto-c { from { opacity: 0; } }
+.ventana-foto-c[open] { animation: ventana-foto-c 220ms cubic-bezier(0.2, 0.7, 0.1, 1); }
+.ventana-foto-c[open]::backdrop { animation: fondo-foto-c 220ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .ventana-foto-c[open], .ventana-foto-c[open]::backdrop { animation: none; }
+}
+
+/* Resultado de «¿Cuánto mide su entrada?» en el Producto de B (CompraFicha, animación A5 elegida el 30-nov-2026). */
+.medida-crece { transition: grid-template-rows 380ms cubic-bezier(0.2, 0.7, 0.1, 1); }
+@keyframes medida-sube { from { opacity: 0; transform: translateY(10px); } }
+@keyframes medida-acerca { from { transform: scale(0.85); } }
+@keyframes medida-dibuja { from { stroke-dashoffset: 24; } }
+.medida-entra { animation: medida-sube 360ms cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+.medida-entra .medida-foto { animation: medida-acerca 520ms cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+.medida-palomita { stroke-dasharray: 24; animation: medida-dibuja 420ms ease-out 180ms both; }
+/* ↔ hecha a su medida (H3, dueño 30-nov-2026): las puntas empujan hacia afuera dos veces, de ida y vuelta, sin cortes. */
+@keyframes medida-ancho-izq { to { transform: translateX(-2.5px); } }
+@keyframes medida-ancho-der { to { transform: translateX(2.5px); } }
+.medida-ancho-izq { animation: medida-ancho-izq 380ms ease-in-out 200ms 4 alternate both; }
+.medida-ancho-der { animation: medida-ancho-der 380ms ease-in-out 200ms 4 alternate both; }
+/* →← Mini (N1, dueño 30-nov-2026): las flechas se acercan al centro tres veces sin tocarse y terminan en su lugar. */
+@keyframes medida-angosto-izq { to { transform: translateX(2.5px); } }
+@keyframes medida-angosto-der { to { transform: translateX(-2.5px); } }
+.medida-angosto-izq { animation: medida-angosto-izq 340ms ease-in-out 200ms 6 alternate both; }
+.medida-angosto-der { animation: medida-angosto-der 340ms ease-in-out 200ms 6 alternate both; }
+@media (prefers-reduced-motion: reduce) {
+  .medida-crece { transition: none; }
+  .medida-entra, .medida-entra .medida-foto, .medida-palomita,
+  .medida-ancho-izq, .medida-ancho-der, .medida-angosto-izq, .medida-angosto-der { animation: none; }
+}
+

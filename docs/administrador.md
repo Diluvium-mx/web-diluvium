@@ -233,8 +233,8 @@ reseñas en lista, te atiende una persona (WhatsApp y llamar), formas de pago (l
 PayPal, transferencia o depósito por WhatsApp; no hay pago contra entrega), preguntas grandes, cierre, pie y barra fija
 de WhatsApp y teléfono en el celular. Se le habla de «tú». Letra de 18 px o más y botones de 60 px. Marco:
 `src/app/(versiones)/MarcoVersionC.tsx`. En el editor local: «C · Portada» y «C · Producto». Los demás productos usan
-la misma ficha con sus fotos del catálogo. Las propuestas extra (quiz, simulador, piezas, mapa, costo, temporada) están
-en `/editor/propuestas-c` y no se han puesto.
+la misma ficha con sus fotos del catálogo. Las propuestas extra que no se eligieron (quiz, simulador, piezas, mapa,
+costo, temporada) se quitaron el 26-nov-2026; su código sigue en el historial de git (commit c24dfc9) por si se piden.
 
 
 ### Todas las páginas de C1 y D1 (25-nov-2026)
@@ -251,14 +251,122 @@ en `/editor/propuestas-c` y no se han puesto.
   el logo `door_logo`, y el cuadro «¿Más de 120cm?…» lleva a WhatsApp) y muestra las reseñas **por tema** (propuesta R2;
   los temas son piezas «topic» con sus palabras). Escribir la medida quedó solo para B (dueño). La Mini y la XXL no
   tienen meses sin intereses (dueño, 25-nov-2026).
+- Colores de C: todas sus piezas los toman de un solo lugar (`versiones.css` › `:root`, «Colores de la versión C»:
+  `--c-tinta`, `--c-acento`, `--c-fondo`…). Para cambiarle el color a C basta con cambiar esos valores. Las piezas que
+  C y D comparten usan los mismos valores en D, que no cambia. Los títulos de C (h1, h2 y los pasos, clase
+  `.titulo-c`) tienen su propio color, `--c-titulo`, aparte de los fondos: el dueño (26-nov-2026) quiere otro color
+  para los títulos y los fondos igual; eligió el azul profundo (#123f77). Imágenes de las propuestas en
+  `docs/version-c/colores/`.
+- C (dueño, 26-nov-2026):
+  - Portada con el **carrusel giratorio** (`CarruselGiratorioC`): unas 15 fotos de la compuerta que giran solas y se giran con el dedo, el mouse o el trackpad (piezas «image» de la primera pantalla). El dueño eligió la vitrina con la de enfrente más grande (G9, «vitrina-grande»), que es la única forma que quedó en el código. Imágenes de las propuestas en `docs/version-c/carrusel/`.
+  - Primera pantalla de la portada: P1 **sin** la etiqueta «Compuerta anti-inundaciones Diluvium» (se quitó el subtítulo): título, enseguida la vitrina, calificación y texto (orden en `.portada-c` de `versiones.css`). Imágenes de las propuestas en `docs/version-c/portada/`.
+  - Producto **sin vitrina**: las fotos de la ficha van «como estados de WhatsApp» (F2, `GaleriasProductoC.tsx`) en los 7 productos de C: una foto tras otra con rayitas arriba, tocar a la derecha pasa y a la izquierda regresa, dejar el dedo encima la detiene. En el editor, modo Fotos, se queda quieta (tocar la foto la elige) y se pasa de foto tocando las rayitas de arriba o «1 de 15»; sin flechas (dueño, 27-nov-2026). Imágenes de las propuestas en `docs/version-c/galeria/`.
+  - «Elige tu tamaño»: sin precio en los cuadros (sale solo al elegir) y con el video «Dónde medir» debajo de «¿No sabes cómo medir?» (`video`, `video_poster`).
+  - La tarjeta de Shark Tank de «Compra con confianza» lleva a Nosotros › premios (`#award-shark`), donde está el video de YouTube (pieza «award» con `video`).
+  - Reseñas: los temas giran en una sola fila sin detenerse; tarjetas compactas; «Ver 10 reseñas más de {n}».
+  - Textos sin «:» ni «·».
+- Portada de C (dueño, 27-nov-2026): título «La solución definitiva contra inundaciones en México» y sin los tres
+  renglones con palomita (piezas «point», 9, 10 y 11 del mapa).
+- Portada de C, más sencilla (dueño, 27-nov-2026): «Así funciona» (C1-I4) solo con el número y el título de cada paso, y
+  «Formas de pago» (C1-I8) solo con el nombre de cada forma; se quitó el segundo texto (`text` de las piezas «slide» y
+  «method»). Las piezas lo muestran solo si lo traen, y sin él quedan centradas. Igual en los productos de C que traen
+  esas partes (la compuerta, la Mini, la XXL y el tapón).
+- Colores de C en las demás páginas (dueño, 27-nov-2026): los nombres de los productos, los precios, los títulos de las
+  tarjetas (premios, canales de contacto, artículos) y las frases grandes van del azul de los títulos (`fuerte` en
+  `cd/estilo.tsx`; en D siguen igual). También el precio de «Elige tu tamaño». Las preguntas frecuentes siguen como en la
+  portada.
+- C (dueño, 27-nov-2026): toda página lleva al producto.
+  - Primera pantalla de la portada con el botón naranja «Ver la compuerta» (`button_text`, `button_link`) arriba del de
+    WhatsApp. El menú y el pie de C llevan «La compuerta» después de «Inicio» (`conCompuerta` en `c/comun.tsx`; el
+    texto se cambia con `product_menu_text`; `menus.json` es el de la tienda de hoy y no se toca). D ya tenía «Comprar
+    ahora» en su primera pantalla, la lista de productos en el menú, el cierre y el pie.
+  - Fotos del Producto: solo la mano, sin flecha ni texto (dueño). A la derecha, un dedo que toca la foto con una onda
+    hasta que la persona la toca. También sale en el editor, igual que en la página.
+  - Cierre (`c-cierre`): con `image` (y `alt`) muestra una foto en lugar del sello (arriba en el celular, a la derecha en
+    la computadora, fundida con el azul). En el Producto de C (C1-P-134, solo la compuerta) va la G14 del chat de fotos,
+    aprobada por el dueño el 27-nov-2026: la puerta de madera con ventana ovalada, la compuerta, el agua y la lluvia
+    fuerte (`g14-c1-cierre-tormenta-puerta-ovalo.webp`). Los demás productos de C siguen con el sello.
 - D elige el tamaño con el **asistente de 3 pasos** (T2). Las reseñas (dueño, 25-nov-2026: propuesta S1 con el
   efecto E3) van en un **mazo de páginas**: arriba solo la barra del 4.9 (sin filtros), 6 por página, primero las que
   traen foto (en la computadora 9 por página, en 3 columnas por 3 filas); la página de arriba se va con el dedo, el mouse, dos dedos de lado en
-  el trackpad o las flechas, y las demás asoman detrás, a los lados y al fondo; da la vuelta, la página nunca salta y abajo dice «Página 3 de 40» con su barra de avance. Los otros efectos
-  (E1 a los lados, E2 en 3D) siguen en `/editor/propuestas-d` (imágenes en `docs/version-d/propuestas/`).
+  el trackpad o las flechas, y las demás asoman detrás, a los lados y al fondo; da la vuelta, la página nunca salta y abajo dice «Página 3 de 40» con su barra de avance. Imágenes de las
+  propuestas en `docs/version-d/propuestas/`.
 - Dudas de D sin botón «Abrir todas» (dueño): la flecha de la primera pregunta se mueve hasta que abren alguna.
+- Carritos propios (dueño, 28-nov-2026; el de B, `CarritoHoja`, queda solo para B). C: `c/CarritoC.tsx` (KC1, hoja
+  grande con el ícono del carrito junto a «Tu carrito», «Pagar» de 60 px y WhatsApp). D: `d/CarritoD.tsx`, el aviso de
+  arriba al agregar (KD2, se va a los 6 s) y el panel desde la derecha al tocar «Ver carrito» o la bolsa (KD1, con la
+  barra del envío gratis). Los dos se dibujan en `<body>` para quedar encima de lo fijo.
+- Formas de pago: D en un recuadro azul marino «Aceptamos» con palomitas (P3); C en un recuadro con las tres formas en
+  fila, misma letra chica, y los meses sin intereses en verde solo con `months_text` (P2, en la portada y la compuerta).
+- Asistente de D: respuestas como tarjetas con el dibujo grande del problema arriba (S2, `d/dibujos-problema.tsx`).
+- D (dueño, 28-nov-2026): primera pantalla sin el precio (`show_price: false`) y con «Proteger ahora»; el asistente
+  sin etiqueta ni texto de arriba, la coladera con su paso 2 (medida del tubo, `size_question`/`size_help` en la pieza) y
+  su paso 3 lleva a la página del tapón (`result_button`); «Más de 120 cm» solo en la compuerta estándar; el último
+  tamaño suelto va al centro; debajo, el video de dónde medir de C (`video`) y «¿Dudas? Te ayudamos por WhatsApp».
+  Producto: galería sin brincos y ampliada con deslizar y la página difuminada detrás; 114 y 116 pasan páginas solas al
+  dejarlos presionados; «¿Dudas con tu medida?» arriba del WhatsApp de la ficha (`whatsapp_heading`); sin «Toca una
+  pregunta…» ni la nota de la ficha técnica; factura «Mándanos tus datos, y facturamos al momento». Nosotros con el video
+  de Shark Tank en su premio.
+- Ninguna página de las versiones se mueve de lado en el celular (`overflow-x: clip` en `versiones.css`). Video de
+  Shark Tank de la portada de D dentro de la tarjeta (`VideoYoutubeC`).
+- Producto de D como en el video de la página de producto (dueño, 27-nov-2026), en los 7 productos:
+  - Enseguida del nombre, junto a la foto, el precio enorme con el de antes tachado y el % (`PrecioD`; «Desde» si los
+    tamaños cuestan distinto, `from_text`). Debajo, en verde, «Hasta 6 meses sin intereses de $917» (`months_text` con
+    `{mensual}` = precio entre 6, hacia arriba): solo en la compuerta estándar (`product.d1`), que es la única con meses
+    sin intereses; se quitó su pieza «chip» que lo repetía.
+  - Barra de compra fija abajo en el celular y la tableta (`ElegirTamanoD`, prop `barra`): el precio (con «antes»
+    tachado) y el botón naranja. Sin tamaño dice «Elegir mi tamaño» (`bar_button`) y lleva a los tamaños; con tamaño,
+    «Añadir al carrito». Se esconde mientras el botón de la caja de tamaños está en la pantalla. El botón flotante de
+    WhatsApp sube para no taparla (`data-barra-compra` en `<html>`, `versiones.css`).
+  - Al principio el precio de arriba puede quedar justo debajo de la barra en un celular chico; la barra ya muestra el
+    precio desde que abre la página.
 - Portada de D: la etiqueta de arriba puede ser enlace con logo a un lado (`badge_link` y `badge_logo`); hoy lleva a
   Shark Tank en Nosotros (`/pages/nosotros#award-shark`; cada premio tiene su ancla con su nombre).
 - En C y D no se usa «sin obras ni taladro» (dueño): textos cortos y directos como en B, p. ej. «sin modificaciones
   costosas» o «se ajusta a presión».
-- Propuestas de tamaño y reseñas para C y D: `/editor/propuestas-cd` (imágenes en `docs/version-cd/propuestas/`).
+- Imágenes de las propuestas de tamaño y reseñas para C y D en `docs/version-cd/propuestas/`.
+- **Propuestas (dueño, 26-nov-2026):** cada página de propuestas (`/editor/propuestas-…`) se borra en cuanto el dueño
+  aprueba la elección, junto con el código de las opciones que no se eligieron (`docs/editor.md` › Propuestas).
+
+## Versión E1 (1-dic-2026)
+Pone en práctica `docs/investigacion-portada-y-producto.md`: la portada cuenta la historia y la ficha ayuda a decidir.
+`/v/e1` y `/v/e1/products/compuerta-anti-inundaciones`, con las mismas 13 páginas que D1, su editor (`/editor/e`) y
+sus plantillas `*.e1.json` («… · versión E1 (prueba)» en el administrador). Piezas en `src/components/secciones/e/`
+(tipos `e-…`, registradas en `e/registro.tsx`). Aspecto: el de D (las páginas secundarias usan las piezas de `cd/`
+con el estilo de D y su tipo `e-…`). Se le habla de «usted». Cada parte lleva solo su título, sin etiqueta arriba
+(«subheading») ni rayita amarilla abajo (dueño, 1-dic-2026; en las piezas de `cd/` la rayita se esconde desde
+`e/registro.tsx`).
+- **Portada (11 partes de la investigación):** barra delgada con la oferta y encabezado con el logo al centro y WhatsApp
+  y carrito a la derecha también en el celular (`e-encabezado`); la promesa con el video real del agua, la
+  calificación, el sello de Shark Tank que abre su ventana y «Ver la compuerta», sin precio (`e-entrada`); lo que está
+  en juego con el dato de la AMIS (`e-problema`); el resultado (`e-resultado`); 3 pasos con video (`e-pasos`); dudas
+  con «aunque» (`e-objeciones`); dónde se usa (`e-usos`); 3 reseñas con foto y «Ver las 238 reseñas»
+  (`e-resenas-cortas`); los productos con «desde» (`e-familia`); la nota de Los Mochis con Shark Tank
+  (`e-fundador`); 5 preguntas (`e-dudas`) y el cierre con la temporada de lluvias (`e-cierre`). Cada parte termina con
+  la pregunta que contesta la siguiente (`bridge`, pieza `Puente` de `e/comun.tsx`).
+- **Ficha (`e-ficha` y `CompraE`):** galería de B con videos; nombre, calificación (lleva a las reseñas) y Shark Tank;
+  precio grande con el de antes tachado y el %, «6 meses sin intereses de {mensual}» (centavos si no es exacto) y el
+  envío; «Elija su tamaño» con «¿Cómo medir?», el recuadro de la medida de B y los botones de tamaño de D; botón a
+  todo lo ancho; junto a él la garantía, el pago seguro y la devolución (piezas «guarantee») y la política; WhatsApp;
+  la barra fija de compra, que sale cuando el botón ya quedó arriba. Debajo: la pila (`e-pila`), los beneficios con
+  una reseña de prueba (`e-beneficios`), «Así se instala» con controles (`e-video`), todas las reseñas con el recuadro de la
+  calificación y el mazo de D (`e-resenas`), las plegables (`e-plegables`), todas las preguntas, el tapón
+  (`e-despues`) y el cierre.
+- **Esperan al dueño (ocultos con un ajuste):** el paquete compuerta y tapón (`show_bundle` y `bundle_price` vacío).
+  Sin bonos hasta que diga cuáles son reales.
+- **Garantía A (dueño, 1-dic-2026):** «Le queda o se la cambiamos» en la compuerta estándar (`product.e1`): en la
+  pila, en «Envío y devoluciones», «Garantía», la ficha técnica y «¿Qué garantía tiene?» (el dueño quitó la línea
+  junto al botón: no lucía bien)
+  (también en la portada, con la nota de las de medida especial). Sigue el año contra defectos. También en la Mini
+  (`product.e1.mini-compuerta`: «Envío y devoluciones», ficha técnica y «¿Qué garantía tiene?»).
+  La XXL, el tapón y los repuestos siguen como hoy. La política de devoluciones a la que lleva el enlace es la de la tienda de hoy y todavía no
+  dice lo de la garantía A: hay que cambiarla antes de publicar E.
+- **Reseñas (dueño, 1-dic-2026):** sin barras por estrella; arriba del mazo, un recuadro blanco con la calificación,
+  las 5 estrellas debajo y `summary_text` («+2,000 compuertas vendidas»; `{n}` = cuántas reseñas), que entra en el
+  mazo de D por su ajuste opcional `cabeza`. La reseña de 1 estrella de la XXL no sale en el mazo (pieza
+  «hidden_review» con nombre y texto, en `product.e1` y `product.e1.medida-especial`); la calificación sigue contando
+  todas las publicadas, igual que la tienda. «Qué viene en la caja» ya se ve en la compuerta, la Mini y la XXL (el dueño confirmó
+  la lista de la ficha de D el 1-dic-2026).
+- **Textos con datos:** además de los de siempre, `{resenas}` (reseñas publicadas) y `{mensual}` (`rellenarE`).
+- **Dato de la inundación:** AMIS, comunicado de enero de 2026 citado por El Cronista y Publimetro (9-ene-2026): en
+  las lluvias de octubre de 2025 se pagaron 404 millones por 2,578 viviendas, unos 157 mil pesos por siniestro.

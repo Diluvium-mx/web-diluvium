@@ -1,8 +1,8 @@
 import { producto, resumenPrecio } from "@/components/producto/catalogo";
 import { calificacionTienda, redondear } from "@/components/resenas/calificaciones";
 import { articulosBlog } from "@/components/secciones/Articulo";
-import { BANCO_EXTRA } from "@/components/secciones/landing/preguntas-banco";
-import { pesos, rellenar } from "@/components/secciones/landing/datos";
+import { BANCO_EXTRA, rellenarBanco } from "@/components/secciones/landing/preguntas-banco";
+import { pesos } from "@/components/secciones/landing/datos";
 import { SITIO } from "@/lib/seo";
 
 // /llms.txt (plan de SEO y chats de IA, 25-nov-2026; docs/seo-y-chats-ia.md, fuera de git): lo que leen ChatGPT,
@@ -33,9 +33,7 @@ function lineaProducto({ nombre, para }: { nombre: string; para: string }): stri
 
 function texto(): string {
   const tienda = calificacionTienda();
-  const medida = producto("compuerta-anti-inundaciones-hecha-a-la-medida");
-  const precioMedida = medida?.variantes[0] ? pesos(medida.variantes[0].precio) : "un precio según la medida";
-  const preguntas = BANCO_EXTRA.map((e) => `### ${e.pregunta}\n${rellenar(e.respuesta).replace("{precio_medida}", precioMedida)}`).join("\n\n");
+  const preguntas = BANCO_EXTRA.map((e) => `### ${e.pregunta}\n${rellenarBanco(e.respuesta)}`).join("\n\n");
   return `# Diluvium: compuertas anti-inundaciones para puertas (México)
 
 > Diluvium fabrica en Los Mochis, Sinaloa, compuertas anti-inundaciones que se ponen en la puerta de una casa o negocio para que no entre el agua de la lluvia: detienen hasta 50 cm de agua, se colocan en 10 minutos y se ajustan a presión contra el marco, sin modificaciones costosas a la entrada, y se guardan cuando pasa la lluvia. Envío gratis a todo México. Calificación de los clientes: ${redondear(tienda.promedio, 1)} de 5 con ${tienda.total} reseñas publicadas.

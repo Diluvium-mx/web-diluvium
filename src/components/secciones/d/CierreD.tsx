@@ -36,7 +36,7 @@ export function CierreD({ seccion }: PropsSeccion) {
             {whatsapp && (
               <a href={conMensaje(whatsapp, tx(a, "whatsapp_message", "Hola, tengo una duda antes de comprar, ¿me pueden ayudar?"))} target="_blank" rel="noopener noreferrer" data-evento="toca_whatsapp" className={BOTON_D_WHATSAPP}>
                 <IconoWhatsapp className="size-6" />
-                {tx(a, "whatsapp_text", "Pregúntanos por WhatsApp")}
+                {tx(a, "whatsapp_text", "Pregúntenos por WhatsApp")}
               </a>
             )}
           </div>

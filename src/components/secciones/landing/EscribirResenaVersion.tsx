@@ -122,7 +122,7 @@ function VentanaResenaVersion({ producto, textos, prueba, cerrar }: { producto: 
         if (r.ok) setEnviada(true);
         else setError(r.error);
       } catch {
-        setError("No se pudo enviar tu reseña. Revisa tu conexión e inténtalo de nuevo.");
+        setError("No se pudo enviar su reseña. Revise su conexión e inténtelo de nuevo.");
       }
     });
   };
@@ -272,7 +272,7 @@ function VentanaResenaVersion({ producto, textos, prueba, cerrar }: { producto: 
           />
 
           <p className="m-0 mt-5 text-[13px] leading-[1.45] text-texto-suave">
-            Al enviar esta reseña, aceptas la{" "}
+            Al enviar esta reseña, acepta la{" "}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a href="/policies/privacy-policy" className="underline">
               Política de Privacidad
@@ -282,7 +282,7 @@ function VentanaResenaVersion({ producto, textos, prueba, cerrar }: { producto: 
             <a href="/policies/terms-of-service" className="underline">
               Términos
             </a>{" "}
-            de Diluvium con respecto al procesamiento de tus datos personales.
+            de Diluvium con respecto al procesamiento de sus datos personales.
           </p>
 
           {error && (

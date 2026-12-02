@@ -3,6 +3,7 @@
 import type { ComponentType } from "react";
 import { PIEZAS_CD } from "./cd/registro";
 import { PIEZAS_D } from "./d/registro";
+import { PIEZAS_E } from "./e/registro";
 import type { Seccion } from "@/lib/contenido";
 import type { Producto } from "@/components/producto/catalogo";
 import { Espaciador } from "./Espaciador";
@@ -143,6 +144,8 @@ const PIEZAS: Record<string, PiezaSeccion> = {
   "c-barra": BarraAyudaC,
   ...PIEZAS_CD,
   ...PIEZAS_D,
+  // Versión E (1-dic-2026): src/components/secciones/e.
+  ...PIEZAS_E,
 };
 
 function Pendiente({ seccion }: { seccion: Seccion }) {

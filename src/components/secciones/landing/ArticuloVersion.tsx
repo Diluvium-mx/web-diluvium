@@ -141,7 +141,7 @@ export function ArticuloVersion({ seccion, slugArticulo }: PropsSeccion) {
       {otros.length > 0 && (
         <nav aria-labelledby="titulo-otros" className="marco-version mt-14 max-w-[62rem] border-t border-linea pt-10 md:mt-20">
           <h2 id="titulo-otros" className="titulo-version m-0 text-[24px] md:text-[30px]">
-            {tx(a, "related_heading", "Sigue leyendo")}
+            {tx(a, "related_heading", "Siga leyendo")}
           </h2>
           <ul className="m-0 mt-6 grid list-none gap-4 p-0 md:grid-cols-2">
             {otros.map((o) => {

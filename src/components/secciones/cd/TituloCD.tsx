@@ -19,11 +19,11 @@ export function TituloCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo })
   const enlace = texto(a, "button_link");
   const titulo = textoVersion(a, "heading");
   return (
-    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondo(estilo, texto(a, "fondo"))} pt-8 pb-10 md:pt-12 md:pb-16`}>
+    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondo(estilo, texto(a, "fondo"))} ${estilo === "c" ? "pt-6 pb-8 md:pt-10 md:pb-12" : "pt-8 pb-10 md:pt-12 md:pb-16"}`}>
       <div className={`marco-version ${foto ? "grid items-center gap-7 md:grid-cols-2 md:gap-12" : ""}`}>
         <div className={foto ? "" : "max-w-[46rem]"}>
           {estilo === "d" && (
-            <nav aria-label={tx(a, "breadcrumb_label", "Estás en")} className="mb-5">
+            <nav aria-label={tx(a, "breadcrumb_label", "Está en")} className="mb-5">
               <ol className="m-0 flex list-none flex-wrap items-center gap-1.5 p-0 text-[16px] text-[#4a5a6c]">
                 <li>
                   {/* Enlace normal y no <Link>: EnlacesVersion lo deja dentro de la versión. */}
@@ -56,7 +56,7 @@ export function TituloCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo })
           )}
         </div>
         {foto && (
-          <div className={`relative aspect-[4/3] overflow-hidden ${e.foto} bg-[#f3f8fd] ${estilo === "d" ? "border border-[#d9e2ec]" : "shadow-[0_20px_50px_-28px_rgba(6,24,47,0.55)]"}`}>
+          <div className={`relative aspect-[4/3] overflow-hidden ${e.foto} bg-(--c-fondo) ${estilo === "d" ? "border border-[#d9e2ec]" : "shadow-[0_20px_50px_-28px_rgba(6,24,47,0.55)]"}`}>
             <Image
               src={foto}
               alt={texto(a, "alt")}

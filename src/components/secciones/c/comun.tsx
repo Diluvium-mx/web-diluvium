@@ -9,8 +9,18 @@
 // meses sin intereses, PayPal, y transferencia o depósito por WhatsApp); no hay pago contra entrega.
 
 import { TEXTOS_CARRITO, type TextosCarrito } from "../landing/textos";
+import { IconoDibujado } from "../landing/iconos-dibujados";
 
-export const TINTA_C = "#06182f";
+export const TINTA_C = "var(--c-tinta)";
+
+/** Menú y pie de C con «La compuerta» después de «Inicio» (dueño, 27-nov-2026: desde cualquier página se llega al
+ *  producto). El menú de contenido/menus.json es el de la tienda de hoy y no se toca. */
+export function conCompuerta<T extends { texto: string; url: string }>(enlaces: T[], texto: string): { texto: string; url: string }[] {
+  const url = "/products/compuerta-anti-inundaciones";
+  if (enlaces.some((e) => e.url === url)) return enlaces;
+  const lugar = enlaces.findIndex((e) => e.url === "/") + 1;
+  return [...enlaces.slice(0, lugar), { texto, url }, ...enlaces.slice(lugar)];
+}
 
 /** Textos del carrito en C y D (25-nov-2026): sin «·»; los meses sin intereses son solo de las compuertas estándar
  *  (preguntas-banco.ts: la Mini y la XXL no tienen). */
@@ -22,7 +32,7 @@ export const BOTON_C =
 
 /** Botón de contorno azul marino. */
 export const BOTON_C_SEC =
-  "inline-flex min-h-[60px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-[2.5px] border-[#06182f] bg-white px-7 text-center font-titulo text-[18px] font-medium text-[#06182f] transition-colors hover:bg-[#06182f] hover:text-white sm:w-auto";
+  "inline-flex min-h-[60px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-[2.5px] border-(--c-tinta) bg-white px-7 text-center font-titulo text-[18px] font-medium text-(--c-tinta) transition-colors hover:bg-(--c-tinta) hover:text-white sm:w-auto";
 
 /** Botón verde de WhatsApp (letra blanca: contraste alto). */
 export const BOTON_WHATSAPP_C =
@@ -30,7 +40,9 @@ export const BOTON_WHATSAPP_C =
 
 /** Etiqueta arriba del título: corta, en azul, sin mayúsculas forzadas (se lee mejor). */
 export function Etiqueta({ children, oscuro = false }: { children: React.ReactNode; oscuro?: boolean }) {
-  return <p className={`m-0 font-titulo text-[16px] font-semibold ${oscuro ? "text-[#9fd2fb]" : "text-[#1663a8]"}`}>{children}</p>;
+  // Sin texto no se pone (así no deja un renglón vacío encima del título).
+  if (children === "" || children === null || children === undefined) return null;
+  return <p className={`m-0 font-titulo text-[16px] font-semibold ${oscuro ? "text-(--c-luz)" : "text-(--c-acento)"}`}>{children}</p>;
 }
 
 /** Título de cada parte de C. */
@@ -38,7 +50,7 @@ export const TITULO_C = "titulo-version m-0 mt-1.5 text-[30px] leading-[1.15] md
 
 /** Fondo de una parte de C: «claro» (azul muy claro, por omisión), «blanco» o «noche» (azul marino). */
 export function claseFondoC(fondo: unknown): string {
-  return fondo === "noche" ? "bg-[#06182f] text-white" : fondo === "blanco" ? "bg-white text-[#1f2d3d]" : "bg-[#f3f8fd] text-[#1f2d3d]";
+  return fondo === "noche" ? "bg-(--c-tinta) text-white" : fondo === "blanco" ? "bg-white text-(--c-texto)" : "bg-(--c-fondo) text-(--c-texto)";
 }
 
 /** Una estrella llena (para calificaciones). */
@@ -53,7 +65,7 @@ export function EstrellaC({ className = "size-5" }: { className?: string }) {
 /** Calificación de C (dueño, 25-nov-2026): el número primero, luego las estrellas y el texto; sin «·». */
 export function CalificacionC({ numero, texto, grande = false }: { numero: string; texto: string; grande?: boolean }) {
   return (
-    <p className={`m-0 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-semibold text-[#06182f] ${grande ? "text-[18px]" : "text-[17px]"}`}>
+    <p className={`m-0 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-semibold text-(--c-tinta) ${grande ? "text-[18px]" : "text-[17px]"}`}>
       <strong className={`font-titulo leading-none ${grande ? "text-[26px]" : "text-[22px]"}`}>{numero}</strong>
       <span className="flex text-estrella" role="img" aria-label={`${numero} de 5 estrellas`}>
         {[0, 1, 2, 3, 4].map((i) => (
@@ -101,10 +113,20 @@ export function IconoTelefono({ className = "size-6" }: { className?: string }) 
 /** Palomita en círculo (para listas de beneficios). */
 export function PalomitaC({ className = "size-7" }: { className?: string }) {
   return (
-    <span className={`flex shrink-0 items-center justify-center rounded-full bg-[#1663a8] text-white ${className}`} aria-hidden="true">
+    <span className={`flex shrink-0 items-center justify-center rounded-full bg-(--c-acento) text-white ${className}`} aria-hidden="true">
       <svg viewBox="0 0 24 24" className="size-[60%]" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" focusable="false">
         <path d="M5 12.5l4.5 4.5L19 7.5" />
       </svg>
+    </span>
+  );
+}
+
+/** Ícono de C para un dato (envío, garantía, meses, pago…): el dibujo de dos tonos en azul, dentro de un círculo azul
+ *  muy claro (dueño, 26-nov-2026: cada dato con el ícono de lo que dice, en lugar de la palomita). */
+export function IconoC({ nombre, className = "size-12" }: { nombre: string; className?: string }) {
+  return (
+    <span className={`flex shrink-0 items-center justify-center rounded-full bg-(--c-acento-claro) text-(--c-acento) ${className}`} aria-hidden="true">
+      <IconoDibujado nombre={nombre} className="size-[58%]" />
     </span>
   );
 }

@@ -28,8 +28,6 @@ export function EncabezadoCliente({
   logoMedidas,
   logoEstilo,
   logoMarca,
-  botonTexto,
-  botonEnlace,
   menuTexto,
   whatsapp,
   enPagina,
@@ -44,8 +42,6 @@ export function EncabezadoCliente({
   logoEstilo?: CSSProperties;
   /** Marca del editor local (marcaEditar). */
   logoMarca?: Record<string, string>;
-  botonTexto: string;
-  botonEnlace: string;
   menuTexto: string;
   whatsapp: string;
   enPagina: EnlaceMenu[];
@@ -81,10 +77,23 @@ export function EncabezadoCliente({
         conSombra ? "border-linea shadow-[0_6px_20px_-12px_rgba(12,30,51,0.35)]" : "border-transparent"
       }`}
     >
-      <div className="marco-version flex h-16 items-center gap-1 md:h-[76px] md:gap-3">
+      {/* Barra de arriba (dueño, 1-dic-2026): el logo siempre al centro, el menú a la izquierda y WhatsApp y el carrito a
+          la derecha, como en la mayoría de las tiendas en el celular. Sin botón «Comprar»: al bajar ya se ve el de
+          comprar de la página. */}
+      <div className="marco-version grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-1 md:h-[76px] md:gap-3">
+        <button
+          type="button"
+          onClick={() => menu.current?.showModal()}
+          aria-haspopup="dialog"
+          className="flex h-10 cursor-pointer items-center gap-1 justify-self-start rounded-lg px-1 font-titulo text-[15px] font-medium hover:bg-niebla md:h-11 md:px-2.5 md:text-base"
+        >
+          <IconoMenu />
+          <span>{menuTexto || "Menú"}</span>
+        </button>
+
         {/* Enlace normal y no <Link>: EnlacesVersion lo cambia por la portada de la versión y <Link> iría a la tienda. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a href="/" className="mr-auto flex shrink-0 items-center" aria-label="Diluvium, ir a la tienda">
+        <a href="/" className="flex shrink-0 items-center justify-self-center" aria-label="Diluvium, ir a la tienda">
           {logo && (
             // En su marco para que el acercamiento del editor no se salga.
             <span className="block overflow-hidden">
@@ -103,67 +112,48 @@ export function EncabezadoCliente({
           )}
         </a>
 
-        {whatsapp && (
-          <a
-            href={whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-evento="toca_whatsapp"
-            aria-label="Escríbenos por WhatsApp (se abre en otra pestaña)"
-            className="flex size-9 items-center justify-center rounded-full text-[#1a7f37] hover:bg-niebla md:size-11"
-          >
-            <IconoWhatsapp className="size-6" />
-          </a>
-        )}
-
-        <a
-          href="/cart"
-          role="button"
-          aria-haspopup="dialog"
-          aria-label={`Carrito, ${piezas} ${piezas === 1 ? "artículo" : "artículos"}`}
-          onClick={(e) => {
-            e.preventDefault();
-            setCarrito({ anadido: false });
-          }}
-          className="relative flex size-9 items-center justify-center rounded-full hover:bg-niebla md:size-11"
-        >
-          <IconoBolsa className="size-6" />
-          {piezas > 0 && (
-            <span
-              aria-hidden="true"
-              className="absolute top-0.5 right-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-marino px-1 text-[12px] leading-none font-bold text-white"
+        <div className="flex items-center justify-end gap-1 md:gap-2">
+          {whatsapp && (
+            <a
+              href={whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-evento="toca_whatsapp"
+              aria-label="Escríbanos por WhatsApp (se abre en otra pestaña)"
+              className="flex size-9 items-center justify-center rounded-full text-[#1a7f37] hover:bg-niebla md:size-11"
             >
-              {piezas}
-            </span>
+              <IconoWhatsapp className="size-6" />
+            </a>
           )}
-        </a>
-
-        {botonTexto && (
           <a
-            href={botonEnlace || "#"}
-            data-evento="boton_portada"
-            className="ml-0.5 inline-flex h-10 items-center justify-center rounded-lg bg-boton px-3.5 font-titulo text-[15px] font-medium text-white transition-colors hover:bg-boton-encima md:ml-1 md:h-11 md:px-5 md:text-base"
+            href="/cart"
+            role="button"
+            aria-haspopup="dialog"
+            aria-label={`Carrito, ${piezas} ${piezas === 1 ? "artículo" : "artículos"}`}
+            onClick={(e) => {
+              e.preventDefault();
+              setCarrito({ anadido: false });
+            }}
+            className="relative flex size-9 items-center justify-center rounded-full hover:bg-niebla md:size-11"
           >
-            {botonTexto}
+            <IconoBolsa className="size-6" />
+            {piezas > 0 && (
+              <span
+                aria-hidden="true"
+                className="absolute top-0.5 right-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-marino px-1 text-[12px] leading-none font-bold text-white"
+              >
+                {piezas}
+              </span>
+            )}
           </a>
-        )}
-
-        <button
-          type="button"
-          onClick={() => menu.current?.showModal()}
-          aria-haspopup="dialog"
-          className="flex h-10 cursor-pointer items-center gap-1 rounded-lg px-1 font-titulo text-[15px] font-medium hover:bg-niebla md:h-11 md:px-2.5 md:text-base"
-        >
-          <IconoMenu />
-          <span>{menuTexto || "Menú"}</span>
-        </button>
+        </div>
       </div>
 
       <dialog
         ref={menu}
         aria-label="Menú"
         onClick={(e) => e.target === e.currentTarget && cerrarMenu()}
-        className="version m-0 ml-auto h-dvh max-h-dvh w-[min(88vw,380px)] max-w-none bg-white p-0 text-marino open:flex open:flex-col"
+        className="version m-0 mr-auto h-dvh max-h-dvh w-[min(88vw,380px)] max-w-none bg-white p-0 text-marino open:flex open:flex-col"
       >
         <div className="flex items-center justify-between border-b border-linea px-6 py-4">
           <p className="m-0 font-titulo text-lg font-medium">{menuTexto || "Menú"}</p>
@@ -208,7 +198,7 @@ export function EncabezadoCliente({
               className="flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-marino px-4 font-semibold"
             >
               <IconoWhatsapp className="size-5 text-[#1a7f37]" />
-              Escríbenos por WhatsApp
+              Escríbanos por WhatsApp
             </a>
           </div>
         )}

@@ -103,7 +103,7 @@ export function SelectorTamano({
         className={`${CLASE_BOTON} mt-3 w-full`}
         onClick={() => {
           if (elegido === null) {
-            setAviso({ tipo: "error", texto: textoError || "Elige un tamaño para continuar." });
+            setAviso({ tipo: "error", texto: textoError || "Elija un tamaño para continuar." });
             document.querySelector<HTMLInputElement>(`input[name="${CSS.escape(nombre)}"]:not(:disabled)`)?.focus();
             return;
           }

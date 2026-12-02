@@ -1,6 +1,7 @@
 // Sección «d-portada»: primera pantalla de D, como la de una tienda grande. Una etiqueta amarilla (con «badge_link»
 // es un enlace, p. ej. a Shark Tank en Nosotros, y con «badge_logo» lleva ese logo a un lado), el título grande,
-// la calificación (el número primero), el texto, la foto real de la compuerta, el precio enorme con el de antes
+// la calificación (el número primero), el texto, la comparación «Sin compuerta» y «Con Diluvium» (con «image_before»;
+// si no, la foto sola), el precio enorme con el de antes
 // tachado y el descuento, los datos con su ícono (piezas «chip»), dos botones grandes: «Comprar ahora» y «Ayúdame a
 // elegir mi tamaño» (lleva al asistente), y la franja de 3 datos grandes (piezas «fact»).
 
@@ -12,16 +13,19 @@ import { calificacion, datosVenta, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { BOTON_D, BOTON_D_MARINO, CalificacionD, ChipsD, DatosGrandesD } from "./comun";
 import { PrecioD } from "./ElegirTamanoD";
+import { VentanaSharkTank } from "../landing/VentanaSharkTank";
 
 export function PortadaD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
   const venta = datosVenta(texto(a, "producto") || undefined);
   const foto = texto(a, "image");
+  const antes = texto(a, "image_before");
   const chips = seccion.bloques.filter((b) => b.tipo === "chip").map((b) => ({ id: b.id, icono: texto(b.ajustes, "icon"), texto: textoVersion(b.ajustes, "text") }));
   const datos = seccion.bloques.filter((b) => b.tipo === "fact").map((b) => ({ id: b.id, valor: textoVersion(b.ajustes, "value"), texto: textoVersion(b.ajustes, "text") }));
   return (
     <section data-seccion="d-portada" aria-labelledby="titulo-portada-d" className="bg-white text-[#1f2a37]">
-      <div className="marco-version grid gap-6 pt-6 pb-10 lg:grid-cols-2 lg:items-center lg:gap-14 lg:pt-12 lg:pb-14">
+      {/* Sin la franja de datos (dueño, 30-nov-2026: se quitó el recuadro 41-46), menos aire abajo. */}
+      <div className={`marco-version grid gap-6 pt-6 lg:grid-cols-2 lg:items-center lg:gap-14 lg:pt-12 ${datos.length ? "pb-10 lg:pb-14" : "pb-6 lg:pb-10"}`}>
         <div>
           {texto(a, "badge") && <Etiqueta a={a} />}
           <h1 id="titulo-portada-d" className="titulo-version m-0 mt-3 text-[36px] leading-[1.08] text-[#0b2545] md:text-[56px]">
@@ -34,13 +38,33 @@ export function PortadaD({ seccion }: PropsSeccion) {
           )}
           {texto(a, "text") && <p className="m-0 mt-3 text-[19px] leading-[1.55]">{formato(textoVersion(a, "text"))}</p>}
         </div>
-        {foto && (
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#dde2e8] bg-[#f4f6f8] lg:row-span-2 lg:aspect-square">
-            <Image src={foto} alt={texto(a, "alt")} fill priority sizes="(min-width: 1024px) 600px, calc(100vw - 32px)" className="object-cover" style={estiloFoto(a)} {...marcaEditar(seccion.id, "", "image")} />
+        {foto && antes ? (
+          // A6 (dueño, 28-nov-2026): la comparación propia de D, lado a lado y con la foto alta. A la izquierda «Sin
+          // compuerta» (rojo) y a la derecha «Con Diluvium» (verde), cada una con su franja arriba.
+          <div className="grid grid-cols-2 gap-2 lg:row-span-2">
+            {[
+              { src: antes, alt: texto(a, "alt_before"), etiqueta: tx(a, "label_before", "Sin compuerta"), color: "#b42318", campo: "image_before" },
+              { src: foto, alt: texto(a, "alt"), etiqueta: tx(a, "label_after", "Con Diluvium"), color: "#15803d", campo: "image" },
+            ].map((f) => (
+              <figure key={f.campo} className="m-0 overflow-hidden rounded-xl">
+                <figcaption className="py-1.5 text-center text-[14px] font-bold tracking-wide text-white uppercase md:text-[16px]" style={{ background: f.color }}>
+                  {f.etiqueta}
+                </figcaption>
+                <div className="relative aspect-[3/5] bg-[#f4f6f8] lg:aspect-[3/4]">
+                  <Image src={f.src} alt={f.alt} fill priority sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" style={estiloFoto(a, f.campo)} {...marcaEditar(seccion.id, "", f.campo)} />
+                </div>
+              </figure>
+            ))}
           </div>
+        ) : (
+          foto && (
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#dde2e8] bg-[#f4f6f8] lg:row-span-2 lg:aspect-square">
+              <Image src={foto} alt={texto(a, "alt")} fill priority sizes="(min-width: 1024px) 600px, calc(100vw - 32px)" className="object-cover" style={estiloFoto(a)} {...marcaEditar(seccion.id, "", "image")} />
+            </div>
+          )
         )}
         <div>
-          {venta && (
+          {venta && a.show_price !== false && (
             <div>
               {texto(a, "price_prefix") && <p className="m-0 mb-1.5 text-[17px] font-semibold text-[#4a5568]">{textoVersion(a, "price_prefix")}</p>}
               <PrecioD precio={venta.precio} antes={venta.precioAntes} grande />
@@ -69,6 +93,9 @@ export function PortadaD({ seccion }: PropsSeccion) {
 /** La etiqueta de arriba: el logo (si hay) y el texto en amarillo; con enlace, toda es un botón con su flecha. */
 function Etiqueta({ a }: { a: PropsSeccion["seccion"]["ajustes"] }) {
   const enlace = texto(a, "badge_link");
+  // Con «badge_video» (216, dueño 1-dic-2026) abre una ventana con la foto y el video de Shark Tank en vez de mandar a
+  // la mitad de Nosotros.
+  const video = texto(a, "badge_video");
   const logo = texto(a, "badge_logo");
   const contenido = (
     <>
@@ -79,7 +106,7 @@ function Etiqueta({ a }: { a: PropsSeccion["seccion"]["ajustes"] }) {
       )}
       <span className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-[#ffc83d] px-3 py-1 text-[15px] leading-tight font-bold text-[#0b2545]">
         {textoVersion(a, "badge")}
-        {enlace && (
+        {(enlace || video) && (
           <svg viewBox="0 0 24 24" className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
             <path d="M9 6l6 6-6 6" />
           </svg>
@@ -87,6 +114,19 @@ function Etiqueta({ a }: { a: PropsSeccion["seccion"]["ajustes"] }) {
       </span>
     </>
   );
+  if (video)
+    return (
+      <VentanaSharkTank
+        className="group inline-flex cursor-pointer items-center gap-2 text-left"
+        etiqueta={textoVersion(a, "badge")}
+        titulo={tx(a, "badge_popup_title", "Shark Tank México")}
+        foto={texto(a, "badge_popup_image") || undefined}
+        alt={texto(a, "badge_popup_alt") || undefined}
+        video={video}
+      >
+        {contenido}
+      </VentanaSharkTank>
+    );
   return enlace ? (
     <a href={enlace} data-evento="etiqueta_portada" className="group inline-flex items-center gap-2 no-underline">
       {contenido}

@@ -3,9 +3,12 @@
 // Galería de la ficha de D (25-nov-2026): una foto grande con flechas a los lados, «Foto 1 de 5» y el botón «Ampliar»,
 // que abre la foto a pantalla completa (con sus flechas y «Cerrar»). Abajo, las miniaturas en un renglón para saltar a
 // cualquier foto. También se puede deslizar con el dedo.
+// 28-nov-2026 (dueño): se quitó el brinco al pasar de foto (mientras la tira se deslizaba, el contador iba saltando por
+// las fotos de en medio). Ahora, al pasar con flecha o miniatura, el número cambia una vez y espera a que la tira llegue.
+// Ampliada, también se desliza con el dedo, y detrás se ve la misma página, difuminada.
 
 import Image from "next/image";
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties, type UIEvent } from "react";
 import { IconoTache } from "../landing/piezas";
 
 type Foto = { src: string; alt: string; estilo?: CSSProperties; marca?: Record<string, string> };
@@ -28,23 +31,50 @@ function Flecha({ lado, etiqueta, alTocar, oculta, grande = false }: { lado: "iz
 
 export function GaleriaD({ fotos, textos }: { fotos: Foto[]; textos: { contador: string; ampliar: string; cerrar: string } }) {
   const tira = useRef<HTMLDivElement>(null);
+  const tiraGrande = useRef<HTMLDivElement>(null);
   const ventana = useRef<HTMLDialogElement>(null);
   const [actual, setActual] = useState(0);
+  // A qué foto va una tira que se desliza sola (flecha o miniatura): mientras no llega, su desplazamiento no cambia el número.
+  const destino = useRef<{ chica: number | null; grande: number | null }>({ chica: null, grande: null });
+  const llevar = (cual: "chica" | "grande", n: number, suave: boolean) => {
+    const el = cual === "chica" ? tira.current : tiraGrande.current;
+    if (!el) return;
+    destino.current[cual] = suave ? n : null;
+    el.scrollTo({ left: n * el.clientWidth, behavior: suave ? "smooth" : "instant" });
+  };
   const ir = (i: number) => {
     const n = Math.max(0, Math.min(fotos.length - 1, i));
     setActual(n);
-    const el = tira.current;
-    if (el) el.scrollTo({ left: n * el.clientWidth, behavior: "smooth" });
+    const abierta = ventana.current?.open;
+    llevar("chica", n, !abierta);
+    if (abierta) llevar("grande", n, true);
+  };
+  const deslizar = (cual: "chica" | "grande", el: HTMLDivElement) => {
+    const i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
+    const meta = destino.current[cual];
+    if (meta !== null) {
+      if (i === meta) destino.current[cual] = null;
+      return;
+    }
+    if (i === actual) return;
+    setActual(i);
+    // La otra tira se acomoda sin animación, para que al cerrar o abrir esté en la misma foto.
+    llevar(cual === "chica" ? "grande" : "chica", i, false);
+  };
+  const alDeslizarChica = (e: UIEvent<HTMLDivElement>) => deslizar("chica", e.currentTarget);
+  const alDeslizarGrande = (e: UIEvent<HTMLDivElement>) => deslizar("grande", e.currentTarget);
+  const ampliar = () => {
+    ventana.current?.showModal();
+    requestAnimationFrame(() => llevar("grande", actual, false));
   };
   if (!fotos.length) return null;
   const contador = textos.contador.replace("{n}", String(actual + 1)).replace("{total}", String(fotos.length));
-  const foto = fotos[actual];
   return (
     <div>
       <div className="relative">
         <div
           ref={tira}
-          onScroll={(e) => setActual(Math.round(e.currentTarget.scrollLeft / Math.max(1, e.currentTarget.clientWidth)))}
+          onScroll={alDeslizarChica}
           className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] lg:rounded-xl lg:border lg:border-[#dde2e8] [&::-webkit-scrollbar]:hidden"
         >
           {fotos.map((f, i) => (
@@ -64,7 +94,7 @@ export function GaleriaD({ fotos, textos }: { fotos: Foto[]; textos: { contador:
         )}
         <button
           type="button"
-          onClick={() => ventana.current?.showModal()}
+          onClick={ampliar}
           className="absolute right-3 bottom-3 flex min-h-12 cursor-pointer items-center gap-2 rounded-xl bg-white px-4 text-[17px] font-semibold text-[#0b2545] shadow-[0_6px_18px_rgba(11,37,69,0.3)]"
         >
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
@@ -89,16 +119,26 @@ export function GaleriaD({ fotos, textos }: { fotos: Foto[]; textos: { contador:
           ))}
         </div>
       )}
-      <dialog ref={ventana} aria-label={textos.ampliar} className="version m-0 h-dvh max-h-none w-full max-w-none bg-[#0b2545] p-0 text-white backdrop:bg-black/70">
+      <dialog
+        ref={ventana}
+        aria-label={textos.ampliar}
+        className="version m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 text-[#0b2545] backdrop:bg-white/45 backdrop:backdrop-blur-xl"
+      >
         <div className="flex h-16 items-center justify-between px-4">
-          <p className="m-0 text-[17px] font-semibold">{contador}</p>
-          <button type="button" onClick={() => ventana.current?.close()} className="flex h-12 cursor-pointer items-center gap-2 rounded-xl bg-white/10 px-4 text-[17px] font-semibold">
+          <p className="m-0 rounded-md bg-[#0b2545] px-3 py-1.5 text-[16px] font-semibold text-white">{contador}</p>
+          <button type="button" onClick={() => ventana.current?.close()} className="flex h-12 cursor-pointer items-center gap-2 rounded-xl bg-white px-4 text-[17px] font-semibold shadow-[0_6px_18px_rgba(11,37,69,0.25)]">
             <IconoTache className="size-6" />
             {textos.cerrar}
           </button>
         </div>
         <div className="relative h-[calc(100dvh-64px)]">
-          <Image src={foto.src} alt={foto.alt} fill sizes="100vw" className="object-contain" />
+          <div ref={tiraGrande} onScroll={alDeslizarGrande} className="flex h-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {fotos.map((f, i) => (
+              <div key={f.src + i} className="relative h-full w-full shrink-0 snap-center">
+                <Image src={f.src} alt={f.alt} fill sizes="100vw" loading={Math.abs(i - actual) <= 1 ? "eager" : "lazy"} className="object-contain p-2" />
+              </div>
+            ))}
+          </div>
           {fotos.length > 1 && (
             <>
               <Flecha lado="izq" etiqueta="Foto anterior" alTocar={() => ir(actual - 1)} oculta={actual === 0} grande />

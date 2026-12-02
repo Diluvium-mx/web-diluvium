@@ -24,7 +24,9 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function DisenoVersiones({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${instrumentSans.variable} ${archivo.variable} ${bevan.variable}`}>
+    // suppressHydrationWarning: el editor local marca el modo en que está («data-editor-modo») en la página que muestra,
+    // a veces antes de que React termine de cargarla; sin esto, la consola avisa de una diferencia que no importa.
+    <html lang="es" className={`${instrumentSans.variable} ${archivo.variable} ${bevan.variable}`} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

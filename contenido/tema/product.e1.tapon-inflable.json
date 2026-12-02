@@ -1,0 +1,385 @@
+{
+ "fuente": "Versión E1 (1-dic-2026), a partir de la de D1: tapón inflable para coladeras.",
+ "secciones": [
+  {
+   "id": "e_ficha_tapon",
+   "tipo": "e-ficha",
+   "ajustes": {
+    "producto": "tapon-inflable-anti-inundaciones",
+    "heading": "",
+    "text": "Cuando el drenaje se satura, el agua puede salir por las coladeras. El tapón se mete en la tubería y, al inflarlo, bloquea el paso del agua.",
+    "from_text": "Desde",
+    "shipping_text": "Envío gratis en pedidos desde $499",
+    "size_heading": "Elija la medida de su tubería",
+    "chosen_text": "Eligió la",
+    "add_button": "Añadir al carrito",
+    "sold_out": "Agotado",
+    "missing_text": "Primero elija su tamaño.",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, me interesa el tapón inflable para coladeras, ¿qué medida necesito?",
+    "whatsapp_text": "Pregúntenos por WhatsApp",
+    "policy_text": "Ver la política de devoluciones",
+    "policy_link": "/policies/refund-policy",
+    "bar_button": "Elegir mi tamaño",
+    "bar_before": "antes",
+    "sound_hint": "Toque para oír"
+   },
+   "bloques": [
+    {
+     "id": "foto_1",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/products/Frame237.png",
+      "alt": "Tapón Inflable Anti-Inundaciones - Bomba de goma inflable para tapar coladeras",
+      "focal": "50% 87%",
+      "zoom": 1
+     }
+    },
+    {
+     "id": "foto_2",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/products/Frame2352.png",
+      "alt": "Tapón Inflable Anti-Inundaciones - Bomba de goma inflable para tapar coladeras",
+      "focal": "50% 50%",
+      "zoom": 0.5
+     }
+    },
+    {
+     "id": "foto_3",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/products/Frametaponbueno.png",
+      "alt": "Tapón Inflable Anti-Inundaciones - Bomba de goma inflable para tapar coladeras",
+      "focal": "50% 50%",
+      "zoom": 0.95
+     }
+    },
+    {
+     "id": "foto_4",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/products/Tapon1.png",
+      "alt": "Tapón Inflable Anti-Inundaciones - Bomba de goma inflable para tapar coladeras",
+      "focal": "50% 50%",
+      "zoom": 0.5
+     }
+    },
+    {
+     "id": "foto_5",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/products/Tapon3.png",
+      "alt": "Tapón Inflable Anti-Inundaciones - Bomba de goma inflable para tapar coladeras",
+      "focal": "62% 100%",
+      "zoom": 0.5
+     }
+    },
+    {
+     "id": "foto_6",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/products/Tapon2.png",
+      "alt": "Tapón Inflable Anti-Inundaciones - Bomba de goma inflable para tapar coladeras",
+      "focal": "50% 50%",
+      "zoom": 1
+     }
+    },
+    {
+     "id": "foto_7",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/products/Medidastaponesinflables_ec99b8c3-0bf9-46f4-a78d-60ef08ba6d32.png",
+      "alt": "Tapón Inflable Anti-Inundaciones - Bomba de goma inflable para tapar coladeras",
+      "focal": "50% 50%",
+      "zoom": 1
+     }
+    },
+    {
+     "id": "guarantee_1",
+     "tipo": "guarantee",
+     "ajustes": {
+      "icon": "garantia",
+      "text": "3 meses de garantía por defecto de fábrica"
+     }
+    },
+    {
+     "id": "guarantee_2",
+     "tipo": "guarantee",
+     "ajustes": {
+      "icon": "pago",
+      "text": "Pago seguro con tarjeta o PayPal"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_plegables_tapon",
+   "tipo": "e-plegables",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Medidas y material"
+   },
+   "bloques": [
+    {
+     "id": "fold_ficha",
+     "tipo": "fold",
+     "ajustes": {
+      "heading": "Ficha técnica",
+      "content": "ficha",
+      "description": "<p>¿No sabe qué medida es su tubería? Mándenos una foto por WhatsApp y le ayudamos.</p>"
+     }
+    },
+    {
+     "id": "fold_envio",
+     "tipo": "fold",
+     "ajustes": {
+      "heading": "Envío y devoluciones",
+      "description": "<p>El envío es gratis a todo México y llega en 3 a 5 días hábiles. En zonas extendidas puede tardar un poco más.</p><p>Si su compra llega con defecto de fábrica o dañada en el envío, avísenos en los primeros 7 días y nosotros pagamos la devolución. Tiene 30 días después de recibirla para pedir una devolución. Si el tamaño no le quedó por un error en la medida, el envío de regreso corre por su cuenta.</p>"
+     }
+    },
+    {
+     "id": "spec_1",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Medidas",
+      "value": "2, 3 y 4 pulgadas (5, 7.5 y 10 cm)"
+     }
+    },
+    {
+     "id": "spec_2",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Material",
+      "value": "Goma de alta resistencia"
+     }
+    },
+    {
+     "id": "spec_3",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Para",
+      "value": "Coladeras de regaderas o inodoros"
+     }
+    },
+    {
+     "id": "spec_4",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Cómo se infla",
+      "value": "Con una bomba de aire convencional"
+     }
+    },
+    {
+     "id": "spec_5",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Uso",
+      "value": "Reutilizable y de rápida colocación"
+     }
+    },
+    {
+     "id": "spec_6",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Garantía",
+      "value": "3 meses por defecto de fábrica; devolución en 30 días solo si no se ha usado"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_resenas_tapon",
+   "tipo": "e-resenas",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "Lo que dicen del tapón",
+    "summary_text": "+2,000 compuertas vendidas",
+    "text": "",
+    "product_filter": "/products/tapon-inflable-anti-inundaciones",
+    "prev_button": "Página anterior",
+    "next_button": "Página siguiente",
+    "page_text": "Página {n} de {total}",
+    "close_text": "Cerrar",
+    "min_stars": 1
+   },
+   "bloques": []
+  },
+  {
+   "id": "e_dudas_tapon",
+   "tipo": "e-dudas",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Las {n} dudas más comunes",
+    "other_question": "¿No está su duda?",
+    "other_text": "Escríbanos y le contesta una persona del equipo.",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, tengo una pregunta sobre el tapón inflable, ¿me pueden ayudar?",
+    "whatsapp_text": "Preguntar por WhatsApp"
+   },
+   "bloques": [
+    {
+     "id": "question_1",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Cómo se pone?",
+      "description": "<p>Retire la rejilla o tapadera de la coladera y limpie la tubería. Meta el tapón, conéctele una bomba de aire convencional e ínflelo hasta que selle firme el contorno. Si al moverlo no se desplaza, quedó bien.</p>"
+     }
+    },
+    {
+     "id": "question_2",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Qué medida necesito?",
+      "description": "<p>La del diámetro de su tubería. Hay de 2, 3 y 4 pulgadas (5, 7.5 y 10 cm). Mida el hueco de la tubería sin la rejilla.</p>"
+     }
+    },
+    {
+     "id": "question_3",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿De qué está hecho?",
+      "description": "<p>De goma de alta resistencia, que se adhiere fuerte a la tubería para soportar la presión del agua cuando el drenaje se satura.</p>"
+     }
+    },
+    {
+     "id": "question_4",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Qué tanto detiene?",
+      "description": "<p>En nuestras pruebas, en condiciones óptimas, con superficies rectas y lisas, retiene hasta el 100 % del flujo de agua.</p>"
+     }
+    },
+    {
+     "id": "question_5",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Qué garantía tiene?",
+      "description": "<p>3 meses por defecto de fábrica. Se acepta devolución en 30 días solo si no se ha usado.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_otros_tapon",
+   "tipo": "e-otros",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "Otros productos",
+    "from_text": "Desde",
+    "button_text": "Ver producto"
+   },
+   "bloques": [
+    {
+     "id": "product_1",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones",
+      "heading": "Compuerta anti-inundaciones",
+      "image": "/media/files/Frame697.jpg",
+      "alt": "Compuerta anti-inundaciones"
+     }
+    },
+    {
+     "id": "product_2",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "mini-compuerta",
+      "heading": "Mini compuerta (30 cm)",
+      "image": "/media/files/IMG1.jpg",
+      "alt": "Mini compuerta (30 cm)"
+     }
+    },
+    {
+     "id": "product_3",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
+      "heading": "Compuerta XXL a su medida",
+      "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
+      "alt": "Compuerta XXL a su medida"
+     }
+    },
+    {
+     "id": "product_4",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "tapon-inflable-anti-inundaciones",
+      "heading": "Tapón para coladera",
+      "image": "/media/products/Frame237.png",
+      "alt": "Tapón para coladera"
+     }
+    },
+    {
+     "id": "product_5",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "funda-de-repuesto-compuerta-anti-inundaciones",
+      "heading": "Funda de repuesto",
+      "image": "/media/products/6.Funda1.1_451c30d4-4312-433a-9e38-636f215c6816.png",
+      "alt": "Funda de repuesto"
+     }
+    },
+    {
+     "id": "product_6",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "accesorio-tira-de-hule-de-repuesto",
+      "heading": "Tira de hule de repuesto",
+      "image": "/media/products/Tiradehule.png",
+      "alt": "Tira de hule de repuesto"
+     }
+    },
+    {
+     "id": "product_7",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "accesorio-plastilina-de-secado-rapido",
+      "heading": "Plastilina de secado rápido",
+      "image": "/media/products/Accesorio3.png",
+      "alt": "Plastilina de secado rápido"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_cierre_tapon",
+   "tipo": "e-cierre",
+   "ajustes": {
+    "heading": "La temporada de lluvias no espera",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
+    "button_text": "Elegir mi medida",
+    "button_link": "#comprar",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, revisé la página del tapón inflable y tengo una duda, ¿me pueden ayudar?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
+   },
+   "bloques": [
+    {
+     "id": "chip_1",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "coladera",
+      "text": "Sella la tubería al inflarlo"
+     }
+    },
+    {
+     "id": "chip_2",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "reloj",
+      "text": "Se pone en minutos"
+     }
+    },
+    {
+     "id": "chip_3",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "palomita",
+      "text": "Reutilizable"
+     }
+    }
+   ]
+  }
+ ]
+}

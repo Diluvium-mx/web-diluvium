@@ -81,7 +81,7 @@ export function PasosVersion({ seccion }: PropsSeccion) {
                 <VentanaTabla
                   tamanos={tamanos}
                   titulo={tx(seccion.ajustes, "table_heading", "Tabla de tamaños")}
-                  nota={tx(seccion.ajustes, "table_note", "Mide el ancho de tu entrada de marco a marco.")}
+                  nota={tx(seccion.ajustes, "table_note", "Mida el ancho de su entrada de marco a marco.")}
                   columnas={columnas}
                   texto={boton}
                   className={CLASE_BOTON_SECUNDARIO}

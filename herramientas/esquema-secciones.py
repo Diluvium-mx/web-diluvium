@@ -125,6 +125,20 @@ SECCIONES = {
     "d-confianza": "D: Shark Tank, dónde más nos encuentras y garantía", "d-especificaciones": "D: ficha técnica",
     "d-otros": "D: otros productos", "d-pagos": "D: formas de pago", "d-cierre": "D: cierre", "d-pie": "D: pie de página",
     "d-barra": "D: botón flotante de WhatsApp",
+    # Versión E (1-dic-2026): docs/investigacion-portada-y-producto.md.
+    "e-encabezado": "E: barra de la oferta y encabezado", "e-entrada": "E: primera pantalla (promesa y video real)",
+    "e-problema": "E: lo que está en juego", "e-resultado": "E: el resultado", "e-pasos": "E: plan en 3 pasos",
+    "e-objeciones": "E: dudas con «aunque»", "e-usos": "E: dónde se usa", "e-resenas-cortas": "E: tres reseñas con foto",
+    "e-familia": "E: familia de productos", "e-fundador": "E: hecha en Los Mochis (nota del equipo)",
+    "e-dudas": "E: preguntas", "e-cierre": "E: cierre", "e-pie": "E: pie de página",
+    "e-ficha": "E: ficha del producto (precio, tamaños y compra)", "e-pila": "E: lo que recibe (la pila)",
+    "e-beneficios": "E: beneficios con su prueba", "e-video": "E: video «Así se instala»",
+    "e-resenas": "E: todas las reseñas con barras", "e-plegables": "E: secciones plegables",
+    "e-despues": "E: lo que va a necesitar después", "e-otros": "E: otros productos",
+    "e-titulo": "E: título de la página", "e-productos": "E: productos en tarjetas",
+    "e-contacto": "E: formas de contacto y formulario", "e-historia": "E: historia (línea de tiempo)",
+    "e-premios": "E: reconocimientos y premios", "e-cita": "E: mensaje con firma", "e-blog": "E: artículos del blog",
+    "e-articulo": "E: artículo del blog",
 }
 
 BLOQUES = {
@@ -148,6 +162,11 @@ BLOQUES = {
     "topic": "Tema de las reseñas (nombre y palabras que lo cuentan)",
     "notice": "Aviso de la franja (ícono y texto)", "chip": "Dato con ícono", "fact": "Dato grande (valor y texto)",
     "option": "Respuesta del asistente (lleva a un producto o a otra página)", "spec": "Dato de la ficha técnica",
+    # Versión E (1-dic-2026).
+    "guarantee": "Junto al botón (ícono y texto: garantía, pago seguro, devolución)",
+    "objection": "Duda con «aunque» (ícono, título y texto)", "place": "Lugar donde se usa (foto, título y texto)",
+    "fold": "Sección plegable (con «content» = ficha muestra la ficha técnica; «show» apagado la oculta)",
+    "hidden_review": "Reseña que no se muestra (nombre y texto tal como aparecen)",
 }
 
 # Nombres de campos que dependen de la pieza (24-nov-2026): en «Fotos de un artículo», «image» es la de arriba e
@@ -159,6 +178,8 @@ def etiqueta_en_pieza(tipo: str, clave: str) -> str | None:
         m = re.fullmatch(r"image_(\d+)", clave)
         if m:
             return f"Foto {m.group(1)} del texto"
+    if tipo == "hidden_review":  # versión E (1-dic-2026)
+        return {"name": "Nombre como aparece en la reseña", "text": "Texto de la reseña"}.get(clave)
     return None
 
 
@@ -166,7 +187,7 @@ def etiqueta_en_pieza(tipo: str, clave: str) -> str | None:
 def etiqueta_en_seccion(tipo: str, clave: str) -> str | None:
     if clave == "fondo" and tipo.startswith("c-"):
         return "Fondo (claro, blanco o noche)"
-    if clave == "fondo" and tipo.startswith("d-"):
+    if clave == "fondo" and tipo.startswith(("d-", "e-")):
         return "Fondo (blanco, gris o marino)"
     return None
 
@@ -183,6 +204,44 @@ def etiqueta_bloque(tipo: str) -> str:
 
 # Nombres armados a mano para los ajustes más comunes.
 FIJAS = {
+    # Versión E (1-dic-2026): claves que solo usa E.
+    "offer_text": "Barra de arriba: la oferta",
+    "cart_label": "Carrito: nombre para quien no ve la pantalla ({n} = artículos)",
+    "rating_link": "Calificación: a dónde lleva al tocarla",
+    "shark_video": "Shark Tank: video de YouTube (abre la ventana)",
+    "shark_image": "Shark Tank: foto de la ventana",
+    "shark_alt": "Shark Tank: texto alternativo de la foto",
+    "shark_popup_title": "Shark Tank: título de la ventana",
+    "shark_close": "Shark Tank: botón para cerrar la ventana",
+    "stat": "Dato: la cifra (con fuente real, nunca inventada)",
+    "stat_text": "Dato: qué significa la cifra",
+    "stat_source": "Dato: fuente",
+    "review_photo": "Reseña que se muestra (se elige por su foto)",
+    "photo": "Reseña (se elige por su foto)",
+    "bridge": "Pregunta que lleva a la parte siguiente",
+    "caption": "Texto debajo del video",
+    "featured": "Tarjeta principal (más grande)",
+    "bar_button": "Barra fija: botón sin tamaño elegido",
+    "bar_before": "Barra fija: «antes»",
+    "policy_text": "Texto del enlace a la política de devoluciones",
+    "policy_link": "Enlace a la política de devoluciones",
+    "wider_result": "Medida: resultado si es más ancha",
+    "total_text": "Total de la pila ({precio})",
+    "compare_text": "Comparación con lo que cuesta una inundación",
+    "compare_source": "Comparación: fuente",
+    "proof_text": "Prueba (si no hay reseña)",
+    "play_text": "Video: texto del botón de play",
+    "min_stars": "Desde cuántas estrellas entran al mazo (1 = todas)",
+    "summary_text": "Recuadro de la calificación: texto debajo de las estrellas ({n} = cuántas reseñas)",
+    "show": "Se ve (apagado: oculta hasta que el dueño la apruebe)",
+    "content": "Contenido especial («ficha» = la tabla de la ficha técnica)",
+    "card_heading": "Tarjeta: título",
+    "show_bundle": "Paquete compuerta y tapón: se ve",
+    "bundle_heading": "Paquete: título",
+    "bundle_text": "Paquete: texto",
+    "bundle_price": "Paquete: precio (falta que el dueño lo diga)",
+    "bundle_link": "Paquete: enlace",
+    "bundle_button": "Paquete: texto del botón",
     # Versión D (25-nov-2026).
     "image_shark": "Foto de Shark Tank",
     "alt_shark": "Texto alternativo de la foto de Shark Tank",
@@ -195,6 +254,11 @@ FIJAS = {
     "stores_heading": "Título de «dónde más nos encuentras»",
     "guarantee_heading": "Garantía: título",
     "guarantee_text": "Garantía: texto",
+    "gallery_label": "Galería: nombre para quien no ve la pantalla",
+    "measure_intro": "Texto arriba del video de medir",
+    "video_poster": "Video: foto antes de reproducir",
+    "video_text": "Video: texto sobre el botón de play",
+    "video_alt": "Video: descripción para quien no lo ve",
     "badge_link": "Etiqueta: enlace (a dónde lleva al tocarla)",
     "badge_logo": "Etiqueta: logo a un lado",
     "price_prefix": "Texto antes del precio",
@@ -251,7 +315,7 @@ FIJAS = {
     "price_note": "Nota del precio", "guarantees": "Quita-miedos junto al botón", "media_caption": "Pie de la foto",
     "producto": "Producto (su dirección, sin /products/)", "menu_text": "Texto del menú",
     "whatsapp_link": "Enlace de WhatsApp", "whatsapp_text": "Texto del enlace de WhatsApp",
-    "measure_text": "Texto de «¿Cómo medir?»", "custom_text": "Pregunta de la medida especial",
+    "measure_text": "Texto del enlace para medir («¿Cómo medir?» o dudas por WhatsApp)", "custom_text": "Pregunta de la medida especial",
     "custom_link_text": "Texto del enlace a la medida especial", "custom_link": "Enlace a la medida especial",
     "error_text": "Aviso si no eligen tamaño", "name": "Nombre junto al logo",
     # Ficha del producto de las versiones (landing-ficha).

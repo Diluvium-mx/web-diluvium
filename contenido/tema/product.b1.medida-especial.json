@@ -9,44 +9,50 @@
     "rating_text": "",
     "sold_text": "",
     "heading": "",
-    "subheading": "Para entradas más anchas de lo normal: la hacemos a tu medida, hasta 2.5 m de ancho por 60 cm de alto, con un sello firme en todo el contorno.",
+    "subheading": "Para entradas más anchas de lo normal la hacemos a su medida, hasta 2.5 m de ancho por 60 cm de alto, con un sello firme en todo el contorno.",
     "price_note": "Hasta 6 meses sin intereses con tarjeta de crédito",
-    "size_heading": "Elige tu tamaño",
+    "size_heading": "Elija su tamaño",
     "measure_text": "",
     "helper_text": "",
     "custom_text": "",
     "custom_link_text": "",
     "custom_link": "",
     "button_text": "Añadir al carrito",
-    "error_text": "Elige el tamaño de tu entrada para continuar.",
+    "error_text": "Elija el tamaño de su entrada para continuar.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20quiero%20una%20compuerta%20hecha%20a%20la%20medida%20para%20mi%20entrada%2C%20%C2%BFqu%C3%A9%20medidas%20y%20fotos%20les%20mando%20para%20cotizarla%3F",
     "trust_heading": "",
-    "marketplace_text": "Encuéntranos en:",
+    "marketplace_text": "Encuéntrenos en:",
     "media_caption": "",
     "gallery_style": "normal",
     "include_product_media": false,
     "sticky_bar": "al_bajar",
     "sticky_text": "Pedir la mía",
     "measure_placeholder": "Ej. 95",
-    "fit_text": "Te queda la {tamano} ({medidas}). Ya está elegida.",
-    "wider_text": "Tu entrada es más ancha:",
-    "wider_link_text": "la hacemos a la medida",
-    "narrower_text": "Tu entrada es más angosta.",
-    "narrower_link_text": "Escríbenos y vemos tu caso",
+    "fit_text": "Para su entrada de {cm} cm, la {tamano}",
+    "wider_text": "Su entrada necesita una compuerta hecha a su medida",
+    "wider_link_text": "Ver la hecha a la medida",
+    "narrower_text": "¿Su entrada mide {cm} cm?",
+    "narrower_link_text": "Revisar mi caso por WhatsApp",
     "sold_out_text": "Agotado",
-    "whatsapp_button_text": "Pregúntanos por WhatsApp",
+    "whatsapp_button_text": "Pregúntenos por WhatsApp",
     "drag_hint": "← Arrastra la línea →",
-    "sound_hint": "Toca para oír",
-    "video_heading": "¿Cómo medir tu entrada?",
+    "sound_hint": "Toque para oír",
+    "video_heading": "¿Cómo medir su entrada?",
     "steps_button": "Ver pasos clave",
     "steps_heading": "3 pasos clave",
     "back_button": "Volver al video",
-    "step_1": "Mide el ancho de tu entrada",
-    "step_2": "Elige tu tamaño",
-    "step_3": "Recíbela y colócala",
+    "step_1": "Mida el ancho de su entrada",
+    "step_2": "Elija su tamaño",
+    "step_3": "Recíbala y colóquela",
     "table_size": "Tamaño",
     "table_width": "Ancho de entrada",
-    "discount_text": "-{porcentaje}% en descuento"
+    "discount_text": "-{porcentaje}% en descuento",
+    "fit_detail": "De {medidas}.",
+    "wider_detail": "Su entrada es más ancha que los tamaños estándar.",
+    "mini_text": "Para su entrada, la Mini Compuerta",
+    "mini_detail": "Su entrada es más angosta que la estándar. La Mini mide 30 cm de alto.",
+    "mini_link_text": "Ver la Mini Compuerta",
+    "narrower_detail": "Es más angosta que nuestra compuerta más chica."
    },
    "bloques": [
     {
@@ -135,8 +141,8 @@
      "tipo": "trust",
      "ajustes": {
       "icon": "garantia",
-      "heading": "Hecha a tu medida",
-      "text": "Mándanos foto y medida de tu entrada"
+      "heading": "Hecha a su medida",
+      "text": "Mándenos foto y medida de su entrada"
      }
     },
     {
@@ -186,17 +192,17 @@
     "next_button": "Siguiente",
     "more_six_button": "Ver 6 más",
     "photo_blur": 35,
-    "invite_heading": "¿Ya tienes tu compuerta Diluvium?",
-    "invite_text": "Cuéntanos cómo te fue, tu reseña ayuda a otras familias.",
+    "invite_heading": "¿Ya tiene su compuerta Diluvium?",
+    "invite_text": "Cuéntenos cómo le fue, su reseña ayuda a otras familias.",
     "invite_button": "Escribir mi reseña",
-    "form_heading": "Escribe tu reseña",
-    "form_rating": "Tu calificación",
-    "form_comment": "Tu comentario",
-    "form_comment_placeholder": "¿Cómo te fue con tu compuerta?",
-    "form_photos": "Agrega fotos de tu compuerta instalada",
-    "form_name": "Tu nombre",
+    "form_heading": "Escriba su reseña",
+    "form_rating": "Su calificación",
+    "form_comment": "Su comentario",
+    "form_comment_placeholder": "¿Cómo le fue con su compuerta?",
+    "form_photos": "Agregue fotos de su compuerta instalada",
+    "form_name": "Su nombre",
     "form_submit": "Enviar mi reseña",
-    "form_thanks": "¡Gracias por tu reseña!",
+    "form_thanks": "¡Gracias por su reseña!",
     "form_thanks_text": "La revisamos y aparecerá en la página muy pronto."
    },
    "bloques": [
@@ -251,15 +257,9 @@
     "heading": "Preguntas frecuentes",
     "text": "",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20pregunta%20sobre%20la%20compuerta%20hecha%20a%20la%20medida%2C%20%C2%BFme%20pueden%20ayudar%3F",
-    "search_heading": "¿No está tu pregunta? Escríbela aquí",
-    "search_placeholder": "Ej. ¿Llega a Monterrey?",
-    "search_button": "Preguntar",
-    "no_answer_text": "Mándanos tu pregunta por WhatsApp y te contestamos.",
-    "search_examples": "¿Llega a Monterrey?\n¿Cuánto pesa?\n¿Hay para cochera?\n¿Puedo pagar a meses?\nMi puerta mide 95 cm\n¿Hacen más altas?\n¿Algo para la coladera?\n¿Qué horario tienen?\n¿Tienen tienda física?",
     "fondo": "blanco",
     "ola": "larga",
-    "no_answer_message": "Hola, tengo una pregunta que no encontré en su página: {pregunta}",
-    "narrow_message": "Hola, mi entrada mide {cm} cm, ¿qué compuerta me recomiendan?"
+    "cards": true
    },
    "bloques": [
     {
@@ -267,7 +267,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Cómo la pido?",
-      "description": "<p>Mándanos por WhatsApp una foto de tu entrada por dentro y por fuera y la medida exacta de ancho, de marco a marco. Revisamos que se pueda instalar y te confirmamos.</p>",
+      "description": "<p>Mándenos por WhatsApp una foto de su entrada por dentro y por fuera y la medida exacta de ancho, de marco a marco. Revisamos que se pueda instalar y le confirmamos.</p>",
       "whatsapp_message": "Hola, quiero una compuerta hecha a la medida para mi entrada, ¿qué medidas y fotos les mando para cotizarla?"
      }
     },
@@ -276,7 +276,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Cuánto tarda?",
-      "description": "<p>Se fabrica bajo pedido en unas tres semanas a partir de la confirmación. Para empezarla pedimos un anticipo del 50 %; el resto se liquida cuando está lista para enviarse. Te avisamos cuando esté terminada y te la mandamos a la dirección que nos indiques.</p>"
+      "description": "<p>Se fabrica bajo pedido en unas tres semanas a partir de la confirmación. Para empezarla pedimos un anticipo del 50 %; el resto se liquida cuando está lista para enviarse. Le avisamos cuando esté terminada y se la mandamos a la dirección que nos indique.</p>"
      }
     },
     {
@@ -310,11 +310,11 @@
    "tipo": "landing-cierre",
    "ajustes": {
     "heading": "La temporada de lluvias no espera",
-    "text": "Protege tu entrada antes de la próxima tormenta.",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
     "rating_text": "",
     "button_text": "Comprar",
     "button_link": "#tamanos",
-    "whatsapp_text": "¿Tienes otra duda? Te contestamos por WhatsApp.",
+    "whatsapp_text": "¿Tiene otra duda? Le contestamos por WhatsApp.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20revis%C3%A9%20la%20p%C3%A1gina%20de%20la%20compuerta%20a%20la%20medida%20y%20tengo%20una%20duda%2C%20%C2%BFme%20pueden%20ayudar%3F",
     "whatsapp_icon_end": true
    },
@@ -323,7 +323,7 @@
      "id": "point_1",
      "tipo": "point",
      "ajustes": {
-      "text": "Hecha a tu medida"
+      "text": "Hecha a su medida"
      }
     },
     {

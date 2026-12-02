@@ -143,7 +143,7 @@ export function ResenasVersion({ seccion, producto }: PropsSeccion) {
               </div>
               <figure className="m-0 flex flex-col gap-2 p-4 md:p-5">
                 <EstrellasResena n={t.calificacion} />
-                <blockquote className="m-0 text-[15.5px] leading-[1.5] text-tinta">«{t.texto.trim()}»</blockquote>
+                <blockquote className="m-0 text-[15.5px] leading-[1.5] text-tinta">{t.texto.trim()}</blockquote>
                 <figcaption className="mt-auto pt-1 text-[15px] font-bold">{t.nombre}</figcaption>
               </figure>
             </li>

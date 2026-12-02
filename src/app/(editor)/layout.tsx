@@ -6,7 +6,7 @@ import "../(versiones)/versiones.css";
 // (herramientas/publicar-prueba.mjs lo quita de la copia) y en producción responde 404 (src/lib/editor/guardia.ts).
 
 const instrumentSans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument-sans", display: "swap" });
-// La letra de los títulos de B1 (para ver las propuestas como en la página).
+// La letra de los títulos de las versiones (Archivo).
 const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", display: "swap" });
 
 export const metadata: Metadata = {

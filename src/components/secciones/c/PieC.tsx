@@ -7,7 +7,8 @@ import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { marcaEditar } from "@/lib/mapa";
 import { IconoFacebook, IconoInstagram, IconoLinkedin, IconoYoutube } from "@/components/comunes/Iconos";
-import { textoVersion } from "../landing/datos";
+import { textoVersion, tx } from "../landing/datos";
+import { conCompuerta } from "./comun";
 import { formato } from "../landing/formato";
 
 const REDES: Record<string, { nombre: string; Icono: typeof IconoFacebook }> = {
@@ -19,10 +20,10 @@ const REDES: Record<string, { nombre: string; Icono: typeof IconoFacebook }> = {
 
 export function PieC({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
-  const enlaces = [...menus.principal.enlaces, ...menus.pie.enlaces.filter((e) => e.url !== "/search")];
+  const enlaces = conCompuerta([...menus.principal.enlaces, ...menus.pie.enlaces.filter((e) => e.url !== "/search")], tx(seccion.ajustes, "product_menu_text", "La compuerta"));
   const contacto = seccion.bloques.filter((b) => b.tipo === "contact" && texto(b.ajustes, "link"));
   return (
-    <footer data-seccion="c-pie" className="bg-[#041122] pt-12 pb-28 text-center lg:pb-10 text-white">
+    <footer data-seccion="c-pie" className="bg-(--c-pie) pt-10 pb-28 text-center lg:pb-10 text-white">
       <div className="marco-version">
         {texto(a, "logo") && (
           <span className="mx-auto block w-[150px] overflow-hidden">

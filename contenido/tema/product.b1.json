@@ -6,12 +6,10 @@
    "tipo": "landing-encabezado",
    "ajustes": {
     "logo": "/media/files/Logo_Diluvium_horizontal_sin_fondo.png",
-    "button_text": "Comprar",
-    "button_link": "#tamanos",
     "menu_text": "Menú",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20estoy%20viendo%20la%20Compuerta%20Anti-Inundaciones%20en%20su%20p%C3%A1gina%2C%20%C2%BFme%20pueden%20dar%20m%C3%A1s%20informaci%C3%B3n%3F",
-    "cart_title": "Tu carrito",
-    "cart_added": "Se agregó a tu carrito",
+    "cart_title": "Su carrito",
+    "cart_added": "Se agregó a su carrito",
     "cart_shipping": "Envío",
     "cart_free": "Gratis",
     "cart_total": "Total",
@@ -19,7 +17,7 @@
     "cart_pay": "Pagar ahora",
     "cart_continue": "Seguir viendo",
     "cart_remove": "Quitar",
-    "cart_empty": "Tu carrito está vacío.",
+    "cart_empty": "Su carrito está vacío.",
     "cart_empty_button": "Ver la compuerta",
     "menu_page_heading": "En esta página",
     "menu_store_heading": "Tienda"
@@ -51,45 +49,51 @@
     "rating_text": "+200 reseñas",
     "sold_text": "+2,000 vendidas",
     "heading": "",
-    "subheading": "Evita el paso del agua durante lluvias intensas e inundaciones y protege tu entrada en minutos.",
+    "subheading": "Evite el paso del agua durante lluvias intensas e inundaciones y proteja su entrada en minutos.",
     "price_note": "Hasta 6 meses sin intereses con tarjeta de crédito",
-    "size_heading": "Elige tu tamaño",
+    "size_heading": "Elija su tamaño",
     "measure_text": "¿Cómo medir?",
-    "helper_text": "¿Cuánto mide tu entrada?",
-    "custom_text": "¿Tu entrada mide más de {hasta} cm?🤔",
+    "helper_text": "¿Cuánto mide su entrada?",
+    "custom_text": "¿Su entrada mide más de {hasta} cm?🤔",
     "custom_link_text": "",
     "custom_link": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
     "button_text": "Añadir al carrito",
-    "error_text": "Elige el tamaño de tu entrada para continuar.",
+    "error_text": "Elija el tamaño de su entrada para continuar.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20me%20interesa%20la%20Compuerta%20Anti-Inundaciones%2C%20%C2%BFme%20ayudan%20con%20una%20duda%20antes%20de%20comprarla%3F",
     "trust_heading": "",
-    "marketplace_text": "Encuéntranos en:",
+    "marketplace_text": "Encuéntrenos en:",
     "media_caption": "",
     "gallery_style": "normal",
     "include_product_media": false,
     "sticky_bar": "al_bajar",
     "sticky_text": "Elegir mi tamaño",
     "measure_placeholder": "Ej. 95",
-    "fit_text": "Te queda la {tamano} ({medidas}). Ya está elegida.",
-    "wider_text": "Tu entrada es más ancha:",
-    "wider_link_text": "la hacemos a la medida",
-    "narrower_text": "Tu entrada es más angosta.",
-    "narrower_link_text": "Escríbenos y vemos tu caso",
+    "fit_text": "Para su entrada de {cm} cm, la {tamano}",
+    "wider_text": "Su entrada necesita una compuerta hecha a su medida",
+    "wider_link_text": "Ver la hecha a la medida",
+    "narrower_text": "¿Su entrada mide {cm} cm?",
+    "narrower_link_text": "Revisar mi caso por WhatsApp",
     "sold_out_text": "Agotado",
-    "whatsapp_button_text": "Pregúntanos por WhatsApp",
+    "whatsapp_button_text": "Pregúntenos por WhatsApp",
     "drag_hint": "← Arrastra la línea →",
-    "sound_hint": "Toca para oír",
-    "video_heading": "¿Cómo medir tu entrada?",
+    "sound_hint": "Toque para oír",
+    "video_heading": "¿Cómo medir su entrada?",
     "steps_button": "Ver pasos clave",
     "steps_heading": "3 pasos clave",
     "back_button": "Volver al video",
-    "step_1": "Mide el ancho de tu entrada",
-    "step_2": "Elige tu tamaño",
-    "step_3": "Recíbela y colócala",
+    "step_1": "Mida el ancho de su entrada",
+    "step_2": "Elija su tamaño",
+    "step_3": "Recíbala y colóquela",
     "table_size": "Tamaño",
     "table_width": "Ancho de entrada",
     "discount_text": "-{porcentaje}% en descuento",
-    "narrow_message": "Hola, mi entrada mide {cm} cm, ¿qué compuerta me recomiendan?"
+    "narrow_message": "Hola, mi entrada mide {cm} cm, ¿qué compuerta me recomiendan?",
+    "fit_detail": "De {medidas}.",
+    "wider_detail": "Su entrada es más ancha que los tamaños estándar.",
+    "mini_text": "Para su entrada, la Mini Compuerta",
+    "mini_detail": "Su entrada es más angosta que la estándar. La Mini mide 30 cm de alto.",
+    "mini_link_text": "Ver la Mini Compuerta",
+    "narrower_detail": "Es más angosta que nuestra compuerta más chica."
    },
    "bloques": [
     {
@@ -133,8 +137,8 @@
      "id": "foto_5",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/editor/2026-11-23-img-6626-ihxe.jpg",
-      "alt": "Compuerta Anti-Inundaciones",
+      "image": "/media/arcads/aprobadas/g07-galeria-un-pie-real.webp",
+      "alt": "Vista desde arriba, un pie en seco y el otro en el agua, con la compuerta en medio deteniéndola",
       "focal": "50% 92%",
       "zoom": 1
      }
@@ -153,10 +157,10 @@
      "id": "foto_9",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/files/6_61bbe95a-a71d-493a-9e88-6d6ad41c5b39.jpg",
-      "alt": "Compuerta Anti-Inundaciones",
-      "focal": "50% 50%",
-      "zoom": 1
+      "image": "/media/arcads/aprobadas/b1-producto35-partes.jpg",
+      "alt": "Partes de la compuerta, funda de neopreno, gato mecánico, tornillos y marco de acero",
+      "focal": "50% 61%",
+      "zoom": 0.75
      }
     },
     {
@@ -242,17 +246,17 @@
     "next_button": "Siguiente",
     "more_six_button": "Ver 6 más",
     "photo_blur": 35,
-    "invite_heading": "¿Ya tienes tu compuerta Diluvium?",
-    "invite_text": "Cuéntanos cómo te fue, tu reseña ayuda a otras familias.",
+    "invite_heading": "¿Ya tiene su compuerta Diluvium?",
+    "invite_text": "Cuéntenos cómo le fue, su reseña ayuda a otras familias.",
     "invite_button": "Escribir mi reseña",
-    "form_heading": "Escribe tu reseña",
-    "form_rating": "Tu calificación",
-    "form_comment": "Tu comentario",
-    "form_comment_placeholder": "¿Cómo te fue con tu compuerta?",
-    "form_photos": "Agrega fotos de tu compuerta instalada",
-    "form_name": "Tu nombre",
+    "form_heading": "Escriba su reseña",
+    "form_rating": "Su calificación",
+    "form_comment": "Su comentario",
+    "form_comment_placeholder": "¿Cómo le fue con su compuerta?",
+    "form_photos": "Agregue fotos de su compuerta instalada",
+    "form_name": "Su nombre",
     "form_submit": "Enviar mi reseña",
-    "form_thanks": "¡Gracias por tu reseña!",
+    "form_thanks": "¡Gracias por su reseña!",
     "form_thanks_text": "La revisamos y aparecerá en la página muy pronto."
    },
    "bloques": [
@@ -384,7 +388,7 @@
      "id": "after_4",
      "tipo": "after",
      "ajustes": {
-      "text": "Duermes tranquilo"
+      "text": "Duerme tranquilo"
      }
     }
    ]
@@ -397,12 +401,13 @@
     "ola": "capas",
     "ola_espejo": true,
     "heading": "3 pasos clave",
-    "button_text": "Ver tabla de medidas",
+    "button_text": "Ver video",
     "layout": "tarjetas",
     "table_heading": "Tabla de tamaños",
-    "table_note": "Mide el ancho de tu entrada de marco a marco.",
+    "table_note": "Mida el ancho de su entrada de marco a marco.",
     "table_size": "Tamaño",
-    "table_width": "Ancho de entrada"
+    "table_width": "Ancho de entrada",
+    "button_action": "video"
    },
    "bloques": [
     {
@@ -411,7 +416,7 @@
      "ajustes": {
       "image": "/media/files/puerta_buena.jpg",
       "alt": "Puerta con una flecha que marca el ancho, de marco a marco",
-      "heading": "Mide el ancho de tu entrada",
+      "heading": "Mida el ancho de su entrada",
       "text": "De marco a marco o de pared a pared, con una cinta métrica.",
       "focal": "50% 50%",
       "zoom": 1.3
@@ -423,7 +428,7 @@
      "ajustes": {
       "image": "/media/files/Frame_598.jpg",
       "alt": "Tabla de tamaños de la compuerta",
-      "heading": "Elige tu tamaño",
+      "heading": "Elija su tamaño",
       "text": "Todos cuestan {precio}, con envío gratis.",
       "focal": "50% 50%",
       "zoom": 1
@@ -435,8 +440,8 @@
      "ajustes": {
       "image": "/media/files/Frame_603.jpg",
       "alt": "Dibujo de una puerta con la compuerta puesta",
-      "heading": "Recíbela y colócala",
-      "text": "Llega en 3 a 5 días hábiles y la colocas en 10 minutos.",
+      "heading": "Recíbala y colóquela",
+      "text": "Llega en 3 a 5 días hábiles y la coloca en 10 minutos.",
       "focal": "50% 53%",
       "zoom": 1.22
      }
@@ -449,16 +454,10 @@
    "ajustes": {
     "fondo": "blanco",
     "ola": "larga",
-    "heading": "Antes de comprar, \nresponde tus dudas 👇🏻",
+    "heading": "Antes de comprar, \nresuelva sus dudas 👇🏻",
     "text": "",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20pregunta%20antes%20de%20comprar%20mi%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
-    "search_heading": "¿No está tu pregunta? Escríbela aquí",
-    "search_placeholder": "Ej. ¿Llega a Monterrey?",
-    "search_button": "Preguntar",
-    "no_answer_text": "Mándanos tu pregunta por WhatsApp y te contestamos.",
-    "search_examples": "¿Llega a Monterrey?\n¿Cuánto pesa?\n¿Hay para cochera?\n¿Puedo pagar a meses?\nMi puerta mide 95 cm\n¿Hacen más altas?\n¿Algo para la coladera?\n¿Qué horario tienen?\n¿Tienen tienda física?",
-    "no_answer_message": "Hola, tengo una pregunta que no encontré en su página: {pregunta}",
-    "narrow_message": "Hola, mi entrada mide {cm} cm, ¿qué compuerta me recomiendan?"
+    "cards": true
    },
    "bloques": [
     {
@@ -466,7 +465,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Me va a quedar en mi puerta?",
-      "description": "<p>Mide el ancho de tu entrada de marco a marco o de pared a pared. Si mide de {desde} a {hasta} cm hay un tamaño estándar; si es más ancha, la hacemos a la medida (hasta 2.5 m). Necesitas un marco firme de 4 cm donde la compuerta haga presión.</p>"
+      "description": "<p>Mida el ancho de su entrada de marco a marco o de pared a pared. Si mide de {desde} a {hasta} cm hay un tamaño estándar; si es más ancha, la hacemos a la medida (hasta 2.5 m). Necesita un marco firme de 4 cm donde la compuerta haga presión.</p>"
      }
     },
     {
@@ -474,7 +473,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Hay que perforar o hacer obra?",
-      "description": "<p>No. La entrada se queda tal como está: la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puedes quitar cuando quieras o dejarla puesta por meses.</p>"
+      "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puede quitar cuando quiera o dejarla puesta por meses.</p>"
      }
     },
     {
@@ -498,7 +497,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Qué garantía tiene?",
-      "description": "<p>1 año de garantía: si quieres cambiar de tamaño o pedir un reembolso, te ayudamos. Su vida útil es de 5 a 7 años.</p>"
+      "description": "<p>1 año de garantía. Si quiere cambiar de tamaño o pedir un reembolso, le ayudamos. Su vida útil es de 5 a 7 años.</p>"
      }
     },
     {
@@ -506,7 +505,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Cuándo llega y si no me convence?",
-      "description": "<p>Llega en 3 a 5 días hábiles a cualquier parte de México (puede variar en zona extendida) y el envío es gratis. Si no estás satisfecho, tienes 1 año para devolverla en su estado original y sin daños: escríbenos y te decimos cómo.</p>"
+      "description": "<p>Llega en 3 a 5 días hábiles a cualquier parte de México (puede variar en zona extendida) y el envío es gratis. Si no está satisfecho, tiene 1 año para devolverla en su estado original y sin daños. Escríbanos y le decimos cómo.</p>"
      }
     },
     {
@@ -514,7 +513,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Me dan factura?",
-      "description": "<p>Sí. Mándanos tus datos fiscales y tu constancia de situación fiscal por WhatsApp o a contacto@diluvium.com.mx y te enviamos tu factura.</p>",
+      "description": "<p>Sí. Mándenos sus datos fiscales y su constancia de situación fiscal por WhatsApp o a contacto@diluvium.com.mx y le enviamos su factura.</p>",
       "whatsapp_message": "Hola, necesito factura de mi compra, ¿qué datos les mando?"
      }
     },
@@ -523,7 +522,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Cómo pago?",
-      "description": "<p>Con tarjeta de crédito o débito (hasta 6 meses sin intereses con tarjeta de crédito) o con PayPal. Si prefieres transferencia o depósito, escríbenos por WhatsApp.</p>",
+      "description": "<p>Con tarjeta de crédito o débito (hasta 6 meses sin intereses con tarjeta de crédito) o con PayPal. Si prefiere transferencia o depósito, escríbanos por WhatsApp.</p>",
       "whatsapp_message": "Hola, quiero pagar mi compuerta por transferencia o depósito, ¿me pasan los datos?"
      }
     },
@@ -542,11 +541,11 @@
    "tipo": "landing-cierre",
    "ajustes": {
     "heading": "La temporada de lluvias no espera",
-    "text": "Protege tu entrada antes de la próxima tormenta.",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
     "rating_text": "más de 200 reseñas",
     "button_text": "Elegir mi tamaño",
     "button_link": "#tamanos",
-    "whatsapp_text": "¿Tienes otra duda? Te contestamos por WhatsApp.",
+    "whatsapp_text": "¿Tiene otra duda? Le contestamos por WhatsApp.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20revis%C3%A9%20la%20p%C3%A1gina%20de%20la%20compuerta%20y%20todav%C3%ADa%20tengo%20una%20duda%2C%20%C2%BFme%20pueden%20ayudar%3F",
     "whatsapp_icon_end": true
    },
@@ -555,7 +554,7 @@
      "id": "point_1",
      "tipo": "point",
      "ajustes": {
-      "text": "Detiene hasta 50 cm de agua en tu puerta"
+      "text": "Detiene hasta 50 cm de agua en su puerta"
      }
     },
     {

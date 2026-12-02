@@ -9,7 +9,7 @@
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, vi su página, ¿me pueden dar información sobre la compuerta anti-inundaciones?",
     "whatsapp_text": "WhatsApp",
-    "whatsapp_menu_text": "Escríbenos por WhatsApp",
+    "whatsapp_menu_text": "Escríbanos por WhatsApp",
     "menu_text": "Menú",
     "close_text": "Cerrar",
     "products_heading": "Productos",
@@ -71,7 +71,7 @@
      "id": "link_producto_4",
      "tipo": "link",
      "ajustes": {
-      "text": "Compuerta XXL a tu medida",
+      "text": "Compuerta XXL a su medida",
       "url": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
       "group": "productos"
      }
@@ -163,20 +163,27 @@
    "id": "d_portada",
    "tipo": "d-portada",
    "ajustes": {
-    "badge": "Salimos en Shark Tank México",
-    "badge_link": "/pages/nosotros#award-shark",
+    "badge": "Así como lo vio en Shark Tank México",
     "badge_logo": "/media/files/shark-tank-logo-recortado.png",
-    "heading": "Detén el agua en tu puerta en 10 minutos",
+    "heading": "Detenga el paso de agua por su puerta, en minutos.",
     "rating_text": "más de 200 reseñas",
-    "text": "Se ajusta a presión en el marco de tu puerta, sin modificaciones costosas, y protege lo que más valoras en temporada de lluvias.",
-    "image": "/media/files/Despues_producto_b1_v2.jpg",
-    "alt": "La compuerta Diluvium puesta en la entrada de una casa",
-    "focal": "50% 75%",
-    "price_prefix": "Todos los tamaños, mismo precio",
-    "button_text": "Comprar ahora",
+    "text": "Se ajusta a presión en el marco de su puerta, sin modificaciones costosas, y protege lo más valioso de su hogar en temporada de lluvias.",
+    "image_before": "/media/arcads/aprobadas/g18a-d1-sin-compuerta.webp",
+    "alt_before": "Sin compuerta, el agua del patio entra por la puerta e inunda toda la casa",
+    "label_before": "Sin compuerta",
+    "image": "/media/arcads/aprobadas/g18b-d1-con-diluvium-real.webp",
+    "alt": "Con la compuerta Diluvium, el agua se queda afuera y el piso de adentro sigue seco",
+    "label_after": "Con Diluvium",
+    "focal": "50% 50%",
+    "button_text": "Proteger ahora",
     "button_link": "/products/compuerta-anti-inundaciones",
     "help_text": "Ayúdame a elegir mi tamaño",
-    "help_link": "#asistente"
+    "help_link": "#asistente",
+    "show_price": false,
+    "badge_video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
+    "badge_popup_title": "Temporada 10 Shark Tank México",
+    "badge_popup_image": "/media/files/Frame_864.jpg",
+    "badge_popup_alt": "Luis en el set de Shark Tank México"
    },
    "bloques": [
     {
@@ -202,30 +209,6 @@
       "icon": "garantia",
       "text": "1 año de garantía"
      }
-    },
-    {
-     "id": "fact_agua",
-     "tipo": "fact",
-     "ajustes": {
-      "value": "50 cm",
-      "text": "de agua detenida"
-     }
-    },
-    {
-     "id": "fact_tiempo",
-     "tipo": "fact",
-     "ajustes": {
-      "value": "10 min",
-      "text": "para ponerla"
-     }
-    },
-    {
-     "id": "fact_vida",
-     "tipo": "fact",
-     "ajustes": {
-      "value": "5 a 7",
-      "text": "años de vida útil"
-     }
     }
    ]
   },
@@ -234,30 +217,31 @@
    "tipo": "d-asistente",
    "ajustes": {
     "fondo": "gris",
-    "subheading": "Te ayudamos a elegir",
-    "heading": "¿Qué compuerta y qué tamaño necesitas?",
-    "text": "Contesta 2 preguntas sencillas y te decimos cuál es la tuya, con su precio.",
+    "heading": "¿Qué compuerta y qué tamaño necesita?",
     "image": "/media/files/Frame_734.jpg",
     "alt": "Compuerta Diluvium puesta en una entrada",
     "focal": "50% 100%",
     "step_text": "Paso {n} de 3",
-    "question_1": "¿Qué pasa en tu casa cuando llueve fuerte?",
-    "size_question": "¿Qué tan ancha es tu entrada?",
-    "size_help": "Mídela de marco a marco, en centímetros. Toca la que corresponda.",
+    "question_1": "¿Qué pasa en su casa cuando llueve fuerte?",
+    "size_question": "¿Qué tan ancha es su entrada?",
     "wider_text": "Más de {hasta} cm",
-    "wider_subtext": "Te la hacemos a la medida",
+    "wider_subtext": "Se la hacemos a la medida",
     "wider_link": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
-    "result_heading": "¡Listo! Esta es la tuya",
-    "result_text": "Te recomendamos la",
-    "chosen_text": "Tamaño:",
+    "result_heading": "¡Listo! Esta es la suya",
+    "result_text": "Le recomendamos la",
+    "chosen_text": "Tamaño",
     "add_button": "Añadir al carrito",
     "sold_out": "Agotado",
-    "missing_text": "Primero elige tu tamaño.",
+    "missing_text": "Primero elija su tamaño.",
     "restart_text": "Volver a empezar",
     "back_text": "Atrás",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, ¿me ayudan a medir mi entrada para elegir el tamaño de la compuerta?",
-    "whatsapp_text": "¿No sabes cómo medir? Te ayudamos por WhatsApp"
+    "whatsapp_text": "¿Dudas? Le ayudamos por WhatsApp",
+    "video_intro": "¿No sabe cómo medir? Mire el video",
+    "video": "/media/videos/donde-medir.mp4",
+    "video_poster": "/media/videos/donde-medir-inicio.jpg",
+    "video_text": "Mire dónde medir"
    },
    "bloques": [
     {
@@ -266,8 +250,10 @@
      "ajustes": {
       "icon": "agua",
       "text": "Entra mucha agua a mi casa",
-      "subtext": "Compuerta estándar: detiene hasta 50 cm de agua",
-      "producto": "compuerta-anti-inundaciones"
+      "producto": "compuerta-anti-inundaciones",
+      "short_name": "Compuerta estándar",
+      "image": "/media/arcads/aprobadas/recorte-compuerta.png",
+      "alt": "Compuerta Anti-Inundaciones Diluvium"
      }
     },
     {
@@ -277,7 +263,10 @@
       "icon": "gota",
       "text": "Se mete un poco de agua o se encharca",
       "subtext": "Mini compuerta de 30 cm de alto, para filtraciones ligeras",
-      "producto": "mini-compuerta"
+      "producto": "mini-compuerta",
+      "short_name": "Mini compuerta",
+      "image": "/media/arcads/aprobadas/recorte-mini.png",
+      "alt": "Mini compuerta Diluvium de 30 cm"
      }
     },
     {
@@ -287,7 +276,14 @@
       "icon": "coladera",
       "text": "El agua sale por la coladera",
       "subtext": "Tapón inflable que se mete en la tubería",
-      "link": "/products/tapon-inflable-anti-inundaciones"
+      "producto": "tapon-inflable-anti-inundaciones",
+      "size_question": "¿De qué medida es el tubo de su coladera?",
+      "size_help": "Quite la tapa y mida el tubo por dentro. Toque la que corresponda.",
+      "result_text": "Le recomendamos el",
+      "result_button": "Ver el tapón inflable",
+      "short_name": "Tapón inflable",
+      "image": "/media/arcads/aprobadas/recorte-tapon.png",
+      "alt": "Tapón inflable Diluvium"
      }
     }
    ]
@@ -297,9 +293,9 @@
    "tipo": "d-confianza",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Compra con confianza",
+    "subheading": "Compre con confianza",
     "heading": "Más de 2,000 familias ya la tienen",
-    "text": "Somos una empresa mexicana: fabricamos cada compuerta en Los Mochis, Sinaloa, y te atiende una persona, no un robot.",
+    "text": "Somos una empresa mexicana. Fabricamos cada compuerta en Los Mochis, Sinaloa, y le atiende una persona, no un robot.",
     "image_shark": "/media/files/Frame_864.jpg",
     "alt_shark": "Luis en el set de Shark Tank México",
     "focal_shark": "50% 15%",
@@ -308,9 +304,9 @@
     "shark_text": "En la temporada 10 presentamos nuestra compuerta frente a los tiburones. Así fue presentar una solución contra inundaciones frente a expertos.",
     "shark_link": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
     "shark_link_text": "Ver el video en YouTube",
-    "stores_heading": "Dónde más nos encuentras",
+    "stores_heading": "Dónde más nos encuentra",
     "guarantee_heading": "1 año de garantía",
-    "guarantee_text": "Por defectos de fábrica: si algo falla, te ayudamos. Y si no te convence, tienes 1 año para devolverla en su estado original y sin daños."
+    "guarantee_text": "Por defectos de fábrica. Si algo falla, le ayudamos. Y si no le convence, tiene 1 año para devolverla en su estado original y sin daños."
    },
    "bloques": [
     {
@@ -329,7 +325,7 @@
      "ajustes": {
       "name": "Amazon",
       "image": "/media/files/Amazon_icon-icons.com_66787.svg",
-      "text": "Si prefieres comprar ahí, también nos encuentras.",
+      "text": "Si prefiere comprar ahí, también nos encuentra.",
       "link": "https://a.co/d/02c3Uywk"
      }
     }
@@ -358,9 +354,8 @@
     "fondo": "blanco",
     "subheading": "Antes de comprar",
     "heading": "Las {n} dudas más comunes",
-    "text": "Toca una pregunta para ver la respuesta.",
-    "other_question": "¿No está tu duda?",
-    "other_text": "Escríbenos: te contesta una persona del equipo.",
+    "other_question": "¿No está su duda?",
+    "other_text": "Escríbanos y le contesta una persona del equipo al instante.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
     "whatsapp_text": "Preguntar por WhatsApp"
@@ -371,7 +366,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Me va a quedar en mi puerta?",
-      "description": "<p>Mide el ancho de tu entrada de marco a marco o de pared a pared. Si mide de {desde} a {hasta} cm hay un tamaño estándar; si es más ancha, la hacemos a la medida (hasta 2.5 m). Necesitas un marco firme de 4 cm donde la compuerta haga presión.</p>"
+      "description": "<p>Mida el ancho de su entrada de marco a marco o de pared a pared. Si mide de {desde} a {hasta} cm hay un tamaño estándar; si es más ancha, la hacemos a la medida (hasta 2.5 m). Necesita un marco firme de 4 cm donde la compuerta haga presión.</p>"
      }
     },
     {
@@ -379,7 +374,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Hay que perforar o hacer obra?",
-      "description": "<p>No. La entrada se queda tal como está: la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puedes quitar cuando quieras o dejarla puesta por meses.</p>"
+      "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puede quitar cuando quiera o dejarla puesta por meses.</p>"
      }
     },
     {
@@ -391,11 +386,11 @@
      }
     },
     {
-     "id": "question_4",
+     "id": "question_envio",
      "tipo": "question",
      "ajustes": {
-      "heading": "¿Y si mi piso o mi marco están chuecos?",
-      "description": "<p>La tira de hule absorbe imperfecciones como pequeñas grietas y ligeros desniveles. Si el marco es muy irregular, habría que arreglarlo antes de colocar la compuerta.</p>"
+      "heading": "¿Cuándo llega y si no me convence?",
+      "description": "<p>Llega en 3 a 5 días hábiles a cualquier parte de México (puede variar en zona extendida) y el envío es gratis. Si no está satisfecho, tiene 1 año para devolverla en su estado original y sin daños. Escríbanos y le decimos cómo.</p>"
      }
     },
     {
@@ -403,23 +398,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Qué garantía tiene?",
-      "description": "<p>1 año de garantía: si quieres cambiar de tamaño o pedir un reembolso, te ayudamos. Su vida útil es de 5 a 7 años.</p>"
-     }
-    },
-    {
-     "id": "question_envio",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Cuándo llega y si no me convence?",
-      "description": "<p>Llega en 3 a 5 días hábiles a cualquier parte de México (puede variar en zona extendida) y el envío es gratis. Si no estás satisfecho, tienes 1 año para devolverla en su estado original y sin daños: escríbenos y te decimos cómo.</p>"
-     }
-    },
-    {
-     "id": "question_factura",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Me dan factura?",
-      "description": "<p>Sí. Mándanos tus datos fiscales y tu constancia de situación fiscal por WhatsApp o a contacto@diluvium.com.mx y te enviamos tu factura.</p>"
+      "description": "<p>1 año de garantía. Si quiere cambiar de tamaño o pedir un reembolso, le ayudamos. Su vida útil es de 5 a 7 años.</p>"
      }
     },
     {
@@ -427,23 +406,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Cómo pago?",
-      "description": "<p>Con tarjeta de crédito o débito (hasta 6 meses sin intereses con tarjeta de crédito) o con PayPal. Si prefieres transferencia o depósito, escríbenos por WhatsApp.</p>"
-     }
-    },
-    {
-     "id": "question_7",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Qué incluye?",
-      "description": "<p>La compuerta de acero expandible, su funda hecha a la medida, la tira de hule para el contorno, una llave para girar los tornillos de abajo y plastilina de secado rápido.</p>"
-     }
-    },
-    {
-     "id": "question_peso",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Cuánto pesa?",
-      "description": "<p>Las estándar pesan alrededor de 13 kg; las hechas a la medida pueden llegar a 16 o 17 kg, según qué tan anchas sean.</p>"
+      "description": "<p>Con tarjeta de crédito o débito (hasta 6 meses sin intereses con tarjeta de crédito) o con PayPal. Si prefiere transferencia o depósito, escríbanos por WhatsApp.</p>"
      }
     },
     {
@@ -452,14 +415,6 @@
      "ajustes": {
       "heading": "¿Ustedes la instalan?",
       "description": "<p>No la instalamos nosotros, pero es muy fácil: está hecha para colocarse en unos 10 minutos cuando va a llover y quitarse en 5 cuando pasa la lluvia.</p>"
-     }
-    },
-    {
-     "id": "question_varias",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "Tengo varias entradas, ¿cuántas necesito?",
-      "description": "<p>Una por cada entrada. Mide cada una, agrega cada tamaño al carrito y el envío sigue siendo gratis.</p>"
      }
     }
    ]
@@ -470,11 +425,11 @@
    "ajustes": {
     "fondo": "gris",
     "subheading": "Formas de pago",
-    "heading": "Paga como prefieras",
+    "heading": "Pague como prefiera",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, quiero pagar mi compuerta por transferencia o depósito, ¿me pasan los datos?",
     "whatsapp_text": "Pagar por transferencia o depósito",
-    "invoice_text": "¿Necesitas factura? Mándanos tu constancia de situación fiscal y te la enviamos."
+    "invoice_text": "¿Necesita factura? Mándenos sus datos, y facturamos al momento"
    },
    "bloques": [
     {
@@ -482,8 +437,7 @@
      "tipo": "method",
      "ajustes": {
       "icon": "meses",
-      "heading": "Tarjeta de crédito o débito",
-      "text": "Con Mercado Pago. Hasta 6 meses sin intereses con tarjeta de crédito."
+      "heading": "Tarjeta, hasta 6 meses sin intereses"
      }
     },
     {
@@ -491,8 +445,7 @@
      "tipo": "method",
      "ajustes": {
       "icon": "pago",
-      "heading": "PayPal",
-      "text": "Paga con tu cuenta de PayPal."
+      "heading": "PayPal"
      }
     },
     {
@@ -500,8 +453,7 @@
      "tipo": "method",
      "ajustes": {
       "icon": "banco",
-      "heading": "Transferencia o depósito",
-      "text": "Escríbenos por WhatsApp y te mandamos los datos para pagar."
+      "heading": "Transferencia o depósito"
      }
     }
    ]
@@ -510,15 +462,15 @@
    "id": "d_cierre_portada",
    "tipo": "d-cierre",
    "ajustes": {
-    "heading": "Protege tu casa antes de la próxima lluvia",
-    "text": "Elige tu tamaño, paga como prefieras y recíbela en 3 a 5 días hábiles.",
-    "image": "/media/files/IMG_1499.jpg",
-    "alt": "Un hombre coloca la compuerta en la puerta de su casa",
+    "heading": "Proteja su casa antes de la próxima lluvia",
+    "text": "Elija su tamaño, pague como prefiera y recíbala en 3 a 5 días hábiles.",
+    "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
+    "alt": "Puerta roja con marco de cantera y la compuerta Diluvium puesta",
     "button_text": "Comprar ahora",
     "button_link": "/products/compuerta-anti-inundaciones",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una duda antes de comprar la compuerta, ¿me pueden ayudar?",
-    "whatsapp_text": "Pregúntanos por WhatsApp"
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {
@@ -569,7 +521,7 @@
      "id": "contact_telefono",
      "tipo": "contact",
      "ajustes": {
-      "text": "Llámanos al (668) 241 9579",
+      "text": "Llámenos al (668) 241 9579",
       "link": "tel:+526682419579"
      }
     },
@@ -603,7 +555,7 @@
      "id": "link_producto_3",
      "tipo": "link",
      "ajustes": {
-      "text": "Compuerta XXL a tu medida",
+      "text": "Compuerta XXL a su medida",
       "url": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
       "group": "productos"
      }
@@ -688,7 +640,7 @@
    "ajustes": {
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, vi su página, ¿me pueden dar información sobre la compuerta anti-inundaciones?",
-    "whatsapp_text": "¿Dudas? Escríbenos"
+    "whatsapp_text": "¿Dudas? Escríbanos"
    },
    "bloques": []
   }

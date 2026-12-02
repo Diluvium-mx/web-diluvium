@@ -104,10 +104,18 @@ export function avisoExistencias(tope: number): string {
     : `Debido a la disponibilidad, solo se añadieron ${tope} artículos al carrito.`;
 }
 
+// La última variante que se agregó (para el aviso «Agregado al carrito» de D, que muestra ese producto).
+let ultimo: number | null = null;
+/** La variante que se agregó al último (o null). */
+export function ultimoAgregado(): number | null {
+  return ultimo;
+}
+
 /** Suma piezas de una variante. Si ya estaba, se queda en su lugar; si es nueva, va arriba (como en vivo). */
 export function agregar(id: number, cantidad: number): Resultado {
   const a = articulo(id);
   if (!a || !(cantidad > 0)) return { tope: null };
+  ultimo = id;
   const lineas = leer();
   const antes = lineas.find((l) => l.id === id)?.cantidad ?? 0;
   const pedida = antes + Math.floor(cantidad);

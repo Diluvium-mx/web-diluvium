@@ -44,13 +44,13 @@ export function CierreVersion({ seccion }: PropsSeccion) {
                 línea que la última palabra (aunque el texto ocupe dos renglones). */}
             {a.whatsapp_icon_end === true ? (
               <span>
-                {formato(textoVersion(a, "whatsapp_text") || "Escríbenos por WhatsApp")}
+                {formato(textoVersion(a, "whatsapp_text") || "Escríbanos por WhatsApp")}
                 <IconoWhatsapp className="ml-1.5 inline size-5 align-[-4px]" />
               </span>
             ) : (
               <>
                 <IconoWhatsapp className="size-5" />
-                {formato(textoVersion(a, "whatsapp_text") || "Escríbenos por WhatsApp")}
+                {formato(textoVersion(a, "whatsapp_text") || "Escríbanos por WhatsApp")}
               </>
             )}
           </a>

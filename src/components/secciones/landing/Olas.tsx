@@ -15,7 +15,7 @@ import type { Producto } from "@/components/producto/catalogo";
 
 export type Fondo = "blanco" | "niebla" | "cielo" | "marino";
 /** «linea», «corta», «larga» y «pie»: las de la tienda de hoy. Las demás (23-nov-2026, dueño: «se necesita variar»):
- *  propuestas para que cada cambio de parte se vea distinto al bajar (editor/propuestas). */
+ *  para que cada cambio de parte se vea distinto al bajar; cada sección elige la suya con «ola». */
 export type FormaOla = "linea" | "corta" | "larga" | "pie" | "capas" | "rizos" | "curva" | "inclinada" | "espuma" | "lluvia";
 
 export const COLOR: Record<Fondo, string> = { blanco: "#ffffff", niebla: "var(--color-niebla)", cielo: "#e6f0fb", marino: "var(--color-marino)" };

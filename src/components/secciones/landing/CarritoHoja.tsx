@@ -100,7 +100,7 @@ export function CarritoHoja({ cerrar, anadido = false, textos = TEXTOS_CARRITO }
   }, [cerrar]);
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="Tu carrito" className="fixed inset-0 z-50">
+    <div role="dialog" aria-modal="true" aria-label="Su carrito" className="fixed inset-0 z-50">
       <button
         type="button"
         tabIndex={-1}

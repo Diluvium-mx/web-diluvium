@@ -34,9 +34,9 @@ export function TablaMedidas({ texto, className }: { texto: string; className: s
         </div>
         <div className="grid gap-5 px-6 pt-5 pb-7 text-[16px] leading-6 text-tinta">
           <div>
-            <h3 className="m-0 mb-1 font-titulo text-lg font-medium text-marino">1. Mide el ancho de tu entrada</h3>
+            <h3 className="m-0 mb-1 font-titulo text-lg font-medium text-marino">1. Mida el ancho de su entrada</h3>
             <p className="m-0">
-              De marco a marco o de pared a pared. Elige un marco firme donde la compuerta pueda hacer presión y deja
+              De marco a marco o de pared a pared. Elija un marco firme donde la compuerta pueda hacer presión y deje
               4 cm para su grosor.
             </p>
           </div>
@@ -48,7 +48,7 @@ export function TablaMedidas({ texto, className }: { texto: string; className: s
             sizes="(min-width: 640px) 472px, calc(92vw - 48px)"
             className="mx-auto h-auto w-full max-w-[360px] rounded-xl"
           />
-          <h3 className="m-0 font-titulo text-lg font-medium text-marino">2. Encuentra tu tamaño en la tabla</h3>
+          <h3 className="m-0 font-titulo text-lg font-medium text-marino">2. Encuentre su tamaño en la tabla</h3>
           <Image
             src="/media/files/Frame_767.jpg"
             alt="Tabla de tamaños: XCH de 69 a 78 cm, CH de 79 a 90 cm, M de 91 a 100 cm, G de 101 a 110 cm y XG de 111 a 120 cm"

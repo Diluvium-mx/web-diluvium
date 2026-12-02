@@ -84,6 +84,11 @@ export function rellenar(plantillaTexto: string, venta: DatosVenta | null = dato
     hasta: venta?.hasta != null ? String(venta.hasta) : null,
     tamanos: venta ? String(venta.tamanos.length) : null,
     calificacion: calificacion(),
+    // El precio de la Mini (tarjetas de Contacto de B, C y D, 30-nov-2026).
+    precio_mini: (() => {
+      const v = buscarProducto("mini-compuerta")?.variantes[0];
+      return v ? pesos(v.precio) : null;
+    })(),
   };
   return plantillaTexto.replace(/\{(\w+)\}/g, (todo, clave: string) => valores[clave] ?? todo);
 }

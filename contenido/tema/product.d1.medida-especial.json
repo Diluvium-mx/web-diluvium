@@ -6,10 +6,10 @@
    "tipo": "d-ficha",
    "ajustes": {
     "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
-    "badge": "Hecha a tu medida",
+    "badge": "Hecha a su medida",
     "rating_text": "",
     "heading": "",
-    "text": "Para entradas más anchas de lo normal: la hacemos a tu medida, hasta 2.5 m de ancho por 60 cm de alto, con un sello firme en todo el contorno.",
+    "text": "Para entradas más anchas de lo normal la hacemos a su medida, hasta 2.5 m de ancho por 60 cm de alto, con un sello firme en todo el contorno.",
     "photo_text": "Foto {n} de {total}",
     "zoom_text": "Ampliar",
     "close_text": "Cerrar",
@@ -85,7 +85,7 @@
      "tipo": "chip",
      "ajustes": {
       "icon": "medida",
-      "text": "Hecha a tu medida: mándanos foto y medida de tu entrada"
+      "text": "Hecha a su medida. Mándenos foto y medida de su entrada"
      }
     },
     {
@@ -166,7 +166,7 @@
     "fondo": "blanco",
     "subheading": "Ficha técnica",
     "heading": "Medidas y materiales",
-    "note": "Para pedirla, mándanos por WhatsApp una foto de tu entrada por dentro y por fuera y la medida exacta de ancho, de marco a marco."
+    "note": "Para pedirla, mándenos por WhatsApp una foto de su entrada por dentro y por fuera y la medida exacta de ancho, de marco a marco."
    },
    "bloques": [
     {
@@ -174,7 +174,7 @@
      "tipo": "spec",
      "ajustes": {
       "label": "Ancho",
-      "value": "Hasta 2.5 m, a la medida de tu entrada"
+      "value": "Hasta 2.5 m, a la medida de su entrada"
      }
     },
     {
@@ -267,9 +267,8 @@
     "fondo": "blanco",
     "subheading": "Antes de comprar",
     "heading": "Las {n} dudas más comunes",
-    "text": "Toca una pregunta para ver la respuesta.",
-    "other_question": "¿No está tu duda?",
-    "other_text": "Escríbenos: te contesta una persona del equipo.",
+    "other_question": "¿No está su duda?",
+    "other_text": "Escríbanos y le contesta una persona del equipo.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta hecha a la medida, ¿me pueden ayudar?",
     "whatsapp_text": "Preguntar por WhatsApp"
@@ -280,7 +279,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Cómo la pido?",
-      "description": "<p>Mándanos por WhatsApp una foto de tu entrada por dentro y por fuera y la medida exacta de ancho, de marco a marco. Revisamos que se pueda instalar y te confirmamos.</p>"
+      "description": "<p>Mándenos por WhatsApp una foto de su entrada por dentro y por fuera y la medida exacta de ancho, de marco a marco. Revisamos que se pueda instalar y le confirmamos.</p>"
      }
     },
     {
@@ -288,7 +287,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Cuánto tarda?",
-      "description": "<p>Se fabrica bajo pedido en unas tres semanas a partir de la confirmación. Para empezarla pedimos un anticipo del 50 %; el resto se liquida cuando está lista para enviarse. Te avisamos cuando esté terminada y te la mandamos a la dirección que nos indiques.</p>"
+      "description": "<p>Se fabrica bajo pedido en unas tres semanas a partir de la confirmación. Para empezarla pedimos un anticipo del 50 %; el resto se liquida cuando está lista para enviarse. Le avisamos cuando esté terminada y se la mandamos a la dirección que nos indique.</p>"
      }
     },
     {
@@ -322,7 +321,7 @@
    "tipo": "d-otros",
    "ajustes": {
     "fondo": "gris",
-    "subheading": "También te puede servir",
+    "subheading": "También le puede servir",
     "heading": "Otros productos",
     "from_text": "Desde",
     "button_text": "Ver producto"
@@ -353,9 +352,9 @@
      "tipo": "product",
      "ajustes": {
       "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
-      "heading": "Compuerta XXL a tu medida",
+      "heading": "Compuerta XXL a su medida",
       "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
-      "alt": "Compuerta XXL a tu medida"
+      "alt": "Compuerta XXL a su medida"
      }
     },
     {
@@ -405,12 +404,12 @@
    "tipo": "d-cierre",
    "ajustes": {
     "heading": "La temporada de lluvias no espera",
-    "text": "Protege tu entrada antes de la próxima tormenta.",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
     "button_text": "Pedir la mía",
     "button_link": "#comprar",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, revisé la página de la compuerta a la medida y tengo una duda, ¿me pueden ayudar?",
-    "whatsapp_text": "Pregúntanos por WhatsApp"
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {
@@ -418,7 +417,7 @@
      "tipo": "chip",
      "ajustes": {
       "icon": "medida",
-      "text": "Hecha a tu medida"
+      "text": "Hecha a su medida"
      }
     },
     {

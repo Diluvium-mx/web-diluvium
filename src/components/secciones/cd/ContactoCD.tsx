@@ -55,10 +55,10 @@ export function ContactoCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo 
                     <IconoCanal nombre={icono} />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-titulo text-[20px] leading-tight font-semibold text-[#06182f]">{formato(textoVersion(ba, "heading"))}</span>
+                    <span className={`block font-titulo text-[20px] leading-tight font-semibold ${e.fuerte}`}>{formato(textoVersion(ba, "heading"))}</span>
                     <span className={`mt-1 block text-[17px] leading-[1.45] break-words ${e.suave}`}>{formato(textoVersion(ba, "text"))}</span>
                   </span>
-                  {enlace && !d && <Flecha className="size-6 shrink-0 text-[#06182f]" />}
+                  {enlace && !d && <Flecha className="size-6 shrink-0 text-(--c-tinta)" />}
                 </>
               );
               const clase = `flex h-full gap-4 p-5 ${d ? "flex-col items-start" : "items-center"} ${wa && !d ? "rounded-3xl border-[2.5px] border-[#1a7f37] bg-white" : e.borde}`;
@@ -91,23 +91,23 @@ export function ContactoCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo 
           {d && (
             <p className="m-0 bg-[#0b2545] px-6 py-4 font-titulo text-[20px] font-semibold text-white">
               <span className="mr-2 inline-block h-3 w-3 rounded-full bg-[#ffc83d]" aria-hidden="true" />
-              {formato(tx(a, "form_band", "Escríbenos"))}
+              {formato(tx(a, "form_band", "Escríbanos"))}
             </p>
           )}
           <div className={d ? "p-6 md:p-8" : ""}>
-            <h3 className="m-0 font-titulo text-[26px] leading-tight font-semibold text-[#06182f]">{formato(tx(a, "form_heading", "Contáctanos"))}</h3>
+            <h3 className={`m-0 font-titulo text-[26px] leading-tight font-semibold ${e.fuerte}`}>{formato(tx(a, "form_heading", "Contáctanos"))}</h3>
             {texto(a, "form_text") && <p className={`m-0 mt-2 mb-6 text-[17px] leading-[1.5] ${e.suave}`}>{formato(textoVersion(a, "form_text"))}</p>}
             <FormularioVersion
               prueba={process.env.SITIO_PRUEBA === "1"}
               clases={clasesFormulario(estilo)}
               textos={{
-                nombre: tx(a, "name_label", "Tu nombre"),
-                correo: tx(a, "email_label", "Tu correo"),
-                mensaje: tx(a, "message_label", "Tu mensaje"),
+                nombre: tx(a, "name_label", "Su nombre"),
+                correo: tx(a, "email_label", "Su correo"),
+                mensaje: tx(a, "message_label", "Su mensaje"),
                 boton: tx(a, "button_label", "Enviar"),
                 enviando: tx(a, "sending_text", "Enviando…"),
-                gracias: tx(a, "thanks_text", "Gracias por escribirnos. Te contestamos lo antes posible."),
-                faltan: tx(a, "required_text", "Por favor, llena los campos obligatorios"),
+                gracias: tx(a, "thanks_text", "Gracias por escribirnos. Le contestamos lo antes posible."),
+                faltan: tx(a, "required_text", "Por favor, llene los campos obligatorios"),
               }}
             />
           </div>

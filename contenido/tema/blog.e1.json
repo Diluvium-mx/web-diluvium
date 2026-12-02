@@ -1,0 +1,91 @@
+{
+ "fuente": "Versión E1: blog (1-dic-2026), con los textos y fotos de B1 y el aspecto de E (el de D).",
+ "secciones": [
+  {
+   "id": "e_titulo_blog_e1",
+   "tipo": "e-titulo",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Consejos contra las inundaciones",
+    "text": "Cómo prepararte para la temporada de lluvias, qué tener listo si hay que salir de casa y por qué cada vez se inunda más.",
+    "breadcrumb_text": "Blog"
+   },
+   "bloques": []
+  },
+  {
+   "id": "e_blog_e1",
+   "tipo": "e-blog",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "",
+    "read_more": "Leer artículo"
+   },
+   "bloques": [
+    {
+     "id": "como-prepararse-para-una-inundacion-en-temporada-de-lluvias-parte-4",
+     "tipo": "article_card",
+     "ajustes": {
+      "image": "/media/articles/Mochila_2.png"
+     }
+    },
+    {
+     "id": "por-que-aumentan-las-inundaciones-en-nuestras-ciudades",
+     "tipo": "article_card",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/g13-blog-costales.webp",
+      "alt": "Costales en la entrada de una casa que dejan pasar el agua"
+     }
+    },
+    {
+     "id": "como-prepararse-para-una-inundacion-en-temporada-de-lluvias",
+     "tipo": "article_card",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/g11-blog-calle-inundada.webp",
+      "alt": "Calle inundada en una colonia de Los Mochis"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_cierre_blog",
+   "tipo": "e-cierre",
+   "ajustes": {
+    "heading": "Proteja su casa antes de la próxima lluvia",
+    "text": "Elija su tamaño, pague como prefiera y recíbala en 3 a 5 días hábiles.",
+    "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
+    "alt": "Puerta roja con marco de cantera y la compuerta Diluvium puesta",
+    "button_text": "Comprar ahora",
+    "button_link": "/products/compuerta-anti-inundaciones",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, tengo una duda antes de comprar la compuerta, ¿me pueden ayudar?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
+   },
+   "bloques": [
+    {
+     "id": "chip_1",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "envio",
+      "text": "Envío gratis a todo México"
+     }
+    },
+    {
+     "id": "chip_2",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "garantia",
+      "text": "1 año de garantía"
+     }
+    },
+    {
+     "id": "chip_3",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "pago",
+      "text": "Pago seguro"
+     }
+    }
+   ]
+  }
+ ]
+}

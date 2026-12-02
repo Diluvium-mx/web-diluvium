@@ -35,36 +35,40 @@ export function ResenasC({ seccion }: PropsSeccion) {
         texto: r.texto.trim(),
         estrellas: Number(r.calificacion),
         foto: r.fotos[0] ?? "",
+        fotos: r.fotos,
         temas: temas.filter((x) => x.palabras.some((p) => t.includes(p))).map((x) => x.id),
       };
     });
   if (!lista.length) return null;
   return (
-    <section data-seccion="c-resenas" id="resenas" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoC(fondo)} py-12 md:py-20`}>
+    <section data-seccion="c-resenas" id="resenas" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoC(fondo)} py-8 md:py-14`}>
       <div className="marco-version">
         <Etiqueta>{formato(textoVersion(a, "subheading"))}</Etiqueta>
-        <h2 id={`titulo-${seccion.id}`} className={`${TITULO_C} text-[#06182f]`}>
+        <h2 id={`titulo-${seccion.id}`} className={`${TITULO_C} titulo-c`}>
           {formato(textoVersion(a, "heading"))}
         </h2>
-        <p className="m-0 mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[#06182f]">
+        <p className="m-0 mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-(--c-tinta)">
           <span className="font-titulo text-[48px] leading-none font-semibold">{calificacion()}</span>
           <span className="flex text-estrella" role="img" aria-label={`${calificacion()} de 5 estrellas`}>
             {[0, 1, 2, 3, 4].map((i) => (
               <EstrellaC key={i} className="size-7" />
             ))}
           </span>
-          <span className="w-full text-[18px] text-[#45566a]">{tx(a, "rating_text", "{total} reseñas publicadas").replace("{total}", String(lista.length))}</span>
+          <span className="w-full text-[18px] text-(--c-suave)">{tx(a, "rating_text", "{total} reseñas publicadas").replace("{total}", String(lista.length))}</span>
         </p>
         <div className="mt-6">
           <ListaResenasC
             resenas={lista}
             temas={temas.map(({ id, nombre }) => ({ id, nombre }))}
             textos={{
-              temas: tx(a, "topics_text", "Lo que más dicen:"),
+              temas: tx(a, "topics_text", "Lo que más dicen"),
               todas: tx(a, "all_text", "Todas"),
-              verMas: tx(a, "more_button", "Ver 10 reseñas más"),
-              faltan: tx(a, "left_text", "faltan {n}"),
-              leer: tx(a, "read_more_text", "Leer completa"),
+              verMas: tx(a, "more_button", "Ver 10 reseñas más de {n}"),
+              leer: tx(a, "read_more_text", "Ver más"),
+              resena: tx(a, "viewer_title", "Reseña {n} de {total}"),
+              anterior: tx(a, "prev_button", "Anterior"),
+              siguiente: tx(a, "next_button", "Siguiente"),
+              cerrar: tx(a, "close_text", "Cerrar"),
             }}
           />
         </div>

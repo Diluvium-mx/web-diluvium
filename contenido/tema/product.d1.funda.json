@@ -9,22 +9,22 @@
     "badge": "",
     "rating_text": "",
     "heading": "",
-    "text": "Repuesto para tu compuerta, por si se rompe o se desgasta. Es elástica para que se expanda junto con la compuerta e impermeable para que no pase el agua. Incluye solo la funda, no la compuerta.",
+    "text": "Repuesto para su compuerta, por si se rompe o se desgasta. Es elástica para que se expanda junto con la compuerta e impermeable para que no pase el agua. Incluye solo la funda, no la compuerta.",
     "photo_text": "Foto {n} de {total}",
     "zoom_text": "Ampliar",
     "close_text": "Cerrar",
-    "size_question": "Elige el tamaño de tu compuerta",
-    "size_help": "El mismo tamaño de tu compuerta, de Extra Chica a Extra Grande.",
-    "chosen_text": "Elegiste la",
+    "size_question": "Elija el tamaño de su compuerta",
+    "size_help": "El mismo tamaño de su compuerta, de Extra Chica a Extra Grande.",
+    "chosen_text": "Eligió la",
     "add_button": "Añadir al carrito",
     "sold_out": "Agotado",
-    "missing_text": "Primero elige tu tamaño.",
-    "other_text": "¿Aún no tienes la compuerta?",
+    "missing_text": "Primero elija su tamaño.",
+    "other_text": "¿Aún no tiene la compuerta?",
     "other_link": "/products/compuerta-anti-inundaciones",
     "other_link_text": "Ver la compuerta",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, me interesa este repuesto: {producto}. ¿Me ayudan?",
-    "whatsapp_text": "Pregúntanos por WhatsApp"
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {
@@ -96,7 +96,7 @@
     "fondo": "blanco",
     "subheading": "Ficha técnica",
     "heading": "Medidas y material",
-    "note": "¿Dudas sobre cuál necesitas? Escríbenos por WhatsApp y te ayudamos."
+    "note": "¿Dudas sobre cuál necesita? Escríbanos por WhatsApp y le ayudamos."
    },
    "bloques": [
     {
@@ -138,7 +138,7 @@
    "tipo": "d-otros",
    "ajustes": {
     "fondo": "gris",
-    "subheading": "También te puede servir",
+    "subheading": "También le puede servir",
     "heading": "Otros productos",
     "from_text": "Desde",
     "button_text": "Ver producto"
@@ -169,9 +169,9 @@
      "tipo": "product",
      "ajustes": {
       "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
-      "heading": "Compuerta XXL a tu medida",
+      "heading": "Compuerta XXL a su medida",
       "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
-      "alt": "Compuerta XXL a tu medida"
+      "alt": "Compuerta XXL a su medida"
      }
     },
     {
@@ -221,12 +221,12 @@
    "tipo": "d-cierre",
    "ajustes": {
     "heading": "La temporada de lluvias no espera",
-    "text": "Protege tu entrada antes de la próxima tormenta.",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
     "button_text": "Ver la compuerta",
     "button_link": "/products/compuerta-anti-inundaciones",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, revisé su página y todavía tengo una duda sobre la compuerta, ¿me pueden ayudar?",
-    "whatsapp_text": "Pregúntanos por WhatsApp"
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {
@@ -234,7 +234,7 @@
      "tipo": "chip",
      "ajustes": {
       "icon": "agua",
-      "text": "Detiene hasta 50 cm de agua en tu puerta"
+      "text": "Detiene hasta 50 cm de agua en su puerta"
      }
     },
     {

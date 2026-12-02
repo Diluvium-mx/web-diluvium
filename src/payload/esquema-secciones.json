@@ -4501,7 +4501,7 @@
       },
       {
        "clave": "alt",
-       "tipo": "textoLargo",
+       "tipo": "texto",
        "etiqueta": "Texto alternativo (para quien no ve la foto)",
        "diseno": false
       },
@@ -4731,18 +4731,6 @@
      "clave": "logo",
      "tipo": "imagen",
      "etiqueta": "Logo",
-     "diseno": false
-    },
-    {
-     "clave": "button_text",
-     "tipo": "texto",
-     "etiqueta": "Texto del botón",
-     "diseno": false
-    },
-    {
-     "clave": "button_link",
-     "tipo": "texto",
-     "etiqueta": "Enlace del botón",
      "diseno": false
     },
     {
@@ -5195,6 +5183,36 @@
        "tipo": "texto",
        "etiqueta": "Nombre junto al logo",
        "diseno": false
+      },
+      {
+       "clave": "popup_video",
+       "tipo": "texto",
+       "etiqueta": "Popup video",
+       "diseno": false
+      },
+      {
+       "clave": "popup_title",
+       "tipo": "texto",
+       "etiqueta": "Popup título",
+       "diseno": false
+      },
+      {
+       "clave": "popup_image",
+       "tipo": "imagen",
+       "etiqueta": "Popup imagen",
+       "diseno": false
+      },
+      {
+       "clave": "popup_alt",
+       "tipo": "texto",
+       "etiqueta": "Popup alt",
+       "diseno": false
+      },
+      {
+       "clave": "link",
+       "tipo": "textoLargo",
+       "etiqueta": "Enlace",
+       "diseno": false
       }
      ]
     }
@@ -5237,45 +5255,9 @@
      "diseno": false
     },
     {
-     "clave": "search_heading",
-     "tipo": "texto",
-     "etiqueta": "Caja de preguntas: título",
-     "diseno": false
-    },
-    {
-     "clave": "search_placeholder",
-     "tipo": "texto",
-     "etiqueta": "Caja de preguntas: ejemplo dentro (si no hay lista de ejemplos)",
-     "diseno": false
-    },
-    {
-     "clave": "search_button",
-     "tipo": "texto",
-     "etiqueta": "Caja de preguntas: botón",
-     "diseno": false
-    },
-    {
-     "clave": "no_answer_text",
-     "tipo": "texto",
-     "etiqueta": "Caja de preguntas: si no hay respuesta",
-     "diseno": false
-    },
-    {
-     "clave": "search_examples",
-     "tipo": "textoLargo",
-     "etiqueta": "Caja de preguntas: ejemplos que van cambiando (uno por renglón)",
-     "diseno": false
-    },
-    {
-     "clave": "no_answer_message",
-     "tipo": "texto",
-     "etiqueta": "Mensaje de WhatsApp si no hay respuesta ({pregunta} = lo que escribió)",
-     "diseno": false
-    },
-    {
-     "clave": "narrow_message",
-     "tipo": "texto",
-     "etiqueta": "Mensaje de WhatsApp si la entrada es más angosta ({cm} = su medida)",
+     "clave": "cards",
+     "tipo": "siNo",
+     "etiqueta": "Cards",
      "diseno": false
     }
    ],
@@ -5551,7 +5533,7 @@
     {
      "clave": "measure_text",
      "tipo": "texto",
-     "etiqueta": "Texto de «¿Cómo medir?»",
+     "etiqueta": "Texto del enlace para medir («¿Cómo medir?» o dudas por WhatsApp)",
      "diseno": false
     },
     {
@@ -5771,6 +5753,42 @@
      "diseno": false
     },
     {
+     "clave": "fit_detail",
+     "tipo": "texto",
+     "etiqueta": "Fit detail",
+     "diseno": false
+    },
+    {
+     "clave": "wider_detail",
+     "tipo": "texto",
+     "etiqueta": "Wider detail",
+     "diseno": false
+    },
+    {
+     "clave": "mini_text",
+     "tipo": "texto",
+     "etiqueta": "Mini texto",
+     "diseno": false
+    },
+    {
+     "clave": "mini_detail",
+     "tipo": "texto",
+     "etiqueta": "Mini detail",
+     "diseno": false
+    },
+    {
+     "clave": "mini_link_text",
+     "tipo": "texto",
+     "etiqueta": "Mini enlace texto",
+     "diseno": false
+    },
+    {
+     "clave": "narrower_detail",
+     "tipo": "texto",
+     "etiqueta": "Narrower detail",
+     "diseno": false
+    },
+    {
      "clave": "narrow_message",
      "tipo": "texto",
      "etiqueta": "Mensaje de WhatsApp si la entrada es más angosta ({cm} = su medida)",
@@ -5926,7 +5944,7 @@
       },
       {
        "clave": "alt",
-       "tipo": "texto",
+       "tipo": "textoLargo",
        "etiqueta": "Texto alternativo (para quien no ve la foto)",
        "diseno": false
       },
@@ -6035,6 +6053,12 @@
        "diseno": false
       },
       {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "diseno": false
+      },
+      {
        "clave": "image_2",
        "tipo": "imagen",
        "etiqueta": "Foto 2 del texto",
@@ -6140,6 +6164,12 @@
        "clave": "image",
        "tipo": "imagen",
        "etiqueta": "Imagen",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
        "diseno": false
       }
      ]
@@ -6488,6 +6518,12 @@
        "diseno": false
       },
       {
+       "clave": "video",
+       "tipo": "texto",
+       "etiqueta": "Video",
+       "diseno": false
+      },
+      {
        "clave": "text",
        "tipo": "texto",
        "etiqueta": "Texto",
@@ -6576,6 +6612,18 @@
        "tipo": "texto",
        "etiqueta": "Texto",
        "diseno": false
+      },
+      {
+       "clave": "image_mobile",
+       "tipo": "imagen",
+       "etiqueta": "Imagen (celular)",
+       "diseno": false
+      },
+      {
+       "clave": "image",
+       "tipo": "imagen",
+       "etiqueta": "Imagen",
+       "diseno": false
       }
      ]
     }
@@ -6631,7 +6679,7 @@
     },
     {
      "clave": "alt",
-     "tipo": "texto",
+     "tipo": "textoLargo",
      "etiqueta": "Texto alternativo (para quien no ve la foto)",
      "diseno": false
     },
@@ -6696,6 +6744,18 @@
      "clave": "seal_text",
      "tipo": "texto",
      "etiqueta": "Texto del sello que gira",
+     "diseno": false
+    },
+    {
+     "clave": "image",
+     "tipo": "imagen",
+     "etiqueta": "Imagen",
+     "diseno": false
+    },
+    {
+     "clave": "alt",
+     "tipo": "texto",
+     "etiqueta": "Texto alternativo (para quien no ve la foto)",
      "diseno": false
     }
    ],
@@ -6909,6 +6969,12 @@
      "diseno": false
     },
     {
+     "clave": "gallery_label",
+     "tipo": "texto",
+     "etiqueta": "Galería: nombre para quien no ve la pantalla",
+     "diseno": false
+    },
+    {
      "clave": "gate_height",
      "tipo": "numero",
      "etiqueta": "Alto de la compuerta en cm (para el dibujo)",
@@ -6930,7 +6996,7 @@
       },
       {
        "clave": "alt",
-       "tipo": "texto",
+       "tipo": "textoLargo",
        "etiqueta": "Texto alternativo (para quien no ve la foto)",
        "diseno": false
       },
@@ -6968,6 +7034,12 @@
      "dbName": "s60b02",
      "etiqueta": "Confianza (ícono: envio, garantia, pago, meses, devolucion o factura)",
      "campos": [
+      {
+       "clave": "icon",
+       "tipo": "texto",
+       "etiqueta": "Ícono",
+       "diseno": false
+      },
       {
        "clave": "text",
        "tipo": "texto",
@@ -7041,12 +7113,6 @@
        "diseno": false
       },
       {
-       "clave": "text",
-       "tipo": "texto",
-       "etiqueta": "Texto",
-       "diseno": false
-      },
-      {
        "clave": "focal",
        "tipo": "texto",
        "etiqueta": "Encuadre de la foto (x% y%)",
@@ -7111,12 +7177,6 @@
    "etiqueta": "C: primera pantalla",
    "campos": [
     {
-     "clave": "subheading",
-     "tipo": "texto",
-     "etiqueta": "Subtítulo",
-     "diseno": false
-    },
-    {
      "clave": "heading",
      "tipo": "texto",
      "etiqueta": "Título",
@@ -7130,7 +7190,7 @@
     },
     {
      "clave": "text",
-     "tipo": "textoLargo",
+     "tipo": "texto",
      "etiqueta": "Texto",
      "diseno": false
     },
@@ -7144,12 +7204,6 @@
      "clave": "alt",
      "tipo": "texto",
      "etiqueta": "Texto alternativo (para quien no ve la foto)",
-     "diseno": false
-    },
-    {
-     "clave": "price_prefix",
-     "tipo": "texto",
-     "etiqueta": "Texto antes del precio",
      "diseno": false
     },
     {
@@ -7193,19 +7247,37 @@
      "tipo": "texto",
      "etiqueta": "Texto del enlace de WhatsApp",
      "diseno": false
+    },
+    {
+     "clave": "gallery_label",
+     "tipo": "texto",
+     "etiqueta": "Galería: nombre para quien no ve la pantalla",
+     "diseno": false
     }
    ],
    "bloques": [
     {
-     "tipo": "point",
-     "slug": "s63-b01",
-     "dbName": "s63b01",
-     "etiqueta": "Viñeta",
+     "tipo": "image",
+     "slug": "s63-b02",
+     "dbName": "s63b02",
+     "etiqueta": "Imagen",
      "campos": [
       {
-       "clave": "text",
-       "tipo": "texto",
-       "etiqueta": "Texto",
+       "clave": "image",
+       "tipo": "imagen",
+       "etiqueta": "Imagen",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "textoLargo",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "diseno": false
+      },
+      {
+       "clave": "zoom",
+       "tipo": "numero",
+       "etiqueta": "Zoom",
        "diseno": false
       }
      ]
@@ -7285,6 +7357,12 @@
        "tipo": "html",
        "etiqueta": "Descripción",
        "diseno": false
+      },
+      {
+       "clave": "whatsapp_message",
+       "tipo": "textoLargo",
+       "etiqueta": "Mensaje de WhatsApp debajo de la respuesta (vacío: sin enlace)",
+       "diseno": false
       }
      ]
     }
@@ -7300,12 +7378,6 @@
      "clave": "fondo",
      "tipo": "texto",
      "etiqueta": "Fondo (claro, blanco o noche)",
-     "diseno": false
-    },
-    {
-     "clave": "subheading",
-     "tipo": "texto",
-     "etiqueta": "Subtítulo",
      "diseno": false
     },
     {
@@ -7339,15 +7411,39 @@
      "diseno": false
     },
     {
-     "clave": "left_text",
-     "tipo": "texto",
-     "etiqueta": "Reseñas: cuántas faltan ({n})",
-     "diseno": false
-    },
-    {
      "clave": "read_more_text",
      "tipo": "texto",
      "etiqueta": "Texto para leer la reseña completa",
+     "diseno": false
+    },
+    {
+     "clave": "viewer_title",
+     "tipo": "texto",
+     "etiqueta": "Reseña en grande: título ({n} de {total})",
+     "diseno": false
+    },
+    {
+     "clave": "prev_button",
+     "tipo": "texto",
+     "etiqueta": "Reseña en grande: anterior",
+     "diseno": false
+    },
+    {
+     "clave": "next_button",
+     "tipo": "texto",
+     "etiqueta": "Reseña en grande: siguiente",
+     "diseno": false
+    },
+    {
+     "clave": "close_text",
+     "tipo": "texto",
+     "etiqueta": "Galería: botón «Cerrar»",
+     "diseno": false
+    },
+    {
+     "clave": "subheading",
+     "tipo": "texto",
+     "etiqueta": "Subtítulo",
      "diseno": false
     },
     {
@@ -7381,153 +7477,6 @@
    ]
   },
   {
-   "tipo": "c-tamanos",
-   "slug": "c-tamanos",
-   "dbName": "s66",
-   "etiqueta": "C: elegir tamaño",
-   "campos": [
-    {
-     "clave": "fondo",
-     "tipo": "texto",
-     "etiqueta": "Fondo (claro, blanco o noche)",
-     "diseno": false
-    },
-    {
-     "clave": "subheading",
-     "tipo": "texto",
-     "etiqueta": "Subtítulo",
-     "diseno": false
-    },
-    {
-     "clave": "heading",
-     "tipo": "texto",
-     "etiqueta": "Título",
-     "diseno": false
-    },
-    {
-     "clave": "text",
-     "tipo": "texto",
-     "etiqueta": "Texto",
-     "diseno": false
-    },
-    {
-     "clave": "image",
-     "tipo": "imagen",
-     "etiqueta": "Imagen",
-     "diseno": false
-    },
-    {
-     "clave": "alt",
-     "tipo": "texto",
-     "etiqueta": "Texto alternativo (para quien no ve la foto)",
-     "diseno": false
-    },
-    {
-     "clave": "size_question",
-     "tipo": "texto",
-     "etiqueta": "Elegir tamaño: pregunta arriba",
-     "diseno": true
-    },
-    {
-     "clave": "size_help",
-     "tipo": "texto",
-     "etiqueta": "Elegir tamaño: ayuda para medir",
-     "diseno": true
-    },
-    {
-     "clave": "chosen_text",
-     "tipo": "texto",
-     "etiqueta": "Marca del tamaño elegido",
-     "diseno": false
-    },
-    {
-     "clave": "size_result",
-     "tipo": "texto",
-     "etiqueta": "Elegir tamaño: texto al elegir («Elegiste la»)",
-     "diseno": true
-    },
-    {
-     "clave": "size_list",
-     "tipo": "texto",
-     "etiqueta": "Botón antes de elegir tamaño",
-     "diseno": true
-    },
-    {
-     "clave": "add_button",
-     "tipo": "texto",
-     "etiqueta": "Botón de comprar",
-     "diseno": false
-    },
-    {
-     "clave": "sold_out",
-     "tipo": "texto",
-     "etiqueta": "Tamaño agotado",
-     "diseno": false
-    },
-    {
-     "clave": "wider_text",
-     "tipo": "texto",
-     "etiqueta": "Si la entrada es más ancha",
-     "diseno": false
-    },
-    {
-     "clave": "narrower_text",
-     "tipo": "texto",
-     "etiqueta": "Si la entrada es más angosta",
-     "diseno": false
-    },
-    {
-     "clave": "narrower_link_text",
-     "tipo": "texto",
-     "etiqueta": "Enlace si es más angosta",
-     "diseno": false
-    },
-    {
-     "clave": "narrower_message",
-     "tipo": "texto",
-     "etiqueta": "Mensaje de WhatsApp si es más angosta",
-     "diseno": false
-    },
-    {
-     "clave": "whatsapp_link",
-     "tipo": "texto",
-     "etiqueta": "Enlace de WhatsApp",
-     "diseno": false
-    },
-    {
-     "clave": "measure_message",
-     "tipo": "texto",
-     "etiqueta": "Mensaje de WhatsApp para ayudar a medir",
-     "diseno": false
-    },
-    {
-     "clave": "measure_text",
-     "tipo": "texto",
-     "etiqueta": "Texto de «¿Cómo medir?»",
-     "diseno": false
-    },
-    {
-     "clave": "focal",
-     "tipo": "texto",
-     "etiqueta": "Encuadre de la foto (x% y%)",
-     "diseno": false
-    },
-    {
-     "clave": "wider_message",
-     "tipo": "texto",
-     "etiqueta": "Mensaje de WhatsApp si la entrada es más ancha",
-     "diseno": false
-    },
-    {
-     "clave": "door_logo",
-     "tipo": "imagen",
-     "etiqueta": "Logo sobre la compuerta de cada puerta dibujada",
-     "diseno": false
-    }
-   ],
-   "bloques": []
-  },
-  {
    "tipo": "c-ayuda",
    "slug": "c-ayuda",
    "dbName": "s67",
@@ -7543,6 +7492,12 @@
      "clave": "image",
      "tipo": "imagen",
      "etiqueta": "Imagen",
+     "diseno": false
+    },
+    {
+     "clave": "image_cutout",
+     "tipo": "siNo",
+     "etiqueta": "Imagen cutout",
      "diseno": false
     },
     {
@@ -7664,6 +7619,18 @@
      "tipo": "texto",
      "etiqueta": "Título",
      "diseno": false
+    },
+    {
+     "clave": "button_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del botón",
+     "diseno": false
+    },
+    {
+     "clave": "button_link",
+     "tipo": "texto",
+     "etiqueta": "Enlace del botón",
+     "diseno": false
     }
    ],
    "bloques": [
@@ -7689,6 +7656,30 @@
        "clave": "text",
        "tipo": "texto",
        "etiqueta": "Texto",
+       "diseno": false
+      },
+      {
+       "clave": "popup_video",
+       "tipo": "texto",
+       "etiqueta": "Popup video",
+       "diseno": false
+      },
+      {
+       "clave": "popup_title",
+       "tipo": "texto",
+       "etiqueta": "Popup título",
+       "diseno": false
+      },
+      {
+       "clave": "popup_image",
+       "tipo": "imagen",
+       "etiqueta": "Popup imagen",
+       "diseno": false
+      },
+      {
+       "clave": "popup_alt",
+       "tipo": "texto",
+       "etiqueta": "Popup alt",
        "diseno": false
       },
       {
@@ -7726,21 +7717,9 @@
      "diseno": false
     },
     {
-     "clave": "whatsapp_link",
+     "clave": "months_text",
      "tipo": "texto",
-     "etiqueta": "Enlace de WhatsApp",
-     "diseno": false
-    },
-    {
-     "clave": "whatsapp_message",
-     "tipo": "texto",
-     "etiqueta": "Mensaje de WhatsApp debajo de la respuesta (vacío: sin enlace)",
-     "diseno": false
-    },
-    {
-     "clave": "whatsapp_text",
-     "tipo": "texto",
-     "etiqueta": "Texto del enlace de WhatsApp",
+     "etiqueta": "Renglón de los meses sin intereses (vacío: no se muestra)",
      "diseno": false
     },
     {
@@ -7761,12 +7740,6 @@
        "clave": "heading",
        "tipo": "texto",
        "etiqueta": "Título",
-       "diseno": false
-      },
-      {
-       "clave": "text",
-       "tipo": "texto",
-       "etiqueta": "Texto",
        "diseno": false
       }
      ]
@@ -7851,6 +7824,12 @@
        "clave": "image_1",
        "tipo": "imagen",
        "etiqueta": "Foto 1 del texto",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
        "diseno": false
       },
       {
@@ -7953,6 +7932,12 @@
        "clave": "image",
        "tipo": "imagen",
        "etiqueta": "Imagen",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
        "diseno": false
       }
      ]
@@ -8275,6 +8260,12 @@
        "tipo": "texto",
        "etiqueta": "Texto",
        "diseno": false
+      },
+      {
+       "clave": "video",
+       "tipo": "texto",
+       "etiqueta": "Video",
+       "diseno": false
       }
      ]
     }
@@ -8408,7 +8399,7 @@
     },
     {
      "clave": "alt",
-     "tipo": "texto",
+     "tipo": "textoLargo",
      "etiqueta": "Texto alternativo (para quien no ve la foto)",
      "diseno": false
     },
@@ -8508,6 +8499,12 @@
        "diseno": false
       },
       {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "diseno": false
+      },
+      {
        "clave": "image_2",
        "tipo": "imagen",
        "etiqueta": "Foto 2 del texto",
@@ -8584,21 +8581,9 @@
      "diseno": false
     },
     {
-     "clave": "subheading",
-     "tipo": "texto",
-     "etiqueta": "Subtítulo",
-     "diseno": false
-    },
-    {
      "clave": "heading",
      "tipo": "texto",
      "etiqueta": "Título",
-     "diseno": false
-    },
-    {
-     "clave": "text",
-     "tipo": "texto",
-     "etiqueta": "Texto",
      "diseno": false
     },
     {
@@ -8635,12 +8620,6 @@
      "clave": "size_question",
      "tipo": "texto",
      "etiqueta": "Elegir tamaño: pregunta arriba",
-     "diseno": true
-    },
-    {
-     "clave": "size_help",
-     "tipo": "texto",
-     "etiqueta": "Elegir tamaño: ayuda para medir",
      "diseno": true
     },
     {
@@ -8726,6 +8705,30 @@
      "tipo": "texto",
      "etiqueta": "Texto del enlace de WhatsApp",
      "diseno": false
+    },
+    {
+     "clave": "video_intro",
+     "tipo": "texto",
+     "etiqueta": "Video intro",
+     "diseno": false
+    },
+    {
+     "clave": "video",
+     "tipo": "video",
+     "etiqueta": "Video",
+     "diseno": false
+    },
+    {
+     "clave": "video_poster",
+     "tipo": "imagen",
+     "etiqueta": "Video: foto antes de reproducir",
+     "diseno": false
+    },
+    {
+     "clave": "video_text",
+     "tipo": "texto",
+     "etiqueta": "Video: texto sobre el botón de play",
+     "diseno": false
     }
    ],
    "bloques": [
@@ -8748,21 +8751,57 @@
        "diseno": false
       },
       {
-       "clave": "subtext",
-       "tipo": "texto",
-       "etiqueta": "Texto chico",
-       "diseno": false
-      },
-      {
        "clave": "producto",
        "tipo": "texto",
        "etiqueta": "Producto (su dirección, sin /products/)",
        "diseno": false
       },
       {
-       "clave": "link",
+       "clave": "short_name",
        "tipo": "texto",
-       "etiqueta": "Enlace",
+       "etiqueta": "Short name",
+       "diseno": false
+      },
+      {
+       "clave": "image",
+       "tipo": "imagen",
+       "etiqueta": "Imagen",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "diseno": false
+      },
+      {
+       "clave": "subtext",
+       "tipo": "texto",
+       "etiqueta": "Texto chico",
+       "diseno": false
+      },
+      {
+       "clave": "size_question",
+       "tipo": "texto",
+       "etiqueta": "Elegir tamaño: pregunta arriba",
+       "diseno": true
+      },
+      {
+       "clave": "size_help",
+       "tipo": "texto",
+       "etiqueta": "Elegir tamaño: ayuda para medir",
+       "diseno": true
+      },
+      {
+       "clave": "result_text",
+       "tipo": "texto",
+       "etiqueta": "Asistente: texto del resultado",
+       "diseno": false
+      },
+      {
+       "clave": "result_button",
+       "tipo": "texto",
+       "etiqueta": "Resultado botón",
        "diseno": false
       }
      ]
@@ -8832,6 +8871,12 @@
        "clave": "image",
        "tipo": "imagen",
        "etiqueta": "Imagen",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
        "diseno": false
       }
      ]
@@ -9250,12 +9295,6 @@
      "diseno": false
     },
     {
-     "clave": "text",
-     "tipo": "texto",
-     "etiqueta": "Texto",
-     "diseno": false
-    },
-    {
      "clave": "other_question",
      "tipo": "texto",
      "etiqueta": "¿No está tu duda?: título",
@@ -9303,6 +9342,12 @@
        "clave": "description",
        "tipo": "html",
        "etiqueta": "Descripción",
+       "diseno": false
+      },
+      {
+       "clave": "whatsapp_message",
+       "tipo": "textoLargo",
+       "etiqueta": "Mensaje de WhatsApp debajo de la respuesta (vacío: sin enlace)",
        "diseno": false
       }
      ]
@@ -9600,6 +9645,12 @@
      "diseno": false
     },
     {
+     "clave": "months_text",
+     "tipo": "texto",
+     "etiqueta": "Renglón de los meses sin intereses (vacío: no se muestra)",
+     "diseno": false
+    },
+    {
      "clave": "wider_text",
      "tipo": "texto",
      "etiqueta": "Si la entrada es más ancha",
@@ -9615,6 +9666,12 @@
      "clave": "wider_link",
      "tipo": "textoLargo",
      "etiqueta": "Enlace si la entrada es más ancha",
+     "diseno": false
+    },
+    {
+     "clave": "whatsapp_heading",
+     "tipo": "texto",
+     "etiqueta": "Whatsapp título",
      "diseno": false
     }
    ],
@@ -9673,7 +9730,7 @@
       },
       {
        "clave": "alt",
-       "tipo": "texto",
+       "tipo": "textoLargo",
        "etiqueta": "Texto alternativo (para quien no ve la foto)",
        "diseno": false
       },
@@ -9930,12 +9987,6 @@
        "tipo": "texto",
        "etiqueta": "Título",
        "diseno": false
-      },
-      {
-       "clave": "text",
-       "tipo": "texto",
-       "etiqueta": "Texto",
-       "diseno": false
       }
      ]
     }
@@ -10034,12 +10085,6 @@
      "diseno": false
     },
     {
-     "clave": "badge_link",
-     "tipo": "texto",
-     "etiqueta": "Etiqueta: enlace (a dónde lleva al tocarla)",
-     "diseno": false
-    },
-    {
      "clave": "badge_logo",
      "tipo": "imagen",
      "etiqueta": "Etiqueta: logo a un lado",
@@ -10064,6 +10109,24 @@
      "diseno": false
     },
     {
+     "clave": "image_before",
+     "tipo": "imagen",
+     "etiqueta": "Foto de antes",
+     "diseno": false
+    },
+    {
+     "clave": "alt_before",
+     "tipo": "texto",
+     "etiqueta": "Texto alternativo de antes",
+     "diseno": false
+    },
+    {
+     "clave": "label_before",
+     "tipo": "texto",
+     "etiqueta": "Etiqueta de antes",
+     "diseno": false
+    },
+    {
      "clave": "image",
      "tipo": "imagen",
      "etiqueta": "Imagen",
@@ -10076,15 +10139,15 @@
      "diseno": false
     },
     {
-     "clave": "focal",
+     "clave": "label_after",
      "tipo": "texto",
-     "etiqueta": "Encuadre de la foto (x% y%)",
+     "etiqueta": "Etiqueta de después",
      "diseno": false
     },
     {
-     "clave": "price_prefix",
+     "clave": "focal",
      "tipo": "texto",
-     "etiqueta": "Texto antes del precio",
+     "etiqueta": "Encuadre de la foto (x% y%)",
      "diseno": false
     },
     {
@@ -10110,6 +10173,36 @@
      "tipo": "texto",
      "etiqueta": "Botón del asistente: enlace",
      "diseno": false
+    },
+    {
+     "clave": "show_price",
+     "tipo": "siNo",
+     "etiqueta": "Mostrar precio",
+     "diseno": false
+    },
+    {
+     "clave": "badge_video",
+     "tipo": "texto",
+     "etiqueta": "Etiqueta video",
+     "diseno": false
+    },
+    {
+     "clave": "badge_popup_title",
+     "tipo": "texto",
+     "etiqueta": "Etiqueta popup título",
+     "diseno": false
+    },
+    {
+     "clave": "badge_popup_image",
+     "tipo": "imagen",
+     "etiqueta": "Etiqueta popup imagen",
+     "diseno": false
+    },
+    {
+     "clave": "badge_popup_alt",
+     "tipo": "texto",
+     "etiqueta": "Etiqueta popup alt",
+     "diseno": false
     }
    ],
    "bloques": [
@@ -10123,26 +10216,6 @@
        "clave": "icon",
        "tipo": "texto",
        "etiqueta": "Ícono",
-       "diseno": false
-      },
-      {
-       "clave": "text",
-       "tipo": "texto",
-       "etiqueta": "Texto",
-       "diseno": false
-      }
-     ]
-    },
-    {
-     "tipo": "fact",
-     "slug": "s95-b01",
-     "dbName": "s95b01",
-     "etiqueta": "Dato grande (valor y texto)",
-     "campos": [
-      {
-       "clave": "value",
-       "tipo": "texto",
-       "etiqueta": "Valor (el dato grande)",
        "diseno": false
       },
       {
@@ -10215,6 +10288,12 @@
        "clave": "heading",
        "tipo": "texto",
        "etiqueta": "Título",
+       "diseno": false
+      },
+      {
+       "clave": "video",
+       "tipo": "texto",
+       "etiqueta": "Video",
        "diseno": false
       },
       {
@@ -10430,7 +10509,7 @@
     },
     {
      "clave": "alt",
-     "tipo": "texto",
+     "tipo": "textoLargo",
      "etiqueta": "Texto alternativo (para quien no ve la foto)",
      "diseno": false
     },
@@ -10448,6 +10527,2726 @@
     }
    ],
    "bloques": []
+  },
+  {
+   "tipo": "e-articulo",
+   "slug": "e-articulo",
+   "dbName": "s100",
+   "etiqueta": "E: artículo del blog",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "back_text",
+     "tipo": "texto",
+     "etiqueta": "Texto para volver al blog",
+     "diseno": false
+    },
+    {
+     "clave": "author_prefix",
+     "tipo": "texto",
+     "etiqueta": "Texto antes del autor",
+     "diseno": false
+    },
+    {
+     "clave": "related_heading",
+     "tipo": "texto",
+     "etiqueta": "Título de los otros artículos",
+     "diseno": false
+    },
+    {
+     "clave": "whatsapp_link",
+     "tipo": "texto",
+     "etiqueta": "Enlace de WhatsApp",
+     "diseno": false
+    },
+    {
+     "clave": "help_heading",
+     "tipo": "texto",
+     "etiqueta": "Recuadro de dudas: título",
+     "diseno": false
+    },
+    {
+     "clave": "help_text",
+     "tipo": "texto",
+     "etiqueta": "Recuadro de dudas: texto",
+     "diseno": false
+    },
+    {
+     "clave": "whatsapp_message",
+     "tipo": "texto",
+     "etiqueta": "Mensaje de WhatsApp debajo de la respuesta (vacío: sin enlace)",
+     "diseno": false
+    },
+    {
+     "clave": "whatsapp_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del enlace de WhatsApp",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "article_photos",
+     "slug": "s100-b00",
+     "dbName": "s100b00",
+     "etiqueta": "Fotos de un artículo",
+     "campos": [
+      {
+       "clave": "image",
+       "tipo": "imagen",
+       "etiqueta": "Foto de arriba",
+       "diseno": false
+      },
+      {
+       "clave": "image_1",
+       "tipo": "imagen",
+       "etiqueta": "Foto 1 del texto",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "diseno": false
+      },
+      {
+       "clave": "image_2",
+       "tipo": "imagen",
+       "etiqueta": "Foto 2 del texto",
+       "diseno": false
+      },
+      {
+       "clave": "image_3",
+       "tipo": "imagen",
+       "etiqueta": "Foto 3 del texto",
+       "diseno": false
+      },
+      {
+       "clave": "image_4",
+       "tipo": "imagen",
+       "etiqueta": "Foto 4 del texto",
+       "diseno": false
+      },
+      {
+       "clave": "image_5",
+       "tipo": "imagen",
+       "etiqueta": "Foto 5 del texto",
+       "diseno": false
+      },
+      {
+       "clave": "image_6",
+       "tipo": "imagen",
+       "etiqueta": "Foto 6 del texto",
+       "diseno": false
+      },
+      {
+       "clave": "image_7",
+       "tipo": "imagen",
+       "etiqueta": "Foto 7 del texto",
+       "diseno": false
+      },
+      {
+       "clave": "image_8",
+       "tipo": "imagen",
+       "etiqueta": "Foto 8 del texto",
+       "diseno": false
+      },
+      {
+       "clave": "image_9",
+       "tipo": "imagen",
+       "etiqueta": "Foto 9 del texto",
+       "diseno": false
+      },
+      {
+       "clave": "image_10",
+       "tipo": "imagen",
+       "etiqueta": "Foto 10 del texto",
+       "diseno": false
+      },
+      {
+       "clave": "image_11",
+       "tipo": "imagen",
+       "etiqueta": "Foto 11 del texto",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-beneficios",
+   "slug": "e-beneficios",
+   "dbName": "s101",
+   "etiqueta": "E: beneficios con su prueba",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "benefit",
+     "slug": "s101-b00",
+     "dbName": "s101b00",
+     "etiqueta": "Beneficio",
+     "campos": [
+      {
+       "clave": "image",
+       "tipo": "imagen",
+       "etiqueta": "Imagen",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "diseno": false
+      },
+      {
+       "clave": "heading",
+       "tipo": "texto",
+       "etiqueta": "Título",
+       "diseno": false
+      },
+      {
+       "clave": "text",
+       "tipo": "textoLargo",
+       "etiqueta": "Texto",
+       "diseno": false
+      },
+      {
+       "clave": "review_photo",
+       "tipo": "imagen",
+       "etiqueta": "Reseña que se muestra (se elige por su foto)",
+       "diseno": false
+      },
+      {
+       "clave": "focal",
+       "tipo": "texto",
+       "etiqueta": "Encuadre de la foto (x% y%)",
+       "diseno": false
+      },
+      {
+       "clave": "proof_text",
+       "tipo": "texto",
+       "etiqueta": "Prueba (si no hay reseña)",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-blog",
+   "slug": "e-blog",
+   "dbName": "s102",
+   "etiqueta": "E: artículos del blog",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "read_more",
+     "tipo": "texto",
+     "etiqueta": "Texto para leer el artículo",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "article_card",
+     "slug": "s102-b00",
+     "dbName": "s102b00",
+     "etiqueta": "Foto de la tarjeta de un artículo",
+     "campos": [
+      {
+       "clave": "image",
+       "tipo": "imagen",
+       "etiqueta": "Imagen",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-cierre",
+   "slug": "e-cierre",
+   "dbName": "s103",
+   "etiqueta": "E: cierre",
+   "campos": [
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "text",
+     "tipo": "textoLargo",
+     "etiqueta": "Texto",
+     "diseno": false
+    },
+    {
+     "clave": "image",
+     "tipo": "imagen",
+     "etiqueta": "Imagen",
+     "diseno": false
+    },
+    {
+     "clave": "alt",
+     "tipo": "textoLargo",
+     "etiqueta": "Texto alternativo (para quien no ve la foto)",
+     "diseno": false
+    },
+    {
+     "clave": "button_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del botón",
+     "diseno": false
+    },
+    {
+     "clave": "button_link",
+     "tipo": "texto",
+     "etiqueta": "Enlace del botón",
+     "diseno": false
+    },
+    {
+     "clave": "whatsapp_link",
+     "tipo": "texto",
+     "etiqueta": "Enlace de WhatsApp",
+     "diseno": false
+    },
+    {
+     "clave": "whatsapp_message",
+     "tipo": "texto",
+     "etiqueta": "Mensaje de WhatsApp debajo de la respuesta (vacío: sin enlace)",
+     "diseno": false
+    },
+    {
+     "clave": "whatsapp_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del enlace de WhatsApp",
+     "diseno": false
+    },
+    {
+     "clave": "focal",
+     "tipo": "texto",
+     "etiqueta": "Encuadre de la foto (x% y%)",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "chip",
+     "slug": "s103-b00",
+     "dbName": "s103b00",
+     "etiqueta": "Dato con ícono",
+     "campos": [
+      {
+       "clave": "icon",
+       "tipo": "texto",
+       "etiqueta": "Ícono",
+       "diseno": false
+      },
+      {
+       "clave": "text",
+       "tipo": "texto",
+       "etiqueta": "Texto",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-cita",
+   "slug": "e-cita",
+   "dbName": "s104",
+   "etiqueta": "E: mensaje con firma",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "image",
+     "tipo": "imagen",
+     "etiqueta": "Imagen",
+     "diseno": false
+    },
+    {
+     "clave": "alt",
+     "tipo": "texto",
+     "etiqueta": "Texto alternativo (para quien no ve la foto)",
+     "diseno": false
+    },
+    {
+     "clave": "text",
+     "tipo": "textoLargo",
+     "etiqueta": "Texto",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "textoLargo",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "signature",
+     "tipo": "textoLargo",
+     "etiqueta": "Firma",
+     "diseno": false
+    }
+   ],
+   "bloques": []
+  },
+  {
+   "tipo": "e-contacto",
+   "slug": "e-contacto",
+   "dbName": "s105",
+   "etiqueta": "E: formas de contacto y formulario",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "text",
+     "tipo": "texto",
+     "etiqueta": "Texto",
+     "diseno": false
+    },
+    {
+     "clave": "faq_link_text",
+     "tipo": "texto",
+     "etiqueta": "Enlace a las preguntas",
+     "diseno": false
+    },
+    {
+     "clave": "form_heading",
+     "tipo": "texto",
+     "etiqueta": "Ventana de reseña: título",
+     "diseno": false
+    },
+    {
+     "clave": "form_text",
+     "tipo": "texto",
+     "etiqueta": "Formulario: texto",
+     "diseno": false
+    },
+    {
+     "clave": "name_label",
+     "tipo": "texto",
+     "etiqueta": "Formulario: nombre",
+     "diseno": false
+    },
+    {
+     "clave": "email_label",
+     "tipo": "texto",
+     "etiqueta": "Formulario: correo",
+     "diseno": false
+    },
+    {
+     "clave": "message_label",
+     "tipo": "texto",
+     "etiqueta": "Formulario: mensaje",
+     "diseno": false
+    },
+    {
+     "clave": "button_label",
+     "tipo": "texto",
+     "etiqueta": "Texto del botón",
+     "diseno": false
+    },
+    {
+     "clave": "sending_text",
+     "tipo": "texto",
+     "etiqueta": "Formulario: mientras se envía",
+     "diseno": false
+    },
+    {
+     "clave": "thanks_text",
+     "tipo": "texto",
+     "etiqueta": "Formulario: aviso de gracias",
+     "diseno": false
+    },
+    {
+     "clave": "required_text",
+     "tipo": "texto",
+     "etiqueta": "Formulario: aviso de campos obligatorios",
+     "diseno": false
+    },
+    {
+     "clave": "form_band",
+     "tipo": "texto",
+     "etiqueta": "Franja arriba del formulario",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "channel",
+     "slug": "s105-b00",
+     "dbName": "s105b00",
+     "etiqueta": "Forma de contacto (ícono: whatsapp, telefono, correo, ubicacion u horario)",
+     "campos": [
+      {
+       "clave": "icon",
+       "tipo": "texto",
+       "etiqueta": "Ícono",
+       "diseno": false
+      },
+      {
+       "clave": "heading",
+       "tipo": "texto",
+       "etiqueta": "Título",
+       "diseno": false
+      },
+      {
+       "clave": "text",
+       "tipo": "texto",
+       "etiqueta": "Texto",
+       "diseno": false
+      },
+      {
+       "clave": "url",
+       "tipo": "textoLargo",
+       "etiqueta": "Dirección",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-despues",
+   "slug": "e-despues",
+   "dbName": "s106",
+   "etiqueta": "E: lo que va a necesitar después",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "producto",
+     "tipo": "texto",
+     "etiqueta": "Producto (su dirección, sin /products/)",
+     "diseno": false
+    },
+    {
+     "clave": "image",
+     "tipo": "imagen",
+     "etiqueta": "Imagen",
+     "diseno": false
+    },
+    {
+     "clave": "alt",
+     "tipo": "texto",
+     "etiqueta": "Texto alternativo (para quien no ve la foto)",
+     "diseno": false
+    },
+    {
+     "clave": "card_heading",
+     "tipo": "texto",
+     "etiqueta": "Tarjeta: título",
+     "diseno": false
+    },
+    {
+     "clave": "text",
+     "tipo": "textoLargo",
+     "etiqueta": "Texto",
+     "diseno": false
+    },
+    {
+     "clave": "from_text",
+     "tipo": "texto",
+     "etiqueta": "Texto antes del precio («Desde»)",
+     "diseno": false
+    },
+    {
+     "clave": "button_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del botón",
+     "diseno": false
+    },
+    {
+     "clave": "show_bundle",
+     "tipo": "siNo",
+     "etiqueta": "Paquete compuerta y tapón: se ve",
+     "diseno": false
+    },
+    {
+     "clave": "bundle_heading",
+     "tipo": "texto",
+     "etiqueta": "Paquete: título",
+     "diseno": false
+    },
+    {
+     "clave": "bundle_text",
+     "tipo": "texto",
+     "etiqueta": "Paquete: texto",
+     "diseno": false
+    },
+    {
+     "clave": "bundle_price",
+     "tipo": "texto",
+     "etiqueta": "Paquete: precio (falta que el dueño lo diga)",
+     "diseno": false
+    },
+    {
+     "clave": "bundle_link",
+     "tipo": "texto",
+     "etiqueta": "Paquete: enlace",
+     "diseno": false
+    },
+    {
+     "clave": "bundle_button",
+     "tipo": "texto",
+     "etiqueta": "Paquete: texto del botón",
+     "diseno": false
+    }
+   ],
+   "bloques": []
+  },
+  {
+   "tipo": "e-dudas",
+   "slug": "e-dudas",
+   "dbName": "s107",
+   "etiqueta": "E: preguntas",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "other_question",
+     "tipo": "texto",
+     "etiqueta": "¿No está tu duda?: título",
+     "diseno": false
+    },
+    {
+     "clave": "other_text",
+     "tipo": "texto",
+     "etiqueta": "Other texto",
+     "diseno": false
+    },
+    {
+     "clave": "whatsapp_link",
+     "tipo": "texto",
+     "etiqueta": "Enlace de WhatsApp",
+     "diseno": false
+    },
+    {
+     "clave": "whatsapp_message",
+     "tipo": "textoLargo",
+     "etiqueta": "Mensaje de WhatsApp debajo de la respuesta (vacío: sin enlace)",
+     "diseno": false
+    },
+    {
+     "clave": "whatsapp_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del enlace de WhatsApp",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "question",
+     "slug": "s107-b00",
+     "dbName": "s107b00",
+     "etiqueta": "Pregunta",
+     "campos": [
+      {
+       "clave": "heading",
+       "tipo": "texto",
+       "etiqueta": "Título",
+       "diseno": false
+      },
+      {
+       "clave": "description",
+       "tipo": "html",
+       "etiqueta": "Descripción",
+       "diseno": false
+      },
+      {
+       "clave": "whatsapp_message",
+       "tipo": "textoLargo",
+       "etiqueta": "Mensaje de WhatsApp debajo de la respuesta (vacío: sin enlace)",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-encabezado",
+   "slug": "e-encabezado",
+   "dbName": "s108",
+   "etiqueta": "E: barra de la oferta y encabezado",
+   "campos": [
+    {
+     "clave": "logo",
+     "tipo": "imagen",
+     "etiqueta": "Logo",
+     "diseno": false
+    },
+    {
+     "clave": "offer_text",
+     "tipo": "texto",
+     "etiqueta": "Barra de arriba: la oferta",
+     "diseno": false
+    },
+    {
+     "clave": "whatsapp_link",
+     "tipo": "texto",
+     "etiqueta": "Enlace de WhatsApp",
+     "diseno": false
+    },
+    {
+     "clave": "whatsapp_message",
+     "tipo": "texto",
+     "etiqueta": "Mensaje de WhatsApp debajo de la respuesta (vacío: sin enlace)",
+     "diseno": false
+    },
+    {
+     "clave": "whatsapp_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del enlace de WhatsApp",
+     "diseno": false
+    },
+    {
+     "clave": "whatsapp_menu_text",
+     "tipo": "texto",
+     "etiqueta": "Menú: texto de WhatsApp",
+     "diseno": false
+    },
+    {
+     "clave": "menu_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del menú",
+     "diseno": false
+    },
+    {
+     "clave": "close_text",
+     "tipo": "texto",
+     "etiqueta": "Galería: botón «Cerrar»",
+     "diseno": false
+    },
+    {
+     "clave": "products_heading",
+     "tipo": "texto",
+     "etiqueta": "Menú: título de productos",
+     "diseno": false
+    },
+    {
+     "clave": "pages_heading",
+     "tipo": "texto",
+     "etiqueta": "Menú: título de las demás páginas",
+     "diseno": false
+    },
+    {
+     "clave": "cart_label",
+     "tipo": "texto",
+     "etiqueta": "Carrito: nombre para quien no ve la pantalla ({n} = artículos)",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "link",
+     "slug": "s108-b00",
+     "dbName": "s108b00",
+     "etiqueta": "Enlace del menú",
+     "campos": [
+      {
+       "clave": "text",
+       "tipo": "texto",
+       "etiqueta": "Texto",
+       "diseno": false
+      },
+      {
+       "clave": "url",
+       "tipo": "texto",
+       "etiqueta": "Dirección",
+       "diseno": false
+      },
+      {
+       "clave": "group",
+       "tipo": "texto",
+       "etiqueta": "Grupo del menú (productos, principal o ayuda)",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-entrada",
+   "slug": "e-entrada",
+   "dbName": "s109",
+   "etiqueta": "E: primera pantalla (promesa y video real)",
+   "campos": [
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "text",
+     "tipo": "texto",
+     "etiqueta": "Texto",
+     "diseno": false
+    },
+    {
+     "clave": "video",
+     "tipo": "video",
+     "etiqueta": "Video",
+     "diseno": false
+    },
+    {
+     "clave": "video_poster",
+     "tipo": "imagen",
+     "etiqueta": "Video: foto antes de reproducir",
+     "diseno": false
+    },
+    {
+     "clave": "alt",
+     "tipo": "textoLargo",
+     "etiqueta": "Texto alternativo (para quien no ve la foto)",
+     "diseno": false
+    },
+    {
+     "clave": "focal_video",
+     "tipo": "texto",
+     "etiqueta": "Focal video",
+     "diseno": false
+    },
+    {
+     "clave": "sound_hint",
+     "tipo": "texto",
+     "etiqueta": "Aviso del sonido del video",
+     "diseno": false
+    },
+    {
+     "clave": "rating_text",
+     "tipo": "texto",
+     "etiqueta": "Calificación ({calificacion} = 4.9)",
+     "diseno": false
+    },
+    {
+     "clave": "rating_link",
+     "tipo": "texto",
+     "etiqueta": "Calificación: a dónde lleva al tocarla",
+     "diseno": false
+    },
+    {
+     "clave": "shark_text",
+     "tipo": "texto",
+     "etiqueta": "Shark Tank: texto",
+     "diseno": false
+    },
+    {
+     "clave": "shark_logo",
+     "tipo": "imagen",
+     "etiqueta": "Logo de Shark Tank",
+     "diseno": false
+    },
+    {
+     "clave": "shark_video",
+     "tipo": "texto",
+     "etiqueta": "Shark Tank: video de YouTube (abre la ventana)",
+     "diseno": false
+    },
+    {
+     "clave": "shark_popup_title",
+     "tipo": "texto",
+     "etiqueta": "Shark Tank: título de la ventana",
+     "diseno": false
+    },
+    {
+     "clave": "shark_image",
+     "tipo": "imagen",
+     "etiqueta": "Shark Tank: foto de la ventana",
+     "diseno": false
+    },
+    {
+     "clave": "shark_alt",
+     "tipo": "texto",
+     "etiqueta": "Shark Tank: texto alternativo de la foto",
+     "diseno": false
+    },
+    {
+     "clave": "shark_close",
+     "tipo": "texto",
+     "etiqueta": "Shark Tank: botón para cerrar la ventana",
+     "diseno": false
+    },
+    {
+     "clave": "button_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del botón",
+     "diseno": false
+    },
+    {
+     "clave": "button_link",
+     "tipo": "texto",
+     "etiqueta": "Enlace del botón",
+     "diseno": false
+    }
+   ],
+   "bloques": []
+  },
+  {
+   "tipo": "e-familia",
+   "slug": "e-familia",
+   "dbName": "s110",
+   "etiqueta": "E: familia de productos",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "from_text",
+     "tipo": "texto",
+     "etiqueta": "Texto antes del precio («Desde»)",
+     "diseno": false
+    },
+    {
+     "clave": "button_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del botón",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "product",
+     "slug": "s110-b00",
+     "dbName": "s110b00",
+     "etiqueta": "Producto",
+     "campos": [
+      {
+       "clave": "producto",
+       "tipo": "texto",
+       "etiqueta": "Producto (su dirección, sin /products/)",
+       "diseno": false
+      },
+      {
+       "clave": "featured",
+       "tipo": "siNo",
+       "etiqueta": "Tarjeta principal (más grande)",
+       "diseno": false
+      },
+      {
+       "clave": "image",
+       "tipo": "imagen",
+       "etiqueta": "Imagen",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "diseno": false
+      },
+      {
+       "clave": "heading",
+       "tipo": "texto",
+       "etiqueta": "Título",
+       "diseno": false
+      },
+      {
+       "clave": "text",
+       "tipo": "texto",
+       "etiqueta": "Texto",
+       "diseno": false
+      },
+      {
+       "clave": "button_text",
+       "tipo": "texto",
+       "etiqueta": "Texto del botón",
+       "diseno": false
+      },
+      {
+       "clave": "link",
+       "tipo": "texto",
+       "etiqueta": "Enlace",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-ficha",
+   "slug": "e-ficha",
+   "dbName": "s111",
+   "etiqueta": "E: ficha del producto (precio, tamaños y compra)",
+   "campos": [
+    {
+     "clave": "producto",
+     "tipo": "texto",
+     "etiqueta": "Producto (su dirección, sin /products/)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "text",
+     "tipo": "textoLargo",
+     "etiqueta": "Texto",
+     "diseno": false
+    },
+    {
+     "clave": "from_text",
+     "tipo": "texto",
+     "etiqueta": "Texto antes del precio («Desde»)",
+     "diseno": false
+    },
+    {
+     "clave": "shipping_text",
+     "tipo": "texto",
+     "etiqueta": "Renglón del envío (vacío: no se muestra)",
+     "diseno": false
+    },
+    {
+     "clave": "size_heading",
+     "tipo": "texto",
+     "etiqueta": "Título de los tamaños",
+     "diseno": true
+    },
+    {
+     "clave": "chosen_text",
+     "tipo": "texto",
+     "etiqueta": "Marca del tamaño elegido",
+     "diseno": false
+    },
+    {
+     "clave": "add_button",
+     "tipo": "texto",
+     "etiqueta": "Botón de comprar",
+     "diseno": false
+    },
+    {
+     "clave": "sold_out",
+     "tipo": "texto",
+     "etiqueta": "Tamaño agotado",
+     "diseno": false
+    },
+    {
+     "clave": "missing_text",
+     "tipo": "texto",
+     "etiqueta": "Aviso si no eligen tamaño",
+     "diseno": false
+    },
+    {
+     "clave": "whatsapp_link",
+     "tipo": "texto",
+     "etiqueta": "Enlace de WhatsApp",
+     "diseno": false
+    },
+    {
+     "clave": "whatsapp_message",
+     "tipo": "textoLargo",
+     "etiqueta": "Mensaje de WhatsApp debajo de la respuesta (vacío: sin enlace)",
+     "diseno": false
+    },
+    {
+     "clave": "whatsapp_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del enlace de WhatsApp",
+     "diseno": false
+    },
+    {
+     "clave": "policy_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del enlace a la política de devoluciones",
+     "diseno": false
+    },
+    {
+     "clave": "policy_link",
+     "tipo": "texto",
+     "etiqueta": "Enlace a la política de devoluciones",
+     "diseno": false
+    },
+    {
+     "clave": "bar_button",
+     "tipo": "texto",
+     "etiqueta": "Barra fija: botón sin tamaño elegido",
+     "diseno": false
+    },
+    {
+     "clave": "bar_before",
+     "tipo": "texto",
+     "etiqueta": "Barra fija: «antes»",
+     "diseno": false
+    },
+    {
+     "clave": "sound_hint",
+     "tipo": "texto",
+     "etiqueta": "Aviso del sonido del video",
+     "diseno": false
+    },
+    {
+     "clave": "other_text",
+     "tipo": "texto",
+     "etiqueta": "Other texto",
+     "diseno": false
+    },
+    {
+     "clave": "other_link",
+     "tipo": "texto",
+     "etiqueta": "Enlace a otro producto",
+     "diseno": false
+    },
+    {
+     "clave": "other_link_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del enlace a otro producto",
+     "diseno": false
+    },
+    {
+     "clave": "rating_text",
+     "tipo": "texto",
+     "etiqueta": "Calificación ({calificacion} = 4.9)",
+     "diseno": false
+    },
+    {
+     "clave": "rating_link",
+     "tipo": "texto",
+     "etiqueta": "Calificación: a dónde lleva al tocarla",
+     "diseno": false
+    },
+    {
+     "clave": "shark_text",
+     "tipo": "texto",
+     "etiqueta": "Shark Tank: texto",
+     "diseno": false
+    },
+    {
+     "clave": "shark_logo",
+     "tipo": "imagen",
+     "etiqueta": "Logo de Shark Tank",
+     "diseno": false
+    },
+    {
+     "clave": "shark_video",
+     "tipo": "texto",
+     "etiqueta": "Shark Tank: video de YouTube (abre la ventana)",
+     "diseno": false
+    },
+    {
+     "clave": "shark_popup_title",
+     "tipo": "texto",
+     "etiqueta": "Shark Tank: título de la ventana",
+     "diseno": false
+    },
+    {
+     "clave": "shark_image",
+     "tipo": "imagen",
+     "etiqueta": "Shark Tank: foto de la ventana",
+     "diseno": false
+    },
+    {
+     "clave": "shark_alt",
+     "tipo": "texto",
+     "etiqueta": "Shark Tank: texto alternativo de la foto",
+     "diseno": false
+    },
+    {
+     "clave": "shark_close",
+     "tipo": "texto",
+     "etiqueta": "Shark Tank: botón para cerrar la ventana",
+     "diseno": false
+    },
+    {
+     "clave": "months_text",
+     "tipo": "texto",
+     "etiqueta": "Renglón de los meses sin intereses (vacío: no se muestra)",
+     "diseno": false
+    },
+    {
+     "clave": "measure_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del enlace para medir («¿Cómo medir?» o dudas por WhatsApp)",
+     "diseno": false
+    },
+    {
+     "clave": "helper_text",
+     "tipo": "texto",
+     "etiqueta": "Ayuda para medir (vacío: no se muestra)",
+     "diseno": false
+    },
+    {
+     "clave": "wider_text",
+     "tipo": "texto",
+     "etiqueta": "Si la entrada es más ancha",
+     "diseno": false
+    },
+    {
+     "clave": "wider_subtext",
+     "tipo": "texto",
+     "etiqueta": "Asistente: nota de «más ancha»",
+     "diseno": false
+    },
+    {
+     "clave": "wider_link",
+     "tipo": "textoLargo",
+     "etiqueta": "Enlace si la entrada es más ancha",
+     "diseno": false
+    },
+    {
+     "clave": "measure_placeholder",
+     "tipo": "texto",
+     "etiqueta": "Ejemplo dentro del campo de la medida",
+     "diseno": false
+    },
+    {
+     "clave": "fit_text",
+     "tipo": "texto",
+     "etiqueta": "Resultado de la medida ({tamano} y {medidas})",
+     "diseno": false
+    },
+    {
+     "clave": "fit_detail",
+     "tipo": "texto",
+     "etiqueta": "Fit detail",
+     "diseno": false
+    },
+    {
+     "clave": "wider_result",
+     "tipo": "texto",
+     "etiqueta": "Medida: resultado si es más ancha",
+     "diseno": false
+    },
+    {
+     "clave": "wider_detail",
+     "tipo": "texto",
+     "etiqueta": "Wider detail",
+     "diseno": false
+    },
+    {
+     "clave": "wider_link_text",
+     "tipo": "texto",
+     "etiqueta": "Enlace si es más ancha",
+     "diseno": false
+    },
+    {
+     "clave": "mini_text",
+     "tipo": "texto",
+     "etiqueta": "Mini texto",
+     "diseno": false
+    },
+    {
+     "clave": "mini_detail",
+     "tipo": "texto",
+     "etiqueta": "Mini detail",
+     "diseno": false
+    },
+    {
+     "clave": "mini_link_text",
+     "tipo": "texto",
+     "etiqueta": "Mini enlace texto",
+     "diseno": false
+    },
+    {
+     "clave": "narrower_text",
+     "tipo": "texto",
+     "etiqueta": "Si la entrada es más angosta",
+     "diseno": false
+    },
+    {
+     "clave": "narrower_detail",
+     "tipo": "texto",
+     "etiqueta": "Narrower detail",
+     "diseno": false
+    },
+    {
+     "clave": "narrower_link_text",
+     "tipo": "texto",
+     "etiqueta": "Enlace si es más angosta",
+     "diseno": false
+    },
+    {
+     "clave": "narrow_message",
+     "tipo": "texto",
+     "etiqueta": "Mensaje de WhatsApp si la entrada es más angosta ({cm} = su medida)",
+     "diseno": false
+    },
+    {
+     "clave": "video_heading",
+     "tipo": "texto",
+     "etiqueta": "Ventana «¿Cómo medir?»: título del video",
+     "diseno": false
+    },
+    {
+     "clave": "steps_button",
+     "tipo": "texto",
+     "etiqueta": "Ventana «¿Cómo medir?»: botón de los pasos",
+     "diseno": false
+    },
+    {
+     "clave": "steps_heading",
+     "tipo": "texto",
+     "etiqueta": "Ventana «¿Cómo medir?»: título de los pasos",
+     "diseno": false
+    },
+    {
+     "clave": "back_button",
+     "tipo": "texto",
+     "etiqueta": "Ventana «¿Cómo medir?»: botón para volver al video",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "guarantee",
+     "slug": "s111-b00",
+     "dbName": "s111b00",
+     "etiqueta": "Junto al botón (ícono y texto: garantía, pago seguro, devolución)",
+     "campos": [
+      {
+       "clave": "icon",
+       "tipo": "texto",
+       "etiqueta": "Ícono",
+       "diseno": false
+      },
+      {
+       "clave": "text",
+       "tipo": "texto",
+       "etiqueta": "Texto",
+       "diseno": false
+      }
+     ]
+    },
+    {
+     "tipo": "image",
+     "slug": "s111-b01",
+     "dbName": "s111b01",
+     "etiqueta": "Imagen",
+     "campos": [
+      {
+       "clave": "image",
+       "tipo": "imagen",
+       "etiqueta": "Imagen",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "textoLargo",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "diseno": false
+      },
+      {
+       "clave": "focal",
+       "tipo": "texto",
+       "etiqueta": "Encuadre de la foto (x% y%)",
+       "diseno": false
+      },
+      {
+       "clave": "zoom",
+       "tipo": "numero",
+       "etiqueta": "Zoom",
+       "diseno": false
+      }
+     ]
+    },
+    {
+     "tipo": "video",
+     "slug": "s111-b02",
+     "dbName": "s111b02",
+     "etiqueta": "Video",
+     "campos": [
+      {
+       "clave": "video",
+       "tipo": "video",
+       "etiqueta": "Video",
+       "diseno": false
+      },
+      {
+       "clave": "poster",
+       "tipo": "imagen",
+       "etiqueta": "Foto antes de reproducir",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "diseno": false
+      },
+      {
+       "clave": "focal_video",
+       "tipo": "texto",
+       "etiqueta": "Focal video",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_video",
+       "tipo": "numero",
+       "etiqueta": "Zoom video",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-fundador",
+   "slug": "e-fundador",
+   "dbName": "s112",
+   "etiqueta": "E: hecha en Los Mochis (nota del equipo)",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "text",
+     "tipo": "textoLargo",
+     "etiqueta": "Texto",
+     "diseno": false
+    },
+    {
+     "clave": "signature",
+     "tipo": "texto",
+     "etiqueta": "Firma",
+     "diseno": false
+    },
+    {
+     "clave": "image",
+     "tipo": "imagen",
+     "etiqueta": "Imagen",
+     "diseno": false
+    },
+    {
+     "clave": "alt",
+     "tipo": "texto",
+     "etiqueta": "Texto alternativo (para quien no ve la foto)",
+     "diseno": false
+    },
+    {
+     "clave": "focal",
+     "tipo": "texto",
+     "etiqueta": "Encuadre de la foto (x% y%)",
+     "diseno": false
+    },
+    {
+     "clave": "shark_text",
+     "tipo": "texto",
+     "etiqueta": "Shark Tank: texto",
+     "diseno": false
+    },
+    {
+     "clave": "shark_logo",
+     "tipo": "imagen",
+     "etiqueta": "Logo de Shark Tank",
+     "diseno": false
+    },
+    {
+     "clave": "shark_video",
+     "tipo": "texto",
+     "etiqueta": "Shark Tank: video de YouTube (abre la ventana)",
+     "diseno": false
+    },
+    {
+     "clave": "shark_popup_title",
+     "tipo": "texto",
+     "etiqueta": "Shark Tank: título de la ventana",
+     "diseno": false
+    },
+    {
+     "clave": "shark_image",
+     "tipo": "imagen",
+     "etiqueta": "Shark Tank: foto de la ventana",
+     "diseno": false
+    },
+    {
+     "clave": "shark_alt",
+     "tipo": "texto",
+     "etiqueta": "Shark Tank: texto alternativo de la foto",
+     "diseno": false
+    },
+    {
+     "clave": "shark_close",
+     "tipo": "texto",
+     "etiqueta": "Shark Tank: botón para cerrar la ventana",
+     "diseno": false
+    },
+    {
+     "clave": "link",
+     "tipo": "texto",
+     "etiqueta": "Enlace",
+     "diseno": false
+    },
+    {
+     "clave": "link_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del enlace",
+     "diseno": false
+    }
+   ],
+   "bloques": []
+  },
+  {
+   "tipo": "e-historia",
+   "slug": "e-historia",
+   "dbName": "s113",
+   "etiqueta": "E: historia (línea de tiempo)",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "chapter",
+     "slug": "s113-b00",
+     "dbName": "s113b00",
+     "etiqueta": "Capítulo",
+     "campos": [
+      {
+       "clave": "subheading",
+       "tipo": "texto",
+       "etiqueta": "Subtítulo",
+       "diseno": false
+      },
+      {
+       "clave": "heading",
+       "tipo": "texto",
+       "etiqueta": "Título",
+       "diseno": false
+      },
+      {
+       "clave": "text",
+       "tipo": "textoLargo",
+       "etiqueta": "Texto",
+       "diseno": false
+      },
+      {
+       "clave": "image",
+       "tipo": "imagen",
+       "etiqueta": "Imagen",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "diseno": false
+      },
+      {
+       "clave": "focal",
+       "tipo": "texto",
+       "etiqueta": "Encuadre de la foto (x% y%)",
+       "diseno": false
+      },
+      {
+       "clave": "video",
+       "tipo": "video",
+       "etiqueta": "Video",
+       "diseno": false
+      },
+      {
+       "clave": "link_text",
+       "tipo": "texto",
+       "etiqueta": "Texto del enlace",
+       "diseno": false
+      },
+      {
+       "clave": "link",
+       "tipo": "texto",
+       "etiqueta": "Enlace",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-objeciones",
+   "slug": "e-objeciones",
+   "dbName": "s114",
+   "etiqueta": "E: dudas con «aunque»",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "bridge",
+     "tipo": "texto",
+     "etiqueta": "Pregunta que lleva a la parte siguiente",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "objection",
+     "slug": "s114-b00",
+     "dbName": "s114b00",
+     "etiqueta": "Duda con «aunque» (ícono, título y texto)",
+     "campos": [
+      {
+       "clave": "icon",
+       "tipo": "texto",
+       "etiqueta": "Ícono",
+       "diseno": false
+      },
+      {
+       "clave": "heading",
+       "tipo": "texto",
+       "etiqueta": "Título",
+       "diseno": false
+      },
+      {
+       "clave": "text",
+       "tipo": "texto",
+       "etiqueta": "Texto",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-otros",
+   "slug": "e-otros",
+   "dbName": "s115",
+   "etiqueta": "E: otros productos",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "from_text",
+     "tipo": "texto",
+     "etiqueta": "Texto antes del precio («Desde»)",
+     "diseno": false
+    },
+    {
+     "clave": "button_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del botón",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "product",
+     "slug": "s115-b00",
+     "dbName": "s115b00",
+     "etiqueta": "Producto",
+     "campos": [
+      {
+       "clave": "producto",
+       "tipo": "texto",
+       "etiqueta": "Producto (su dirección, sin /products/)",
+       "diseno": false
+      },
+      {
+       "clave": "heading",
+       "tipo": "texto",
+       "etiqueta": "Título",
+       "diseno": false
+      },
+      {
+       "clave": "image",
+       "tipo": "imagen",
+       "etiqueta": "Imagen",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-pasos",
+   "slug": "e-pasos",
+   "dbName": "s116",
+   "etiqueta": "E: plan en 3 pasos",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "video",
+     "tipo": "video",
+     "etiqueta": "Video",
+     "diseno": false
+    },
+    {
+     "clave": "video_poster",
+     "tipo": "imagen",
+     "etiqueta": "Video: foto antes de reproducir",
+     "diseno": false
+    },
+    {
+     "clave": "alt",
+     "tipo": "texto",
+     "etiqueta": "Texto alternativo (para quien no ve la foto)",
+     "diseno": false
+    },
+    {
+     "clave": "focal_video",
+     "tipo": "texto",
+     "etiqueta": "Focal video",
+     "diseno": false
+    },
+    {
+     "clave": "caption",
+     "tipo": "texto",
+     "etiqueta": "Texto debajo del video",
+     "diseno": false
+    },
+    {
+     "clave": "sound_hint",
+     "tipo": "texto",
+     "etiqueta": "Aviso del sonido del video",
+     "diseno": false
+    },
+    {
+     "clave": "bridge",
+     "tipo": "texto",
+     "etiqueta": "Pregunta que lleva a la parte siguiente",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "step",
+     "slug": "s116-b00",
+     "dbName": "s116b00",
+     "etiqueta": "Paso",
+     "campos": [
+      {
+       "clave": "heading",
+       "tipo": "texto",
+       "etiqueta": "Título",
+       "diseno": false
+      },
+      {
+       "clave": "text",
+       "tipo": "texto",
+       "etiqueta": "Texto",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-pie",
+   "slug": "e-pie",
+   "dbName": "s117",
+   "etiqueta": "E: pie de página",
+   "campos": [
+    {
+     "clave": "logo",
+     "tipo": "imagen",
+     "etiqueta": "Logo",
+     "diseno": false
+    },
+    {
+     "clave": "text",
+     "tipo": "texto",
+     "etiqueta": "Texto",
+     "diseno": false
+    },
+    {
+     "clave": "products_heading",
+     "tipo": "texto",
+     "etiqueta": "Menú: título de productos",
+     "diseno": false
+    },
+    {
+     "clave": "pages_heading",
+     "tipo": "texto",
+     "etiqueta": "Menú: título de las demás páginas",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "contact",
+     "slug": "s117-b00",
+     "dbName": "s117b00",
+     "etiqueta": "Botón de contacto",
+     "campos": [
+      {
+       "clave": "text",
+       "tipo": "texto",
+       "etiqueta": "Texto",
+       "diseno": false
+      },
+      {
+       "clave": "link",
+       "tipo": "textoLargo",
+       "etiqueta": "Enlace",
+       "diseno": false
+      }
+     ]
+    },
+    {
+     "tipo": "link",
+     "slug": "s117-b01",
+     "dbName": "s117b01",
+     "etiqueta": "Enlace del menú",
+     "campos": [
+      {
+       "clave": "text",
+       "tipo": "texto",
+       "etiqueta": "Texto",
+       "diseno": false
+      },
+      {
+       "clave": "url",
+       "tipo": "texto",
+       "etiqueta": "Dirección",
+       "diseno": false
+      },
+      {
+       "clave": "group",
+       "tipo": "texto",
+       "etiqueta": "Grupo del menú (productos, principal o ayuda)",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-pila",
+   "slug": "e-pila",
+   "dbName": "s118",
+   "etiqueta": "E: lo que recibe (la pila)",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "total_text",
+     "tipo": "texto",
+     "etiqueta": "Reseñas: cuántas hay ({n})",
+     "diseno": false
+    },
+    {
+     "clave": "compare_text",
+     "tipo": "textoLargo",
+     "etiqueta": "Comparación con lo que cuesta una inundación",
+     "diseno": false
+    },
+    {
+     "clave": "compare_source",
+     "tipo": "texto",
+     "etiqueta": "Comparación: fuente",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "item",
+     "slug": "s118-b00",
+     "dbName": "s118b00",
+     "etiqueta": "Elemento",
+     "campos": [
+      {
+       "clave": "icon",
+       "tipo": "texto",
+       "etiqueta": "Ícono",
+       "diseno": false
+      },
+      {
+       "clave": "heading",
+       "tipo": "texto",
+       "etiqueta": "Título",
+       "diseno": false
+      },
+      {
+       "clave": "text",
+       "tipo": "textoLargo",
+       "etiqueta": "Texto",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-plegables",
+   "slug": "e-plegables",
+   "dbName": "s119",
+   "etiqueta": "E: secciones plegables",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "fold",
+     "slug": "s119-b00",
+     "dbName": "s119b00",
+     "etiqueta": "Sección plegable (con «content» = ficha muestra la ficha técnica; «show» apagado la oculta)",
+     "campos": [
+      {
+       "clave": "heading",
+       "tipo": "texto",
+       "etiqueta": "Título",
+       "diseno": false
+      },
+      {
+       "clave": "content",
+       "tipo": "texto",
+       "etiqueta": "Contenido",
+       "diseno": false
+      },
+      {
+       "clave": "description",
+       "tipo": "html",
+       "etiqueta": "Descripción",
+       "diseno": false
+      },
+      {
+       "clave": "show",
+       "tipo": "siNo",
+       "etiqueta": "Se ve (apagado: oculta hasta que el dueño la apruebe)",
+       "diseno": false
+      }
+     ]
+    },
+    {
+     "tipo": "spec",
+     "slug": "s119-b01",
+     "dbName": "s119b01",
+     "etiqueta": "Dato de la ficha técnica",
+     "campos": [
+      {
+       "clave": "label",
+       "tipo": "texto",
+       "etiqueta": "Texto",
+       "diseno": false
+      },
+      {
+       "clave": "value",
+       "tipo": "texto",
+       "etiqueta": "Valor (el dato grande)",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-premios",
+   "slug": "e-premios",
+   "dbName": "s120",
+   "etiqueta": "E: reconocimientos y premios",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "text",
+     "tipo": "textoLargo",
+     "etiqueta": "Texto",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "award",
+     "slug": "s120-b00",
+     "dbName": "s120b00",
+     "etiqueta": "Premio",
+     "campos": [
+      {
+       "clave": "image",
+       "tipo": "imagen",
+       "etiqueta": "Imagen",
+       "diseno": false
+      },
+      {
+       "clave": "focal",
+       "tipo": "texto",
+       "etiqueta": "Encuadre de la foto (x% y%)",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "diseno": false
+      },
+      {
+       "clave": "heading",
+       "tipo": "texto",
+       "etiqueta": "Título",
+       "diseno": false
+      },
+      {
+       "clave": "video",
+       "tipo": "texto",
+       "etiqueta": "Video",
+       "diseno": false
+      },
+      {
+       "clave": "text",
+       "tipo": "texto",
+       "etiqueta": "Texto",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-problema",
+   "slug": "e-problema",
+   "dbName": "s121",
+   "etiqueta": "E: lo que está en juego",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "text",
+     "tipo": "textoLargo",
+     "etiqueta": "Texto",
+     "diseno": false
+    },
+    {
+     "clave": "image",
+     "tipo": "imagen",
+     "etiqueta": "Imagen",
+     "diseno": false
+    },
+    {
+     "clave": "alt",
+     "tipo": "textoLargo",
+     "etiqueta": "Texto alternativo (para quien no ve la foto)",
+     "diseno": false
+    },
+    {
+     "clave": "focal",
+     "tipo": "texto",
+     "etiqueta": "Encuadre de la foto (x% y%)",
+     "diseno": false
+    },
+    {
+     "clave": "stat",
+     "tipo": "texto",
+     "etiqueta": "Dato: la cifra (con fuente real, nunca inventada)",
+     "diseno": false
+    },
+    {
+     "clave": "stat_text",
+     "tipo": "textoLargo",
+     "etiqueta": "Dato: qué significa la cifra",
+     "diseno": false
+    },
+    {
+     "clave": "stat_source",
+     "tipo": "texto",
+     "etiqueta": "Dato: fuente",
+     "diseno": false
+    },
+    {
+     "clave": "review_photo",
+     "tipo": "imagen",
+     "etiqueta": "Reseña que se muestra (se elige por su foto)",
+     "diseno": false
+    },
+    {
+     "clave": "bridge",
+     "tipo": "texto",
+     "etiqueta": "Pregunta que lleva a la parte siguiente",
+     "diseno": false
+    }
+   ],
+   "bloques": []
+  },
+  {
+   "tipo": "e-productos",
+   "slug": "e-productos",
+   "dbName": "s122",
+   "etiqueta": "E: productos en tarjetas",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "button_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del botón",
+     "diseno": false
+    },
+    {
+     "clave": "from_text",
+     "tipo": "texto",
+     "etiqueta": "Texto antes del precio («Desde»)",
+     "diseno": false
+    },
+    {
+     "clave": "reviews_text",
+     "tipo": "texto",
+     "etiqueta": "Texto después del número de reseñas",
+     "diseno": false
+    },
+    {
+     "clave": "discount_text",
+     "tipo": "texto",
+     "etiqueta": "Descuento junto al precio ({porcentaje} = el % real de descuento)",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "product",
+     "slug": "s122-b00",
+     "dbName": "s122b00",
+     "etiqueta": "Producto",
+     "campos": [
+      {
+       "clave": "producto",
+       "tipo": "texto",
+       "etiqueta": "Producto (su dirección, sin /products/)",
+       "diseno": false
+      },
+      {
+       "clave": "badge",
+       "tipo": "texto",
+       "etiqueta": "Etiqueta sobre la foto",
+       "diseno": false
+      },
+      {
+       "clave": "heading",
+       "tipo": "texto",
+       "etiqueta": "Título",
+       "diseno": false
+      },
+      {
+       "clave": "text",
+       "tipo": "textoLargo",
+       "etiqueta": "Texto",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-resenas",
+   "slug": "e-resenas",
+   "dbName": "s123",
+   "etiqueta": "E: todas las reseñas con barras",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "summary_text",
+     "tipo": "texto",
+     "etiqueta": "Recuadro de la calificación: texto debajo de las estrellas ({n} = cuántas reseñas)",
+     "diseno": false
+    },
+    {
+     "clave": "min_stars",
+     "tipo": "numero",
+     "etiqueta": "Desde cuántas estrellas entran al mazo (1 = todas)",
+     "diseno": false
+    },
+    {
+     "clave": "prev_button",
+     "tipo": "texto",
+     "etiqueta": "Reseña en grande: anterior",
+     "diseno": false
+    },
+    {
+     "clave": "next_button",
+     "tipo": "texto",
+     "etiqueta": "Reseña en grande: siguiente",
+     "diseno": false
+    },
+    {
+     "clave": "page_text",
+     "tipo": "texto",
+     "etiqueta": "Reseñas: «Página {n} de {total}»",
+     "diseno": false
+    },
+    {
+     "clave": "close_text",
+     "tipo": "texto",
+     "etiqueta": "Galería: botón «Cerrar»",
+     "diseno": false
+    },
+    {
+     "clave": "text",
+     "tipo": "texto",
+     "etiqueta": "Texto",
+     "diseno": false
+    },
+    {
+     "clave": "product_filter",
+     "tipo": "texto",
+     "etiqueta": "Producto filtro",
+     "diseno": true
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "hidden_review",
+     "slug": "s123-b01",
+     "dbName": "s123b01",
+     "etiqueta": "Reseña que no se muestra (nombre y texto tal como aparecen)",
+     "campos": [
+      {
+       "clave": "name",
+       "tipo": "texto",
+       "etiqueta": "Nombre como aparece en la reseña",
+       "diseno": false
+      },
+      {
+       "clave": "text",
+       "tipo": "texto",
+       "etiqueta": "Texto de la reseña",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-resenas-cortas",
+   "slug": "e-resenas-cortas",
+   "dbName": "s124",
+   "etiqueta": "E: tres reseñas con foto",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "rating_text",
+     "tipo": "texto",
+     "etiqueta": "Calificación ({calificacion} = 4.9)",
+     "diseno": false
+    },
+    {
+     "clave": "button_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del botón",
+     "diseno": false
+    },
+    {
+     "clave": "button_link",
+     "tipo": "texto",
+     "etiqueta": "Enlace del botón",
+     "diseno": false
+    },
+    {
+     "clave": "bridge",
+     "tipo": "texto",
+     "etiqueta": "Pregunta que lleva a la parte siguiente",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "review",
+     "slug": "s124-b00",
+     "dbName": "s124b00",
+     "etiqueta": "Reseña",
+     "campos": [
+      {
+       "clave": "photo",
+       "tipo": "imagen",
+       "etiqueta": "Reseña (se elige por su foto)",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-resultado",
+   "slug": "e-resultado",
+   "dbName": "s125",
+   "etiqueta": "E: el resultado",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "text",
+     "tipo": "textoLargo",
+     "etiqueta": "Texto",
+     "diseno": false
+    },
+    {
+     "clave": "image_before",
+     "tipo": "imagen",
+     "etiqueta": "Foto de antes",
+     "diseno": false
+    },
+    {
+     "clave": "alt_before",
+     "tipo": "texto",
+     "etiqueta": "Texto alternativo de antes",
+     "diseno": false
+    },
+    {
+     "clave": "label_before",
+     "tipo": "texto",
+     "etiqueta": "Etiqueta de antes",
+     "diseno": false
+    },
+    {
+     "clave": "image",
+     "tipo": "imagen",
+     "etiqueta": "Imagen",
+     "diseno": false
+    },
+    {
+     "clave": "alt",
+     "tipo": "texto",
+     "etiqueta": "Texto alternativo (para quien no ve la foto)",
+     "diseno": false
+    },
+    {
+     "clave": "label_after",
+     "tipo": "texto",
+     "etiqueta": "Etiqueta de después",
+     "diseno": false
+    },
+    {
+     "clave": "focal",
+     "tipo": "texto",
+     "etiqueta": "Encuadre de la foto (x% y%)",
+     "diseno": false
+    },
+    {
+     "clave": "bridge",
+     "tipo": "texto",
+     "etiqueta": "Pregunta que lleva a la parte siguiente",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "chip",
+     "slug": "s125-b00",
+     "dbName": "s125b00",
+     "etiqueta": "Dato con ícono",
+     "campos": [
+      {
+       "clave": "icon",
+       "tipo": "texto",
+       "etiqueta": "Ícono",
+       "diseno": false
+      },
+      {
+       "clave": "text",
+       "tipo": "texto",
+       "etiqueta": "Texto",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-titulo",
+   "slug": "e-titulo",
+   "dbName": "s126",
+   "etiqueta": "E: título de la página",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "text",
+     "tipo": "textoLargo",
+     "etiqueta": "Texto",
+     "diseno": false
+    },
+    {
+     "clave": "breadcrumb_text",
+     "tipo": "texto",
+     "etiqueta": "Migas de pan: nombre de esta página",
+     "diseno": false
+    },
+    {
+     "clave": "button_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del botón",
+     "diseno": false
+    },
+    {
+     "clave": "button_link",
+     "tipo": "textoLargo",
+     "etiqueta": "Enlace del botón",
+     "diseno": false
+    },
+    {
+     "clave": "image",
+     "tipo": "imagen",
+     "etiqueta": "Imagen",
+     "diseno": false
+    },
+    {
+     "clave": "alt",
+     "tipo": "textoLargo",
+     "etiqueta": "Texto alternativo (para quien no ve la foto)",
+     "diseno": false
+    },
+    {
+     "clave": "focal",
+     "tipo": "texto",
+     "etiqueta": "Encuadre de la foto (x% y%)",
+     "diseno": false
+    },
+    {
+     "clave": "zoom",
+     "tipo": "numero",
+     "etiqueta": "Zoom",
+     "diseno": false
+    }
+   ],
+   "bloques": []
+  },
+  {
+   "tipo": "e-usos",
+   "slug": "e-usos",
+   "dbName": "s127",
+   "etiqueta": "E: dónde se usa",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "bridge",
+     "tipo": "texto",
+     "etiqueta": "Pregunta que lleva a la parte siguiente",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "place",
+     "slug": "s127-b00",
+     "dbName": "s127b00",
+     "etiqueta": "Lugar donde se usa (foto, título y texto)",
+     "campos": [
+      {
+       "clave": "image",
+       "tipo": "imagen",
+       "etiqueta": "Imagen",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "diseno": false
+      },
+      {
+       "clave": "heading",
+       "tipo": "texto",
+       "etiqueta": "Título",
+       "diseno": false
+      },
+      {
+       "clave": "text",
+       "tipo": "texto",
+       "etiqueta": "Texto",
+       "diseno": false
+      },
+      {
+       "clave": "focal",
+       "tipo": "texto",
+       "etiqueta": "Encuadre de la foto (x% y%)",
+       "diseno": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "e-video",
+   "slug": "e-video",
+   "dbName": "s128",
+   "etiqueta": "E: video «Así se instala»",
+   "campos": [
+    {
+     "clave": "fondo",
+     "tipo": "texto",
+     "etiqueta": "Fondo (blanco, gris o marino)",
+     "diseno": false
+    },
+    {
+     "clave": "heading",
+     "tipo": "texto",
+     "etiqueta": "Título",
+     "diseno": false
+    },
+    {
+     "clave": "text",
+     "tipo": "texto",
+     "etiqueta": "Texto",
+     "diseno": false
+    },
+    {
+     "clave": "video",
+     "tipo": "video",
+     "etiqueta": "Video",
+     "diseno": false
+    },
+    {
+     "clave": "video_poster",
+     "tipo": "imagen",
+     "etiqueta": "Video: foto antes de reproducir",
+     "diseno": false
+    },
+    {
+     "clave": "alt",
+     "tipo": "texto",
+     "etiqueta": "Texto alternativo (para quien no ve la foto)",
+     "diseno": false
+    },
+    {
+     "clave": "play_text",
+     "tipo": "texto",
+     "etiqueta": "Video: texto del botón de play",
+     "diseno": false
+    }
+   ],
+   "bloques": [
+    {
+     "tipo": "step",
+     "slug": "s128-b00",
+     "dbName": "s128b00",
+     "etiqueta": "Paso",
+     "campos": [
+      {
+       "clave": "heading",
+       "tipo": "texto",
+       "etiqueta": "Título",
+       "diseno": false
+      }
+     ]
+    }
+   ]
   }
  ],
  "ajustesTema": [

@@ -151,7 +151,7 @@ export function ComoMedir({
             <VideoControles
               src="/media/videos/donde-medir.mp4"
               poster="/media/videos/donde-medir-poster.jpg"
-              alt="Video: dónde medir tu entrada para elegir el tamaño de la compuerta"
+              alt="Video de dónde medir su entrada para elegir el tamaño de la compuerta"
               activo={abierta && vista === "video"}
               tocaParaOir={textos.tocaParaOir}
             />

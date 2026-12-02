@@ -22,6 +22,7 @@ Todo lo de este proyecto vive en esta carpeta (`~/Documents/web-diluvium`).
 | **Administrador** (Payload: qué se edita, cómo llega a la página, comandos) | `docs/administrador.md` |
 | **Mapa de la página** (nombres B1-P2.4 para pedir cambios; `?mapa`) · **Editor local** de fotos y textos (`localhost:3100/editor`) | `docs/mapa-pagina.md` · `docs/editor.md` |
 | **Publicar en Cloudflare** (dirección de prueba sin indexar, pasos del dueño y comandos) | `docs/despliegue.md` |
+| **Portada contra página de producto** (investigación: Hormozi, Baymard, NN/g, Shopify; estructura de cada una) | `docs/investigacion-portada-y-producto.md` |
 | **SEO y chats de IA** (datos de Google Analytics y plan; fuera de git) | `docs/seo-y-chats-ia.md` |
 | Qué tiene la tienda actual (páginas, productos, apps, pagos) | `docs/sitio-actual/inventario.md` |
 
@@ -41,6 +42,11 @@ Next.js **16.4.6** (App Router; las APIs cambiaron: leer `node_modules/next/dist
   `npm run comparar -- portada / celular,compu`.
 
 ## Reglas duras
+- **Al empezar cada chat** (y si la Mac se apagó): antes de cualquier cambio, Claude enciende el editor (`localhost:3100`)
+  con `npm run dev` en una pestaña del panel Terminal (`run_in_terminal`), nunca con `preview_start` (se apaga al
+  terminar el turno). Solo desde la carpeta principal; los chats en `.claude/worktrees/` nunca encienden ni apagan nada
+  en el puerto 3100 (usan otro, p. ej. 3200). Un aviso local lo recuerda (`.claude/hooks/aviso-editor.sh`;
+  `docs/editor.md` › «No se puede acceder a este sitio»).
 - **Estado (5-nov-2026):** el dueño aprobó el **paso 1** (réplica visual) y pidió el **administrador** (paso 2), que se
   construye en esta Mac con base local. El resto sigue **propuesto**: no se crean cuentas de servicios ni se conecta
   nada de pago sin su OK.

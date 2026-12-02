@@ -7,12 +7,42 @@
 // con las flechas, y debajo esperan las demás, asomando a los dos lados y al fondo; da la vuelta (después de la última
 // sigue la primera) y la página nunca salta. Debajo, «Página 3 de 40» con su barra de avance.
 // Al tocar una reseña se lee completa con sus fotos en grande. (Antes, «Anterior» y «Siguiente» te regresaban hasta
-// arriba de las reseñas.) Las maquetas de los otros efectos siguen en /editor/propuestas-d.
+// arriba de las reseñas.)
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { IconoTache } from "../landing/piezas";
 import { EstrellaD } from "./comun";
+
+/** Mantener presionado (dueño, 28-nov-2026: 114 y 116): un toque pasa una página; si se deja el dedo, siguen pasando
+ *  solas al mismo paso que la animación (450 ms cada una) hasta soltar. Con el teclado, cada Enter pasa una. */
+function useMantener(accion: () => void) {
+  const espera = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const repite = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
+  const parar = () => {
+    clearTimeout(espera.current);
+    clearInterval(repite.current);
+  };
+  useEffect(() => parar, []);
+  return {
+    onPointerDown: (e: PointerEvent<HTMLButtonElement>) => {
+      if (e.button !== 0) return;
+      parar();
+      accion();
+      espera.current = setTimeout(() => {
+        repite.current = setInterval(accion, 450);
+      }, 450);
+    },
+    onPointerUp: parar,
+    onPointerLeave: parar,
+    onPointerCancel: parar,
+    onContextMenu: (e: { preventDefault: () => void }) => e.preventDefault(),
+    // Solo el teclado (Enter o espacio llegan como clic sin puntero).
+    onClick: (e: { detail: number }) => {
+      if (e.detail === 0) accion();
+    },
+  };
+}
 
 export type ResenaD = { id: string; nombre: string; texto: string; estrellas: number; fotos: string[] };
 export type TextosResenasD = { total: string; anterior: string; siguiente: string; pagina: string; cerrar: string };
@@ -95,7 +125,7 @@ function Pagina({ resenas, abrir }: { resenas: ResenaD[]; abrir: (r: ResenaD) =>
                 <strong className="truncate text-[16px] text-[#0b2545]">{r.nombre}</strong>
                 <Estrellas n={r.estrellas} clase="size-4" />
               </span>
-              <span className="mt-1 line-clamp-2 text-[15px] leading-snug text-[#1f2a37]">«{r.texto}»</span>
+              {r.texto.trim() && <span className="mt-1 line-clamp-2 text-[15px] leading-snug text-[#1f2a37]">{r.texto}</span>}
             </span>
           </button>
         </li>
@@ -104,7 +134,8 @@ function Pagina({ resenas, abrir }: { resenas: ResenaD[]; abrir: (r: ResenaD) =>
   );
 }
 
-export function ResenasDCliente({ resenas, numero, textos }: { resenas: ResenaD[]; numero: string; textos: TextosResenasD }) {
+/** «cabeza» (opcional, la usa E): lo que va arriba del mazo en lugar del recuadro azul con el número. D no la pasa. */
+export function ResenasDCliente({ resenas, numero, textos, cabeza }: { resenas: ResenaD[]; numero: string; textos: TextosResenasD; cabeza?: ReactNode }) {
   // Primero las que traen foto y al final las que no (dueño), cada grupo en el orden de la tienda.
   const ordenadas = [...resenas.filter((r) => r.fotos.length), ...resenas.filter((r) => !r.fotos.length)];
   const porPagina = usePorPagina();
@@ -122,6 +153,40 @@ export function ResenasDCliente({ resenas, numero, textos }: { resenas: ResenaD[
     setArrastre(0);
     setActivo((x) => x + paso);
   };
+
+  // Mano que enseña que se desliza (dueño, 28-nov-2026): la primera vez que el mazo se ve, una mano se desliza hacia la
+  // izquierda (antes iba a la derecha, que en el mazo es «anterior»), el mazo pasa a la página 2 y regresa a la 1.
+  // Una sola vez; si la persona toca el mazo antes, se cancela.
+  const [mano, setMano] = useState(false);
+  const demoHecha = useRef(false);
+  const relojes = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const cancelarDemo = () => {
+    relojes.current.forEach(clearTimeout);
+    relojes.current = [];
+    setMano(false);
+  };
+  useEffect(() => {
+    const el = caja.current;
+    if (!el || n < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const mira = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting || demoHecha.current) return;
+        demoHecha.current = true;
+        mira.disconnect();
+        setMano(true);
+        relojes.current = [setTimeout(() => ir(1), 900), setTimeout(() => ir(-1), 2300), setTimeout(() => setMano(false), 3000)];
+      },
+      { threshold: 0.6 },
+    );
+    mira.observe(el);
+    return () => {
+      mira.disconnect();
+      relojes.current.forEach(clearTimeout);
+    };
+  }, [n]);
+
+  const mantenerAtras = useMantener(() => ir(-1));
+  const mantenerAdelante = useMantener(() => ir(1));
 
   const ventana = useRef<HTMLDialogElement>(null);
   const [leida, setLeida] = useState<ResenaD | null>(null);
@@ -215,13 +280,15 @@ export function ResenasDCliente({ resenas, numero, textos }: { resenas: ResenaD[
 
   return (
     <div>
-      <div className="flex items-center gap-5 rounded-xl bg-[#0b2545] p-5 text-white">
-        <span className="font-titulo text-[56px] leading-none font-bold">{numero}</span>
-        <div>
-          <Estrellas n={5} clase="size-7" />
-          <p className="m-0 mt-1 text-[17px]">{textos.total.replace("{n}", String(resenas.length))}</p>
+      {cabeza ?? (
+        <div className="flex items-center gap-5 rounded-xl bg-[#0b2545] p-5 text-white">
+          <span className="font-titulo text-[56px] leading-none font-bold">{numero}</span>
+          <div>
+            <Estrellas n={5} clase="size-7" />
+            <p className="m-0 mt-1 text-[17px]">{textos.total.replace("{n}", String(resenas.length))}</p>
+          </div>
         </div>
-      </div>
+      )}
 
       {n === 1 ? (
         <div className="mt-4">
@@ -231,7 +298,10 @@ export function ResenasDCliente({ resenas, numero, textos }: { resenas: ResenaD[
         <>
           <div
             ref={caja}
-            onPointerDown={alBajar}
+            onPointerDown={(e) => {
+              cancelarDemo();
+              alBajar(e);
+            }}
             onPointerMove={alMover}
             onPointerUp={alSoltar}
             onPointerCancel={() => {
@@ -269,9 +339,16 @@ export function ResenasDCliente({ resenas, numero, textos }: { resenas: ResenaD[
                 </div>
               );
             })}
+            {mano && (
+              <span aria-hidden="true" className="mano-d pointer-events-none absolute top-[30%] right-[18%] z-[60] drop-shadow-[0_6px_14px_rgba(0,0,0,0.45)]">
+                <svg viewBox="0 0 24 24" className="size-16" fill="#fff" stroke="#0b2545" strokeWidth="1.3" strokeLinejoin="round">
+                  <path d="M9 11.5V4.8a1.6 1.6 0 0 1 3.2 0v5.4l.1-1.3a1.5 1.5 0 0 1 3 .2v1.4l.1-.6a1.5 1.5 0 0 1 2.9.4v1.2l.2-.4a1.4 1.4 0 0 1 2.6.9c0 3.5-.6 5.6-1.6 7.1-1 1.6-2.7 2.4-4.8 2.4h-1.4c-2 0-3.3-.8-4.6-2.4l-2.9-3.7a1.5 1.5 0 0 1 2.2-2l1 1Z" />
+                </svg>
+              </span>
+            )}
           </div>
           <div className="mx-auto mt-3 grid max-w-[520px] grid-cols-[56px_1fr_56px] items-center gap-3">
-            <button type="button" aria-label={textos.anterior} onClick={() => ir(-1)} className="flex size-14 cursor-pointer items-center justify-center rounded-full border-2 border-[#0b2545] bg-white text-[#0b2545] hover:bg-[#f4f6f8]">
+            <button type="button" aria-label={textos.anterior} {...mantenerAtras} className="flex size-14 cursor-pointer touch-manipulation select-none items-center justify-center rounded-full border-2 border-[#0b2545] bg-white text-[#0b2545] hover:bg-[#f4f6f8]">
               <Flecha izquierda />
             </button>
             <div>
@@ -282,7 +359,7 @@ export function ResenasDCliente({ resenas, numero, textos }: { resenas: ResenaD[
                 <div className="h-full rounded-full bg-[#ffc83d] transition-[width] duration-300" style={{ width: `${((actual + 1) / n) * 100}%` }} />
               </div>
             </div>
-            <button type="button" aria-label={textos.siguiente} onClick={() => ir(1)} className="flex size-14 cursor-pointer items-center justify-center rounded-full bg-[#0b2545] text-white hover:bg-[#13345e]">
+            <button type="button" aria-label={textos.siguiente} {...mantenerAdelante} className="flex size-14 cursor-pointer touch-manipulation select-none items-center justify-center rounded-full bg-[#0b2545] text-white hover:bg-[#13345e]">
               <Flecha />
             </button>
           </div>
@@ -315,7 +392,7 @@ export function ResenasDCliente({ resenas, numero, textos }: { resenas: ResenaD[
             )}
             <div className="p-5">
               <Estrellas n={leida.estrellas} />
-              <p className="m-0 mt-2 text-[18px] leading-[1.6] text-[#1f2a37]">«{leida.texto}»</p>
+              {leida.texto.trim() && <p className="m-0 mt-2 text-[18px] leading-[1.6] text-[#1f2a37]">{leida.texto}</p>}
             </div>
           </div>
         )}

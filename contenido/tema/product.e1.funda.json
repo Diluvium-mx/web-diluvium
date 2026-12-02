@@ -1,0 +1,242 @@
+{
+ "fuente": "Versión E1 (1-dic-2026), a partir de la de D1: funda de repuesto.",
+ "secciones": [
+  {
+   "id": "e_ficha_funda",
+   "tipo": "e-ficha",
+   "ajustes": {
+    "producto": "funda-de-repuesto-compuerta-anti-inundaciones",
+    "heading": "",
+    "text": "Repuesto para su compuerta, por si se rompe o se desgasta. Es elástica para que se expanda junto con la compuerta e impermeable para que no pase el agua. Incluye solo la funda, no la compuerta.",
+    "from_text": "Desde",
+    "shipping_text": "Envío gratis en pedidos desde $499",
+    "size_heading": "Elija el tamaño de su compuerta",
+    "chosen_text": "Eligió la",
+    "add_button": "Añadir al carrito",
+    "sold_out": "Agotado",
+    "missing_text": "Primero elija su tamaño.",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, me interesa este repuesto, {producto}, ¿me ayudan a elegir el que necesito?",
+    "whatsapp_text": "Pregúntenos por WhatsApp",
+    "policy_text": "Ver la política de devoluciones",
+    "policy_link": "/policies/refund-policy",
+    "bar_button": "Elegir mi tamaño",
+    "bar_before": "antes",
+    "sound_hint": "Toque para oír",
+    "other_text": "¿Aún no tiene la compuerta?",
+    "other_link": "/products/compuerta-anti-inundaciones",
+    "other_link_text": "Ver la compuerta"
+   },
+   "bloques": [
+    {
+     "id": "foto_1",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/products/6.Funda1.1_451c30d4-4312-433a-9e38-636f215c6816.png",
+      "alt": "Funda de repuesto Compuerta Anti-Inundaciones",
+      "focal": "50% 50%",
+      "zoom": 0.9
+     }
+    },
+    {
+     "id": "foto_2",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/products/Funda2.jpg",
+      "alt": "Funda de repuesto Compuerta Anti-Inundaciones",
+      "focal": "50% 50%",
+      "zoom": 0.8
+     }
+    },
+    {
+     "id": "guarantee_1",
+     "tipo": "guarantee",
+     "ajustes": {
+      "icon": "pago",
+      "text": "Pago seguro con tarjeta o PayPal"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_plegables_funda",
+   "tipo": "e-plegables",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Medidas y material"
+   },
+   "bloques": [
+    {
+     "id": "fold_ficha",
+     "tipo": "fold",
+     "ajustes": {
+      "heading": "Ficha técnica",
+      "content": "ficha",
+      "description": "<p>¿Dudas sobre cuál necesita? Escríbanos por WhatsApp y le ayudamos.</p>"
+     }
+    },
+    {
+     "id": "fold_envio",
+     "tipo": "fold",
+     "ajustes": {
+      "heading": "Envío y devoluciones",
+      "description": "<p>El envío es gratis a todo México y llega en 3 a 5 días hábiles. En zonas extendidas puede tardar un poco más.</p><p>Si su compra llega con defecto de fábrica o dañada en el envío, avísenos en los primeros 7 días y nosotros pagamos la devolución. Tiene 30 días después de recibirla para pedir una devolución. Si el tamaño no le quedó por un error en la medida, el envío de regreso corre por su cuenta.</p>"
+     }
+    },
+    {
+     "id": "spec_1",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Para",
+      "value": "La compuerta anti-inundaciones Diluvium, en sus 5 tamaños"
+     }
+    },
+    {
+     "id": "spec_2",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Material",
+      "value": "Elástico e impermeable"
+     }
+    },
+    {
+     "id": "spec_3",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Cada cuándo cambiarla",
+      "value": "Cada 4 a 5 años, según el uso"
+     }
+    },
+    {
+     "id": "spec_4",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Incluye",
+      "value": "Solo la funda, no la compuerta"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_otros_funda",
+   "tipo": "e-otros",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "Otros productos",
+    "from_text": "Desde",
+    "button_text": "Ver producto"
+   },
+   "bloques": [
+    {
+     "id": "product_1",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones",
+      "heading": "Compuerta anti-inundaciones",
+      "image": "/media/files/Frame697.jpg",
+      "alt": "Compuerta anti-inundaciones"
+     }
+    },
+    {
+     "id": "product_2",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "mini-compuerta",
+      "heading": "Mini compuerta (30 cm)",
+      "image": "/media/files/IMG1.jpg",
+      "alt": "Mini compuerta (30 cm)"
+     }
+    },
+    {
+     "id": "product_3",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
+      "heading": "Compuerta XXL a su medida",
+      "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
+      "alt": "Compuerta XXL a su medida"
+     }
+    },
+    {
+     "id": "product_4",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "tapon-inflable-anti-inundaciones",
+      "heading": "Tapón para coladera",
+      "image": "/media/products/Frame237.png",
+      "alt": "Tapón para coladera"
+     }
+    },
+    {
+     "id": "product_5",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "funda-de-repuesto-compuerta-anti-inundaciones",
+      "heading": "Funda de repuesto",
+      "image": "/media/products/6.Funda1.1_451c30d4-4312-433a-9e38-636f215c6816.png",
+      "alt": "Funda de repuesto"
+     }
+    },
+    {
+     "id": "product_6",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "accesorio-tira-de-hule-de-repuesto",
+      "heading": "Tira de hule de repuesto",
+      "image": "/media/products/Tiradehule.png",
+      "alt": "Tira de hule de repuesto"
+     }
+    },
+    {
+     "id": "product_7",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "accesorio-plastilina-de-secado-rapido",
+      "heading": "Plastilina de secado rápido",
+      "image": "/media/products/Accesorio3.png",
+      "alt": "Plastilina de secado rápido"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_cierre_funda",
+   "tipo": "e-cierre",
+   "ajustes": {
+    "heading": "La temporada de lluvias no espera",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
+    "button_text": "Ver la compuerta",
+    "button_link": "/products/compuerta-anti-inundaciones",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, revisé su página y todavía tengo una duda sobre la compuerta, ¿me pueden ayudar?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
+   },
+   "bloques": [
+    {
+     "id": "chip_1",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "agua",
+      "text": "Detiene hasta 50 cm de agua en su puerta"
+     }
+    },
+    {
+     "id": "chip_2",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "reloj",
+      "text": "Lista en 10 minutos, a presión"
+     }
+    },
+    {
+     "id": "chip_3",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "garantia",
+      "text": "Garantía de 1 año"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
-// Sección «d-pagos»: «Formas de pago». Las mismas de B (dueño, 25-nov-2026; no hay pago contra entrega): los logos de
-// las tarjetas, Mercado Pago y PayPal en un renglón, y cada forma de pago en su tarjeta con su ícono (piezas «method»:
-// ícono, título y texto). Abajo, pagar por transferencia por WhatsApp y la factura.
+// Sección «d-pagos»: «Formas de pago». Las mismas de B (dueño, 25-nov-2026; no hay pago contra entrega). Desde el
+// 28-nov-2026 (propuesta P3) todo en un recuadro azul marino: «Aceptamos», los logos y cada forma (piezas «method», su
+// título) con palomita amarilla. Abajo, pagar por transferencia por WhatsApp y la factura.
 
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
@@ -8,7 +8,7 @@ import { LogoMastercard, LogoMercadoPago, LogoPaypal, LogoVisa } from "@/compone
 import { conMensaje, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { IconoWhatsapp } from "../landing/piezas";
-import { claseFondoD, EtiquetaD, IconoD, TARJETA_D, TituloD } from "./comun";
+import { claseFondoD, EtiquetaD, IconoD, TituloD } from "./comun";
 
 export function PagosD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -19,23 +19,27 @@ export function PagosD({ seccion }: PropsSeccion) {
       <div className="marco-version">
         <EtiquetaD>{formato(textoVersion(a, "subheading"))}</EtiquetaD>
         <TituloD id={`titulo-${seccion.id}`}>{formato(textoVersion(a, "heading"))}</TituloD>
-        <div className="mt-6 flex flex-wrap items-center gap-3 rounded-xl border border-[#dde2e8] bg-[#f4f6f8] px-4 py-3" aria-label="Visa, Mastercard, Mercado Pago y PayPal">
-          <LogoVisa className="h-9 w-14" />
-          <LogoMastercard className="h-9 w-14" />
-          <LogoMercadoPago className="h-9 w-14" />
-          <LogoPaypal className="text-[20px]" />
+        {/* P3 (dueño, 28-nov-2026): un solo recuadro azul marino con «Aceptamos», los logos sobre blanco y cada forma con
+            su palomita amarilla. */}
+        <div className="mt-6 max-w-[640px] rounded-xl bg-[#0b2545] p-5 text-white md:p-7">
+          <p className="m-0 font-titulo text-[22px] font-semibold">{tx(a, "accept_text", "Aceptamos")}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-3 rounded-lg bg-white px-3 py-2.5" aria-label="Visa, Mastercard, Mercado Pago y PayPal">
+            <LogoVisa className="h-9 w-14" />
+            <LogoMastercard className="h-9 w-14" />
+            <LogoMercadoPago className="h-9 w-14" />
+            <LogoPaypal className="text-[20px]" />
+          </div>
+          <ul className="m-0 mt-4 grid list-none gap-3 p-0 text-[19px]">
+            {formas.map((b) => (
+              <li key={b.id} data-pieza={b.id} className="flex items-center gap-3">
+                <svg viewBox="0 0 24 24" className="size-7 shrink-0" fill="none" stroke="#ffc83d" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+                {textoVersion(b.ajustes, "heading")}
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="m-0 mt-5 grid list-none gap-3 p-0 md:grid-cols-3">
-          {formas.map((b) => (
-            <li key={b.id} data-pieza={b.id} className={`${TARJETA_D} p-5`}>
-              <span className="flex size-12 items-center justify-center rounded-full bg-[#0b2545] text-[#ffc83d]">
-                <IconoD nombre={texto(b.ajustes, "icon") || "pago"} className="size-6" />
-              </span>
-              <span className="mt-3 block font-titulo text-[21px] leading-tight font-semibold text-[#0b2545]">{textoVersion(b.ajustes, "heading")}</span>
-              {texto(b.ajustes, "text") && <span className="mt-1.5 block text-[17px] leading-snug text-[#4a5568]">{textoVersion(b.ajustes, "text")}</span>}
-            </li>
-          ))}
-        </ul>
         {whatsapp && (
           <a
             href={conMensaje(whatsapp, tx(a, "whatsapp_message", "Hola, quiero pagar mi compuerta por transferencia o depósito, ¿me pasan los datos?"))}

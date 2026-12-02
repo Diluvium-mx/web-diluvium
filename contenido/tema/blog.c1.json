@@ -32,14 +32,16 @@
      "id": "por-que-aumentan-las-inundaciones-en-nuestras-ciudades",
      "tipo": "article_card",
      "ajustes": {
-      "image": "/media/articles/Sacos-Arena_3c1a0389-be85-4266-a14e-33b4826e3923.jpg"
+      "image": "/media/arcads/aprobadas/g13-blog-costales.webp",
+      "alt": "Costales en la entrada de una casa que dejan pasar el agua"
      }
     },
     {
      "id": "como-prepararse-para-una-inundacion-en-temporada-de-lluvias",
      "tipo": "article_card",
      "ajustes": {
-      "image": "/media/articles/Frame_frame.png"
+      "image": "/media/arcads/aprobadas/g11-blog-calle-inundada.webp",
+      "alt": "Calle inundada en una colonia de Los Mochis"
      }
     }
    ]
@@ -48,12 +50,12 @@
    "id": "c_cierre_blog",
    "tipo": "c-cierre",
    "ajustes": {
-    "heading": "Que la próxima lluvia no te tome por sorpresa",
+    "heading": "Que la próxima lluvia no le tome por sorpresa",
     "text": "Envío gratis a todo México, pago seguro y 1 año de garantía.",
     "button_text": "Proteger mi casa",
     "button_link": "/products/compuerta-anti-inundaciones",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20duda%20antes%20de%20comprar%20la%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
-    "whatsapp_text": "Pregúntanos por WhatsApp",
+    "whatsapp_text": "Pregúntenos por WhatsApp",
     "seal_text": "1 AÑO DE GARANTÍA • ENVÍO GRATIS • PAGO SEGURO • "
    },
    "bloques": []

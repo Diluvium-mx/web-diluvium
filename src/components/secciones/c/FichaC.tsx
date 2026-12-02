@@ -1,5 +1,5 @@
-// Sección «c-ficha»: la ficha del producto de C, para 40-60 años en el celular (25-nov-2026). Fotos grandes con flechas
-// y «Foto 1 de 5», calificación, nombre grande, «Envío gratis» y «hasta 6 meses sin intereses» con su ícono, la fecha en que llegaría si
+// Sección «c-ficha»: la ficha del producto de C, para 40-60 años en el celular (25-nov-2026). Las fotos como estados de
+// WhatsApp (GaleriaProductoC, F2 elegida por el dueño el 26-nov-2026), calificación, nombre grande, «Envío gratis» y «hasta 6 meses sin intereses» con su ícono, la fecha en que llegaría si
 // compra hoy, las puertas dibujadas a su tamaño con su precio (ElegirTamanoC, propuesta T3), «Añadir al
 // carrito», WhatsApp, las garantías en renglones grandes y los puntos fuertes.
 // Fotos: piezas «image» de la plantilla (se cambian en el editor). En los demás productos (que usan esta misma ficha),
@@ -15,8 +15,8 @@ import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { calificacion, conMensaje, datosVenta, PRODUCTO_PRINCIPAL, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { IconoWhatsapp } from "../landing/piezas";
-import { BOTON_WHATSAPP_C, CalificacionC, DatosConIcono, PalomitaC } from "./comun";
-import { GaleriaC } from "./GaleriaC";
+import { BOTON_WHATSAPP_C, CalificacionC, DatosConIcono, PalomitaC, IconoC } from "./comun";
+import { GaleriaProductoC } from "./GaleriasProductoC";
 import { EntregaC } from "./EntregaC";
 import { ElegirTamanoC } from "./ElegirTamanoC";
 import { logoPuerta, textosTamano, whatsappAncha, whatsappAngosta } from "./TamanosC";
@@ -48,14 +48,16 @@ export function FichaC({ seccion, producto }: PropsSeccion) {
       ? deProducto && { numero: deProducto.promedio.toFixed(1), texto: `${deProducto.total} ${tx(a, "reviews_text", "reseñas")}` }
       : { numero: calificacion(), texto: tx(a, "rating_text", "más de 200 reseñas") };
   return (
-    <section data-seccion="c-ficha" aria-labelledby="titulo-ficha-c" className="bg-white pb-12 text-[#1f2d3d] lg:pt-10 lg:pb-16">
+    <section data-seccion="c-ficha" aria-labelledby="titulo-ficha-c" className="bg-white pb-8 text-(--c-texto) lg:pt-10 lg:pb-12">
       <div className="marco-version px-0 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start lg:gap-14 lg:px-[var(--margen-version)]">
         <div className="lg:sticky lg:top-24">
-          <GaleriaC fotos={fotos} />
+          <div className="marco-version lg:px-0">
+            <GaleriaProductoC fotos={fotos} />
+          </div>
         </div>
         <div className="marco-version pt-5 lg:px-0 lg:pt-0">
           {nota && <CalificacionC numero={nota.numero} texto={nota.texto} />}
-          <h1 id="titulo-ficha-c" className="titulo-version m-0 mt-2 text-[32px] leading-[1.12] text-[#06182f] md:text-[42px]">
+          <h1 id="titulo-ficha-c" className="titulo-version titulo-c m-0 mt-2 text-[32px] leading-[1.12] md:text-[42px]">
             {formato(titulo)}
           </h1>
           {esPropio && texto(a, "text") && <p className="m-0 mt-3 text-[19px] leading-[1.55]">{formato(textoVersion(a, "text", venta))}</p>}
@@ -66,13 +68,13 @@ export function FichaC({ seccion, producto }: PropsSeccion) {
               { icono: "meses", texto: opcional(a, "months_text", "Hasta 6 meses sin intereses") },
             ]}
           />
-          {a.show_delivery !== false && <EntregaC prefijo={tx(a, "delivery_text", "Si la pides hoy, llega entre el")} y={tx(a, "delivery_and", "y el")} />}
-          <div className="mt-5 rounded-3xl bg-[#f3f8fd] p-5">
+          {a.show_delivery !== false && <EntregaC prefijo={tx(a, "delivery_text", "Si la pide hoy, llega entre el")} y={tx(a, "delivery_and", "y el")} />}
+          <div className="mt-5 rounded-3xl bg-(--c-fondo) p-5">
             {venta && <ElegirTamanoC tamanos={venta.tamanos} textos={textosTamano(a)} enlaceMasAncha={esPropio ? whatsappAncha(a) : undefined} enlaceWhatsapp={whatsappAngosta(a)} logo={logoPuerta(a)} altoCompuerta={Number(a.gate_height) || 60} />}
           </div>
           {a.show_description === true && (producto?.descripcionHtml ?? "").trim() && (
-            <div className="mt-5 rounded-3xl border-2 border-[#dbe7f3] p-5">
-              {texto(a, "description_heading") && <p className="m-0 mb-2 font-titulo text-[20px] font-medium text-[#06182f]">{formato(textoVersion(a, "description_heading"))}</p>}
+            <div className="mt-5 rounded-3xl border-2 border-(--c-linea) p-5">
+              {texto(a, "description_heading") && <p className="m-0 mb-2 font-titulo text-[20px] font-medium text-(--c-tinta)">{formato(textoVersion(a, "description_heading"))}</p>}
               <div className="descripcion-version descripcion-grande" dangerouslySetInnerHTML={{ __html: limpiarHtml(producto?.descripcionHtml ?? "") }} />
             </div>
           )}
@@ -85,17 +87,17 @@ export function FichaC({ seccion, producto }: PropsSeccion) {
               className={`${BOTON_WHATSAPP_C} mt-3 sm:w-full`}
             >
               <IconoWhatsapp className="size-6" />
-              {tx(a, "whatsapp_text", "Pregúntanos por WhatsApp")}
+              {tx(a, "whatsapp_text", "Pregúntenos por WhatsApp")}
             </a>
           )}
           {confianza.length > 0 && (
             <ul className="m-0 mt-6 grid list-none gap-3 p-0">
               {confianza.map((b) => (
-                <li key={b.id} data-pieza={b.id} className="flex items-center gap-3.5 rounded-2xl border-2 border-[#dbe7f3] px-4 py-3">
-                  <PalomitaC />
+                <li key={b.id} data-pieza={b.id} className="flex items-center gap-3.5 rounded-2xl border-2 border-(--c-linea) px-4 py-3">
+                  {texto(b.ajustes, "icon") ? <IconoC nombre={texto(b.ajustes, "icon")} /> : <PalomitaC />}
                   <span>
-                    <span className="block text-[18px] font-bold text-[#06182f]">{textoVersion(b.ajustes, "text")}</span>
-                    {texto(b.ajustes, "subtext") && <span className="block text-[16px] leading-snug text-[#45566a]">{textoVersion(b.ajustes, "subtext")}</span>}
+                    <span className="block text-[18px] font-bold text-(--c-tinta)">{textoVersion(b.ajustes, "text")}</span>
+                    {texto(b.ajustes, "subtext") && <span className="block text-[16px] leading-snug text-(--c-suave)">{textoVersion(b.ajustes, "subtext")}</span>}
                   </span>
                 </li>
               ))}

@@ -5,6 +5,10 @@
 // («other_text» y «other_link»), la franja de 3 datos grandes (piezas «fact») y los puntos fuertes (piezas «point»).
 // Fotos: piezas «image» de la plantilla cuando el producto de la página es el de la plantilla (se cambian en el
 // editor); si no, las del catálogo de ese producto.
+// Precio arriba (dueño, 27-nov-2026, como en el video de la página de producto): enseguida del nombre, junto a la foto,
+// el precio enorme con el de antes tachado y el %, «Desde» si los tamaños cuestan distinto, y abajo los meses sin
+// intereses con lo que se paga cada mes («months_text» con {mensual}; solo la compuerta estándar los tiene). Y la barra
+// de compra fija abajo en el celular (ElegirTamanoD).
 
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
@@ -14,7 +18,7 @@ import { formato } from "../landing/formato";
 import { IconoWhatsapp } from "../landing/piezas";
 import { BOTON_D_WHATSAPP, CalificacionD, ChipsD, DatosGrandesD, IconoD } from "./comun";
 import { GaleriaD } from "./GaleriaD";
-import { ElegirTamanoD } from "./ElegirTamanoD";
+import { ElegirTamanoD, PrecioD } from "./ElegirTamanoD";
 
 export function FichaD({ seccion, producto }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -32,6 +36,11 @@ export function FichaD({ seccion, producto }: PropsSeccion) {
   const puntos = seccion.bloques.filter((b) => b.tipo === "point" && texto(b.ajustes, "text"));
   const titulo = esPropio && texto(a, "heading") ? textoVersion(a, "heading", venta) : (producto?.titulo ?? venta?.nombre ?? "");
   const whatsapp = texto(a, "whatsapp_link");
+  const variosPrecios = !!venta && new Set(venta.tamanos.map((t) => t.precio)).size > 1;
+  const desde = variosPrecios ? tx(a, "from_text", "Desde") : undefined;
+  // Meses sin intereses con lo de cada mes (redondeado hacia arriba al peso), solo si la plantilla trae el texto.
+  const cadaMes = venta ? "$" + Math.ceil(venta.precio / 6).toLocaleString("en-US") : "";
+  const mensual = venta && texto(a, "months_text") ? textoVersion(a, "months_text", venta).replace("{mensual}", cadaMes) : "";
   return (
     <section data-seccion="d-ficha" id="comprar" aria-labelledby="titulo-ficha-d" className="bg-white pb-12 text-[#1f2a37] lg:pt-10 lg:pb-16">
       <div className="marco-version px-0 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start lg:gap-14 lg:px-[var(--margen-version)]">
@@ -44,6 +53,12 @@ export function FichaD({ seccion, producto }: PropsSeccion) {
           <h1 id="titulo-ficha-d" className="titulo-version m-0 mt-2 text-[32px] leading-[1.1] text-[#0b2545] md:text-[44px]">
             {formato(titulo)}
           </h1>
+          {venta && (
+            <div className="mt-3">
+              <PrecioD precio={venta.precio} antes={venta.precioAntes} grande desde={desde} />
+              {mensual && <p className="m-0 mt-2 text-[18px] leading-snug font-semibold text-[#15803d]">{mensual}</p>}
+            </div>
+          )}
           {esPropio && texto(a, "text") && <p className="m-0 mt-3 text-[19px] leading-[1.55]">{formato(textoVersion(a, "text", venta))}</p>}
           <ChipsD className="mt-4" datos={chips} />
           <div className="mt-6 rounded-xl border-2 border-[#0b2545] p-5">
@@ -51,19 +66,24 @@ export function FichaD({ seccion, producto }: PropsSeccion) {
               <ElegirTamanoD
                 tamanos={venta.tamanos}
                 enlaceMasAncha={texto(a, "wider_link") || undefined}
+                barra={{ elegir: tx(a, "bar_button", "Elegir mi tamaño"), desde: tx(a, "from_text", "Desde"), antes: tx(a, "bar_before", "antes") }}
                 textos={{
-                  pregunta: tx(a, "size_question", "¿Qué tan ancha es tu entrada?"),
-                  ayuda: tx(a, "size_help", "Mídela de marco a marco y toca la que corresponda."),
+                  pregunta: tx(a, "size_question", "¿Qué tan ancha es su entrada?"),
+                  ayuda: tx(a, "size_help", "Mídala de marco a marco y toque la que corresponda."),
                   masAncha: tx(a, "wider_text", "Más de {hasta} cm"),
-                  masAnchaTexto: tx(a, "wider_subtext", "Te la hacemos a la medida"),
-                  elegiste: tx(a, "chosen_text", "Elegiste la"),
+                  masAnchaTexto: tx(a, "wider_subtext", "Se la hacemos a la medida"),
+                  elegiste: tx(a, "chosen_text", "Eligió la"),
                   anadir: tx(a, "add_button", "Añadir al carrito"),
                   agotado: tx(a, "sold_out", "Agotado"),
-                  falta: tx(a, "missing_text", "Primero elige tu tamaño."),
+                  falta: tx(a, "missing_text", "Primero elija su tamaño."),
                 }}
               />
             )}
           </div>
+          {whatsapp && texto(a, "whatsapp_heading") && (
+            // Arriba del botón de WhatsApp (dueño, 28-nov-2026): una raya delgada y «¿Dudas con tu medida?».
+            <p className="m-0 mt-5 border-t border-[#dde2e8] pt-4 text-[18px] font-semibold text-[#0b2545]">{textoVersion(a, "whatsapp_heading")}</p>
+          )}
           {whatsapp && (
             <a
               href={conMensaje(whatsapp, tx(a, "whatsapp_message", "Hola, estoy viendo la {producto} en su página, ¿me ayudan con una duda antes de comprar?").replace("{producto}", venta?.nombre ?? "compuerta"))}
@@ -73,7 +93,7 @@ export function FichaD({ seccion, producto }: PropsSeccion) {
               className={`${BOTON_D_WHATSAPP} mt-3 sm:w-full`}
             >
               <IconoWhatsapp className="size-6" />
-              {tx(a, "whatsapp_text", "Pregúntanos por WhatsApp")}
+              {tx(a, "whatsapp_text", "Pregúntenos por WhatsApp")}
             </a>
           )}
           {texto(a, "other_link") && (

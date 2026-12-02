@@ -5,8 +5,12 @@
 // lleva a la que se hace a la medida. Los productos que no tienen medidas (la funda, el tapón) muestran su nombre y,
 // si cambia, su precio. Abajo, el precio del tamaño elegido y «Añadir al carrito», que usa el mismo carrito de B y C.
 // Lo usan la ficha de D (d-ficha) y el paso 2 del asistente (d-asistente).
+// En la ficha lleva además la barra de compra fija abajo (dueño, 27-nov-2026, como en el video de la página de producto):
+// en el celular y la tableta, el precio y el botón naranja siempre a la mano mientras el botón de la caja no se vea.
+// Sin tamaño elegido dice «Elegir mi tamaño» y lleva a los tamaños; con tamaño, «Añadir al carrito». Mientras se ve,
+// el botón flotante de WhatsApp sube para no taparla (data-barra-compra en <html>, versiones.css).
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Tamano } from "../landing/datos";
 import { abrirCarrito, agregar, avisoExistencias } from "@/components/carrito/estado";
 import { BOTON_D } from "./comun";
@@ -52,8 +56,10 @@ export function BotonesTamanoD({
   const hasta = hastaCm(tamanos);
   return (
     <div className="grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="Tamaño">
-      {tamanos.map((t) => {
+      {tamanos.map((t, i) => {
         const si = t.id === elegido;
+        // Si el último tamaño queda solo en su renglón (y no hay cuadro de «Más de…»), va al centro (dueño, 28-nov-2026).
+        const solo = i === tamanos.length - 1 && tamanos.length % 2 === 1 && !(medidas && enlaceMasAncha && hasta);
         const agotado = t.existencias === 0;
         return (
           <button
@@ -63,7 +69,7 @@ export function BotonesTamanoD({
             aria-checked={si}
             disabled={agotado}
             onClick={() => elegir(t.id)}
-            className={`flex min-h-[72px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 px-2 py-2 text-center text-[#0b2545] disabled:cursor-not-allowed disabled:opacity-45 ${si ? "border-[#0b2545] bg-[#0b2545] text-white" : "border-[#c9d1db] bg-white hover:border-[#0b2545]"}`}
+            className={`${solo ? "col-span-2 mx-auto w-[calc(50%-5px)]" : ""} flex min-h-[72px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 px-2 py-2 text-center text-[#0b2545] disabled:cursor-not-allowed disabled:opacity-45 ${si ? "border-[#0b2545] bg-[#0b2545] text-white" : "border-[#c9d1db] bg-white hover:border-[#0b2545]"}`}
           >
             <span className="font-titulo text-[20px] leading-tight font-bold">{medidas ? t.medidas : t.nombre}</span>
             {(medidas || preciosDistintos || agotado) && (
@@ -84,11 +90,12 @@ export function BotonesTamanoD({
   );
 }
 
-/** El precio grande con el de antes tachado y el descuento. */
-export function PrecioD({ precio, antes, grande = false }: { precio: number; antes: number | null; grande?: boolean }) {
+/** El precio grande con el de antes tachado y el descuento («desde», si los tamaños cuestan distinto). */
+export function PrecioD({ precio, antes, grande = false, desde }: { precio: number; antes: number | null; grande?: boolean; desde?: string }) {
   const menos = antes && antes > precio ? Math.round(((antes - precio) / antes) * 100) : null;
   return (
     <p className={`m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-titulo leading-none font-bold text-[#0b2545] ${grande ? "text-[46px] md:text-[54px]" : "text-[38px]"}`}>
+      {desde && <span className="text-[19px] font-semibold text-[#4a5568]">{desde}</span>}
       {pesosD(precio)}
       {antes && antes > precio && <s className="text-[21px] font-normal text-[#4a5568]">{pesosD(antes)}</s>}
       {menos && <span className="rounded-md bg-[#ffc83d] px-2.5 py-1 text-[17px] font-bold text-[#0b2545]">-{menos}%</span>}
@@ -103,10 +110,56 @@ export function anadirAlCarrito(t: Tamano): string {
   return r.tope !== null ? avisoExistencias(r.tope) : "";
 }
 
-export function ElegirTamanoD({ tamanos, textos, enlaceMasAncha }: { tamanos: Tamano[]; textos: TextosElegirD; enlaceMasAncha?: string }) {
+export function ElegirTamanoD({
+  tamanos,
+  textos,
+  enlaceMasAncha,
+  barra,
+}: {
+  tamanos: Tamano[];
+  textos: TextosElegirD;
+  enlaceMasAncha?: string;
+  /** Barra de compra fija abajo (solo en la ficha): el texto del botón sin tamaño, «desde» y «antes». */
+  barra?: { elegir: string; desde: string; antes: string };
+}) {
   const [elegido, setElegido] = useState<number | undefined>(tamanos.length === 1 ? tamanos[0].id : undefined);
   const [aviso, setAviso] = useState("");
   const caja = useRef<HTMLDivElement>(null);
+  const boton = useRef<HTMLButtonElement>(null);
+  const [verBarra, setVerBarra] = useState(false);
+  const conBarra = !!barra;
+
+  // La barra se ve mientras el botón de la caja no esté en la pantalla (arriba o abajo). Se revisa al bajar.
+  useEffect(() => {
+    if (!conBarra) return;
+    let pendiente = 0;
+    const revisar = () => {
+      pendiente = 0;
+      const r = boton.current?.getBoundingClientRect();
+      if (r) setVerBarra(r.bottom < 0 || r.top > window.innerHeight);
+    };
+    const alMover = () => {
+      if (!pendiente) pendiente = requestAnimationFrame(revisar);
+    };
+    revisar();
+    window.addEventListener("scroll", alMover, { passive: true });
+    window.addEventListener("resize", alMover);
+    return () => {
+      cancelAnimationFrame(pendiente);
+      window.removeEventListener("scroll", alMover);
+      window.removeEventListener("resize", alMover);
+    };
+  }, [conBarra]);
+  // Con la barra a la vista, el botón flotante de WhatsApp sube (versiones.css).
+  useEffect(() => {
+    if (!conBarra) return;
+    const raiz = document.documentElement;
+    if (verBarra) raiz.dataset.barraCompra = "";
+    else delete raiz.dataset.barraCompra;
+    return () => {
+      delete raiz.dataset.barraCompra;
+    };
+  }, [conBarra, verBarra]);
   const t = tamanos.find((x) => x.id === elegido);
   const base = tamanos.reduce((m, x) => (x.precio < m.precio ? x : m), tamanos[0]);
   const anadir = () => {
@@ -119,6 +172,8 @@ export function ElegirTamanoD({ tamanos, textos, enlaceMasAncha }: { tamanos: Ta
     setAviso(anadirAlCarrito(t));
   };
   if (!tamanos.length) return null;
+  const variosPrecios = new Set(tamanos.map((x) => x.precio)).size > 1;
+  const visto = t ?? base;
   return (
     <div className="text-[#0b2545]">
       {tamanos.length > 1 && (
@@ -146,9 +201,37 @@ export function ElegirTamanoD({ tamanos, textos, enlaceMasAncha }: { tamanos: Ta
         )}
         <PrecioD precio={(t ?? base).precio} antes={(t ?? base).precioAntes} />
       </div>
-      <button type="button" onClick={anadir} disabled={t?.existencias === 0} data-evento="anadir_carrito" className={`${BOTON_D} mt-4 sm:w-full`}>
+      <button ref={boton} type="button" onClick={anadir} disabled={t?.existencias === 0} data-evento="anadir_carrito" className={`${BOTON_D} mt-4 sm:w-full`}>
         {textos.anadir}
       </button>
+      {barra && (
+        <div
+          aria-hidden={!verBarra}
+          inert={!verBarra}
+          className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#c9d1db] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_18px_-12px_rgba(11,37,69,0.4)] transition-[transform,visibility] duration-300 will-change-transform lg:hidden ${verBarra ? "visible translate-y-0" : "invisible translate-y-full"}`}
+        >
+          <div className="marco-version flex items-center gap-3 py-2.5">
+            <p className="m-0 flex flex-col leading-tight text-[#0b2545]">
+              {!t && variosPrecios && <span className="text-[13px] text-[#4a5568]">{barra.desde}</span>}
+              <span className="font-titulo text-[24px] leading-[1.1] font-bold">{pesosD(visto.precio)}</span>
+              {visto.precioAntes && visto.precioAntes > visto.precio && (
+                <span className="text-[13px] text-[#4a5568]">
+                  {barra.antes} <s>{pesosD(visto.precioAntes)}</s>
+                </span>
+              )}
+            </p>
+            <button
+              type="button"
+              onClick={t ? anadir : () => caja.current?.scrollIntoView({ behavior: "smooth", block: "center" })}
+              disabled={t?.existencias === 0}
+              data-evento={t ? "anadir_carrito" : "boton_barra"}
+              className={`${BOTON_D} min-h-12 flex-1 px-4 text-[18px] shadow-none sm:w-auto`}
+            >
+              {t ? textos.anadir : barra.elegir}
+            </button>
+          </div>
+        </div>
+      )}
       {aviso && (
         <p className="m-0 mt-2 text-[17px] font-semibold text-[#b42318]" role="status">
           {aviso}

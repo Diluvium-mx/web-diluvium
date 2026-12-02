@@ -2,7 +2,8 @@
 
 // Elegir el tamaño en C (dueño, 25-nov-2026: propuesta T3 «Puertas dibujadas a su tamaño»; escribir la medida quedó
 // solo para B). Cada tamaño es una puerta dibujada a su ancho real (más angosta o más ancha), con la compuerta puesta
-// y su logo, la medida y el precio; se toca la que se parece a tu entrada. Al elegir salen lo que eligió, el precio y
+// y su logo y la medida (sin precio en cada cuadro: el precio sale solo abajo, al elegir; dueño, 26-nov-2026); se toca
+// la que se parece a tu entrada. Al elegir salen lo que eligió, el precio y
 // «Añadir al carrito». El último cuadro («¿Más de 120cm?…») lleva a WhatsApp; abajo, si la entrada es más angosta,
 // también WhatsApp. Productos sin medidas (funda, tapón): los mismos cuadros sin dibujo. Un solo tamaño: solo el
 // precio y el botón.
@@ -47,18 +48,18 @@ function PuertaC({ ancho: cm, alto = 60, logo }: { ancho: number; alto?: number;
   return (
     <svg viewBox="0 0 100 146" className="h-32 w-full" aria-hidden="true" focusable="false">
       {/* Línea de medida */}
-      <line x1={x} y1="6" x2={x + ancho} y2="6" stroke="#1663a8" strokeWidth="1.5" />
-      <path d={`M${x} 6l4.5-3v6zM${x + ancho} 6l-4.5-3v6z`} fill="#1663a8" />
+      <line x1={x} y1="6" x2={x + ancho} y2="6" stroke="var(--c-acento)" strokeWidth="1.5" />
+      <path d={`M${x} 6l4.5-3v6zM${x + ancho} 6l-4.5-3v6z`} fill="var(--c-acento)" />
       {/* Marco y puerta */}
-      <rect x={x} y={suelo - 126} width={ancho} height="126" fill="#f4e6d7" stroke="#06182f" strokeWidth="2.6" rx="1.2" />
-      <rect x={x + 5} y={suelo - 119} width={Math.max(ancho - 10, 4)} height="46" fill="none" stroke="#06182f" strokeOpacity="0.16" strokeWidth="1.4" rx="1" />
-      <circle cx={x + ancho - 7} cy={suelo - 62} r="2.2" fill="#06182f" />
+      <rect x={x} y={suelo - 126} width={ancho} height="126" fill="#f4e6d7" stroke="var(--c-tinta)" strokeWidth="2.6" rx="1.2" />
+      <rect x={x + 5} y={suelo - 119} width={Math.max(ancho - 10, 4)} height="46" fill="none" stroke="var(--c-tinta)" strokeOpacity="0.16" strokeWidth="1.4" rx="1" />
+      <circle cx={x + ancho - 7} cy={suelo - 62} r="2.2" fill="var(--c-tinta)" />
       {/* Agua afuera, a media compuerta */}
-      <rect x="0" y={suelo - compuerta.alto * 0.55} width="100" height={compuerta.alto * 0.55 + 6} fill="#9fd2fb" opacity="0.7" />
+      <rect x="0" y={suelo - compuerta.alto * 0.55} width="100" height={compuerta.alto * 0.55 + 6} fill="var(--c-luz)" opacity="0.7" />
       {/* La compuerta, dentro del marco, con su logo */}
       <rect x={50 - compuerta.ancho / 2} y={arriba} width={compuerta.ancho} height={compuerta.alto} fill="#0d1117" rx="1.5" />
       {logo && <image href={logo} x={50 - logoAncho / 2} y={arriba + compuerta.alto * 0.1} width={logoAncho} height={logoAlto} preserveAspectRatio="xMidYMid meet" />}
-      <line x1="0" y1={suelo} x2="100" y2={suelo} stroke="#06182f" strokeWidth="2" />
+      <line x1="0" y1={suelo} x2="100" y2={suelo} stroke="var(--c-tinta)" strokeWidth="2" />
     </svg>
   );
 }
@@ -106,11 +107,11 @@ export function ElegirTamanoC({
     abrirCarrito({ anadido: true });
   };
   return (
-    <div className="text-[#06182f]">
+    <div className="text-(--c-tinta)">
       {tamanos.length > 1 && (
         <>
           <p className="m-0 font-titulo text-[21px] leading-snug font-medium">{textos.pregunta}</p>
-          {textos.ayuda && <p className="m-0 mt-1 text-[16px] text-[#45566a]">{textos.ayuda}</p>}
+          {textos.ayuda && <p className="m-0 mt-1 text-[16px] text-(--c-suave)">{textos.ayuda}</p>}
           <div className="mt-4 grid grid-cols-2 gap-3" role="group" aria-label={textos.pregunta}>
             {tamanos.map((x) => {
               const si = x.id === elegido;
@@ -123,18 +124,18 @@ export function ElegirTamanoC({
                   disabled={agotado}
                   aria-pressed={si}
                   onClick={() => elegir(x.id)}
-                  className={`relative flex cursor-pointer flex-col items-center gap-1.5 rounded-2xl border-[2.5px] bg-white px-2.5 pt-3 pb-3.5 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${si ? "border-[#1663a8] bg-[#eaf4fd]" : "border-[#dbe7f3] hover:border-[#9fb3c8]"}`}
+                  className={`relative flex cursor-pointer flex-col items-center gap-1.5 rounded-2xl border-[2.5px] bg-white px-2.5 pt-3 pb-3.5 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${si ? "border-(--c-acento) bg-(--c-acento-claro)" : "border-(--c-linea) hover:border-(--c-linea-fuerte)"}`}
                 >
                   {si && (
-                    <span className="absolute top-2 right-2 flex items-center gap-1 rounded-full bg-[#1663a8] px-2 py-0.5 text-[13px] font-bold text-white">
+                    <span className="absolute top-2 right-2 flex items-center gap-1 rounded-full bg-(--c-acento) px-2 py-0.5 text-[13px] font-bold text-white">
                       <Palomita />
                       {textos.elegida}
                     </span>
                   )}
                   {conMedidas && r && <PuertaC ancho={r[1]} alto={altoCompuerta} logo={logo} />}
                   <span className="text-[18px] leading-tight font-bold">{conMedidas ? x.medidas : x.nombre}</span>
-                  {conMedidas && <span className="text-[15px] leading-tight text-[#45566a]">{x.nombre}</span>}
-                  <span className="font-titulo text-[19px] font-semibold">{agotado ? textos.agotado : pesos(x.precio)}</span>
+                  {conMedidas && <span className="text-[15px] leading-tight text-(--c-suave)">{x.nombre}</span>}
+                  {agotado && <span className="font-titulo text-[17px] font-semibold">{textos.agotado}</span>}
                 </button>
               );
             })}
@@ -154,9 +155,9 @@ export function ElegirTamanoC({
             )}
           </div>
           {conMedidas && enlaceWhatsapp && textos.masAngosta && (
-            <p className="m-0 mt-3 text-[16px] text-[#45566a]">
+            <p className="m-0 mt-3 text-[16px] text-(--c-suave)">
               {textos.masAngosta.replace("{desde}", String(rango(tamanos[0].medidas)?.[0] ?? ""))}{" "}
-              <a href={enlaceWhatsapp} target="_blank" rel="noopener noreferrer" data-evento="toca_whatsapp" className="font-semibold text-[#06182f] underline underline-offset-2">
+              <a href={enlaceWhatsapp} target="_blank" rel="noopener noreferrer" data-evento="toca_whatsapp" className="font-semibold text-(--c-tinta) underline underline-offset-2">
                 {textos.masAngostaEnlace}
               </a>
             </p>
@@ -172,9 +173,9 @@ export function ElegirTamanoC({
                 {t.medidas ? ` (${t.medidas})` : ""}
               </p>
             )}
-            <p className="m-0 mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-titulo text-[34px] leading-none font-semibold">
+            <p className="m-0 mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-titulo text-[34px] leading-none font-semibold text-(--c-titulo)">
               {pesos(t.precio)}
-              {t.precioAntes && <s className="text-[19px] font-normal text-[#45566a]">{pesos(t.precioAntes)}</s>}
+              {t.precioAntes && <s className="text-[19px] font-normal text-(--c-suave)">{pesos(t.precioAntes)}</s>}
               {t.precioAntes && <span className="rounded-full bg-white px-3 py-1 text-[16px] font-bold text-[#1a7f37]">-{Math.round(((t.precioAntes - t.precio) / t.precioAntes) * 100)}%</span>}
             </p>
           </div>

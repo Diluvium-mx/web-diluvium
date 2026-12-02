@@ -39,6 +39,13 @@ const ARCHIVO_FICHA: Partial<Record<string, string>> = {
   "producto.d1.funda": "product.d1.funda",
   "producto.d1.tira": "product.d1.tira",
   "producto.d1.plastilina": "product.d1.plastilina",
+  "producto.e1": "product.e1",
+  "producto.e1.mini": "product.e1.mini-compuerta",
+  "producto.e1.medida": "product.e1.medida-especial",
+  "producto.e1.tapon": "product.e1.tapon-inflable",
+  "producto.e1.funda": "product.e1.funda",
+  "producto.e1.tira": "product.e1.tira",
+  "producto.e1.plastilina": "product.e1.plastilina",
 };
 
 export function generateStaticParams() {

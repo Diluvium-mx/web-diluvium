@@ -16,9 +16,10 @@ import { Comparador } from "./Comparador";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { SelectorTamano } from "./SelectorTamano";
 import { BarraCompra } from "./BarraCompra";
-import { calificacion, datosVenta, pesos, rellenar } from "./datos";
+import { calificacion, datosVenta, pesos, rellenar, textoVersion } from "./datos";
 import { formato } from "./formato";
 import { CLASE_BOTON, Calificacion, Foto, IconoFlecha } from "./piezas";
+import { VentanaSharkTank } from "./VentanaSharkTank";
 
 const TAMANO_MEDIO = "(min-width: 1200px) 600px, (min-width: 1024px) 46vw, (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)";
 
@@ -50,7 +51,7 @@ function Mosaico({ fotos, seccionId }: { fotos: Bloque[]; seccionId: string }) {
 
 function FilaConfianza({ logos, seccionId }: { logos: Bloque[]; seccionId: string }) {
   if (!logos.length) return null;
-  // Cada texto («Visto en», «Encuéntranos en:») va junto con los logos que le siguen, en un mismo renglón: así en el
+  // Cada texto («Visto en», «Encuéntrenos en:») va junto con los logos que le siguen, en un mismo renglón: así en el
   // celular Mercado Libre no se queda solo en otra línea, lejos de Amazon.
   const grupos: Bloque[][] = [];
   for (const l of logos) {
@@ -61,15 +62,24 @@ function FilaConfianza({ logos, seccionId }: { logos: Bloque[]; seccionId: strin
     <div className="border-y border-linea bg-niebla text-marino">
       <ul className="marco-version my-0 flex list-none flex-wrap items-center justify-center gap-x-8 gap-y-3 py-3.5 text-[15px] font-semibold md:gap-x-12 md:py-4">
         {grupos.map((g) => (
-          <li key={g[0].id} className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
+          <li key={g[0].id} className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 sm:gap-x-4">
             {/* Con varios logos (Amazon y Mercado Libre), en el celular el texto va arriba y los logos juntos abajo. */}
             {g.length > 1 && <span className="w-full text-center text-texto-suave sm:w-auto">{texto(g[0].ajustes, "text")}</span>}
             {g.map((l) => {
               const etiqueta = g.length > 1 ? "" : texto(l.ajustes, "text");
               const nombre = texto(l.ajustes, "name");
               const imagen = texto(l.ajustes, "image");
-              return (
-                <span key={l.id} data-pieza={l.id} className="flex items-center gap-2">
+              // Con «link» el logo es un botón (dueño, 30-nov-2026): Amazon y Mercado Libre abren su tienda en otra pestaña.
+              // Con «popup_video» (Shark Tank, dueño 1-dic-2026) abre una ventana con la foto y el video del programa en vez
+              // de mandar a la mitad de Nosotros.
+              const enlace = texto(l.ajustes, "link");
+              const externo = /^https?:/.test(enlace);
+              const ventana = texto(l.ajustes, "popup_video");
+              const boton = Boolean(enlace || ventana);
+              const claseBoton =
+                "flex min-h-12 cursor-pointer items-center gap-1.5 rounded-xl border-2 border-linea bg-white py-1 pr-2 pl-1 font-semibold text-marino shadow-[0_2px_6px_-3px_rgba(12,30,51,0.35)] transition-colors hover:border-marino";
+              const dentro = (
+                <>
                   {etiqueta && <span className="text-texto-suave">{etiqueta}</span>}
                   {imagen && (
                     // En su marco para que el acercamiento del editor no se salga (<picture> y no <span>: así el texto de
@@ -79,13 +89,50 @@ function FilaConfianza({ logos, seccionId }: { logos: Bloque[]; seccionId: strin
                         src={imagen}
                         alt={texto(l.ajustes, "alt")}
                         sizes="96px"
-                        className={/shark/i.test(imagen) ? "h-9 w-auto md:h-10" : "size-11 object-contain md:size-12"}
+                        className={/shark/i.test(imagen) ? "h-9 w-auto md:h-10" : boton ? "size-9 object-contain md:size-11" : "size-11 object-contain md:size-12"}
                         style={estiloFoto(l.ajustes)}
                         marca={marcaEditar(seccionId, l.id, "image")}
                       />
                     </picture>
                   )}
                   {nombre && <span>{nombre}</span>}
+                  {boton && (
+                    <svg viewBox="0 0 24 24" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                      <path d="M9 6l6 6-6 6" />
+                    </svg>
+                  )}
+                </>
+              );
+              if (ventana)
+                return (
+                  <VentanaSharkTank
+                    key={l.id}
+                    marca={{ "data-pieza": l.id }}
+                    className={claseBoton}
+                    etiqueta={`${etiqueta} ${texto(l.ajustes, "alt") || nombre}`.trim()}
+                    titulo={textoVersion(l.ajustes, "popup_title") || "Shark Tank México"}
+                    foto={texto(l.ajustes, "popup_image") || undefined}
+                    alt={texto(l.ajustes, "popup_alt") || undefined}
+                    video={ventana}
+                  >
+                    {dentro}
+                  </VentanaSharkTank>
+                );
+              return enlace ? (
+                <a
+                  key={l.id}
+                  data-pieza={l.id}
+                  href={enlace}
+                  {...(externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  data-evento={externo ? "toca_tienda" : "toca_shark_tank"}
+                  aria-label={`${nombre || texto(l.ajustes, "alt") || "Ver"}${externo ? " (se abre en otra pestaña)" : ""}`}
+                  className={claseBoton}
+                >
+                  {dentro}
+                </a>
+              ) : (
+                <span key={l.id} data-pieza={l.id} className="flex items-center gap-2">
+                  {dentro}
                 </span>
               );
             })}
@@ -151,6 +198,8 @@ export function PortadaVersion({ seccion }: PropsSeccion) {
     medio = (
       <Comparador
         sizes={TAMANO_MEDIO}
+        // Como en el Producto (dueño, 27-nov-2026): la etiqueta del lado que se achica se desvanece al mover la línea.
+        desvanecerEtiquetas
         antes={{ src: texto(b, "image_before"), alt: texto(b, "alt_before"), etiqueta: texto(b, "label_before"), estilo: estiloFoto(b, "image_before"), marca: marcaEditar(seccion.id, antesDespues.id, "image_before") }}
         despues={{ src: texto(b, "image_after"), alt: texto(b, "alt_after"), etiqueta: texto(b, "label_after"), estilo: estiloFoto(b, "image_after"), marca: marcaEditar(seccion.id, antesDespues.id, "image_after") }}
       />

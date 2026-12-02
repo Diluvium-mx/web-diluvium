@@ -14,6 +14,26 @@ del plan): vive en esta Mac, igual que el administrador.
 
 Desde otra computadora o celular de la casa **no abre** (a propósito): solo funciona en esta Mac.
 
+### Si todas las páginas dicen «Internal Server Error» (26-nov-2026)
+Era una falla de Next.js 16.4.6 en desarrollo: al abrir varias páginas a la vez (el editor lo hace), dos escrituras de
+`.next/dev/prerender-manifest.json` se enciman, el archivo queda roto y todo responde error 500 hasta reiniciar.
+`npm run dev` ahora corre antes `herramientas/arreglar-next-dev.mjs` (script «predev»), que hace que esas escrituras
+vayan una por una y completas; se vuelve a aplicar solo si se reinstala Next. Probado abriendo 32 páginas a la vez: sin
+el arreglo se cae siempre, con él nunca. Si aun así pasa, doble clic en «Abrir editor.command»: si encuentra el editor
+con error 500, lo apaga, limpia esa memoria y lo vuelve a encender.
+
+### Si dice «No se puede acceder a este sitio» (26-nov-2026)
+El editor está apagado (nadie está escuchando en el puerto 3100). Pasó porque Claude lo había encendido con su vista
+previa (`preview_start`), y la app de Claude apaga esa vista previa en cuanto Claude termina de responder. **Para Claude:
+el editor del dueño nunca se enciende con `preview_start`**; se enciende con `npm run dev` en una pestaña del panel
+Terminal de la app (`run_in_terminal`), que sigue encendida aunque termine el turno, y se revisa con `curl`. Las
+sesiones de otros chats (fotos, CRM) no encienden ni apagan nada en el puerto 3100: el chat de fotos usa otro (3200) y
+la vista previa del CRM («crm-preview» en `crm-diluvium/.claude/launch.json`, fuera de git) pasó del 3100 al 3300 el
+26-nov-2026 para no chocar con el editor. **Al empezar cada chat** Claude revisa el puerto y, si está apagado (p. ej.
+porque se apagó la Mac), lo enciende así antes de cualquier cambio; un aviso local lo recuerda
+(`.claude/settings.local.json` → `.claude/hooks/aviso-editor.sh`, fuera de git). Para el dueño: doble clic en «Abrir
+editor.command» (deja abierta esa ventana de Terminal).
+
 ### Mensajes de WhatsApp (regla del dueño, 25-nov-2026)
 Cada botón o enlace de WhatsApp, en todas las versiones, abre WhatsApp con un mensaje ya escrito según lo que la persona
 quiere en ese lugar (más de 120 cm, cómo medir, pagar por transferencia, una duda de ese producto…), **completo y
@@ -26,6 +46,7 @@ termina en «:» ni deja espacios por llenar. Se cambia en Textos (campos «Mens
 | Editor · B | `http://localhost:3100/editor` | las 13 de B1 |
 | Editor · C | `http://localhost:3100/editor/c` | las 13 de C1 (portada, producto, productos, Mini, XXL, Tapón, Funda, Tira de hule, Plastilina, Contacto, Nosotros, Blog y Artículo) |
 | Editor · D | `http://localhost:3100/editor/d` | las mismas 13 de D1 |
+| Editor · E | `http://localhost:3100/editor/e` | las mismas 13 de E1 (1-dic-2026) |
 
 Cada uno funciona igual (Fotos, Mapa y Textos) y solo muestra las páginas de su versión; si un enlace lleva a una
 página de otra versión, sale el aviso «Estás viendo otra página». Los números del mapa van con su versión: C1-I3,
@@ -84,6 +105,11 @@ medir?» (títulos, botones y pasos), la tabla de tamaños, el resultado de la m
 antes y después, las reseñas («Ver más», el contador y la reseña en grande), la caja de preguntas, el carrito, el
 menú y el pie. En algunos van datos que se llenan solos: {n} y {total} (reseñas), {tamano} y {medidas} (resultado de
 la medida), además de {precio}, {calificacion}, etc.
+- **Tocar un texto en la página (26-nov-2026):** en Textos, al tocar cualquier texto de la página de la derecha se abre
+  su parte en la lista y se llega a su campo, resaltado en rojo y listo para escribir (el texto tocado se marca un
+  momento en la página). La parte se reconoce por el orden de las secciones (igual que el Mapa) y el campo por el texto
+  que se ve. Si el texto viene del catálogo (p. ej. el nombre del producto), se abre la parte. El encabezado, el pie y
+  la barra de las páginas que los toman de la portada avisan que se cambian en la Portada.
 - **Formato (23-nov-2026):** cada texto trae una barrita: **Negrita** (se guarda como `**así**`), **Naranja**
   (`==así==`, el naranja de la marca, como las palabras resaltadas de la tienda de hoy) y **Salto de línea**. En la
   caja, Enter o Shift+Enter también hacen otro renglón y ⌘B pone negrita. Debajo se ve «Así se ve». Los enlaces,
@@ -121,10 +147,18 @@ qué dice. Para pedir un cambio: **«Producto 37: …»** o **«Portada 21: …�
 - **Publicar en la prueba** sube la copia de prueba a Cloudflare (unos minutos) y dice el peso (límite 3 MB).
 
 ### Propuestas
-`http://localhost:3100/editor/propuestas`: diseños para elegir antes de ponerlos en la página, a tamaño de celular.
-Ahora (21-nov-2026, segunda tanda): 6 barras de avance para el video de «¿Cómo medir?» (214/215) y 4 cajas de preguntas
-para el final de B1-P6, todas para probar ahí mismo. Ya elegidos y puestos: pasos clave A, botones 217/224 (diseño 1)
-y carrito 2 (hoja desde abajo con ×).
+Cuando el dueño tiene que elegir un diseño, se hace una página aparte, `http://localhost:3100/editor/propuestas-<tema>`
+(p. ej. `propuestas-c-galeria`), con las opciones a tamaño de celular y para probar ahí mismo, y una imagen de todas en
+`docs/version-<letra>/<tema>/`.
+- **En cuanto el dueño aprueba la elección, esa página se quita** (se mueve a `_para-borrar/<fecha>/`, nunca se borra) (dueño, 26-nov-2026), junto con el código de las
+  opciones que no eligió y los ajustes que solo servían para cambiar de opción; se queda la imagen en `docs/`. El 26-nov-2026
+  se borraron todas las que había (B, C, C y D, D; las de C de portada, galería, carrusel y colores), porque ya
+  estaban elegidas.
+- 28-nov-2026: `/editor/propuestas-d` ya no está; el dueño eligió todo (A6, dibujos con flechas naranjas, T4, P2, P3, KC1 y
+  KD2). Por la regla de no borrar nada, la carpeta se movió a `_para-borrar/2026-11-28/` (con `LISTA.md`); la borra el dueño.
+- 28-nov-2026, segunda tanda: el dueño eligió R1 (imagen chica a un lado del tamaño en el paso 3) y M1 (junto a «Paso 2
+  de 3» con el nombre corto, `short_name`). La página se movió a `_para-borrar/2026-11-28/`. Los recortes sin fondo van en
+  la pieza «option» (`image`); mientras, la foto del catálogo.
 - Un módulo con «use client» solo puede pasarle componentes a la página del servidor, no listas: los nombres y textos
   de cada propuesta van en `page.tsx`.
 

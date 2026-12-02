@@ -13,15 +13,15 @@
     "photo_text": "Foto {n} de {total}",
     "zoom_text": "Ampliar",
     "close_text": "Cerrar",
-    "size_question": "Elige la medida de tu tubería",
-    "size_help": "Mide el hueco de la tubería sin la rejilla.",
-    "chosen_text": "Elegiste la",
+    "size_question": "Elija la medida de su tubería",
+    "size_help": "Mida el hueco de la tubería sin la rejilla.",
+    "chosen_text": "Eligió la",
     "add_button": "Añadir al carrito",
     "sold_out": "Agotado",
-    "missing_text": "Primero elige tu tamaño.",
+    "missing_text": "Primero elija su tamaño.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, me interesa el tapón inflable para coladeras, ¿qué medida necesito?",
-    "whatsapp_text": "Pregúntanos por WhatsApp"
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {
@@ -172,7 +172,7 @@
     "fondo": "blanco",
     "subheading": "Ficha técnica",
     "heading": "Medidas y material",
-    "note": "¿No sabes qué medida es tu tubería? Mándanos una foto por WhatsApp y te ayudamos."
+    "note": "¿No sabe qué medida es su tubería? Mándenos una foto por WhatsApp y le ayudamos."
    },
    "bloques": [
     {
@@ -249,9 +249,8 @@
     "fondo": "blanco",
     "subheading": "Antes de comprar",
     "heading": "Las {n} dudas más comunes",
-    "text": "Toca una pregunta para ver la respuesta.",
-    "other_question": "¿No está tu duda?",
-    "other_text": "Escríbenos: te contesta una persona del equipo.",
+    "other_question": "¿No está su duda?",
+    "other_text": "Escríbanos y le contesta una persona del equipo.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre el tapón inflable, ¿me pueden ayudar?",
     "whatsapp_text": "Preguntar por WhatsApp"
@@ -262,7 +261,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Cómo se pone?",
-      "description": "<p>Retira la rejilla o tapadera de la coladera y limpia la tubería. Mete el tapón, conéctale una bomba de aire convencional e ínflalo hasta que selle firme el contorno. Si al moverlo no se desplaza, quedó bien.</p>"
+      "description": "<p>Retire la rejilla o tapadera de la coladera y limpie la tubería. Meta el tapón, conéctele una bomba de aire convencional e ínflelo hasta que selle firme el contorno. Si al moverlo no se desplaza, quedó bien.</p>"
      }
     },
     {
@@ -270,7 +269,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Qué medida necesito?",
-      "description": "<p>La del diámetro de tu tubería: hay de 2, 3 y 4 pulgadas (5, 7.5 y 10 cm). Mide el hueco de la tubería sin la rejilla.</p>"
+      "description": "<p>La del diámetro de su tubería. Hay de 2, 3 y 4 pulgadas (5, 7.5 y 10 cm). Mida el hueco de la tubería sin la rejilla.</p>"
      }
     },
     {
@@ -304,7 +303,7 @@
    "tipo": "d-otros",
    "ajustes": {
     "fondo": "gris",
-    "subheading": "También te puede servir",
+    "subheading": "También le puede servir",
     "heading": "Otros productos",
     "from_text": "Desde",
     "button_text": "Ver producto"
@@ -335,9 +334,9 @@
      "tipo": "product",
      "ajustes": {
       "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
-      "heading": "Compuerta XXL a tu medida",
+      "heading": "Compuerta XXL a su medida",
       "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
-      "alt": "Compuerta XXL a tu medida"
+      "alt": "Compuerta XXL a su medida"
      }
     },
     {
@@ -387,12 +386,12 @@
    "tipo": "d-cierre",
    "ajustes": {
     "heading": "La temporada de lluvias no espera",
-    "text": "Protege tu entrada antes de la próxima tormenta.",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
     "button_text": "Elegir mi medida",
     "button_link": "#comprar",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, revisé la página del tapón inflable y tengo una duda, ¿me pueden ayudar?",
-    "whatsapp_text": "Pregúntanos por WhatsApp"
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {

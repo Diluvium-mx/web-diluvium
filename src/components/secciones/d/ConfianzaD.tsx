@@ -1,5 +1,5 @@
 // Sección «d-confianza»: confianza como en Andafacil. Arriba, Shark Tank México: la foto en el set, el título, el texto
-// y el enlace al video en YouTube. Luego «Dónde más nos encuentras»: Mercado Libre y Amazon con su logo y su enlace
+// y el video de YouTube ahí mismo (dueño, 27-nov-2026: como en Nosotros; se reproduce al tocarlo, VideoYoutubeC). Luego «Dónde más nos encuentras»: Mercado Libre y Amazon con su logo y su enlace
 // (piezas «marketplace»). Al final, la garantía en un recuadro con su ícono.
 
 import Image from "next/image";
@@ -10,6 +10,7 @@ import { textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { medidasImagen } from "../ImagenBanner";
 import { claseFondoD, EtiquetaD, IconoD, TARJETA_D, TituloD } from "./comun";
+import { VideoYoutubeC } from "../c/VideosC";
 
 function medidas(src: string) {
   if (/\.svg$/i.test(src)) return { width: 64, height: 64, unoptimized: true };
@@ -45,12 +46,9 @@ export function ConfianzaD({ seccion }: PropsSeccion) {
               <p className="m-0 font-titulo text-[26px] leading-tight font-semibold text-[#0b2545] md:text-[30px]">{formato(textoVersion(a, "shark_heading"))}</p>
               {texto(a, "shark_text") && <p className="m-0 mt-3 text-[18px] leading-[1.6]">{formato(textoVersion(a, "shark_text"))}</p>}
               {enlaceShark && (
-                <a href={enlaceShark} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-12 items-center gap-2.5 self-start rounded-xl bg-[#0b2545] px-5 text-[17px] font-semibold text-white hover:bg-[#13345e]">
-                  <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden="true" focusable="false">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                  {tx(a, "shark_link_text", "Ver el video en YouTube")}
-                </a>
+                <div className="mt-5">
+                  <VideoYoutubeC enlace={enlaceShark} titulo={tx(a, "shark_link_text", "Ver el video en YouTube")} />
+                </div>
               )}
             </div>
           </div>

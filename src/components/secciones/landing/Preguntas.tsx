@@ -1,25 +1,19 @@
 // Sección «landing-preguntas»: los miedos reales en acordeón (<details>, se abren con teclado y lectores de
 // pantalla sin código extra; abrir una cierra la otra). En computadora el título y el WhatsApp van a la izquierda.
-// Con «search_heading» (Producto de B1, 21-nov-2026): las preguntas en tarjetas y al final una caja para escribir otra y
-// ver la respuesta ahí mismo (PreguntasTarjetas.tsx, propuesta 1 que eligió el dueño), con las de la sección más
-// preguntas-banco.ts (incluye la guía de Angela del CRM).
+// Con «cards» (Producto y Portada de B): las preguntas en tarjetas (PreguntasTarjetas.tsx, propuesta 1 que eligió el
+// dueño). La caja para escribir otra pregunta se quitó el 1-dic-2026 (dueño).
 
 import { Fragment } from "react";
 import type { PropsSeccion } from "../registro";
 import { texto, type Bloque } from "@/lib/contenido";
-import type { EntradaBanco } from "./buscarPregunta";
 import { TextoRico } from "@/components/comunes/Texto";
-import { datosVenta, pesos, textoVersion, rellenar, tx } from "./datos";
-import { formato, sinFormato } from "./formato";
+import { textoVersion } from "./datos";
+import { formato } from "./formato";
 import { CLASE_ENLACE, IconoWhatsapp } from "./piezas";
 import { PreguntasTarjetas } from "./PreguntasTarjetas";
-import { BANCO_EXTRA } from "./preguntas-banco";
-import { producto as buscarProducto } from "@/components/producto/catalogo";
+import { rellenarBanco, type EntradaBanco } from "./preguntas-banco";
 import { claseFondo, fondoPropio } from "./Olas";
 
-const ENLACE_MEDIDA = "/products/compuerta-anti-inundaciones-hecha-a-la-medida";
-// Ejemplos que van cambiando dentro de la caja (preguntas que no están en las de arriba y que el banco contesta).
-const EJEMPLOS = ["¿Llega a Monterrey?", "¿Cuánto pesa?", "¿Hay para cochera?", "¿Puedo pagar a meses?", "Mi puerta mide 95 cm", "¿Hacen más altas?", "¿Algo para la coladera?", "¿Qué horario tienen?", "¿Tienen tienda física?"].join("\n");
 
 /** Texto plano de una respuesta con formato («<p>Sí. …</p>» → «Sí. …»). */
 const plano = (html: string) =>
@@ -50,33 +44,23 @@ function conMano(titulo: string) {
   );
 }
 
-/** Las preguntas de la sección (con su respuesta en texto plano) más las del banco, con los precios del catálogo. */
-export function armarBanco(preguntas: Bloque[]): EntradaBanco[] {
-  const medida = buscarProducto(ENLACE_MEDIDA.split("/").pop() ?? "");
-  const precioMedida = medida?.variantes[0] ? pesos(medida.variantes[0].precio) : "un precio según la medida";
-  return [
-    ...preguntas.map((p) => ({
-      pregunta: textoVersion(p.ajustes, "heading"),
-      respuesta: plano(rellenar(texto(p.ajustes, "description"))),
-      pieza: p.id,
-      // «whatsapp_message»: el mensaje ya escrito del enlace de WhatsApp debajo de la respuesta (solo si la respuesta pide escribir).
-      whatsapp: texto(p.ajustes, "whatsapp_message") || undefined,
-    })),
-    ...BANCO_EXTRA.map((e) => ({ ...e, respuesta: rellenar(e.respuesta).replace("{precio_medida}", precioMedida) })),
-  ];
-}
-
-/** Los tamaños con su rango de medidas (para contestar «mi puerta mide 95 cm»). */
-export function tamanosBuscador() {
-  return (datosVenta()?.tamanos ?? []).filter((t) => t.medidas).map((t) => ({ nombre: t.nombre, medidas: t.medidas }));
+/** Las preguntas de la sección, con su respuesta en texto plano y los precios del catálogo. */
+function tarjetas(preguntas: Bloque[]): EntradaBanco[] {
+  return preguntas.map((p) => ({
+    pregunta: textoVersion(p.ajustes, "heading"),
+    respuesta: plano(rellenarBanco(texto(p.ajustes, "description"))),
+    pieza: p.id,
+    // «whatsapp_message»: el mensaje ya escrito del enlace de WhatsApp debajo de la respuesta (solo si la respuesta pide escribir).
+    whatsapp: texto(p.ajustes, "whatsapp_message") || undefined,
+  }));
 }
 
 export function PreguntasVersion({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
   const preguntas = seccion.bloques.filter((b) => b.tipo === "question");
   const whatsapp = texto(a, "whatsapp_link");
-  const tituloBuscador = texto(a, "search_heading");
-  const banco = tituloBuscador ? armarBanco(preguntas) : [];
+  // «cards»: las preguntas en tarjetas (Producto y Portada de B); sin él, la lista de siempre.
+  const conTarjetas = a.cards === true;
   return (
     <section data-seccion="landing-preguntas" id="preguntas" aria-labelledby="titulo-preguntas" className={`${claseFondo(fondoPropio(seccion.ajustes, "blanco"))} py-14 text-marino md:py-20`}>
       <div className="marco-version grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
@@ -89,29 +73,12 @@ export function PreguntasVersion({ seccion }: PropsSeccion) {
           {whatsapp && texto(a, "text") && (
             <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-evento="toca_whatsapp" className={`${CLASE_ENLACE} mt-2 text-marino`}>
               <IconoWhatsapp className="size-5 text-[#1a7f37]" />
-              Escríbenos por WhatsApp
+              Escríbanos por WhatsApp
             </a>
           )}
         </div>
-        {tituloBuscador ? (
-          <PreguntasTarjetas
-            titulo={tituloBuscador}
-            faqs={banco.slice(0, preguntas.length)}
-            banco={banco}
-            tamanos={tamanosBuscador()}
-            whatsapp={whatsapp}
-            enlaceMedida={ENLACE_MEDIDA}
-            placeholder={tx(a, "search_placeholder", "Ej. ¿Llega a Monterrey?")}
-            textoBoton={tx(a, "search_button", "Preguntar")}
-            textoSinRespuesta={tx(a, "no_answer_text", "Mándanos tu pregunta por WhatsApp y te contestamos.")}
-            textoWhatsapp={tx(a, "whatsapp_answer_text", "Escríbenos por WhatsApp")}
-            mensajeSinRespuesta={tx(a, "no_answer_message", "Hola, tengo una pregunta que no encontré en su página: {pregunta}")}
-            mensajeAngosta={tx(a, "narrow_message", "Hola, mi entrada mide {cm} cm, ¿qué compuerta me recomiendan?")}
-            ejemplos={tx(a, "search_examples", EJEMPLOS)
-              .split("\n")
-              .map((e) => sinFormato(e).replace(/^Ej\.\s*/i, ""))
-              .filter(Boolean)}
-          />
+        {conTarjetas ? (
+          <PreguntasTarjetas faqs={tarjetas(preguntas)} whatsapp={whatsapp} />
         ) : (
         <div>
           <div className="border-t border-linea">
@@ -123,7 +90,7 @@ export function PreguntasVersion({ seccion }: PropsSeccion) {
                   <path d="M12 5v14M5 12h14" />
                 </svg>
               </summary>
-              <TextoRico html={rellenar(texto(p.ajustes, "description"))} className="pb-5 text-[16.5px] leading-[1.6] text-tinta" />
+              <TextoRico html={rellenarBanco(texto(p.ajustes, "description"))} className="pb-5 text-[16.5px] leading-[1.6] text-tinta" />
             </details>
           ))}
           </div>

@@ -3,12 +3,14 @@
 //     foto o «video automático» y enlace opcional). C: foto arriba y texto grande, alternando lados en computadora.
 //     D: línea de tiempo con un punto amarillo por capítulo.
 //   «c-premios» / «d-premios»: reconocimientos (piezas «award»: foto, título y de quién es; cada uno con su ancla,
-//   p. ej. #award-shark, a donde lleva la etiqueta de Shark Tank de la portada de D). C: renglones con la foto a
+//   p. ej. #award-shark, a donde lleva la etiqueta de Shark Tank de la portada de D; con «video», el reproductor de
+//   YouTube debajo, como el de Shark Tank en C). C: renglones con la foto a
 //     la izquierda. D: tarjetas con borde.
 //   «c-cita» / «d-cita»: un mensaje grande con firma. C: tarjeta azul muy clara. D: banda azul marino con comillas
 //     amarillas.
 
 import Image from "next/image";
+import { VideoYoutubeC } from "../c/VideosC";
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
@@ -57,9 +59,9 @@ export function HistoriaCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo 
               <li key={b.id} data-pieza={b.id} className={`relative grid items-center gap-6 md:grid-cols-2 md:gap-12`}>
                 {d && <span className="absolute top-1 -left-[35px] size-5 rounded-full border-4 border-white bg-[#ffc83d] shadow md:-left-[51px]" aria-hidden="true" />}
                 {(foto || video) && (
-                  <div className={`relative aspect-[4/3] overflow-hidden ${e.foto} bg-[#f3f8fd] ${!d && i % 2 === 1 ? "md:order-2" : ""} ${d ? "border border-[#d9e2ec]" : ""}`}>
+                  <div className={`relative aspect-[4/3] overflow-hidden ${e.foto} bg-(--c-fondo) ${!d && i % 2 === 1 ? "md:order-2" : ""} ${d ? "border border-[#d9e2ec]" : ""}`}>
                     {video ? (
-                      <VideoAutomatico src={video} poster={foto} alt={texto(ba, "alt")} estilo={estiloFoto(ba, "video")} marca={marcaEditar(seccion.id, b.id, "video")} tocaParaOir={tx(a, "sound_hint", "Toca para oír")} sinSonido={!tieneSonido(video)} />
+                      <VideoAutomatico src={video} poster={foto} alt={texto(ba, "alt")} estilo={estiloFoto(ba, "video")} marca={marcaEditar(seccion.id, b.id, "video")} tocaParaOir={tx(a, "sound_hint", "Toque para oír")} sinSonido={!tieneSonido(video)} />
                     ) : (
                       <Image src={foto} alt={texto(ba, "alt")} fill sizes="(min-width: 1200px) 600px, (min-width: 768px) 46vw, calc(100vw - 32px)" style={estiloFoto(ba)} {...marcaEditar(seccion.id, b.id, "image")} className="object-cover" />
                     )}
@@ -101,7 +103,9 @@ export function PremiosCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo }
   const premios = seccion.bloques.filter((b) => b.tipo === "award");
   return (
     <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondo(estilo, texto(a, "fondo") || (d ? "gris" : "claro"))} ${e.seccion}`}>
-      <div className="marco-version">
+      {/* #premios: a donde llevan la etiqueta de Shark Tank de la portada de D (216) y el logo de B (dueño, 1-dic-2026). El
+          título de arriba queda justo debajo del encabezado fijo, para que se vea toda la parte con la tarjeta y su video. */}
+      <div id="premios" className="marco-version scroll-mt-[88px]">
         <Arriba estilo={estilo}>{texto(a, "subheading") ? formato(textoVersion(a, "subheading")) : null}</Arriba>
         <h2 id={`titulo-${seccion.id}`} className={`${e.h2} max-w-[40rem]`}>
           {formato(textoVersion(a, "heading"))}
@@ -112,17 +116,26 @@ export function PremiosCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo }
           {premios.map((b) => {
             const ba = b.ajustes;
             const foto = texto(ba, "image");
+            // Video de YouTube debajo del premio (dueño, 26-nov-2026: el de Shark Tank en C1-N4), con «video».
+            const video = texto(ba, "video");
             return (
-              <li key={b.id} id={b.id.replace(/_/g, "-")} data-pieza={b.id} className={`scroll-mt-28 overflow-hidden ${d ? e.tarjeta : `${e.tarjeta} flex items-center gap-4 p-4`}`}>
+              <li key={b.id} id={b.id.replace(/_/g, "-")} data-pieza={b.id} className={`scroll-mt-28 overflow-hidden ${d ? e.tarjeta : `${e.tarjeta} p-4 ${video ? "md:col-span-2" : ""}`}`}>
+                <div className={d ? "" : "flex items-center gap-4"}>
                 {foto && (
-                  <div className={`relative shrink-0 overflow-hidden bg-[#f3f8fd] ${d ? "aspect-[4/3]" : "size-28 rounded-2xl"}`}>
+                  <div className={`relative shrink-0 overflow-hidden bg-(--c-fondo) ${d ? "aspect-[4/3]" : "size-28 rounded-2xl"}`}>
                     <Image src={foto} alt={texto(ba, "alt")} fill sizes={d ? "(min-width: 1024px) 400px, (min-width: 640px) 50vw, calc(100vw - 32px)" : "112px"} style={estiloFoto(ba)} {...marcaEditar(seccion.id, b.id, "image")} className="object-cover" />
                   </div>
                 )}
                 <div className={d ? "p-5" : "min-w-0"}>
-                  <h3 className="m-0 font-titulo text-[20px] leading-tight font-semibold text-[#06182f]">{formato(textoVersion(ba, "heading"))}</h3>
+                  <h3 className={`m-0 font-titulo text-[20px] leading-tight font-semibold ${e.fuerte}`}>{formato(textoVersion(ba, "heading"))}</h3>
                   {texto(ba, "text") && <p className={`m-0 mt-1.5 text-[17px] leading-[1.45] ${e.suave}`}>{formato(textoVersion(ba, "text"))}</p>}
                 </div>
+                </div>
+                {video && (
+                  <div className={d ? "px-5 pb-5" : "mt-4"}>
+                    <VideoYoutubeC enlace={video} titulo={textoVersion(ba, "heading")} />
+                  </div>
+                )}
               </li>
             );
           })}
@@ -141,21 +154,21 @@ export function CitaCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo }) {
   return (
     <section data-seccion={seccion.tipo} aria-label={tx(a, "label", "Mensaje del equipo")} className={`${d ? "bg-[#0b2545] text-white" : "bg-white"} ${e.seccion}`}>
       <div className={`marco-version max-w-[60rem] ${d ? "" : ""}`}>
-        <div className={d ? "grid gap-6 md:text-center" : "grid gap-6 rounded-3xl bg-[#f3f8fd] p-6 md:p-12 md:text-center"}>
+        <div className={d ? "grid gap-6 md:text-center" : "grid gap-6 rounded-3xl bg-(--c-fondo) p-6 md:p-12 md:text-center"}>
           {foto && (
             <div className={`relative mx-auto aspect-[16/9] w-full overflow-hidden ${e.foto}`}>
               <Image src={foto} alt={texto(a, "alt")} fill sizes="(min-width: 1024px) 960px, calc(100vw - 32px)" style={estiloFoto(a)} {...marcaEditar(seccion.id, "", "image")} className="object-cover" />
             </div>
           )}
-          {texto(a, "text") && <p className={`m-0 text-[19px] leading-[1.6] ${d ? "text-white/90" : "text-[#1f2d3d]"}`}>{formato(textoVersion(a, "text"))}</p>}
+          {texto(a, "text") && <p className={`m-0 text-[19px] leading-[1.6] ${d ? "text-white/90" : "text-(--c-texto)"}`}>{formato(textoVersion(a, "text"))}</p>}
           <blockquote className="m-0">
             {d && (
               <span className="block font-titulo text-[72px] leading-[0.6] text-[#ffc83d]" aria-hidden="true">
                 “
               </span>
             )}
-            <p className={`m-0 font-titulo text-[28px] leading-[1.25] font-semibold md:text-[38px] ${d ? "mt-4 text-white" : "text-[#06182f]"}`}>{formato(textoVersion(a, "heading"))}</p>
-            {texto(a, "signature") && <footer className={`mt-5 text-[18px] font-bold ${d ? "text-[#ffc83d]" : "text-[#1663a8]"}`}>{formato(textoVersion(a, "signature"))}</footer>}
+            <p className={`m-0 font-titulo text-[28px] leading-[1.25] font-semibold md:text-[38px] ${d ? "mt-4 text-white" : e.fuerte}`}>{formato(textoVersion(a, "heading"))}</p>
+            {texto(a, "signature") && <footer className={`mt-5 text-[18px] font-bold ${d ? "text-[#ffc83d]" : "text-(--c-acento)"}`}>{formato(textoVersion(a, "signature"))}</footer>}
           </blockquote>
           {boton && (
             <a href={texto(a, "button_link") || "/"} className={`${e.boton} md:mx-auto`}>

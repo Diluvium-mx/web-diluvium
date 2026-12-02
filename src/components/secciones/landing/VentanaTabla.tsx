@@ -13,7 +13,7 @@ export function VentanaTabla({
   className,
   tamanos,
   titulo = "Tabla de tamaños",
-  nota = "Mide el ancho de tu entrada de marco a marco.",
+  nota = "Mida el ancho de su entrada de marco a marco.",
   columnas,
   foto,
 }: {

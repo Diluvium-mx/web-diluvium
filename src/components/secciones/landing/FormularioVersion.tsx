@@ -50,7 +50,7 @@ export function FormularioVersion({ textos, prueba = false, clases }: { textos: 
     // En la copia de prueba las páginas de B son archivos fijos: el mensaje no tiene a dónde ir (docs/despliegue.md).
     if (prueba) {
       setEstado("error");
-      setMensajeError("Esta es la copia de prueba de la página: aquí los mensajes no se envían. Escríbenos por WhatsApp.");
+      setMensajeError("Esta es la copia de prueba de la página y aquí los mensajes no se envían. Escríbanos por WhatsApp.");
       return;
     }
     iniciar(async () => {
@@ -68,7 +68,7 @@ export function FormularioVersion({ textos, prueba = false, clases }: { textos: 
       );
       } catch {
         setEstado("error");
-        setMensajeError("No se pudo enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo.");
+        setMensajeError("No se pudo enviar su mensaje. Revise su conexión e inténtelo de nuevo.");
         return;
       }
       setEstado(r.ok ? "ok" : "error");

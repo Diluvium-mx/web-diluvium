@@ -33,14 +33,16 @@
      "id": "por-que-aumentan-las-inundaciones-en-nuestras-ciudades",
      "tipo": "article_card",
      "ajustes": {
-      "image": "/media/articles/Sacos-Arena_3c1a0389-be85-4266-a14e-33b4826e3923.jpg"
+      "image": "/media/arcads/aprobadas/g13-blog-costales.webp",
+      "alt": "Costales en la entrada de una casa que dejan pasar el agua"
      }
     },
     {
      "id": "como-prepararse-para-una-inundacion-en-temporada-de-lluvias",
      "tipo": "article_card",
      "ajustes": {
-      "image": "/media/articles/Frame_frame.png"
+      "image": "/media/arcads/aprobadas/g11-blog-calle-inundada.webp",
+      "alt": "Calle inundada en una colonia de Los Mochis"
      }
     }
    ]
@@ -50,11 +52,11 @@
    "tipo": "landing-cierre",
    "ajustes": {
     "heading": "La temporada de lluvias no espera",
-    "text": "Protege tu entrada antes de la próxima tormenta.",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
     "rating_text": "más de 200 reseñas",
     "button_text": "Proteger mi casa",
     "button_link": "/products/compuerta-anti-inundaciones",
-    "whatsapp_text": "¿Tienes otra duda? Te contestamos por WhatsApp.",
+    "whatsapp_text": "¿Tiene otra duda? Le contestamos por WhatsApp.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20le%C3%AD%20su%20blog%20y%20quiero%20proteger%20mi%20casa%20de%20las%20inundaciones%2C%20%C2%BFqu%C3%A9%20me%20recomiendan%3F",
     "whatsapp_icon_end": true
    },
@@ -63,7 +65,7 @@
      "id": "point_1",
      "tipo": "point",
      "ajustes": {
-      "text": "Detiene hasta 50 cm de agua en tu puerta"
+      "text": "Detiene hasta 50 cm de agua en su puerta"
      }
     },
     {

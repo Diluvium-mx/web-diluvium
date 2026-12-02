@@ -13,7 +13,7 @@ export function BarraAyudaC({ seccion }: PropsSeccion) {
   const telefono = texto(a, "phone_link");
   if (!whatsapp && !telefono) return null;
   return (
-    <div data-seccion="c-barra" className="fixed inset-x-0 bottom-0 z-30 border-t border-[#dbe7f3] bg-white/97 px-3 pt-2.5 pb-[max(10px,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-12px_rgba(6,24,47,0.35)] lg:hidden">
+    <div data-seccion="c-barra" className="fixed inset-x-0 bottom-0 z-30 border-t border-(--c-linea) bg-white/97 px-3 pt-2.5 pb-[max(10px,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-12px_rgba(6,24,47,0.35)] lg:hidden">
       <div className="mx-auto flex max-w-[560px] gap-2.5">
         {whatsapp && (
           <a
@@ -28,7 +28,7 @@ export function BarraAyudaC({ seccion }: PropsSeccion) {
           </a>
         )}
         {telefono && (
-          <a href={telefono} data-evento="toca_telefono" className="flex min-h-14 flex-1 items-center justify-center gap-2 rounded-2xl border-[2.5px] border-[#06182f] font-titulo text-[17px] font-medium text-[#06182f]">
+          <a href={telefono} data-evento="toca_telefono" className="flex min-h-14 flex-1 items-center justify-center gap-2 rounded-2xl border-[2.5px] border-(--c-tinta) font-titulo text-[17px] font-medium text-(--c-tinta)">
             <IconoTelefono />
             {tx(a, "phone_text", "Llamar")}
           </a>

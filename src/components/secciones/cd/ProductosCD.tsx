@@ -45,7 +45,7 @@ export function ProductosCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo
             const descuento = precio.antes && precio.antes > precio.precio ? Math.round(((precio.antes - precio.precio) / precio.antes) * 100) : 0;
             return (
               <li key={b.id} data-pieza={b.id} className="flex">
-                <a href={`/products/${p.nombre}`} className={`group flex w-full overflow-hidden text-[#06182f] ${e.tarjeta} ${d ? "flex-row lg:flex-col" : "flex-col"}`}>
+                <a href={`/products/${p.nombre}`} className={`group flex w-full overflow-hidden text-(--c-tinta) ${e.tarjeta} ${d ? "flex-row lg:flex-col" : "flex-col"}`}>
                   <div className={`relative shrink-0 overflow-hidden bg-white ${d ? "w-[40%] lg:aspect-square lg:w-auto" : "aspect-[4/3]"}`}>
                     {foto && (
                       <Image
@@ -63,7 +63,7 @@ export function ProductosCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo
                     {etiqueta && <span className={`absolute top-2.5 left-2.5 rounded-full px-3 py-1 text-[14px] font-bold ${e.insignia}`}>{formato(etiqueta)}</span>}
                   </div>
                   <div className={`flex min-w-0 flex-1 flex-col ${d ? "p-4" : "p-5"}`}>
-                    <h3 className={`m-0 font-titulo leading-tight font-semibold ${d ? "text-[19px]" : "text-[23px]"}`}>{formato(textoVersion(ba, "heading") || p.titulo)}</h3>
+                    <h3 className={`m-0 font-titulo leading-tight font-semibold ${e.fuerte} ${d ? "text-[19px]" : "text-[23px]"}`}>{formato(textoVersion(ba, "heading") || p.titulo)}</h3>
                     {texto(ba, "text") && <p className={`m-0 mt-1.5 leading-[1.45] ${e.suave} ${d ? "line-clamp-3 text-[16px] lg:line-clamp-none" : "text-[17.5px]"}`}>{formato(textoVersion(ba, "text"))}</p>}
                     {calif && (
                       <span className="mt-2">
@@ -72,13 +72,13 @@ export function ProductosCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo
                     )}
                     <p className="m-0 mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-1 pt-3">
                       {precio.desde && <span className={`text-[16px] ${e.suave}`}>{tx(a, "from_text", "Desde")}</span>}
-                      <span className={`font-titulo leading-none font-semibold ${d ? "text-[24px]" : "text-[28px]"}`}>{pesos(precio.precio)}</span>
+                      <span className={`font-titulo leading-none font-semibold ${e.fuerte} ${d ? "text-[24px]" : "text-[28px]"}`}>{pesos(precio.precio)}</span>
                       {precio.antes && <s className={`text-[16px] ${e.suave}`}>{pesos(precio.antes)}</s>}
                       {descuento > 0 && (
                         <span className="rounded-md bg-[#e3f5e8] px-2 py-0.5 text-[15px] font-bold text-[#1a7f37]">{tx(a, "discount_text", "-{porcentaje}%").replace("{porcentaje}", String(descuento))}</span>
                       )}
                     </p>
-                    <span className={`mt-4 inline-flex items-center justify-center gap-1.5 font-titulo font-semibold ${d ? "min-h-12 rounded-xl bg-boton px-4 text-[17px] text-white" : "min-h-14 rounded-2xl border-[2.5px] border-[#06182f] px-5 text-[18px] group-hover:bg-[#06182f] group-hover:text-white"}`}>
+                    <span className={`mt-4 inline-flex items-center justify-center gap-1.5 font-titulo font-semibold ${d ? "min-h-12 rounded-xl bg-boton px-4 text-[17px] text-white" : "min-h-14 rounded-2xl border-[2.5px] border-(--c-tinta) px-5 text-[18px] group-hover:bg-(--c-tinta) group-hover:text-white"}`}>
                       {tx(a, "button_text", "Ver producto")}
                       <Flecha className="size-5" />
                     </span>

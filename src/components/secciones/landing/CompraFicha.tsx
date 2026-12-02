@@ -8,7 +8,8 @@
 // - el botón dice el precio del tamaño elegido y, sin tamaño, lleva a elegirlo en vez de fallar.
 // El tamaño elegido lo comparten la barra de compra del celular y este bloque (eleccion.ts).
 
-import { useId, useState } from "react";
+import Image from "next/image";
+import { useId, useState, type ReactNode } from "react";
 import { conMensaje, type Tamano } from "./datos";
 import { agregarElegido, elegir, useElegido } from "./eleccion";
 import { ComoMedir } from "./ComoMedir";
@@ -44,6 +45,66 @@ function tamanoPara(cm: number, tamanos: Tamano[]): { tamano: Tamano } | { fuera
   return null;
 }
 
+/** «69–78 cm» → [69, 78]. */
+function rango(medidas: string): [number, number] | null {
+  const m = medidas.match(RANGO);
+  return m ? [Number(m[1]), Number(m[2])] : null;
+}
+
+/** Diseño M4 que eligió el dueño (30-nov-2026): franja de color con la frase y, debajo, la foto con el detalle. */
+function Sello({ color, icono, frase, foto, contenida, children }: { color: string; icono: ReactNode; frase: string; foto: string; contenida: boolean; children: ReactNode }) {
+  return (
+    <div className="mt-2.5 overflow-hidden rounded-xl bg-white">
+      <p className={`m-0 flex items-center gap-2 px-3 py-2 font-titulo text-[16px] leading-snug font-semibold text-white ${color}`}>
+        <span className="shrink-0" aria-hidden="true">
+          {icono}
+        </span>
+        {frase}
+      </p>
+      <div className="flex items-center gap-3 p-3">
+        <div className="relative h-[70px] w-[90px] shrink-0 overflow-hidden rounded-md">
+          <Image src={foto} alt="" fill sizes="90px" className={`medida-foto ${contenida ? "object-contain" : "object-cover"}`} />
+        </div>
+        <div className="min-w-0 flex-1 text-[15px] leading-5 text-tinta">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+const CLASE_BOTON_AZUL =
+  "mt-2 flex min-h-12 w-full items-center justify-center rounded-xl bg-marino px-4 text-center font-titulo text-[16px] font-medium text-white hover:bg-marino/90";
+
+const IconoPalomita = () => (
+  <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+    <path d="M5 12.5l4.5 4.5L19 7.5" className="medida-palomita" />
+  </svg>
+);
+
+/** ↔ de «hecha a su medida» (animación H3, dueño 30-nov-2026): la línea queda fija y las puntas empujan hacia afuera
+ *  dos veces, de ida y vuelta, y terminan en su lugar. */
+const IconoAncho = () => (
+  <svg viewBox="0 0 30 24" className="h-5 w-[26px]" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+    <path d="M6 12h18" />
+    <path d="M10 7l-5 5 5 5" className="medida-ancho-izq" />
+    <path d="M20 7l5 5-5 5" className="medida-ancho-der" />
+  </svg>
+);
+
+/** →← de la Mini (animación N1, dueño 30-nov-2026): las flechas se acercan al centro tres veces, de ida y vuelta,
+ *  dejando siempre aire entre las puntas (8 de distancia; cada una se mueve a lo más 2.5). */
+const IconoAngosto = () => (
+  <svg viewBox="0 0 34 24" className="h-5 w-7" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+    <g className="medida-angosto-izq">
+      <path d="M2 12h10" />
+      <path d="M8.5 8l4 4-4 4" />
+    </g>
+    <g className="medida-angosto-der">
+      <path d="M32 12H22" />
+      <path d="M25.5 8l-4 4 4 4" />
+    </g>
+  </svg>
+);
+
 export function CompraFicha({
   titulo,
   tamanos,
@@ -57,6 +118,8 @@ export function CompraFicha({
   whatsapp,
   textos = TEXTOS_COMPRA,
   textosComoMedir,
+  fotos,
+  mini,
 }: {
   titulo: string;
   tamanos: Tamano[];
@@ -71,6 +134,10 @@ export function CompraFicha({
   whatsapp: string;
   textos?: TextosCompra;
   textosComoMedir?: TextosComoMedir;
+  /** Fotos del resultado de la medida: la del tamaño que le queda, la hecha a la medida y la Mini. */
+  fotos: { tamano: string; tamanoRecorte: boolean; medida: string; mini: string };
+  /** La Mini Compuerta para entradas más angostas que el tamaño más chico (null en la página de la propia Mini). */
+  mini: { desde: number; enlace: string } | null;
 }) {
   const elegido = useElegido();
   const [aviso, setAviso] = useState("");
@@ -81,14 +148,20 @@ export function CompraFicha({
   const idAyuda = `${nombre}-ayuda`;
 
   const actual = tamanos.find((t) => t.id === elegido) ?? null;
-  const resultado = medida ? tamanoPara(Number(medida.replace(",", ".")), tamanos) : null;
+  const cmNumero = Number(medida.replace(",", "."));
+  const cmEscrito = medida.replace(",", ".");
+  // El resultado sale desde dos dígitos (dueño, 30-nov-2026): con un solo número aún está escribiendo y no debe salir
+  // «más angosta».
+  const completa = medida.replace(/\D/g, "").length >= 2;
+  const resultado = completa ? tamanoPara(cmNumero, tamanos) : null;
+  const claveResultado = !resultado ? "nada" : "tamano" in resultado ? `tamano-${resultado.tamano.id}` : `${resultado.fuera}-${mini && cmNumero >= mini.desde ? "mini" : "no"}`;
   const unico = tamanos.length === 1;
   // Para la tabla de «Ver pasos clave»: solo los tamaños con medidas.
   const pasos = tamanos.filter((t) => t.medidas).map((t) => ({ nombre: t.nombre, medidas: t.medidas }));
 
   function alMedir(valor: string) {
     setMedida(valor);
-    const r = valor ? tamanoPara(Number(valor.replace(",", ".")), tamanos) : null;
+    const r = valor.replace(/\D/g, "").length >= 2 ? tamanoPara(Number(valor.replace(",", ".")), tamanos) : null;
     if (r && "tamano" in r) {
       const agotado = r.tamano.existencias !== null && r.tamano.existencias <= 0;
       // Elegido por su medida: cuenta igual que tocar el tamaño.
@@ -135,40 +208,73 @@ export function CompraFicha({
             )}
           </div>
           {/* Sin texto de ayuda mientras no escriben (Producto 74, quitado el 21-nov-2026): el resultado aparece al escribir. */}
-          <p id={`${idAyuda}-resultado`} aria-live="polite" className="m-0 text-[15px] leading-5 text-tinta [&:not(:empty)]:mt-2">
+          {/* Animación A5 que eligió el dueño (30-nov-2026): el recuadro crece de alto suave (lo de abajo baja poco a poco),
+              el resultado sube mientras aparece, la palomita se dibuja y la foto se acerca. Al cambiar de caso o de tamaño
+              vuelve a entrar (la clave cambia). Quien pide menos movimiento lo ve sin animación (versiones.css). */}
+          <div id={`${idAyuda}-resultado`} aria-live="polite" className={`medida-crece grid ${resultado ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+            <div className="min-h-0 overflow-hidden">
+            <div key={claveResultado} className="medida-entra">
             {resultado && "tamano" in resultado && (
-              <>
-                {textos.teQueda
-                  .split(/(\{tamano\})/)
-                  .map((parte, i) => (parte === "{tamano}" ? <strong key={i}>{resultado.tamano.nombre}</strong> : parte.replace("{medidas}", resultado.tamano.medidas)))}
-              </>
+              <Sello
+                color="bg-[#1a7f37]"
+                icono={<IconoPalomita />}
+                frase={textos.teQueda.replace("{cm}", cmEscrito).replace("{tamano}", resultado.tamano.nombre)}
+                foto={fotos.tamano}
+                contenida={fotos.tamanoRecorte}
+              >
+                <p className="m-0 font-titulo text-[20px] leading-tight font-bold text-marino">{resultado.tamano.nombre}</p>
+                {rango(resultado.tamano.medidas) && (
+                  <p className="m-0">{textos.teQuedaDetalle.replace("{medidas}", `${rango(resultado.tamano.medidas)?.[0]} a ${rango(resultado.tamano.medidas)?.[1]} cm`)}</p>
+                )}
+              </Sello>
             )}
             {resultado && "fuera" in resultado && resultado.fuera === "grande" && (
+              <Sello color="bg-marino" icono={<IconoAncho />} frase={textos.masAncha} foto={fotos.medida} contenida={false}>
+                <p className="m-0">{textos.masAnchaDetalle}</p>
+              </Sello>
+            )}
+            {resultado && "fuera" in resultado && resultado.fuera === "grande" && (
+              <a href={enlaceMedida} className={CLASE_BOTON_AZUL}>
+                {textos.masAnchaEnlace}
+              </a>
+            )}
+            {resultado && "fuera" in resultado && resultado.fuera === "chica" && mini && cmNumero >= mini.desde && (
               <>
-                {textos.masAncha}{" "}
-                <a href={enlaceMedida} className="font-semibold text-marino underline decoration-2 underline-offset-4">
-                  {textos.masAnchaEnlace}
+                <Sello color="bg-[#9a6700]" icono={<IconoAngosto />} frase={textos.mini} foto={fotos.mini} contenida={false}>
+                  <p className="m-0">{textos.miniDetalle}</p>
+                </Sello>
+                <a href={mini.enlace} className={CLASE_BOTON_AZUL}>
+                  {textos.miniEnlace}
                 </a>
-                .
               </>
             )}
-            {resultado && "fuera" in resultado && resultado.fuera === "chica" && (
-              <>
-                {textos.masAngosta}{" "}
-                {/* Con su medida ya escrita en el mensaje (dueño, 24-nov-2026: cada WhatsApp con lo que la persona quiere). */}
+            {resultado && "fuera" in resultado && resultado.fuera === "chica" && !(mini && cmNumero >= mini.desde) && (
+              // Más angosta que todo (diseño M2): la pregunta con su medida y el botón de WhatsApp con su medida ya escrita.
+              <div className="mt-2.5 rounded-xl border-2 border-marino bg-white p-3">
+                <div className="flex items-start gap-3">
+                  <div className="relative size-16 shrink-0 overflow-hidden rounded-lg">
+                    <Image src={fotos.mini} alt="" fill sizes="64px" className="object-cover" />
+                  </div>
+                  <div>
+                    <p className="m-0 font-titulo text-[18px] leading-snug font-semibold text-marino">{textos.masAngosta.replace("{cm}", cmEscrito)}</p>
+                    <p className="m-0 mt-1 text-[15px] leading-5 text-tinta">{textos.masAngostaDetalle}</p>
+                  </div>
+                </div>
                 <a
-                  href={conMensaje(whatsapp, textos.mensajeAngosta.replace("{cm}", medida.replace(",", ".")))}
+                  href={conMensaje(whatsapp, textos.mensajeAngosta.replace("{cm}", cmEscrito))}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-evento="toca_whatsapp"
-                  className="font-semibold text-marino underline decoration-2 underline-offset-4"
+                  className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-[#1a7f37] px-3 text-center font-titulo text-[16px] font-medium text-[#14632b] hover:bg-[#1a7f37]/5"
                 >
+                  <IconoWhatsapp className="size-5 shrink-0 text-[#1a7f37]" />
                   {textos.masAngostaEnlace}
                 </a>
-                .
-              </>
+              </div>
             )}
-          </p>
+            </div>
+            </div>
+          </div>
         </div>
       )}
 
@@ -251,7 +357,7 @@ export function CompraFicha({
         onClick={() => {
           const id = unico ? tamanos[0].id : elegido;
           if (id === null) {
-            setAviso(textoError || "Elige un tamaño para continuar.");
+            setAviso(textoError || "Elija un tamaño para continuar.");
             const grupo = document.getElementById("tamanos");
             grupo?.scrollIntoView({ block: "center", behavior: "smooth" });
             grupo?.querySelector<HTMLInputElement>("input:not(:disabled)")?.focus({ preventScroll: true });

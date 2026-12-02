@@ -98,11 +98,33 @@ function ResenaCorta({ foto }: { foto: string }) {
           <Estrellas className="size-4" />
           <span className="sr-only">{r.calificacion} de 5 estrellas</span>
         </span>
-        <blockquote className="m-0 mt-1 line-clamp-3 text-[14.5px] leading-[1.45] text-tinta">«{r.texto.trim()}»</blockquote>
+        <blockquote className="m-0 mt-1 line-clamp-3 text-[14.5px] leading-[1.45] text-tinta">{r.texto.trim()}</blockquote>
         <figcaption className="mt-1 text-[14px] font-bold">{r.nombre}</figcaption>
       </div>
     </figure>
   );
+}
+
+/** Fotos del resultado de «¿Cuánto mide tu entrada?» (diseño M4, 30-nov-2026): la compuerta estándar va recortada
+ *  (sin fondo); los demás productos, con su primera foto. */
+function fotosMedida(nombre: string) {
+  const primera = (n: string) => buscarProducto(n)?.imagenes[0]?.src ?? "";
+  const estandar = nombre === PRODUCTO_PRINCIPAL;
+  return {
+    tamano: estandar ? "/media/arcads/aprobadas/recorte-compuerta.png" : primera(nombre),
+    tamanoRecorte: estandar,
+    medida: "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
+    mini: primera("mini-compuerta"),
+  };
+}
+
+/** La Mini Compuerta como opción para entradas más angostas (no en su propia página). */
+function miniPara(nombre: string): { desde: number; enlace: string } | null {
+  if (nombre === "mini-compuerta") return null;
+  const desde = buscarProducto("mini-compuerta")
+    ?.variantes.map((v) => v.titulo.match(/\((\d+)\s*cm/)?.[1])
+    .find(Boolean);
+  return desde ? { desde: Number(desde), enlace: "/products/mini-compuerta" } : null;
 }
 
 export function FichaVersion({ seccion, producto }: PropsSeccion) {
@@ -153,7 +175,7 @@ export function FichaVersion({ seccion, producto }: PropsSeccion) {
             forma={texto(a, "gallery_style") === "baja" ? "baja" : "normal"}
             pie={r("media_caption")}
             pista={tx(a, "drag_hint", "← Arrastra la línea →")}
-            tocaParaOir={tx(a, "sound_hint", "Toca para oír")}
+            tocaParaOir={tx(a, "sound_hint", "Toque para oír")}
           />
         </div>
 
@@ -207,7 +229,7 @@ export function FichaVersion({ seccion, producto }: PropsSeccion) {
 
           <div className="mt-4">
             <CompraFicha
-              titulo={r("size_heading") || "Elige tu tamaño"}
+              titulo={r("size_heading") || "Elija su tamaño"}
               tamanos={venta.tamanos}
               textoMedir={r("measure_text")}
               textoAyuda={r("helper_text")}
@@ -217,12 +239,20 @@ export function FichaVersion({ seccion, producto }: PropsSeccion) {
               textoBoton={r("button_text") || "Añadir al carrito"}
               textoError={r("error_text")}
               whatsapp={whatsappFicha}
+              fotos={fotosMedida(nombre)}
+              mini={miniPara(nombre)}
               textos={{
                 placeholder: tx(a, "measure_placeholder", TEXTOS_COMPRA.placeholder),
                 teQueda: tx(a, "fit_text", TEXTOS_COMPRA.teQueda),
+                teQuedaDetalle: tx(a, "fit_detail", TEXTOS_COMPRA.teQuedaDetalle),
                 masAncha: tx(a, "wider_text", TEXTOS_COMPRA.masAncha),
+                masAnchaDetalle: tx(a, "wider_detail", TEXTOS_COMPRA.masAnchaDetalle),
                 masAnchaEnlace: tx(a, "wider_link_text", TEXTOS_COMPRA.masAnchaEnlace),
+                mini: tx(a, "mini_text", TEXTOS_COMPRA.mini),
+                miniDetalle: tx(a, "mini_detail", TEXTOS_COMPRA.miniDetalle),
+                miniEnlace: tx(a, "mini_link_text", TEXTOS_COMPRA.miniEnlace),
                 masAngosta: tx(a, "narrower_text", TEXTOS_COMPRA.masAngosta),
+                masAngostaDetalle: tx(a, "narrower_detail", TEXTOS_COMPRA.masAngostaDetalle),
                 masAngostaEnlace: tx(a, "narrower_link_text", TEXTOS_COMPRA.masAngostaEnlace),
                 agotado: tx(a, "sold_out_text", TEXTOS_COMPRA.agotado),
                 whatsapp: tx(a, "whatsapp_button_text", TEXTOS_COMPRA.whatsapp),

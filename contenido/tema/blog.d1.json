@@ -33,14 +33,16 @@
      "id": "por-que-aumentan-las-inundaciones-en-nuestras-ciudades",
      "tipo": "article_card",
      "ajustes": {
-      "image": "/media/articles/Sacos-Arena_3c1a0389-be85-4266-a14e-33b4826e3923.jpg"
+      "image": "/media/arcads/aprobadas/g13-blog-costales.webp",
+      "alt": "Costales en la entrada de una casa que dejan pasar el agua"
      }
     },
     {
      "id": "como-prepararse-para-una-inundacion-en-temporada-de-lluvias",
      "tipo": "article_card",
      "ajustes": {
-      "image": "/media/articles/Frame_frame.png"
+      "image": "/media/arcads/aprobadas/g11-blog-calle-inundada.webp",
+      "alt": "Calle inundada en una colonia de Los Mochis"
      }
     }
    ]
@@ -49,15 +51,15 @@
    "id": "d_cierre_blog",
    "tipo": "d-cierre",
    "ajustes": {
-    "heading": "Protege tu casa antes de la próxima lluvia",
-    "text": "Elige tu tamaño, paga como prefieras y recíbela en 3 a 5 días hábiles.",
-    "image": "/media/files/IMG_1499.jpg",
-    "alt": "Un hombre coloca la compuerta en la puerta de su casa",
+    "heading": "Proteja su casa antes de la próxima lluvia",
+    "text": "Elija su tamaño, pague como prefiera y recíbala en 3 a 5 días hábiles.",
+    "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
+    "alt": "Puerta roja con marco de cantera y la compuerta Diluvium puesta",
     "button_text": "Comprar ahora",
     "button_link": "/products/compuerta-anti-inundaciones",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una duda antes de comprar la compuerta, ¿me pueden ayudar?",
-    "whatsapp_text": "Pregúntanos por WhatsApp"
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {

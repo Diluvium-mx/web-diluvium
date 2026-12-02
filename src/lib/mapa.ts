@@ -66,6 +66,20 @@ export const PAGINAS_MAPA = {
   "page.nosotros.d1": { version: "D1", letra: "N", nombre: "Nosotros", ruta: "/v/d1/pages/nosotros" },
   "blog.d1": { version: "D1", letra: "B", nombre: "Blog", ruta: "/v/d1/blogs/blog" },
   "article.d1": { version: "D1", letra: "A", nombre: "Artículo", ruta: "/v/d1/blogs/blog/por-que-aumentan-las-inundaciones-en-nuestras-ciudades" },
+  // Versión E (1-dic-2026), con su editor (/editor/e).
+  "index.e1": { version: "E1", letra: "I", nombre: "Portada", ruta: "/v/e1" },
+  "product.e1": { version: "E1", letra: "P", nombre: "Producto", ruta: "/v/e1/products/compuerta-anti-inundaciones" },
+  "collection.e1": { version: "E1", letra: "L", nombre: "Productos", ruta: "/v/e1/collections/all-products" },
+  "product.e1.mini-compuerta": { version: "E1", letra: "M", nombre: "Mini", ruta: "/v/e1/products/mini-compuerta" },
+  "product.e1.medida-especial": { version: "E1", letra: "X", nombre: "XXL", ruta: "/v/e1/products/compuerta-anti-inundaciones-hecha-a-la-medida" },
+  "product.e1.tapon-inflable": { version: "E1", letra: "T", nombre: "Tapón", ruta: "/v/e1/products/tapon-inflable-anti-inundaciones" },
+  "product.e1.funda": { version: "E1", letra: "F", nombre: "Funda", ruta: "/v/e1/products/funda-de-repuesto-compuerta-anti-inundaciones" },
+  "product.e1.tira": { version: "E1", letra: "H", nombre: "Tira de hule", ruta: "/v/e1/products/accesorio-tira-de-hule-de-repuesto" },
+  "product.e1.plastilina": { version: "E1", letra: "S", nombre: "Plastilina", ruta: "/v/e1/products/accesorio-plastilina-de-secado-rapido" },
+  "page.contact.e1": { version: "E1", letra: "C", nombre: "Contacto", ruta: "/v/e1/pages/contact" },
+  "page.nosotros.e1": { version: "E1", letra: "N", nombre: "Nosotros", ruta: "/v/e1/pages/nosotros" },
+  "blog.e1": { version: "E1", letra: "B", nombre: "Blog", ruta: "/v/e1/blogs/blog" },
+  "article.e1": { version: "E1", letra: "A", nombre: "Artículo", ruta: "/v/e1/blogs/blog/por-que-aumentan-las-inundaciones-en-nuestras-ciudades" },
 } as const;
 export type ArchivoMapa = keyof typeof PAGINAS_MAPA;
 
@@ -74,7 +88,7 @@ export function esArchivoMapa(x: unknown): x is ArchivoMapa {
 }
 
 /** Páginas que usan una sola plantilla para varias direcciones: cada artículo del blog (24-nov-2026). */
-const PREFIJOS: Partial<Record<ArchivoMapa, string>> = { "article.b1": "/v/b1/blogs/blog/", "article.c1": "/v/c1/blogs/blog/", "article.d1": "/v/d1/blogs/blog/" };
+const PREFIJOS: Partial<Record<ArchivoMapa, string>> = { "article.b1": "/v/b1/blogs/blog/", "article.c1": "/v/c1/blogs/blog/", "article.d1": "/v/d1/blogs/blog/", "article.e1": "/v/e1/blogs/blog/" };
 
 /** ¿De qué plantilla es una dirección? La de la pestaña o, para los artículos, cualquiera de ellos. */
 export function archivoDeRuta(ruta: string | null): ArchivoMapa | undefined {

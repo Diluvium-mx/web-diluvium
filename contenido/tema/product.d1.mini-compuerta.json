@@ -13,21 +13,21 @@
     "photo_text": "Foto {n} de {total}",
     "zoom_text": "Ampliar",
     "close_text": "Cerrar",
-    "size_question": "¿Qué tan ancha es tu entrada?",
-    "size_help": "Mídela de marco a marco y toca la que corresponda.",
+    "size_question": "¿Qué tan ancha es su entrada?",
+    "size_help": "Mídala de marco a marco y toque la que corresponda.",
     "wider_text": "Más de 124 cm",
-    "wider_subtext": "Escríbenos y vemos tu caso",
+    "wider_subtext": "Escríbanos y vemos su caso",
     "wider_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20mi%20entrada%20mide%20m%C3%A1s%20de%20124%20cm%2C%20%C2%BFqu%C3%A9%20compuerta%20me%20recomiendan%3F",
-    "chosen_text": "Elegiste la",
+    "chosen_text": "Eligió la",
     "add_button": "Añadir al carrito",
     "sold_out": "Agotado",
-    "missing_text": "Primero elige tu tamaño.",
-    "other_text": "¿Necesitas detener más agua?",
+    "missing_text": "Primero elija su tamaño.",
+    "other_text": "¿Necesita detener más agua?",
     "other_link": "/products/compuerta-anti-inundaciones",
-    "other_link_text": "Ve la compuerta estándar (50 cm)",
+    "other_link_text": "Vea la compuerta estándar (50 cm)",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, me interesa la Mini Compuerta, ¿me ayudan con una duda antes de comprarla?",
-    "whatsapp_text": "Pregúntanos por WhatsApp"
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {
@@ -187,8 +187,7 @@
    "ajustes": {
     "fondo": "blanco",
     "subheading": "Ficha técnica",
-    "heading": "Medidas y materiales",
-    "note": "¿Tu entrada es diferente? Mándanos una foto por WhatsApp y te decimos si se puede."
+    "heading": "Medidas y materiales"
    },
    "bloques": [
     {
@@ -228,7 +227,7 @@
      "tipo": "spec",
      "ajustes": {
       "label": "Marco que necesita",
-      "value": "De 4 cm; tu entrada queda tal como está"
+      "value": "De 4 cm; su entrada queda tal como está"
      }
     },
     {
@@ -236,7 +235,7 @@
      "tipo": "spec",
      "ajustes": {
       "label": "Colocación",
-      "value": "En unos 10 minutos; la quitas cuando quieras o la dejas puesta por meses"
+      "value": "En unos 10 minutos; la quita cuando quiera o la deja puesta por meses"
      }
     },
     {
@@ -272,9 +271,8 @@
     "fondo": "gris",
     "subheading": "Antes de comprar",
     "heading": "Las {n} dudas más comunes",
-    "text": "Toca una pregunta para ver la respuesta.",
-    "other_question": "¿No está tu duda?",
-    "other_text": "Escríbenos: te contesta una persona del equipo.",
+    "other_question": "¿No está su duda?",
+    "other_text": "Escríbanos y le contesta una persona del equipo.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la Mini Compuerta, ¿me pueden ayudar?",
     "whatsapp_text": "Preguntar por WhatsApp"
@@ -335,7 +333,7 @@
    "tipo": "d-otros",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "También te puede servir",
+    "subheading": "También le puede servir",
     "heading": "Otros productos",
     "from_text": "Desde",
     "button_text": "Ver producto"
@@ -366,9 +364,9 @@
      "tipo": "product",
      "ajustes": {
       "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
-      "heading": "Compuerta XXL a tu medida",
+      "heading": "Compuerta XXL a su medida",
       "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
-      "alt": "Compuerta XXL a tu medida"
+      "alt": "Compuerta XXL a su medida"
      }
     },
     {
@@ -418,12 +416,12 @@
    "tipo": "d-cierre",
    "ajustes": {
     "heading": "La temporada de lluvias no espera",
-    "text": "Protege tu entrada antes de la próxima tormenta.",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
     "button_text": "Elegir mi tamaño",
     "button_link": "#comprar",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, revisé la página de la Mini Compuerta y tengo una duda, ¿me pueden ayudar?",
-    "whatsapp_text": "Pregúntanos por WhatsApp"
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {

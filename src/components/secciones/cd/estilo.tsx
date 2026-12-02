@@ -23,27 +23,32 @@ export function claseFondo(estilo: Estilo, fondo: unknown): string {
 
 export const ESTILOS = {
   c: {
-    seccion: "py-12 md:py-20",
-    h1: "titulo-version m-0 mt-1.5 text-[36px] leading-[1.1] text-[#06182f] md:text-[52px]",
-    h2: `${TITULO_C} text-[#06182f]`,
-    h3: "titulo-version m-0 text-[25px] leading-[1.2] text-[#06182f] md:text-[30px]",
-    texto: "text-[19px] leading-[1.6] text-[#1f2d3d]",
-    suave: "text-[#45566a]",
+    // Menos aire entre partes (dueño, 26-nov-2026): ni tan separadas ni pegadas.
+    seccion: "py-8 md:py-14",
+    h1: "titulo-version titulo-c m-0 mt-1.5 text-[36px] leading-[1.1] md:text-[52px]",
+    h2: `${TITULO_C} titulo-c`,
+    h3: "titulo-version titulo-c m-0 text-[25px] leading-[1.2] md:text-[30px]",
+    // Nombres de tarjetas, precios y frases grandes: el mismo azul de los títulos de la portada y el producto (dueño,
+    // 27-nov-2026). En D siguen como estaban.
+    fuerte: "text-(--c-titulo)",
+    texto: "text-[19px] leading-[1.6] text-(--c-texto)",
+    suave: "text-(--c-suave)",
     tarjeta: "rounded-3xl bg-white shadow-[0_14px_40px_-30px_rgba(6,24,47,0.6)]",
-    borde: "rounded-3xl border-2 border-[#dbe7f3] bg-white",
+    borde: "rounded-3xl border-2 border-(--c-linea) bg-white",
     foto: "rounded-3xl",
-    enlace: "font-semibold text-[#1663a8] underline decoration-2 underline-offset-4",
+    enlace: "font-semibold text-(--c-acento) underline decoration-2 underline-offset-4",
     boton: BOTON_C,
     botonSec: BOTON_C_SEC,
     whatsapp: BOTON_WHATSAPP_C,
-    icono: "bg-[#eaf4fd] text-[#1663a8]",
-    insignia: "bg-[#1663a8] text-white",
+    icono: "bg-(--c-acento-claro) text-(--c-acento)",
+    insignia: "bg-(--c-acento) text-white",
   },
   d: {
     seccion: "py-12 md:py-20",
     h1: "titulo-version m-0 mt-1.5 text-[36px] leading-[1.1] text-[#0b2545] md:text-[50px]",
     h2: "titulo-version m-0 mt-1.5 text-[30px] leading-[1.15] text-[#0b2545] md:text-[40px]",
     h3: "titulo-version m-0 text-[24px] leading-[1.2] text-[#0b2545] md:text-[28px]",
+    fuerte: "text-(--c-tinta)",
     texto: "text-[19px] leading-[1.6] text-[#1f2a37]",
     suave: "text-[#4a5568]",
     tarjeta: "rounded-xl border border-[#dde2e8] bg-white shadow-[0_10px_28px_-20px_rgba(11,37,69,0.45)]",
@@ -61,8 +66,8 @@ export const ESTILOS = {
 /** Campos del formulario de contacto en C y D: grandes, con borde grueso. */
 export function clasesFormulario(estilo: Estilo): ClasesFormulario {
   return {
-    campo: `block w-full ${estilo === "c" ? "rounded-2xl" : "rounded-xl"} border-2 border-[#9fb3c8] bg-white px-4 text-[18px] text-[#06182f] focus:border-[#06182f] focus:outline-3 focus:outline-offset-1 focus:outline-[#1663a8]/40`,
-    etiqueta: "mb-2 block text-[17px] font-bold text-[#06182f]",
+    campo: `block w-full ${estilo === "c" ? "rounded-2xl" : "rounded-xl"} border-2 border-(--c-linea-fuerte) bg-white px-4 text-[18px] text-(--c-tinta) focus:border-(--c-tinta) focus:outline-3 focus:outline-offset-1 focus:outline-(--c-acento)/40`,
+    etiqueta: "mb-2 block text-[17px] font-bold text-(--c-tinta)",
     boton: ESTILOS[estilo].boton,
   };
 }
@@ -90,7 +95,7 @@ export function Flecha({ className = "size-5" }: { className?: string }) {
 /** Calificación de C y D: el número primero, luego las estrellas y el texto (dueño, 25-nov-2026). */
 export function Calificacion({ numero, texto, chica = false }: { numero: string; texto: string; chica?: boolean }) {
   return (
-    <span className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold text-[#06182f] ${chica ? "text-[15px]" : "text-[17px]"}`}>
+    <span className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold text-(--c-tinta) ${chica ? "text-[15px]" : "text-[17px]"}`}>
       <strong className={`font-titulo leading-none ${chica ? "text-[18px]" : "text-[22px]"}`}>{numero}</strong>
       <span className="flex text-estrella" role="img" aria-label={`${numero} de 5 estrellas`}>
         {[0, 1, 2, 3, 4].map((i) => (
@@ -99,7 +104,7 @@ export function Calificacion({ numero, texto, chica = false }: { numero: string;
           </svg>
         ))}
       </span>
-      <span className="font-normal text-[#45566a]">{texto}</span>
+      <span className="font-normal text-(--c-suave)">{texto}</span>
     </span>
   );
 }

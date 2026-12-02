@@ -4,7 +4,8 @@
 //
 // Fotos: se toca cualquier foto o video en la página de en medio y ahí mismo, dentro de su marco rojo, se arrastra
 // para acomodarla, se acerca, se cambia (biblioteca o subir desde la computadora), se quita, se agrega otra o se mueve
-// de lugar. Cada ajuste se ve al momento en la página. Textos: pestaña aparte con los textos de cada parte.
+// de lugar. Cada ajuste se ve al momento en la página. Textos: pestaña aparte con los textos de cada parte; al tocar un
+// texto en la página se abre su parte y se resalta su campo (26-nov-2026).
 // «Guardar» escribe la plantilla (contenido/tema/), la pasa al administrador y deja respaldo; «Publicar» sube la copia
 // de prueba a Cloudflare. Cada foto sabe de qué campo es por su marca data-editar="sección|pieza|campo" (mapa.ts).
 
@@ -217,7 +218,7 @@ function CampoTexto({ id, valor, alCambiar }: { id: string; valor: string; alCam
 /** Campos numéricos que son un porcentaje de 0 a 100 (se editan con una barra). */
 const PORCENTAJES = new Set(["photo_blur"]);
 
-function Campo({ campo, alCambiar }: { campo: CampoMapa; alCambiar: (v: unknown) => void }) {
+function Campo({ campo, alCambiar, resaltado = false }: { campo: CampoMapa; alCambiar: (v: unknown) => void; /** Recién elegido al tocar su texto en la página. */ resaltado?: boolean }) {
   const id = `campo-${campo.codigo}`;
   const valor = campo.valor;
   let control: React.ReactNode;
@@ -242,7 +243,7 @@ function Campo({ campo, alCambiar }: { campo: CampoMapa; alCambiar: (v: unknown)
     control = <input id={id} value={typeof valor === "string" ? valor : String(valor ?? "")} onChange={(e) => alCambiar(e.target.value)} className="h-10 w-full rounded-lg border border-linea px-3 text-[14px]" />;
   }
   return (
-    <div className="py-2">
+    <div className={`-mx-2 rounded-lg px-2 py-2 transition-colors duration-700 ${resaltado ? "bg-[#fde7ec] ring-2 ring-[#e11d48]" : ""}`}>
       <label htmlFor={id} className="mb-1 flex items-baseline gap-2 text-[13px]">
         <code className="rounded bg-[#e11d48] px-1.5 py-0.5 font-mono text-[11px] font-bold text-white">{campo.codigo}</code>
         <span className="font-semibold">{campo.etiqueta}</span>
@@ -410,6 +411,14 @@ export function Editor({ version, plantillas, esquema, biblioteca }: Props) {
     }
   }, [plantilla, guardadas, archivo, cargada, modo, fuera]);
 
+  // ── La página de en medio sabe en qué modo está el editor (data-editor-modo en <html>): la galería que avanza sola
+  //    del Producto de C (F2, «estados») se detiene en «Fotos» y muestra flechas, para elegir y ajustar cada foto. ──
+  useEffect(() => {
+    const d = doc();
+    if (!d) return;
+    d.documentElement.dataset.editorModo = fuera ? "" : modo;
+  }, [cargada, modo, fuera]);
+
   // ── Tocar una foto en la página la elige. Los botones y enlaces chicos encima de una foto (flechas de la galería,
   //    la línea del antes y después) y todos los demás siguen funcionando y llevan a su página, como en la real ──
   useEffect(() => {
@@ -429,6 +438,95 @@ export function Editor({ version, plantillas, esquema, biblioteca }: Props) {
         return;
       }
       setSel(elegida);
+    };
+    d.addEventListener("click", alTocar, true);
+    return () => d.removeEventListener("click", alTocar, true);
+  }, [cargada, modo, fuera]);
+
+  // ── Textos (dueño, 26-nov-2026): tocar un texto en la página abre su parte en la lista de la izquierda y lleva hasta
+  //    su campo, resaltado, para no buscarlo a mano. La parte se reconoce por el orden de las secciones (igual que el
+  //    mapa) y el campo, por el texto que se ve. Si no se encuentra el campo, al menos se abre la parte. ──
+  const mapaActual = useRef(mapa);
+  useEffect(() => {
+    mapaActual.current = mapa;
+  }, [mapa]);
+  const [resaltado, setResaltado] = useState<string | null>(null);
+  useEffect(() => {
+    const d = doc();
+    if (!d || modo !== "textos" || fuera) return;
+    const alTocar = (e: MouseEvent) => {
+      const el = e.target as Element | null;
+      if (!el?.closest) return;
+      if (el.closest("[data-prestada]")) {
+        e.preventDefault();
+        e.stopPropagation();
+        setMensaje("Esta parte (encabezado, pie o barra) es la misma de la Portada: sus textos se cambian en la página Portada.");
+        return;
+      }
+      const secEl = el.closest<HTMLElement>("[data-seccion]");
+      if (!secEl) return;
+      const m = mapaActual.current;
+      const todos = [...d.querySelectorAll<HTMLElement>("[data-seccion]")].filter((x) => !x.parentElement?.closest("[data-seccion]") && !x.closest("[data-prestada]"));
+      let desde = 0;
+      let i = -1;
+      for (let k = 0; k < m.length; k++) {
+        const j = todos.findIndex((x, n) => n >= desde && x.dataset.seccion === m[k].tipo);
+        if (j < 0) continue;
+        desde = j + 1;
+        if (todos[j] === secEl) {
+          i = k;
+          break;
+        }
+      }
+      if (i < 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const s = m[i];
+      // La pieza (bloque) donde se tocó, si la hay.
+      const piezaId = el.closest<HTMLElement>("[data-pieza]")?.dataset.pieza;
+      const bloques = plantillaActual.current.secciones[s.indice]?.bloques ?? [];
+      const b = piezaId ? s.bloques.find((x) => bloques[x.indice]?.id === piezaId) : undefined;
+      const esTexto = (c: CampoMapa) => !c.diseno && !ES_DE_FOTO.has(c.tipo) && typeof c.valor === "string" && c.valor.trim() !== "";
+      const candidatos = b ? b.campos.filter(esTexto) : [...s.campos.filter(esTexto), ...s.bloques.flatMap((x) => x.campos.filter(esTexto))];
+      const limpio = (t: string) =>
+        t
+          .replace(/<[^>]+>/g, " ")
+          .replace(/\*\*|==/g, "")
+          .replace(/[«»"“”]/g, "")
+          .replace(/\s+/g, " ")
+          .trim()
+          .toLowerCase();
+      // innerText (no textContent) para que los saltos de línea cuenten como espacio.
+      const tocadoTexto = (el.closest("a,button,label,summary,li,p,h1,h2,h3,h4,span,figcaption,blockquote") ?? el) as HTMLElement;
+      const visto = limpio(tocadoTexto.innerText ?? tocadoTexto.textContent ?? "");
+      let mejor: { c: CampoMapa; puntos: number } | null = null;
+      for (const c of candidatos) {
+        const v = limpio(String(c.valor));
+        if (!v) continue;
+        // Los textos con {n}, {total}… se comparan con lo que va en su lugar.
+        const patron = new RegExp(v.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\\\{[^}]*\\\}|\{[^}]*\}/g, ".+?"));
+        const puntos = v === visto ? 4 : patron.test(visto) ? 3 + v.length / 1000 : visto.length > 2 && v.includes(visto) ? 2 + visto.length / 1000 : 0;
+        if (puntos > (mejor?.puntos ?? 0)) mejor = { c, puntos };
+      }
+      // Que se vea en la página qué texto se tocó.
+      const marcado = (el.closest("a,button,p,h1,h2,h3,li,span,figcaption,blockquote") ?? el) as HTMLElement;
+      marcado.style.outline = "3px solid #e11d48";
+      marcado.style.outlineOffset = "2px";
+      setTimeout(() => {
+        marcado.style.outline = "";
+        marcado.style.outlineOffset = "";
+      }, 1600);
+      setAbierta(i);
+      const codigo = mejor?.c.codigo ?? null;
+      setResaltado(codigo);
+      // Espera a que la parte se abra y lleva hasta el campo (o hasta la parte, si no se encontró).
+      setTimeout(() => {
+        const campo = codigo ? document.getElementById(`campo-${codigo}`) : null;
+        const destino = campo ?? document.getElementById(`parte-${s.codigo}`);
+        destino?.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (campo instanceof HTMLTextAreaElement || campo instanceof HTMLInputElement) campo.focus({ preventScroll: true });
+      }, 60);
+      setTimeout(() => setResaltado((r) => (r === codigo ? null : r)), 2600);
     };
     d.addEventListener("click", alTocar, true);
     return () => d.removeEventListener("click", alTocar, true);
@@ -653,14 +751,14 @@ export function Editor({ version, plantillas, esquema, biblioteca }: Props) {
         {/* ── Pestaña Textos: la lista de cada parte ── */}
         {modo === "textos" && (
           <main className="min-h-0 flex-1 overflow-y-auto p-4">
-            <p className="m-0 mb-3 text-[14px] text-texto-suave">Los textos de cada parte, con su nombre del mapa. Las fotos se editan en la pestaña Fotos. Se ven en la página al guardar.</p>
+            <p className="m-0 mb-3 text-[14px] text-texto-suave">Los textos de cada parte, con su nombre del mapa. Toca un texto en la página de la derecha y aquí se abre su campo. Las fotos se editan en la pestaña Fotos. Se ven en la página al guardar.</p>
             <ul className="m-0 grid list-none gap-2 p-0">
               {mapa.map((s, i) => {
                 const textos = s.campos.filter((c) => !c.diseno && !ES_DE_FOTO.has(c.tipo));
                 const piezas = s.bloques.filter((b) => b.campos.some((c) => !ES_DE_FOTO.has(c.tipo)));
                 if (!textos.length && !piezas.length) return null;
                 return (
-                  <li key={s.id} className="rounded-xl border border-linea bg-white">
+                  <li key={s.id} id={`parte-${s.codigo}`} className="scroll-mt-4 rounded-xl border border-linea bg-white">
                     <button type="button" onClick={() => setAbierta(abierta === i ? null : i)} className="flex w-full cursor-pointer items-center gap-2 px-3 py-3 text-left">
                       <code className="rounded bg-[#e11d48] px-2 py-1 font-mono text-[13px] font-bold text-white">{s.codigo}</code>
                       {/* Con el título que se ve en la página («Antes de comprar»), no solo el tipo de parte. */}
@@ -681,6 +779,7 @@ export function Editor({ version, plantillas, esquema, biblioteca }: Props) {
                           <Campo
                             key={c.codigo}
                             campo={c}
+                            resaltado={resaltado === c.codigo}
                             alCambiar={(v) =>
                               cambiar((p) => {
                                 p.secciones[i].ajustes[c.clave] = v;
@@ -699,6 +798,7 @@ export function Editor({ version, plantillas, esquema, biblioteca }: Props) {
                                 <Campo
                                   key={c.codigo}
                                   campo={c}
+                                  resaltado={resaltado === c.codigo}
                                   alCambiar={(v) =>
                                     cambiar((p) => {
                                       p.secciones[i].bloques[b.indice].ajustes[c.clave] = v;

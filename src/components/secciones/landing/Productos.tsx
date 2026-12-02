@@ -35,6 +35,7 @@ export function ProductosVersion({ seccion }: PropsSeccion) {
           {tarjetas.map(({ b, p }, i) => {
             const ba = b.ajustes;
             const foto = texto(ba, "image") || p.imagenes[0]?.src || "";
+            const fotoCelular = texto(ba, "image_mobile");
             const precio = resumenPrecio(p);
             const calif = resenas(p);
             const etiqueta = textoVersion(ba, "badge");
@@ -45,6 +46,19 @@ export function ProductosVersion({ seccion }: PropsSeccion) {
                   className="group flex w-full flex-row overflow-hidden rounded-2xl sm:flex-col bg-white text-marino shadow-[0_18px_40px_-28px_rgba(12,30,51,0.6)] ring-1 ring-linea transition-shadow hover:shadow-[0_22px_50px_-24px_rgba(12,30,51,0.6)]"
                 >
                   <div className="relative w-[38%] shrink-0 overflow-hidden bg-white sm:aspect-square sm:w-auto">
+                    {/* Foto propia para el celular (dueño, 30-nov-2026: «image_mobile»), donde la tarjeta es angosta; la de
+                        siempre en tableta y computadora, donde es cuadrada. */}
+                    {fotoCelular && (
+                      <Image
+                        src={fotoCelular}
+                        alt={texto(ba, "alt") || p.titulo}
+                        fill
+                        sizes="38vw"
+                        loading={i < 4 ? "eager" : "lazy"}
+                        {...marcaEditar(seccion.id, b.id, "image_mobile")}
+                        className="object-cover sm:hidden"
+                      />
+                    )}
                     {foto && (
                       <Image
                         src={foto}
@@ -56,7 +70,7 @@ export function ProductosVersion({ seccion }: PropsSeccion) {
                         loading={i < 4 ? "eager" : "lazy"}
                         style={estiloFoto(ba)}
                         {...marcaEditar(seccion.id, b.id, "image")}
-                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        className={`object-cover transition-transform duration-300 group-hover:scale-[1.03] ${fotoCelular ? "max-sm:hidden" : ""}`}
                       />
                     )}
                     {etiqueta && (

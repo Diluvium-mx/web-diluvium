@@ -7,17 +7,16 @@
    "ajustes": {
     "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
     "heading": "",
-    "text": "Para entradas más anchas de lo normal: la hacemos a tu medida, hasta 2.5 m de ancho por 60 cm de alto, con un sello firme en todo el contorno.",
+    "text": "Para entradas más anchas de lo normal la hacemos a su medida, hasta 2.5 m de ancho por 60 cm de alto, con un sello firme en todo el contorno.",
     "rating_text": "más de 200 reseñas",
     "shipping_text": "Envío gratis a todo México",
     "months_text": "",
-    "delivery_text": "Si la pides hoy, llega entre el",
+    "delivery_text": "Si la pide hoy, llega entre el",
     "delivery_and": "y el",
-    "size_question": "¿Cuál se parece a tu entrada?",
-    "size_help": "Cada puerta está dibujada a su tamaño real. Mide de marco a marco.",
+    "size_question": "¿Cuál se parece a su entrada?",
     "chosen_text": "Elegida",
-    "size_result": "Elegiste la",
-    "size_list": "Primero elige tu tamaño",
+    "size_result": "Eligió la",
+    "size_list": "Primero elija su tamaño",
     "add_button": "Añadir al carrito",
     "sold_out": "Agotado",
     "wider_text": "",
@@ -26,7 +25,7 @@
     "narrower_message": "Hola, mi entrada mide menos de 69 cm, ¿qué compuerta me recomiendan?",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, quiero una compuerta hecha a la medida para mi entrada, ¿qué medidas y fotos les mando para cotizarla?",
-    "whatsapp_text": "Mándanos foto y medida por WhatsApp",
+    "whatsapp_text": "Mándenos foto y medida por WhatsApp",
     "show_delivery": false
    },
    "bloques": [
@@ -94,14 +93,16 @@
      "id": "trust_1",
      "tipo": "trust",
      "ajustes": {
-      "text": "Hecha a tu medida",
-      "subtext": "Mándanos foto y medida de tu entrada"
+      "icon": "medida",
+      "text": "Hecha a su medida",
+      "subtext": "Mándenos foto y medida de su entrada"
      }
     },
     {
      "id": "trust_2",
      "tipo": "trust",
      "ajustes": {
+      "icon": "envio",
       "text": "Envío en 3 a 5 días",
       "subtext": "Cuando está lista"
      }
@@ -110,6 +111,7 @@
      "id": "trust_3",
      "tipo": "trust",
      "ajustes": {
+      "icon": "garantia",
       "text": "30 días de garantía",
       "subtext": "Por defectos de fábrica"
      }
@@ -118,6 +120,7 @@
      "id": "trust_4",
      "tipo": "trust",
      "ajustes": {
+      "icon": "pago",
       "text": "Pago seguro",
       "subtext": "Tarjeta, PayPal o transferencia"
      }
@@ -153,12 +156,15 @@
     "subheading": "Reseñas de clientes",
     "heading": "Lo que dicen quienes la pidieron a su medida",
     "rating_text": "{total} reseñas publicadas",
-    "topics_text": "Lo que más dicen:",
+    "topics_text": "Lo que más dicen",
     "all_text": "Todas",
-    "more_button": "Ver 10 reseñas más",
-    "left_text": "faltan {n}",
-    "read_more_text": "Leer completa",
-    "product_filter": "/products/compuerta-anti-inundaciones-hecha-a-la-medida"
+    "more_button": "Ver 10 reseñas más de {n}",
+    "read_more_text": "Ver más",
+    "product_filter": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
+    "viewer_title": "Reseña {n} de {total}",
+    "prev_button": "Anterior",
+    "next_button": "Siguiente",
+    "close_text": "Cerrar"
    },
    "bloques": [
     {
@@ -216,16 +222,17 @@
    "tipo": "c-ayuda",
    "ajustes": {
     "fondo": "blanco",
-    "image": "/media/files/oficina.jpg",
-    "alt": "El equipo de Diluvium en su oficina de Los Mochis",
-    "subheading": "Estamos para ayudarte",
-    "heading": "Te atiende una persona, no un robot",
-    "text": "Somos el equipo de Diluvium en Los Mochis, Sinaloa. Escríbenos o llámanos y te ayudamos a medir tu entrada, elegir tu tamaño y hacer tu pedido.",
+    "image": "/media/arcads/aprobadas/c1-ayuda-empleado-celular-sin-fondo.png",
+    "image_cutout": true,
+    "alt": "Empleado de Diluvium con su celular, listo para atenderle",
+    "subheading": "Estamos para ayudarle",
+    "heading": "Y atender su problema de inundaciones",
+    "text": "Somos el equipo de Diluvium en Los Mochis, Sinaloa. Escríbanos o llámenos y le ayudamos a medir su entrada, elegir su tamaño y hacer su pedido.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, quiero hablar con alguien de Diluvium, ¿me pueden atender?",
-    "whatsapp_text": "Escríbenos por WhatsApp",
+    "whatsapp_text": "Escríbanos por WhatsApp",
     "phone_link": "tel:+526682419579",
-    "phone_text": "Llámanos al (668) 241 9579"
+    "phone_text": "Llámenos al (668) 241 9579"
    },
    "bloques": []
   },
@@ -235,35 +242,29 @@
    "ajustes": {
     "fondo": "claro",
     "subheading": "Formas de pago",
-    "heading": "Paga como prefieras",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
-    "whatsapp_message": "Hola, quiero pagar mi pedido por transferencia o depósito, ¿me pasan los datos?",
-    "whatsapp_text": "Pagar por transferencia o depósito",
-    "invoice_text": "¿Necesitas factura? Mándanos tu constancia de situación fiscal y te la enviamos."
+    "heading": "Pague como prefiera",
+    "invoice_text": "¿Necesita factura? Mándenos su constancia de situación fiscal y se la enviamos."
    },
    "bloques": [
     {
      "id": "method_tarjeta",
      "tipo": "method",
      "ajustes": {
-      "heading": "Tarjeta de crédito o débito",
-      "text": "Con Mercado Pago."
+      "heading": "Tarjeta"
      }
     },
     {
      "id": "method_paypal",
      "tipo": "method",
      "ajustes": {
-      "heading": "PayPal",
-      "text": "Paga con tu cuenta de PayPal."
+      "heading": "PayPal"
      }
     },
     {
      "id": "method_transferencia",
      "tipo": "method",
      "ajustes": {
-      "heading": "Transferencia o depósito",
-      "text": "Escríbenos por WhatsApp y te mandamos los datos para pagar."
+      "heading": "Transferencia"
      }
     }
    ]
@@ -275,8 +276,8 @@
     "fondo": "blanco",
     "subheading": "Preguntas frecuentes",
     "heading": "Lo que más nos preguntan",
-    "other_question": "¿Tienes otra pregunta?",
-    "other_text": "Escríbenos: te contesta una persona del equipo.",
+    "other_question": "¿Tiene otra pregunta?",
+    "other_text": "Le contesta una persona del equipo.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
     "whatsapp_text": "Preguntar por WhatsApp"
@@ -287,7 +288,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Cómo la pido?",
-      "description": "<p>Mándanos por WhatsApp una foto de tu entrada por dentro y por fuera y la medida exacta de ancho, de marco a marco. Revisamos que se pueda instalar y te confirmamos.</p>"
+      "description": "<p>Mándenos por WhatsApp una foto de su entrada por dentro y por fuera y la medida exacta de ancho, de marco a marco. Revisamos que se pueda instalar y le confirmamos.</p>"
      }
     },
     {
@@ -295,7 +296,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Cuánto tarda?",
-      "description": "<p>Se fabrica bajo pedido en unas tres semanas a partir de la confirmación. Para empezarla pedimos un anticipo del 50 %; el resto se liquida cuando está lista para enviarse. Te avisamos cuando esté terminada y te la mandamos a la dirección que nos indiques.</p>"
+      "description": "<p>Se fabrica bajo pedido en unas tres semanas a partir de la confirmación. Para empezarla pedimos un anticipo del 50 %; el resto se liquida cuando está lista para enviarse. Le avisamos cuando esté terminada y se la mandamos a la dirección que nos indique.</p>"
      }
     },
     {
@@ -328,13 +329,13 @@
    "id": "c_cierre_medida-especial",
    "tipo": "c-cierre",
    "ajustes": {
-    "heading": "Que la próxima lluvia no te tome por sorpresa",
-    "text": "Hecha a la medida de tu entrada, con pago seguro y 30 días de garantía.",
+    "heading": "Que la próxima lluvia no le tome por sorpresa",
+    "text": "Hecha a la medida de su entrada, con pago seguro y 30 días de garantía.",
     "button_text": "Pedir la mía",
     "button_link": "#titulo-ficha-c",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20duda%20antes%20de%20comprar%20la%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
-    "whatsapp_text": "Pregúntanos por WhatsApp",
-    "seal_text": "HECHA A TU MEDIDA • PAGO SEGURO • 30 DÍAS DE GARANTÍA • "
+    "whatsapp_text": "Pregúntenos por WhatsApp",
+    "seal_text": "HECHA A SU MEDIDA • PAGO SEGURO • 30 DÍAS DE GARANTÍA • "
    },
    "bloques": []
   }

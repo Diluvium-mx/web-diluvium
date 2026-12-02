@@ -117,7 +117,7 @@ VERSIONES.push({
 VERSIONES.push({
   clave: "d1",
   etiqueta: "D1",
-  nombre: "Te guía paso a paso",
+  nombre: "Le guía paso a paso",
   plantilla: "portada.d1",
   ficha: "producto.d1",
   fichas: {
@@ -134,6 +134,30 @@ VERSIONES.push({
   prueba: "Que guiar paso a paso y mostrar toda la confianza de una tienda grande convenza más que una página corta.",
   aFavor: "Resuelve las dudas sin salir de la página y elige el tamaño por ti.",
   enContra: "Tiene mucho contenido; está en revisión.",
+});
+
+// Versión E (1-dic-2026): pone en práctica docs/investigacion-portada-y-producto.md. La portada cuenta la historia y la
+// ficha ayuda a decidir; toma lo mejor de B, C y D. Se le habla de «usted».
+VERSIONES.push({
+  clave: "e1",
+  etiqueta: "E1",
+  nombre: "Cuenta la historia y luego decide",
+  plantilla: "portada.e1",
+  ficha: "producto.e1",
+  fichas: {
+    "compuerta-anti-inundaciones-hecha-a-la-medida": "producto.e1.medida",
+    "mini-compuerta": "producto.e1.mini",
+    "tapon-inflable-anti-inundaciones": "producto.e1.tapon",
+    "funda-de-repuesto-compuerta-anti-inundaciones": "producto.e1.funda",
+    "accesorio-tira-de-hule-de-repuesto": "producto.e1.tira",
+    "accesorio-plastilina-de-secado-rapido": "producto.e1.plastilina",
+  },
+  paginas: { contacto: "contacto.e1", nosotros: "nosotros.e1", blog: "blog.e1", articulo: "articulo.e1", coleccion: "coleccion.e1" },
+  cambiaFicha: "Ficha que decide: precio grande junto a la foto con el de antes tachado y su porcentaje, meses con el pago de cada mes, tamaños con «¿Cómo medir?», garantía junto al botón, la pila de lo que recibe, todas las reseñas con barras, secciones plegables y barra fija de compra.",
+  cambia: "Portada que cuenta la historia, casi sin precio: la promesa con un video real, lo que está en juego, el resultado, 3 pasos, dudas con «aunque», dónde se usa, 3 reseñas, los productos y la nota de Los Mochis. Cada parte deja una pregunta que la siguiente contesta.",
+  prueba: "Que separar el trabajo de cada página (la portada lleva a la compuerta y la ficha cierra la venta) venda más que hacer todo en las dos.",
+  aFavor: "Sigue lo que hacen los temas oficiales de Shopify y lo que piden Baymard, NN/g y Hormozi.",
+  enContra: "Es nueva; está en revisión.",
 });
 
 export function version(clave: string): Version | undefined {

@@ -1,0 +1,623 @@
+{
+ "fuente": "Versión E1 (1-dic-2026): ficha de la compuerta que ayuda a decidir (docs/investigacion-portada-y-producto.md › Página de producto recomendada).",
+ "secciones": [
+  {
+   "id": "e_ficha",
+   "tipo": "e-ficha",
+   "ajustes": {
+    "producto": "compuerta-anti-inundaciones",
+    "heading": "",
+    "rating_text": "de 5 en {resenas} reseñas",
+    "rating_link": "#resenas",
+    "shark_text": "Salió en Shark Tank",
+    "shark_logo": "/media/files/shark-tank-logo-recortado.png",
+    "shark_video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
+    "shark_popup_title": "Temporada 10 Shark Tank México",
+    "shark_image": "/media/files/Frame_864.jpg",
+    "shark_alt": "Luis en el set de Shark Tank México",
+    "shark_close": "Seguir viendo la compuerta",
+    "from_text": "Desde",
+    "months_text": "6 meses sin intereses de {mensual}",
+    "shipping_text": "Envío gratis, llega en 3 a 5 días hábiles",
+    "size_heading": "Elija su tamaño",
+    "measure_text": "¿Cómo medir?",
+    "helper_text": "¿Cuánto mide su entrada?",
+    "wider_text": "Más de {hasta} cm",
+    "wider_subtext": "Se la hacemos a la medida",
+    "wider_link": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
+    "chosen_text": "Eligió la",
+    "add_button": "Añadir al carrito",
+    "sold_out": "Agotado",
+    "missing_text": "Primero elija su tamaño.",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, estoy viendo la {producto} en su página, ¿me ayudan con una duda antes de comprar?",
+    "whatsapp_text": "¿Dudas? Escríbanos por WhatsApp",
+    "policy_text": "Ver la política de devoluciones",
+    "policy_link": "/policies/refund-policy",
+    "bar_button": "Elegir mi tamaño",
+    "bar_before": "antes",
+    "sound_hint": "Toque para oír",
+    "measure_placeholder": "Ej. 95",
+    "fit_text": "Para su entrada de {cm} cm, la {tamano}",
+    "fit_detail": "De {medidas}.",
+    "wider_result": "Su entrada necesita una compuerta hecha a su medida",
+    "wider_detail": "Su entrada es más ancha que los tamaños estándar.",
+    "wider_link_text": "Ver la hecha a la medida",
+    "mini_text": "Para su entrada, la Mini Compuerta",
+    "mini_detail": "Su entrada es más angosta que la estándar. La Mini mide 30 cm de alto.",
+    "mini_link_text": "Ver la Mini Compuerta",
+    "narrower_text": "¿Su entrada mide {cm} cm?",
+    "narrower_detail": "Es más angosta que nuestra compuerta más chica.",
+    "narrower_link_text": "Revisar mi caso por WhatsApp",
+    "narrow_message": "Hola, mi entrada mide {cm} cm, ¿qué compuerta me recomiendan?",
+    "video_heading": "¿Cómo medir su entrada?",
+    "steps_button": "Ver pasos clave",
+    "steps_heading": "3 pasos clave",
+    "back_button": "Volver al video"
+   },
+   "bloques": [
+    {
+     "id": "foto_1",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/files/Frame697.jpg",
+      "alt": "Compuerta anti-inundaciones Diluvium puesta en una puerta",
+      "focal": "50% 50%",
+      "zoom": 1
+     }
+    },
+    {
+     "id": "video_agua",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/videos/97ace9cb89da49c5be7042aaedb7e317.HD-720p-1.6Mbps-49405165.mp4",
+      "poster": "/media/files/97ace9cb89da49c5be7042aaedb7e317.thumbnail.0000000000.jpg",
+      "alt": "Video de la compuerta frenando el agua en una prueba real",
+      "focal_video": "50% 50%",
+      "zoom_video": 1
+     }
+    },
+    {
+     "id": "foto_2",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/g07-galeria-un-pie-real.webp",
+      "alt": "Vista desde arriba, un pie en seco y el otro en el agua, con la compuerta en medio deteniéndola",
+      "focal": "50% 92%",
+      "zoom": 1
+     }
+    },
+    {
+     "id": "video_tamano",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/videos/7ffe973c8b3c4138ae324c643091d467.HD-720p-1.6Mbps-9366933.mp4",
+      "poster": "/media/videos/cargando-compuerta-inicio.jpg",
+      "alt": "Un hombre carga la compuerta con las dos manos, para ver su tamaño",
+      "focal_video": "50% 50%",
+      "zoom_video": 1
+     }
+    },
+    {
+     "id": "foto_3",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/b1-producto35-partes.jpg",
+      "alt": "Partes de la compuerta, funda de neopreno, gato mecánico, tornillos y marco de acero",
+      "focal": "50% 61%",
+      "zoom": 0.75
+     }
+    },
+    {
+     "id": "foto_4",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/editor/2026-11-23-whatsapp-image-2025-09-25-at-11-13-16-a-m-7cyk.jpg",
+      "alt": "Compuerta anti-inundaciones puesta en la entrada de una casa",
+      "focal": "27% 74%",
+      "zoom": 1.3
+     }
+    },
+    {
+     "id": "foto_5",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/files/1.Compuertarecta.jpg",
+      "alt": "Compuerta anti-inundaciones de frente",
+      "focal": "50% 50%",
+      "zoom": 1
+     }
+    },
+    {
+     "id": "guarantee_garantia",
+     "tipo": "guarantee",
+     "ajustes": {
+      "icon": "garantia",
+      "text": "1 año de garantía contra defectos de fábrica"
+     }
+    },
+    {
+     "id": "guarantee_pago",
+     "tipo": "guarantee",
+     "ajustes": {
+      "icon": "pago",
+      "text": "Pago seguro con tarjeta en Mercado Pago, o con PayPal"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_pila",
+   "tipo": "e-pila",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "Todo esto llega a su puerta",
+    "total_text": "Todo por {precio}",
+    "compare_text": "Una sola inundación puede costar mucho más. En las lluvias de octubre de 2025, las aseguradoras pagaron en promedio 157 mil pesos por cada casa dañada.",
+    "compare_source": "Fuente AMIS (Asociación Mexicana de Instituciones de Seguros), informe de enero de 2026."
+   },
+   "bloques": [
+    {
+     "id": "item_compuerta",
+     "tipo": "item",
+     "ajustes": {
+      "icon": "herramienta",
+      "heading": "Compuerta de acero con funda de neopreno",
+      "text": "Se ajusta a presión y detiene hasta 50 cm de agua."
+     }
+    },
+    {
+     "id": "item_envio",
+     "tipo": "item",
+     "ajustes": {
+      "icon": "envio",
+      "heading": "Envío gratis a todo México",
+      "text": "Llega en 3 a 5 días hábiles."
+     }
+    },
+    {
+     "id": "item_meses",
+     "tipo": "item",
+     "ajustes": {
+      "icon": "meses",
+      "heading": "Hasta 6 meses sin intereses",
+      "text": "De {mensual} al mes con tarjeta de crédito."
+     }
+    },
+    {
+     "id": "item_garantia",
+     "tipo": "item",
+     "ajustes": {
+      "icon": "devolucion",
+      "heading": "Le queda o se la cambiamos",
+      "text": "Si no le queda a su entrada, se la cambiamos por el tamaño correcto y pagamos el envío. Además, 1 año de garantía contra defectos de fábrica."
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_beneficios",
+   "tipo": "e-beneficios",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Hecha para que el agua no pase"
+   },
+   "bloques": [
+    {
+     "id": "benefit_agua",
+     "tipo": "benefit",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/g04-c1-paso3-agua-afuera-real.webp",
+      "alt": "La compuerta puesta en la puerta, afuera el patio inundado y adentro el piso seco",
+      "heading": "Detiene hasta 50 cm de agua",
+      "text": "Funda de neopreno impermeable y tira de hule en todo el contorno. El agua se queda afuera.",
+      "review_photo": "/media/resenas/06cb46a3-51df-4576-b708-ed9fb21ee890-card-small.jpg",
+      "focal": "50% 50%"
+     }
+    },
+    {
+     "id": "benefit_facil",
+     "tipo": "benefit",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/g03-c1-paso2-la-pone-afuera.webp",
+      "alt": "Unas manos colocan la compuerta en el marco de cantera de la puerta",
+      "heading": "Se pone en 10 minutos, aunque nunca haya instalado nada",
+      "text": "Se ajusta a presión con su gato mecánico. Cuando pasa la lluvia, se quita en 5.",
+      "review_photo": "/media/resenas/e8daf552-f812-4069-9a92-cf2664815bd0-card-small.jpg",
+      "focal": "50% 50%"
+     }
+    },
+    {
+     "id": "benefit_puerta",
+     "tipo": "benefit",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/b1-portada92-partes.jpg",
+      "alt": "Partes de la compuerta, funda de neopreno, gato mecánico, tornillos y marco de acero",
+      "heading": "No perfora su puerta",
+      "text": "Hace presión contra el marco con su gato mecánico. Su entrada se queda tal como está.",
+      "review_photo": "/media/resenas/e4a8bdf1-0b99-44d4-b265-73ea291c8396-card-small.jpg",
+      "focal": "50% 50%"
+     }
+    },
+    {
+     "id": "benefit_mexico",
+     "tipo": "benefit",
+     "ajustes": {
+      "image": "/media/files/Frame_864.jpg",
+      "alt": "Luis en el set de Shark Tank México",
+      "heading": "Hecha en México, vista en Shark Tank",
+      "text": "La fabricamos en Los Mochis, Sinaloa, y la presentamos en la temporada 10 de Shark Tank México.",
+      "proof_text": "Más de 2,000 familias en México ya la tienen.",
+      "focal": "50% 15%"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_video",
+   "tipo": "e-video",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "Mire cómo se pone en 10 minutos",
+    "text": "Del empaque a la puerta, y al final la prueba con agua.",
+    "video": "/media/videos/e0b1071e2bbb46cd99b06fd9e2389483.HD-720p-1.6Mbps-46437998.mp4",
+    "video_poster": "/media/videos/asi-se-pone-inicio.jpg",
+    "alt": "Video de cómo se pone la compuerta en una puerta y de la prueba con agua",
+    "play_text": "Ver cómo se pone"
+   },
+   "bloques": [
+    {
+     "id": "step_1",
+     "tipo": "step",
+     "ajustes": {
+      "heading": "Selle las esquinas con la plastilina"
+     }
+    },
+    {
+     "id": "step_2",
+     "tipo": "step",
+     "ajustes": {
+      "heading": "Ponga la compuerta en el marco"
+     }
+    },
+    {
+     "id": "step_3",
+     "tipo": "step",
+     "ajustes": {
+      "heading": "Gire el gato hasta que quede firme"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_resenas",
+   "tipo": "e-resenas",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Lo que dicen quienes ya la tienen",
+    "summary_text": "+2,000 compuertas vendidas",
+    "min_stars": 1,
+    "prev_button": "Página anterior",
+    "next_button": "Página siguiente",
+    "page_text": "Página {n} de {total}",
+    "close_text": "Cerrar"
+   },
+   "bloques": [
+    {
+     "id": "hidden_1",
+     "tipo": "hidden_review",
+     "ajustes": {
+      "name": "Guadalupe",
+      "text": "Mi puerta mide 3.90, no me funciona"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_plegables",
+   "tipo": "e-plegables",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "Detalles, envío y garantía"
+   },
+   "bloques": [
+    {
+     "id": "fold_descripcion",
+     "tipo": "fold",
+     "ajustes": {
+      "heading": "Descripción",
+      "description": "<p>La compuerta Diluvium es una barrera de acero que se pone en el marco de su puerta cuando va a llover. Se ajusta a presión con su gato mecánico, sin perforar ni modificar su entrada, y detiene hasta 50 cm de agua.</p><p>Lleva una funda de neopreno impermeable y una tira de hule en todo el contorno. Se coloca en unos 10 minutos, se quita en 5 y se guarda hasta la siguiente temporada. Dura de 5 a 7 años.</p>"
+     }
+    },
+    {
+     "id": "fold_ficha",
+     "tipo": "fold",
+     "ajustes": {
+      "heading": "Ficha técnica",
+      "content": "ficha"
+     }
+    },
+    {
+     "id": "fold_caja",
+     "tipo": "fold",
+     "ajustes": {
+      "heading": "Qué viene en la caja",
+      "show": true,
+      "description": "<ul><li>La compuerta de acero expandible, con su gato mecánico</li><li>Su funda de neopreno hecha a la medida</li><li>La tira de hule para el contorno</li><li>Plastilina de secado rápido para sellar las esquinas</li><li>Una llave para girar los tornillos</li></ul>"
+     }
+    },
+    {
+     "id": "fold_envio",
+     "tipo": "fold",
+     "ajustes": {
+      "heading": "Envío y devoluciones",
+      "description": "<p>El envío es gratis a todo México y llega en 3 a 5 días hábiles. En zonas extendidas puede tardar un poco más.</p><p>Si su compra llega con defecto de fábrica o dañada en el envío, avísenos en los primeros 7 días y nosotros pagamos la devolución. Tiene 30 días después de recibirla para pedir una devolución.</p><p>Si no le queda a su entrada, se la cambiamos por el tamaño correcto y nosotros pagamos el envío de ida y vuelta, siempre que haya medido con la guía «¿Cómo medir?» o con nuestra ayuda por WhatsApp.</p>"
+     }
+    },
+    {
+     "id": "fold_garantia",
+     "tipo": "fold",
+     "ajustes": {
+      "heading": "Garantía",
+      "description": "<p><strong>Le queda o se la cambiamos.</strong> Si la compuerta no le queda a su entrada, se la cambiamos por el tamaño correcto y pagamos el envío de ida y vuelta, siempre que haya medido con la guía «¿Cómo medir?» o con nuestra ayuda por WhatsApp.</p><p>Además tiene 1 año de garantía contra defectos de fábrica. Si algo falla, escríbanos por WhatsApp y le ayudamos.</p>"
+     }
+    },
+    {
+     "id": "spec_1",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Para entradas de",
+      "value": "{desde} a {hasta} cm de ancho, en {tamanos} tamaños"
+     }
+    },
+    {
+     "id": "spec_2",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Detiene",
+      "value": "Hasta 50 cm de agua"
+     }
+    },
+    {
+     "id": "spec_3",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Material",
+      "value": "Acero de alta resistencia, forrado con una funda de neopreno impermeable"
+     }
+    },
+    {
+     "id": "spec_4",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Sello",
+      "value": "Tira de hule en todo el contorno y plastilina de secado rápido para las esquinas"
+     }
+    },
+    {
+     "id": "spec_5",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Peso",
+      "value": "Alrededor de 13 kg"
+     }
+    },
+    {
+     "id": "spec_6",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Grosor",
+      "value": "4 cm"
+     }
+    },
+    {
+     "id": "spec_7",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Marco que necesita",
+      "value": "Firme y plano, de al menos 4 cm"
+     }
+    },
+    {
+     "id": "spec_8",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Colocación",
+      "value": "En unos 10 minutos, a presión contra el marco; se quita en 5"
+     }
+    },
+    {
+     "id": "spec_9",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Vida útil",
+      "value": "De 5 a 7 años, reutilizable"
+     }
+    },
+    {
+     "id": "spec_10",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Garantía",
+      "value": "Le queda o se la cambiamos, y 1 año contra defectos de fábrica"
+     }
+    },
+    {
+     "id": "spec_12",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Hecha en",
+      "value": "Los Mochis, Sinaloa, México"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_dudas_producto",
+   "tipo": "e-dudas",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Preguntas antes de comprar",
+    "other_question": "¿No está su duda?",
+    "other_text": "Escríbanos y le contesta una persona del equipo.",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
+    "whatsapp_text": "Preguntar por WhatsApp"
+   },
+   "bloques": [
+    {
+     "id": "question_queda",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Me va a quedar en mi puerta?",
+      "description": "<p>Mida el ancho de su entrada de marco a marco o de pared a pared. Si mide de {desde} a {hasta} cm hay un tamaño estándar. Si es más ancha, la hacemos a la medida, hasta 2.5 m. Necesita un marco firme de 4 cm donde la compuerta haga presión. Si tiene dudas, mándenos una foto por WhatsApp y le ayudamos a medir.</p>"
+     }
+    },
+    {
+     "id": "question_perforar",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Hay que perforar o hacer obra?",
+      "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puede quitar cuando quiera o dejarla puesta por meses.</p>"
+     }
+    },
+    {
+     "id": "question_agua",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿De verdad no pasa el agua? ¿Hasta qué altura?",
+      "description": "<p>Detiene hasta 50 cm de agua. Lleva una funda de neopreno impermeable y una tira de hule en todo el contorno, y trae plastilina de secado rápido para sellar las esquinas.</p>"
+     }
+    },
+    {
+     "id": "question_peso",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Cuánto pesa? ¿La puedo poner yo solo?",
+      "description": "<p>Pesa alrededor de 13 kg y la puede poner una sola persona. Se carga con las dos manos y se ajusta girando su gato mecánico.</p>"
+     }
+    },
+    {
+     "id": "question_marco",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Y si el marco de mi puerta no es parejo?",
+      "description": "<p>La tira de hule del contorno absorbe pequeñas grietas y ligeros desniveles, y la plastilina sella las esquinas. Si su marco tiene un desnivel grande, mándenos una foto por WhatsApp y le decimos si se puede.</p>"
+     }
+    },
+    {
+     "id": "question_llega",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Cuándo llega?",
+      "description": "<p>En 3 a 5 días hábiles a cualquier parte de México, con envío gratis. En zonas extendidas puede tardar un poco más.</p>"
+     }
+    },
+    {
+     "id": "question_garantia",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Qué garantía tiene?",
+      "description": "<p>Le queda o se la cambiamos. Si no le queda a su entrada, se la cambiamos por el tamaño correcto y pagamos el envío de ida y vuelta, siempre que haya medido con la guía «¿Cómo medir?» o con nuestra ayuda por WhatsApp.</p><p>Además tiene 1 año de garantía contra defectos de fábrica. Su vida útil es de 5 a 7 años.</p>"
+     }
+    },
+    {
+     "id": "question_pago",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Cómo pago?",
+      "description": "<p>Con tarjeta de crédito o débito a través de Mercado Pago, con hasta 6 meses sin intereses con tarjeta de crédito, o con PayPal. Si prefiere transferencia o depósito, escríbanos por WhatsApp.</p>"
+     }
+    },
+    {
+     "id": "question_instalan",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Ustedes la instalan?",
+      "description": "<p>No hace falta. Está hecha para que usted la coloque en unos 10 minutos cuando va a llover y la quite en 5 cuando pasa la lluvia. El video de esta página le enseña cómo.</p>"
+     }
+    },
+    {
+     "id": "question_puesta",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿La puedo dejar puesta toda la temporada?",
+      "description": "<p>Sí. Muchos clientes la dejan puesta de agosto a diciembre y la guardan cuando terminan las lluvias. Es reutilizable y dura de 5 a 7 años.</p>"
+     }
+    },
+    {
+     "id": "question_factura",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Me dan factura?",
+      "description": "<p>Sí. Mándenos sus datos por WhatsApp después de su compra y le facturamos al momento.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_despues",
+   "tipo": "e-despues",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "El agua también puede salir por la coladera",
+    "producto": "tapon-inflable-anti-inundaciones",
+    "image": "/media/arcads/aprobadas/recorte-tapon.png",
+    "alt": "Tapón inflable para coladera",
+    "card_heading": "Tapón inflable para coladera",
+    "text": "Cuando el drenaje se satura, el agua sale por las coladeras del patio o del baño. El tapón se mete en la tubería y, al inflarlo, la cierra.",
+    "from_text": "Desde",
+    "button_text": "Ver el tapón",
+    "show_bundle": false,
+    "bundle_heading": "Compuerta y tapón juntos",
+    "bundle_text": "Proteja la puerta y la coladera con un solo pedido.",
+    "bundle_price": "",
+    "bundle_link": "",
+    "bundle_button": "Quiero el paquete"
+   },
+   "bloques": []
+  },
+  {
+   "id": "e_cierre_producto",
+   "tipo": "e-cierre",
+   "ajustes": {
+    "heading": "Las lluvias regresan cada año",
+    "text": "Elija su tamaño hoy y recíbala en 3 a 5 días hábiles, antes de la próxima tormenta.",
+    "image": "/media/arcads/aprobadas/g14-c1-cierre-tormenta-puerta-ovalo.webp",
+    "alt": "Puerta de madera con ventana ovalada, la compuerta Diluvium puesta y el agua afuera durante una tormenta",
+    "focal": "50% 50%",
+    "button_text": "Elegir mi tamaño",
+    "button_link": "#comprar",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, tengo una duda antes de comprar la compuerta, ¿me pueden ayudar?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
+   },
+   "bloques": [
+    {
+     "id": "chip_1",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "envio",
+      "text": "Envío gratis a todo México"
+     }
+    },
+    {
+     "id": "chip_2",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "garantia",
+      "text": "1 año de garantía"
+     }
+    },
+    {
+     "id": "chip_3",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "pago",
+      "text": "Pago seguro con Mercado Pago"
+     }
+    }
+   ]
+  }
+ ]
+}

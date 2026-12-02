@@ -9,8 +9,8 @@
     "subheading": "Nuestra historia",
     "heading": "Protegiendo hogares, ==un desafío a la vez==",
     "text": "El problema era evidente: cada año, miles de hogares y negocios sufrían por inundaciones. Viviendo en México, es imposible ignorar el daño que causan las lluvias intensas.",
-    "image": "/media/files/Frame_700.jpg",
-    "alt": "Una sala inundada, con los muebles flotando",
+    "image": "/media/arcads/aprobadas/g10-nosotros-despues-inundacion.webp",
+    "alt": "Sala y comedor de una casa después de una inundación, con lodo en el piso y los muebles amontonados",
     "focal": "50% 50%",
     "zoom": 1,
     "breadcrumb_text": "Nosotros"
@@ -123,7 +123,7 @@
       "focal": "50% 15%",
       "alt": "Luis en el set de Shark Tank México",
       "heading": "Temporada 10 Shark Tank México",
-      "text": "Nadando con tiburones, sin dejar pasar el agua."
+      "video": "https://www.youtube.com/watch?v=BZDYqZTzlzo"
      }
     },
     {
@@ -192,7 +192,7 @@
      "id": "chapter_entrevista",
      "tipo": "chapter",
      "ajustes": {
-      "subheading": "Aquí puedes ver nuestra",
+      "subheading": "Aquí puede ver nuestra",
       "heading": "Entrevista con ==Wortev==",
       "text": "En su podcast «The talk para emprender».",
       "image": "/media/files/Captura_de_pantalla_2025-05-09_a_la_s_11.49.55_a.m..jpg",
@@ -220,15 +220,15 @@
    "id": "d_cierre_nosotros",
    "tipo": "d-cierre",
    "ajustes": {
-    "heading": "Protege tu casa antes de la próxima lluvia",
-    "text": "Elige tu tamaño, paga como prefieras y recíbela en 3 a 5 días hábiles.",
-    "image": "/media/files/IMG_1499.jpg",
-    "alt": "Un hombre coloca la compuerta en la puerta de su casa",
+    "heading": "Proteja su casa antes de la próxima lluvia",
+    "text": "Elija su tamaño, pague como prefiera y recíbala en 3 a 5 días hábiles.",
+    "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
+    "alt": "Puerta roja con marco de cantera y la compuerta Diluvium puesta",
     "button_text": "Comprar ahora",
     "button_link": "/products/compuerta-anti-inundaciones",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una duda antes de comprar la compuerta, ¿me pueden ayudar?",
-    "whatsapp_text": "Pregúntanos por WhatsApp"
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {

@@ -1,0 +1,417 @@
+{
+ "fuente": "Versión E1 (1-dic-2026), a partir de la de D1: compuerta XXL hecha a la medida.",
+ "secciones": [
+  {
+   "id": "e_ficha_medida",
+   "tipo": "e-ficha",
+   "ajustes": {
+    "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
+    "heading": "",
+    "text": "Para entradas más anchas de lo normal la hacemos a su medida, hasta 2.5 m de ancho por 60 cm de alto, con un sello firme en todo el contorno.",
+    "from_text": "Desde",
+    "shipping_text": "Envío en 3 a 5 días cuando está lista",
+    "size_heading": "Elija su tamaño",
+    "chosen_text": "Eligió la",
+    "add_button": "Añadir al carrito",
+    "sold_out": "Agotado",
+    "missing_text": "Primero elija su tamaño.",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, quiero una compuerta hecha a la medida para mi entrada, ¿qué medidas y fotos les mando para cotizarla?",
+    "whatsapp_text": "Mandar mi medida por WhatsApp",
+    "policy_text": "Ver la política de devoluciones",
+    "policy_link": "/policies/refund-policy",
+    "bar_button": "Elegir mi tamaño",
+    "bar_before": "antes",
+    "sound_hint": "Toque para oír"
+   },
+   "bloques": [
+    {
+     "id": "foto_1",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
+      "alt": "Compuerta Anti-Inundaciones XXL - Hecha a la medida",
+      "focal": "31% 100%",
+      "zoom": 1.1
+     }
+    },
+    {
+     "id": "foto_2",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/files/6_3b8c0ccf-3412-4dc9-83dc-470da79ca652.jpg",
+      "alt": "Compuerta Anti-Inundaciones XXL - Hecha a la medida",
+      "focal": "71% 83%",
+      "zoom": 1
+     }
+    },
+    {
+     "id": "foto_3",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/files/1.jpg",
+      "alt": "Compuerta Anti-Inundaciones XXL - Hecha a la medida",
+      "focal": "50% 100%",
+      "zoom": 1
+     }
+    },
+    {
+     "id": "foto_4",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/files/3_e2c0623e-a5e2-442a-9126-61b08b856e29.jpg",
+      "alt": "Compuerta Anti-Inundaciones XXL - Hecha a la medida",
+      "focal": "50% 50%",
+      "zoom": 0.8
+     }
+    },
+    {
+     "id": "foto_5",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/files/4_e2544b69-40cf-4121-a2c9-1757f50fda5b.jpg",
+      "alt": "Compuerta Anti-Inundaciones XXL - Hecha a la medida",
+      "focal": "50% 50%",
+      "zoom": 1
+     }
+    },
+    {
+     "id": "foto_6",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/files/METrasera.jpg",
+      "alt": "Compuerta Anti-Inundaciones XXL - Hecha a la medida",
+      "focal": "50% 50%",
+      "zoom": 1
+     }
+    },
+    {
+     "id": "guarantee_1",
+     "tipo": "guarantee",
+     "ajustes": {
+      "icon": "medida",
+      "text": "Hecha a su medida. Mándenos foto y medida de su entrada"
+     }
+    },
+    {
+     "id": "guarantee_2",
+     "tipo": "guarantee",
+     "ajustes": {
+      "icon": "devolucion",
+      "text": "30 días de garantía por defectos de fábrica"
+     }
+    },
+    {
+     "id": "guarantee_3",
+     "tipo": "guarantee",
+     "ajustes": {
+      "icon": "pago",
+      "text": "Pago seguro con tarjeta, PayPal o transferencia"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_plegables_medida",
+   "tipo": "e-plegables",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Medidas y materiales"
+   },
+   "bloques": [
+    {
+     "id": "fold_ficha",
+     "tipo": "fold",
+     "ajustes": {
+      "heading": "Ficha técnica",
+      "content": "ficha",
+      "description": "<p>Para pedirla, mándenos por WhatsApp una foto de su entrada por dentro y por fuera y la medida exacta de ancho, de marco a marco.</p>"
+     }
+    },
+    {
+     "id": "fold_caja",
+     "tipo": "fold",
+     "ajustes": {
+      "heading": "Qué viene en la caja",
+      "show": true,
+      "description": "<p>La compuerta de acero expandible, su funda hecha a la medida, la tira de hule, una llave para los tornillos y plastilina de secado rápido.</p>"
+     }
+    },
+    {
+     "id": "fold_envio",
+     "tipo": "fold",
+     "ajustes": {
+      "heading": "Envío y devoluciones",
+      "description": "<p>El envío es gratis a todo México y llega en 3 a 5 días hábiles. En zonas extendidas puede tardar un poco más.</p><p>Si su compra llega con defecto de fábrica o dañada en el envío, avísenos en los primeros 7 días y nosotros pagamos la devolución. Tiene 30 días después de recibirla para pedir una devolución. Si el tamaño no le quedó por un error en la medida, el envío de regreso corre por su cuenta.</p>"
+     }
+    },
+    {
+     "id": "spec_1",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Ancho",
+      "value": "Hasta 2.5 m, a la medida de su entrada"
+     }
+    },
+    {
+     "id": "spec_2",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Alto",
+      "value": "60 cm"
+     }
+    },
+    {
+     "id": "spec_3",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Material",
+      "value": "Acero, forrado con una funda de neopreno 100 % impermeable"
+     }
+    },
+    {
+     "id": "spec_4",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Peso",
+      "value": "De 16 a 17 kg, según qué tan ancha sea"
+     }
+    },
+    {
+     "id": "spec_5",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Colocación",
+      "value": "En unos 10 minutos; se retira en 5"
+     }
+    },
+    {
+     "id": "spec_6",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Tiempo para hacerla",
+      "value": "Unas 3 semanas, con 50 % de anticipo"
+     }
+    },
+    {
+     "id": "spec_7",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Vida útil",
+      "value": "De 5 a 7 años, reutilizable"
+     }
+    },
+    {
+     "id": "spec_8",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Garantía",
+      "value": "30 días por defectos de fabricación"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_resenas_medida",
+   "tipo": "e-resenas",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "Lo que dicen de la compuerta a la medida",
+    "summary_text": "+2,000 compuertas vendidas",
+    "text": "",
+    "product_filter": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
+    "prev_button": "Página anterior",
+    "next_button": "Página siguiente",
+    "page_text": "Página {n} de {total}",
+    "close_text": "Cerrar",
+    "min_stars": 1
+   },
+   "bloques": [
+    {
+     "id": "hidden_1",
+     "tipo": "hidden_review",
+     "ajustes": {
+      "name": "Guadalupe",
+      "text": "Mi puerta mide 3.90, no me funciona"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_dudas_medida",
+   "tipo": "e-dudas",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Las {n} dudas más comunes",
+    "other_question": "¿No está su duda?",
+    "other_text": "Escríbanos y le contesta una persona del equipo.",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta hecha a la medida, ¿me pueden ayudar?",
+    "whatsapp_text": "Preguntar por WhatsApp"
+   },
+   "bloques": [
+    {
+     "id": "question_1",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Cómo la pido?",
+      "description": "<p>Mándenos por WhatsApp una foto de su entrada por dentro y por fuera y la medida exacta de ancho, de marco a marco. Revisamos que se pueda instalar y le confirmamos.</p>"
+     }
+    },
+    {
+     "id": "question_2",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Cuánto tarda?",
+      "description": "<p>Se fabrica bajo pedido en unas tres semanas a partir de la confirmación. Para empezarla pedimos un anticipo del 50 %; el resto se liquida cuando está lista para enviarse. Le avisamos cuando esté terminada y se la mandamos a la dirección que nos indique.</p>"
+     }
+    },
+    {
+     "id": "question_3",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Qué incluye?",
+      "description": "<p>Una compuerta de acero expandible, su funda hecha a la medida, una tira de hule que va al contorno para el sello hermético, una llave para girar todos los tornillos y plastilina de secado rápido para las esquinas.</p>"
+     }
+    },
+    {
+     "id": "question_4",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿De qué está hecha?",
+      "description": "<p>De acero, para resistir fuertes impactos de olas y altas presiones de agua. Va forrada con una funda de neopreno, un material muy resistente y 100 % impermeable.</p>"
+     }
+    },
+    {
+     "id": "question_5",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Qué garantía tiene?",
+      "description": "<p>30 días por defectos de fabricación, por ser hecha a la medida. Su vida útil puede llegar a los 5 a 7 años.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_otros_medida",
+   "tipo": "e-otros",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "Otros productos",
+    "from_text": "Desde",
+    "button_text": "Ver producto"
+   },
+   "bloques": [
+    {
+     "id": "product_1",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones",
+      "heading": "Compuerta anti-inundaciones",
+      "image": "/media/files/Frame697.jpg",
+      "alt": "Compuerta anti-inundaciones"
+     }
+    },
+    {
+     "id": "product_2",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "mini-compuerta",
+      "heading": "Mini compuerta (30 cm)",
+      "image": "/media/files/IMG1.jpg",
+      "alt": "Mini compuerta (30 cm)"
+     }
+    },
+    {
+     "id": "product_3",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
+      "heading": "Compuerta XXL a su medida",
+      "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
+      "alt": "Compuerta XXL a su medida"
+     }
+    },
+    {
+     "id": "product_4",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "tapon-inflable-anti-inundaciones",
+      "heading": "Tapón para coladera",
+      "image": "/media/products/Frame237.png",
+      "alt": "Tapón para coladera"
+     }
+    },
+    {
+     "id": "product_5",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "funda-de-repuesto-compuerta-anti-inundaciones",
+      "heading": "Funda de repuesto",
+      "image": "/media/products/6.Funda1.1_451c30d4-4312-433a-9e38-636f215c6816.png",
+      "alt": "Funda de repuesto"
+     }
+    },
+    {
+     "id": "product_6",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "accesorio-tira-de-hule-de-repuesto",
+      "heading": "Tira de hule de repuesto",
+      "image": "/media/products/Tiradehule.png",
+      "alt": "Tira de hule de repuesto"
+     }
+    },
+    {
+     "id": "product_7",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "accesorio-plastilina-de-secado-rapido",
+      "heading": "Plastilina de secado rápido",
+      "image": "/media/products/Accesorio3.png",
+      "alt": "Plastilina de secado rápido"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_cierre_medida",
+   "tipo": "e-cierre",
+   "ajustes": {
+    "heading": "La temporada de lluvias no espera",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
+    "button_text": "Pedir la mía",
+    "button_link": "#comprar",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, revisé la página de la compuerta a la medida y tengo una duda, ¿me pueden ayudar?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
+   },
+   "bloques": [
+    {
+     "id": "chip_1",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "medida",
+      "text": "Hecha a su medida"
+     }
+    },
+    {
+     "id": "chip_2",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "reloj",
+      "text": "Se coloca en 10 minutos"
+     }
+    },
+    {
+     "id": "chip_3",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "garantia",
+      "text": "Se guarda y se vuelve a usar"
+     }
+    }
+   ]
+  }
+ ]
+}

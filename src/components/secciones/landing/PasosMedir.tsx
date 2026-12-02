@@ -33,9 +33,9 @@ const ACERCAR_PUERTA: CSSProperties = { transform: "scale(1.3)", transformOrigin
 const ACERCAR_COMPUERTA: CSSProperties = { transform: "scale(1.22)", transformOrigin: "50% 53%" };
 
 export const PASOS_MEDIR: PasoMedir[] = [
-  { titulo: "Mide el ancho de tu entrada", imagen: "/media/files/puerta_buena.jpg", alt: "Puerta con una flecha que marca el ancho, de marco a marco", estilo: ACERCAR_PUERTA },
-  { titulo: "Elige tu tamaño", tabla: true },
-  { titulo: "Recíbela y colócala", imagen: "/media/files/Frame_603.jpg", alt: "La compuerta Diluvium puesta en la parte de abajo de una puerta", estilo: ACERCAR_COMPUERTA },
+  { titulo: "Mida el ancho de su entrada", imagen: "/media/files/puerta_buena.jpg", alt: "Puerta con una flecha que marca el ancho, de marco a marco", estilo: ACERCAR_PUERTA },
+  { titulo: "Elija su tamaño", tabla: true },
+  { titulo: "Recíbala y colóquela", imagen: "/media/files/Frame_603.jpg", alt: "La compuerta Diluvium puesta en la parte de abajo de una puerta", estilo: ACERCAR_COMPUERTA },
 ];
 
 /** Tabla de tamaños con una flecha que baja de tamaño en tamaño y vuelve a empezar arriba (ligera: solo se mueve
