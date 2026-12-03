@@ -58,6 +58,9 @@ export function FichaE({ seccion, producto }: PropsSeccion) {
   const medios: MedioGaleria[] = esPropio
     ? seccion.bloques.flatMap((b): MedioGaleria[] => {
         const ba = b.ajustes;
+        // La funda que gira (dueño, 3-dic-2026): la foto de la pieza queda de miniatura.
+        if (b.tipo === "image" && texto(ba, "spin") && texto(ba, "image"))
+          return [{ tipo: "giro", carpeta: texto(ba, "spin"), cuadros: Number(ba.spin_frames) || 36, poster: texto(ba, "image"), alt: texto(ba, "alt") || titulo, marca: marcaEditar(seccion.id, b.id, "image") }];
         if (b.tipo === "image" && texto(ba, "image")) return [{ tipo: "imagen", src: texto(ba, "image"), alt: texto(ba, "alt") || titulo, estilo: estiloFoto(ba), marca: marcaEditar(seccion.id, b.id, "image") }];
         if (b.tipo === "video" && texto(ba, "video"))
           return [{ tipo: "video", src: texto(ba, "video"), poster: texto(ba, "poster"), alt: texto(ba, "alt") || titulo, estilo: estiloFoto(ba, "video"), marca: marcaEditar(seccion.id, b.id, "video"), sinSonido: !tieneSonido(texto(ba, "video")) }];

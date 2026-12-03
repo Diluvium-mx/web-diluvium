@@ -3549,6 +3549,8 @@ export interface Plantilla {
                       alt?: string | null;
                       focal?: string | null;
                       zoom?: number | null;
+                      spin?: string | null;
+                      spin_frames?: number | null;
                       id?: string | null;
                       blockName?: string | null;
                       blockType: 's48-b06';
@@ -3997,6 +3999,8 @@ export interface Plantilla {
                       alt?: string | null;
                       focal?: string | null;
                       zoom?: number | null;
+                      spin?: string | null;
+                      spin_frames?: number | null;
                       id?: string | null;
                       blockName?: string | null;
                       blockType: 's60-b00';
@@ -5279,6 +5283,8 @@ export interface Plantilla {
                       alt?: string | null;
                       focal?: string | null;
                       zoom?: number | null;
+                      spin?: string | null;
+                      spin_frames?: number | null;
                       id?: string | null;
                       blockName?: string | null;
                       blockType: 's90-b02';
@@ -6221,6 +6227,8 @@ export interface Plantilla {
                       alt?: string | null;
                       focal?: string | null;
                       zoom?: number | null;
+                      spin?: string | null;
+                      spin_frames?: number | null;
                       id?: string | null;
                       blockName?: string | null;
                       blockType: 's111-b01';
@@ -9463,6 +9471,8 @@ export interface PlantillasSelect<T extends boolean = true> {
                           alt?: T;
                           focal?: T;
                           zoom?: T;
+                          spin?: T;
+                          spin_frames?: T;
                           id?: T;
                           blockName?: T;
                         };
@@ -9790,6 +9800,8 @@ export interface PlantillasSelect<T extends boolean = true> {
                           alt?: T;
                           focal?: T;
                           zoom?: T;
+                          spin?: T;
+                          spin_frames?: T;
                           id?: T;
                           blockName?: T;
                         };
@@ -10709,6 +10721,8 @@ export interface PlantillasSelect<T extends boolean = true> {
                           alt?: T;
                           focal?: T;
                           zoom?: T;
+                          spin?: T;
+                          spin_frames?: T;
                           id?: T;
                           blockName?: T;
                         };
@@ -11396,6 +11410,8 @@ export interface PlantillasSelect<T extends boolean = true> {
                           alt?: T;
                           focal?: T;
                           zoom?: T;
+                          spin?: T;
+                          spin_frames?: T;
                           id?: T;
                           blockName?: T;
                         };

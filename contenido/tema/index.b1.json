@@ -13,7 +13,7 @@
     "cart_shipping": "Envío",
     "cart_free": "Gratis",
     "cart_total": "Total",
-    "cart_note": "IVA incluido · hasta 6 meses sin intereses",
+    "cart_note": "IVA incluido. Hasta 6 meses sin intereses",
     "cart_pay": "Pagar ahora",
     "cart_continue": "Seguir viendo",
     "cart_remove": "Quitar",
@@ -62,7 +62,7 @@
     "button_text": "Proteger mi casa",
     "button_link": "/products/compuerta-anti-inundaciones",
     "guarantees": "Envío gratis · Garantía de 1 año · Hasta 6 MSI",
-    "media_caption": "Desliza para comparar: costales contra la compuerta Diluvium."
+    "media_caption": "Deslice para comparar los costales contra la compuerta Diluvium."
    },
    "bloques": [
     {
@@ -71,10 +71,10 @@
      "ajustes": {
       "image_before": "/media/files/Antes_1.jpg",
       "alt_before": "Entrada tapada con costales de arena y una tabla",
-      "label_before": "Antes: costales",
+      "label_before": "Antes con costales",
       "image_after": "/media/files/Despues_1.jpg",
       "alt_after": "La misma entrada protegida con la compuerta Diluvium",
-      "label_after": "Después: Diluvium",
+      "label_after": "Después con Diluvium",
       "focal_before": "50% 100%",
       "focal_after": "50% 100%",
       "zoom_before": 1,
@@ -99,7 +99,7 @@
      "id": "logo_amazon",
      "tipo": "logo",
      "ajustes": {
-      "text": "Encuéntrenos en:",
+      "text": "Encuéntrenos en",
       "image": "/media/files/Amazon_icon-icons.com_66787.svg",
       "alt": "",
       "name": "Amazon",
@@ -299,7 +299,7 @@
       "image": "/media/arcads/aprobadas/g04-c1-paso3-agua-afuera-real.webp",
       "alt": "Agua de la inundación afuera y piso seco adentro, detrás de la compuerta",
       "heading": "Detiene hasta 50 cm de agua",
-      "text": "Funda de neopreno impermeable y tira de hule en todo el contorno: el agua se queda afuera.",
+      "text": "Funda de neopreno impermeable y tira de hule en todo el contorno. El agua se queda afuera.",
       "focal": "50% 50%",
       "zoom": 1
      }

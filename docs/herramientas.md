@@ -25,6 +25,7 @@ Los comandos se corren desde la raíz del proyecto.
 | Comparar el carrito lateral y /cart con productos | `node herramientas/comparar-carrito.mjs [vistas]` | `comparaciones/carrito/` |
 | Capturas y medidas de la pantalla de pago en vivo (solo mira; no escribe datos ni paga) | `node herramientas/capturar-pago.mjs [vistas]` | `docs/sitio-actual/capturas/2026-11-06/`, `docs/sitio-actual/medidas/pago-*` |
 | Comparar /checkout (tarjeta, PayPal, Mercado Pago, resumen abierto) | `node herramientas/comparar-pago.mjs [vistas] [estados]` | `comparaciones/pago/` |
+| **Funda que gira** (modelo de Blender de la funda de neopreno: acolchado, orilla enrollada, costuras dobles en las esquinas, logo; 36 vistas de una vuelta) | `/Applications/Blender.app/Contents/MacOS/Blender -b -P herramientas/funda-3d/funda.py -- <carpeta> 36` y luego cada PNG a webp con fondo transparente (recorte `740x700+80+125`, 800 px de ancho, calidad 80, transparencia sin pérdida (`webp:alpha-quality=100`, `alpha-filter=best`), `webp:method=6`, y las orillas de la sombra desvanecidas 30 px; sin retocar la sombra: el piso recibe solo la de la luz de arriba, dueño 3-dic-2026) | `public/media/3d/funda/cuadro-00…35.webp` (la usa `Funda3D.tsx`) |
 
 Vistas: `celular` (390 px), `tableta` (768 px), `compu` (1440 px).
 

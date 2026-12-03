@@ -42,6 +42,8 @@ export function EntradaE({ seccion }: PropsSeccion) {
                 tocaParaOir={tx(a, "sound_hint", "Toque para oír")}
                 sinSonido={!tieneSonido(video)}
                 marca={marcaEditar(seccion.id, "", "video")}
+                fotoInmediata
+                tamanos="(min-width: 1024px) 600px, calc(100vw - 32px)"
               />
             ) : (
               <Image src={foto} alt={texto(a, "alt")} fill priority sizes="(min-width: 1024px) 600px, calc(100vw - 32px)" className="object-cover" style={estiloFoto(a)} {...marcaEditar(seccion.id, "", "image")} />

@@ -7,11 +7,13 @@
 // - en el celular es más baja (4:3), para que título, precio y tamaños entren en la primera pantalla;
 // - en computadora lleva miniaturas debajo;
 // - el video tiene su propio reproductor (VideoGaleria.tsx): corre solo al llegar a él y se pausa con un toque;
-// - la foto de antes y después (B1) se arrastra desde su línea; el resto de esa foto desliza la galería como las demás.
+// - la foto de antes y después (B1) se arrastra desde su línea; el resto de esa foto desliza la galería como las demás;
+// - la funda que gira (Funda3D.tsx, dueño 3-dic-2026) se gira deslizando de lado; las flechas pasan a la otra foto.
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Comparador } from "./Comparador";
+import { Funda3D } from "./Funda3D";
 import { VideoGaleria } from "./VideoGaleria";
 import { formato } from "./formato";
 
@@ -20,6 +22,8 @@ type Ajuste = { estilo?: CSSProperties; marca?: Record<string, string> };
 export type MedioGaleria =
   | ({ tipo: "imagen"; src: string; alt: string } & Ajuste)
   | ({ tipo: "video"; src: string; poster: string; alt: string; sinSonido?: boolean } & Ajuste)
+  /** Funda que gira con el dedo: carpeta de sus cuadros, cuántos son y la foto para la miniatura. */
+  | ({ tipo: "giro"; carpeta: string; cuadros: number; poster: string; alt: string } & Ajuste)
   | {
       tipo: "antesDespues";
       antes: { src: string; alt: string; etiqueta: string } & Ajuste;
@@ -36,7 +40,7 @@ function piezaDe(m: MedioGaleria): string | undefined {
 
 function miniatura(m: MedioGaleria): { src: string; alt: string } {
   if (m.tipo === "imagen") return m;
-  if (m.tipo === "video") return { src: m.poster, alt: m.alt };
+  if (m.tipo === "video" || m.tipo === "giro") return { src: m.poster, alt: m.alt };
   return m.despues;
 }
 
@@ -153,6 +157,7 @@ export function Galeria({
                 />
               )}
               {m.tipo === "video" && <VideoGaleria src={m.src} poster={m.poster} alt={m.alt} activo={i === actual} estilo={m.estilo} marca={m.marca} tocaParaOir={tocaParaOir} sinSonido={m.sinSonido} />}
+              {m.tipo === "giro" && <Funda3D carpeta={m.carpeta} cuadros={m.cuadros} alt={m.alt} marca={m.marca} />}
               {m.tipo === "antesDespues" && <Comparador antes={m.antes} despues={m.despues} sizes={TAMANO} forma="size-full" arrastre="linea" desvanecerEtiquetas repetirCada={6000} pista={pista} />}
             </div>
           ))}
@@ -186,13 +191,16 @@ export function Galeria({
                   type="button"
                   onClick={() => ir(i)}
                   data-evento="mira_galeria"
-                  aria-label={`Ver foto ${i + 1}${m.tipo === "video" ? " (video)" : ""}`}
+                  aria-label={`Ver foto ${i + 1}${m.tipo === "video" ? " (video)" : m.tipo === "giro" ? " (para girar)" : ""}`}
                   aria-current={i === actual ? "true" : undefined}
                   className={`relative block aspect-square w-full cursor-pointer overflow-hidden rounded-lg border-2 bg-niebla ${
                     i === actual ? "border-marino" : "border-transparent hover:border-linea"
                   }`}
                 >
                   <Image src={t.src} alt="" fill sizes="96px" className="object-cover" />
+                  {m.tipo === "giro" && (
+                    <span className="absolute right-1 bottom-1 rounded bg-tinta/75 px-1 text-[11px] leading-4 font-bold text-white">360°</span>
+                  )}
                   {m.tipo === "video" && (
                     <span className="absolute inset-0 flex items-center justify-center bg-tinta/30 text-white">
                       <svg viewBox="0 0 24 24" className="size-6" fill="currentColor" aria-hidden="true" focusable="false">

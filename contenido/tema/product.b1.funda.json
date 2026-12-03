@@ -21,7 +21,7 @@
     "error_text": "Elija el tamaño de su entrada para continuar.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20me%20interesa%20este%20repuesto%3A%20%7Bproducto%7D.%20%C2%BFMe%20ayudan%3F",
     "trust_heading": "",
-    "marketplace_text": "Encuéntrenos en:",
+    "marketplace_text": "Encuéntrenos en",
     "media_caption": "",
     "gallery_style": "normal",
     "include_product_media": false,
@@ -72,9 +72,11 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/products/Funda2.jpg",
-      "alt": "Funda de repuesto Compuerta Anti-Inundaciones",
+      "alt": "Funda de repuesto de neopreno, sola, sin la compuerta. Gírela para verla por delante, con el logo, y por detrás, abierta para meter la compuerta",
       "focal": "50% 50%",
-      "zoom": 0.8
+      "zoom": 0.8,
+      "spin": "/media/3d/funda",
+      "spin_frames": 36
      }
     },
     {

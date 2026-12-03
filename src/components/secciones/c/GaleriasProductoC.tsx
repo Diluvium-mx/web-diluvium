@@ -8,11 +8,20 @@
 // editor. A la derecha, un dedo que toca la foto una y otra vez (con una onda donde toca) hasta que la persona la toca.
 // En el editor (modo Fotos) tocar la foto la elige para cambiarla, así que ahí se pasa de foto tocando las rayitas de
 // arriba o «1 de 15».
+// La funda que gira (Funda3D, dueño 3-dic-2026) se queda el triple de tiempo y no avanza mientras la giran.
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent } from "react";
+import { Funda3D } from "../landing/Funda3D";
 
-export type FotoProducto = { src: string; alt: string; estilo?: CSSProperties; marca?: Record<string, string> };
+export type FotoProducto = {
+  src: string;
+  alt: string;
+  estilo?: CSSProperties;
+  marca?: Record<string, string>;
+  /** Funda que gira con el dedo: carpeta de los cuadros y cuántos son (la foto queda de respaldo). */
+  giro?: { carpeta: string; cuadros: number };
+};
 
 const foto = (f: FotoProducto, sizes: string, extra = "") => <Image src={f.src} alt={f.alt} fill sizes={sizes} className={`object-cover ${extra}`} style={f.estilo} {...f.marca} />;
 
@@ -48,6 +57,11 @@ function Estados({ fotos }: { fotos: FotoProducto[] }) {
   // otro cambio de estado y, en desarrollo, React lo repetía y se saltaba una foto).
   const avanceActual = useRef(0);
   const quieto = useRef(false);
+  // Cuánto dura la foto de ahora (la funda que gira, el triple).
+  const dura = useRef(DURA);
+  useEffect(() => {
+    dura.current = fotos[i]?.giro ? DURA * 3 : DURA;
+  }, [i, fotos]);
   const caja = useRef<HTMLDivElement>(null);
   const varias = fotos.length > 1;
   // En el editor, modo «Fotos»: no avanza sola ni cambia al tocar (tocar elige la foto); se pasa con las flechas.
@@ -63,7 +77,7 @@ function Estados({ fotos }: { fotos: FotoProducto[] }) {
       const dt = Math.min(ahora - antes, 100);
       antes = ahora;
       if (!quieto.current && visible && !document.hidden) {
-        avanceActual.current += dt / DURA;
+        avanceActual.current += dt / dura.current;
         if (avanceActual.current >= 1) {
           avanceActual.current = 0;
           setI((x) => (x + 1) % fotos.length);
@@ -117,11 +131,15 @@ function Estados({ fotos }: { fotos: FotoProducto[] }) {
     >
       {fotos.map((f, k) => (
         <div key={f.src + k} className={`absolute inset-0 transition-opacity duration-500 ${k === i ? "opacity-100" : "opacity-0"}`} aria-hidden={k !== i}>
-          {Math.abs(k - i) <= 1 || (i === fotos.length - 1 && k === 0) ? foto(f, "(min-width: 1024px) 620px, 100vw") : null}
+          {Math.abs(k - i) <= 1 || (i === fotos.length - 1 && k === 0)
+            ? f.giro
+              ? <Funda3D carpeta={f.giro.carpeta} cuadros={f.giro.cuadros} alt={f.alt} marca={f.marca} onTocar={(t) => (quieto.current = t)} />
+              : foto(f, "(min-width: 1024px) 620px, 100vw")
+            : null}
         </div>
       ))}
       {varias && (
-        <div className={`absolute inset-x-3 flex gap-1 ${enEditor ? "top-0" : "top-3"}`}>
+        <div className={`absolute inset-x-3 flex gap-1 ${enEditor ? "top-0" : "top-3"} ${fotos[i]?.giro ? "drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]" : ""}`}>
           {fotos.map((f, k) => {
             const raya = (
               <span className="block h-1 overflow-hidden rounded-full bg-white/40">
@@ -156,7 +174,8 @@ function Estados({ fotos }: { fotos: FotoProducto[] }) {
             {i + 1} de {fotos.length}
           </button>
         ) : (
-          <span className="absolute right-3 bottom-3 rounded-full bg-black/55 px-3 py-1 text-[14px] font-semibold text-white">
+          // Con la funda que gira, sube para no tapar «Atrás».
+          <span className={`absolute right-3 rounded-full bg-black/55 px-3 py-1 text-[14px] font-semibold text-white ${fotos[i]?.giro ? "bottom-16" : "bottom-3"}`}>
             {i + 1} de {fotos.length}
           </span>
         ))}

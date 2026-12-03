@@ -35,7 +35,14 @@ export function FichaC({ seccion, producto }: PropsSeccion) {
   const fotos = esPropio
     ? seccion.bloques
         .filter((b) => b.tipo === "image" && texto(b.ajustes, "image"))
-        .map((b) => ({ src: texto(b.ajustes, "image"), alt: texto(b.ajustes, "alt") || venta?.nombre || "", estilo: estiloFoto(b.ajustes), marca: marcaEditar(seccion.id, b.id, "image") }))
+        .map((b) => ({
+          src: texto(b.ajustes, "image"),
+          alt: texto(b.ajustes, "alt") || venta?.nombre || "",
+          estilo: estiloFoto(b.ajustes),
+          marca: marcaEditar(seccion.id, b.id, "image"),
+          // La funda que gira (dueño, 3-dic-2026).
+          giro: texto(b.ajustes, "spin") ? { carpeta: texto(b.ajustes, "spin"), cuadros: Number(b.ajustes.spin_frames) || 36 } : undefined,
+        }))
     : (producto?.imagenes ?? []).map((i) => ({ src: i.src, alt: i.alt || producto?.titulo || "" }));
   const confianza = seccion.bloques.filter((b) => b.tipo === "trust" && texto(b.ajustes, "text"));
   const puntos = seccion.bloques.filter((b) => b.tipo === "point" && texto(b.ajustes, "text"));

@@ -19,6 +19,8 @@ export function VideoAutomatico({
   tocaParaOir,
   sinSonido,
   marca,
+  fotoInmediata,
+  tamanos,
 }: {
   src: string;
   poster: string;
@@ -29,6 +31,9 @@ export function VideoAutomatico({
   sinSonido?: boolean;
   /** Marca del editor local (marcaEditar), para cambiar el video ahí. */
   marca?: Record<string, string>;
+  /** Primera pantalla: el primer cuadro sale al instante como foto (VideoGaleria › fotoInmediata). */
+  fotoInmediata?: boolean;
+  tamanos?: string;
 }) {
   const caja = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -44,7 +49,7 @@ export function VideoAutomatico({
 
   return (
     <div ref={caja} className="absolute inset-0">
-      <VideoGaleria src={src} poster={poster} alt={alt} activo={visible} estilo={estilo} marca={marca} tocaParaOir={tocaParaOir} sinSonido={sinSonido} />
+      <VideoGaleria src={src} poster={poster} alt={alt} activo={visible} estilo={estilo} marca={marca} tocaParaOir={tocaParaOir} sinSonido={sinSonido} fotoInmediata={fotoInmediata} tamanos={tamanos} />
     </div>
   );
 }

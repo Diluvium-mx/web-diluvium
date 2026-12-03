@@ -354,13 +354,24 @@ con el estilo de D y su tipo `e-…`). Se le habla de «usted». Cada parte llev
   (`e-despues`) y el cierre.
 - **Esperan al dueño (ocultos con un ajuste):** el paquete compuerta y tapón (`show_bundle` y `bundle_price` vacío).
   Sin bonos hasta que diga cuáles son reales.
-- **Garantía A (dueño, 1-dic-2026):** «Le queda o se la cambiamos» en la compuerta estándar (`product.e1`): en la
-  pila, en «Envío y devoluciones», «Garantía», la ficha técnica y «¿Qué garantía tiene?» (el dueño quitó la línea
-  junto al botón: no lucía bien)
-  (también en la portada, con la nota de las de medida especial). Sigue el año contra defectos. También en la Mini
-  (`product.e1.mini-compuerta`: «Envío y devoluciones», ficha técnica y «¿Qué garantía tiene?»).
-  La XXL, el tapón y los repuestos siguen como hoy. La política de devoluciones a la que lleva el enlace es la de la tienda de hoy y todavía no
-  dice lo de la garantía A: hay que cambiarla antes de publicar E.
+- **Funda que gira (dueño, 3-dic-2026), en B, C, D y E:** la foto 2 de la galería de la Funda de repuesto
+  (`product.<v>.funda`, pieza `foto_2` o `image_2`) lleva `spin` (`/media/3d/funda`) y `spin_frames` (36). Así la
+  galería muestra la funda modelada en Blender que el cliente gira con el dedo (`Funda3D.tsx`), y la foto de la pieza
+  (`Funda2.jpg`) queda de miniatura. Sin `spin`, vuelve a ser foto. Las vistas se sacan con
+  `herramientas/funda-3d/funda.py` (`docs/herramientas.md`).
+- **Garantía (dueño, 3-dic-2026): el mismo aviso en B, C, D y E.** El dueño descartó la garantía A («Le queda o se la
+  cambiamos», 1-dic) y pidió que E diga lo mismo que B, C y D, que es lo de la tienda de hoy:
+  - en la pila (`item_garantia`): «1 año de garantía» y, debajo, «Por defectos de fábrica. Si algo falla, le
+    ayudamos. Y si no le convence, tiene 1 año para devolverla en su estado original y sin daños.», igual que el
+    recuadro de garantía de D;
+  - en «Garantía», el mismo aviso;
+  - en la ficha técnica, «1 año por defectos de fábrica» (en la Mini, «de fabricación»);
+  - en «¿Qué garantía tiene?», el texto de B, C y D (compuerta, Mini y portada).
+
+  Nada promete que Diluvium paga el envío. «Envío y devoluciones» es el mismo texto en todas las fichas de E, sin la
+  oración de quién paga el envío si la medida estuvo mal (el dueño la quitó el 2-dic). La política de hoy
+  (`contenido/politicas.json`) no se toca. No hay línea junto al botón (el dueño la quitó). La XXL, el tapón y los
+  repuestos dicen lo mismo que sus páginas de hoy.
 - **Reseñas (dueño, 1-dic-2026):** sin barras por estrella; arriba del mazo, un recuadro blanco con la calificación,
   las 5 estrellas debajo y `summary_text` («+2,000 compuertas vendidas»; `{n}` = cuántas reseñas), que entra en el
   mazo de D por su ajuste opcional `cabeza`. La reseña de 1 estrella de la XXL no sale en el mazo (pieza

@@ -20854,235 +20854,235 @@
   }
  },
  "index.e1": {
-  "siguiente": 193,
+  "siguiente": 194,
   "elementos": {
    "e_encabezado_portada||Botón@div1>div1>button1": {
     "n": 1,
     "nombre": "Botón «Menú»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@div1>div1>nav1>ul1>li1>a1": {
     "n": 2,
     "nombre": "Enlace «Inicio»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@div1>div1>nav1>ul1>li2>a1": {
     "n": 3,
     "nombre": "Enlace «Productos»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@div1>div1>nav1>ul1>li3>a1": {
     "n": 4,
     "nombre": "Enlace «Contacto»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@div1>div1>nav1>ul1>li4>a1": {
     "n": 5,
     "nombre": "Enlace «Nosotros»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@div1>div1>nav1>ul1>li5>a1": {
     "n": 6,
     "nombre": "Enlace «Blog»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@div1>a1": {
     "n": 7,
     "nombre": "Enlace «Diluvium, ir al inicio»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@div1>div2>a1": {
     "n": 8,
     "nombre": "Enlace «Escríbanos por WhatsApp»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Botón@div1>div2>button1": {
     "n": 9,
     "nombre": "Botón «Carrito, 0 artículos»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Texto@dialog1>div1>p1": {
     "n": 10,
     "nombre": "Texto «Menú»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Botón@dialog1>div1>button1": {
     "n": 11,
     "nombre": "Botón «Cerrar»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Texto@dialog1>nav1>div1>p1": {
     "n": 12,
     "nombre": "Texto «Productos»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@dialog1>nav1>div1>ul1>li1>a1": {
     "n": 13,
     "nombre": "Enlace «Todos los productos›»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@dialog1>nav1>div1>ul1>li2>a1": {
     "n": 14,
     "nombre": "Enlace «Compuerta anti-inundaciones›»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@dialog1>nav1>div1>ul1>li3>a1": {
     "n": 15,
     "nombre": "Enlace «Mini compuerta (30 cm de alto)›»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@dialog1>nav1>div1>ul1>li4>a1": {
     "n": 16,
     "nombre": "Enlace «Compuerta XXL a su medida›»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@dialog1>nav1>div1>ul1>li5>a1": {
     "n": 17,
     "nombre": "Enlace «Tapón para coladera›»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@dialog1>nav1>div1>ul1>li6>a1": {
     "n": 18,
     "nombre": "Enlace «Funda de repuesto›»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@dialog1>nav1>div1>ul1>li7>a1": {
     "n": 19,
     "nombre": "Enlace «Tira de hule de repuesto›»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@dialog1>nav1>div1>ul1>li8>a1": {
     "n": 20,
     "nombre": "Enlace «Plastilina de secado rápido›»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Texto@dialog1>nav1>div2>p1": {
     "n": 21,
     "nombre": "Texto «Diluvium»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@dialog1>nav1>div2>ul1>li1>a1": {
     "n": 22,
     "nombre": "Enlace «Inicio›»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@dialog1>nav1>div2>ul1>li2>a1": {
     "n": 23,
     "nombre": "Enlace «Contacto›»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@dialog1>nav1>div2>ul1>li3>a1": {
     "n": 24,
     "nombre": "Enlace «Nosotros›»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@dialog1>nav1>div2>ul1>li4>a1": {
     "n": 25,
     "nombre": "Enlace «Blog›»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_encabezado_portada||Enlace@dialog1>nav1>a1": {
     "n": 26,
     "nombre": "Enlace «Escríbanos por WhatsApp»",
     "parte": "E1-I1 · E: barra de la oferta y encabezado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_entrada||Título@div1>div1>h11": {
     "n": 27,
     "nombre": "Título «Que el agua se quede afuera»",
     "parte": "E1-I2 · E: primera pantalla (promesa y video real)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_entrada||Texto@div1>div1>p1": {
     "n": 28,
     "nombre": "Texto «Se ajusta a presión en el marco de su puerta y detiene hast…»",
     "parte": "E1-I2 · E: primera pantalla (promesa y video real)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_entrada||foto:|video": {
     "n": 29,
     "nombre": "Video «Prueba real con agua. La compuerta Diluvium detiene el agua…»",
     "parte": "E1-I2 · E: primera pantalla (promesa y video real)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_entrada||Botón@div1>div2>div1>div1>button1": {
     "n": 30,
     "nombre": "Botón «Reproducir el video»",
     "parte": "E1-I2 · E: primera pantalla (promesa y video real)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_entrada||Botón@div1>div2>div1>div1>button2": {
     "n": 31,
     "nombre": "Botón «Activar el sonido»",
     "parte": "E1-I2 · E: primera pantalla (promesa y video real)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_entrada||Enlace@div1>div3>div1>a1": {
     "n": 32,
     "nombre": "Enlace «4.9de 5 en 238 reseñas»",
     "parte": "E1-I2 · E: primera pantalla (promesa y video real)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_entrada||Botón@div1>div3>div1>button1": {
     "n": 33,
     "nombre": "Botón «Como lo viste en Shark Tank»",
     "parte": "E1-I2 · E: primera pantalla (promesa y video real)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_entrada||Título@div1>div3>div1>dialog1>div1>h21": {
     "n": 34,
     "nombre": "Título «Temporada 10 Shark Tank México»",
     "parte": "E1-I2 · E: primera pantalla (promesa y video real)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_entrada||Botón@div1>div3>div1>dialog1>div1>button1": {
     "n": 35,
     "nombre": "Botón «Cerrar»",
     "parte": "E1-I2 · E: primera pantalla (promesa y video real)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_entrada||Enlace@div1>div3>a1": {
     "n": 36,
     "nombre": "Enlace «Ver la compuerta»",
     "parte": "E1-I2 · E: primera pantalla (promesa y video real)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_problema||Texto@div1>div1>p1": {
     "n": 37,
     "nombre": "Texto «El agua entra por debajo de la puerta en minutos. Se echan …»",
     "parte": "E1-I3 · E: lo que está en juego",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_problema||Título@div1>div1>h21": {
     "n": 38,
     "nombre": "Título «Una sola lluvia fuerte puede costarle años de esfuerzo»",
     "parte": "E1-I3 · E: lo que está en juego",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_problema||Texto@div1>div1>p2": {
     "n": 39,
@@ -21094,67 +21094,67 @@
     "n": 40,
     "nombre": "Texto «157 mil pesos»",
     "parte": "E1-I3 · E: lo que está en juego",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_problema||Texto@div1>div1>div1>p2": {
     "n": 41,
     "nombre": "Texto «pagaron en promedio las aseguradoras por cada casa dañada e…»",
     "parte": "E1-I3 · E: lo que está en juego",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_problema||Texto@div1>div1>div1>p3": {
     "n": 42,
     "nombre": "Texto «Fuente AMIS (Asociación Mexicana de Instituciones de Seguro…»",
     "parte": "E1-I3 · E: lo que está en juego",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_problema||foto:|image": {
     "n": 43,
     "nombre": "Foto «g10-nosotros-despues-inundacion.webp · Sala y comedor de una casa desp»",
     "parte": "E1-I3 · E: lo que está en juego",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_problema||Foto@div1>div2>figure1>span1>img1": {
     "n": 44,
     "nombre": "Foto «TNE24anmk3-card-small.jpeg · Foto de Gerardo C.»",
     "parte": "E1-I3 · E: lo que está en juego",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_problema||Ícono@div1>div2>figure1>div1>span1": {
     "n": 45,
     "nombre": "Ícono «5 de 5 estrellas»",
     "parte": "E1-I3 · E: lo que está en juego",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_problema||Texto@div1>div2>figure1>div1>blockquote1": {
     "n": 46,
     "nombre": "Texto ««Se siente bien reforzada, nada de plasticos endebles. Se v…»",
     "parte": "E1-I3 · E: lo que está en juego",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_problema||Texto@div1>div2>figure1>div1>figcaption1": {
     "n": 47,
     "nombre": "Texto «Gerardo C.»",
     "parte": "E1-I3 · E: lo que está en juego",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_problema||Texto@div2>p1": {
     "n": 48,
     "nombre": "Texto «¿Y si el agua simplemente no entrara?»",
     "parte": "E1-I3 · E: lo que está en juego",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resultado||Texto@div1>div1>p1": {
     "n": 49,
     "nombre": "Texto «Con la compuerta puesta, el agua se queda del otro lado de …»",
     "parte": "E1-I4 · E: el resultado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resultado||Título@div1>div1>h21": {
     "n": 50,
     "nombre": "Título «Llueve afuera. Adentro todo sigue seco.»",
     "parte": "E1-I4 · E: el resultado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resultado||Texto@div1>div1>p2": {
     "n": 51,
@@ -21166,133 +21166,133 @@
     "n": 52,
     "nombre": "Texto «Detiene hasta 50 cm de agua»",
     "parte": "E1-I4 · E: el resultado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resultado|chip_2|Texto@": {
     "n": 53,
     "nombre": "Texto «Sello de hule en todo el contorno»",
     "parte": "E1-I4 · E: el resultado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resultado|chip_3|Texto@": {
     "n": 54,
     "nombre": "Texto «Reutilizable de 5 a 7 años»",
     "parte": "E1-I4 · E: el resultado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resultado||Texto@div1>div2>figure1>figcaption1": {
     "n": 55,
     "nombre": "Texto «Sin compuerta»",
     "parte": "E1-I4 · E: el resultado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resultado||foto:|image_before": {
     "n": 56,
     "nombre": "Foto «g18a-d1-sin-compuerta.webp · Sin compuerta, el agua del patio entra po»",
     "parte": "E1-I4 · E: el resultado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resultado||Texto@div1>div2>figure2>figcaption1": {
     "n": 57,
     "nombre": "Texto «Con Diluvium»",
     "parte": "E1-I4 · E: el resultado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resultado||foto:|image": {
     "n": 58,
     "nombre": "Foto «g18b-d1-con-diluvium-real.webp · Con la compuerta Diluvium, el agua se»",
     "parte": "E1-I4 · E: el resultado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resultado||Texto@div2>p1": {
     "n": 59,
     "nombre": "Texto «¿Y cómo se pone?»",
     "parte": "E1-I4 · E: el resultado",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pasos||Texto@div1>p1": {
     "n": 60,
     "nombre": "Texto «¿Y si nunca ha instalado nada?»",
     "parte": "E1-I5 · E: plan en 3 pasos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pasos||Título@div1>h21": {
     "n": 61,
     "nombre": "Título «Lista en 3 pasos»",
     "parte": "E1-I5 · E: plan en 3 pasos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pasos|step_1|Texto@span1": {
     "n": 62,
     "nombre": "Texto «1»",
     "parte": "E1-I5 · E: plan en 3 pasos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pasos|step_1|Título@div1>h31": {
     "n": 63,
     "nombre": "Título «Mida su puerta»",
     "parte": "E1-I5 · E: plan en 3 pasos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pasos|step_1|Texto@div1>p1": {
     "n": 64,
     "nombre": "Texto «De marco a marco, con una cinta métrica. Si tiene dudas, le…»",
     "parte": "E1-I5 · E: plan en 3 pasos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pasos|step_2|Texto@span1": {
     "n": 65,
     "nombre": "Texto «2»",
     "parte": "E1-I5 · E: plan en 3 pasos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pasos|step_2|Título@div1>h31": {
     "n": 66,
     "nombre": "Título «Llega en 3 a 5 días hábiles»",
     "parte": "E1-I5 · E: plan en 3 pasos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pasos|step_2|Texto@div1>p1": {
     "n": 67,
     "nombre": "Texto «Con envío gratis a cualquier parte de México.»",
     "parte": "E1-I5 · E: plan en 3 pasos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pasos|step_3|Texto@span1": {
     "n": 68,
     "nombre": "Texto «3»",
     "parte": "E1-I5 · E: plan en 3 pasos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pasos|step_3|Título@div1>h31": {
     "n": 69,
     "nombre": "Título «Se coloca en 10 minutos»",
     "parte": "E1-I5 · E: plan en 3 pasos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pasos|step_3|Texto@div1>p1": {
     "n": 70,
     "nombre": "Texto «Se ajusta a presión con su gato mecánico y se quita en 5 cu…»",
     "parte": "E1-I5 · E: plan en 3 pasos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pasos||foto:|video": {
     "n": 71,
     "nombre": "Video «Video de cómo se pone la compuerta en una puerta y de la pr…»",
     "parte": "E1-I5 · E: plan en 3 pasos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pasos||Botón@div1>div1>figure1>div1>div1>div1>button1": {
     "n": 72,
     "nombre": "Botón «Reproducir el video»",
     "parte": "E1-I5 · E: plan en 3 pasos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pasos||Texto@div1>div1>figure1>figcaption1": {
     "n": 73,
     "nombre": "Texto «Así se pone, de principio a fin.»",
     "parte": "E1-I5 · E: plan en 3 pasos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pasos||Texto@div1>p2": {
     "n": 74,
@@ -21304,85 +21304,85 @@
     "n": 75,
     "nombre": "Texto «¿Y en dónde se puede poner?»",
     "parte": "E1-I6 · E: dudas con «aunque»",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_objeciones||Título@div1>h21": {
     "n": 76,
     "nombre": "Título «Funciona aunque nunca haya puesto algo así»",
     "parte": "E1-I6 · E: dudas con «aunque»",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_objeciones|objection_1|Ícono@span1>svg1": {
     "n": 77,
     "nombre": "Ícono «adorno»",
     "parte": "E1-I6 · E: dudas con «aunque»",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_objeciones|objection_1|Título@div1>h31": {
     "n": 78,
     "nombre": "Título «Se pone fácil, aunque nunca haya instalado nada»",
     "parte": "E1-I6 · E: dudas con «aunque»",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_objeciones|objection_1|Texto@div1>p1": {
     "n": 79,
     "nombre": "Texto «Se ajusta a presión en unos 10 minutos. No necesita albañil.»",
     "parte": "E1-I6 · E: dudas con «aunque»",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_objeciones|objection_2|Ícono@span1>svg1": {
     "n": 80,
     "nombre": "Ícono «adorno»",
     "parte": "E1-I6 · E: dudas con «aunque»",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_objeciones|objection_2|Título@div1>h31": {
     "n": 81,
     "nombre": "Título «Queda firme, aunque no perfore su puerta»",
     "parte": "E1-I6 · E: dudas con «aunque»",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_objeciones|objection_2|Texto@div1>p1": {
     "n": 82,
     "nombre": "Texto «Hace presión contra el marco y su entrada se queda tal como…»",
     "parte": "E1-I6 · E: dudas con «aunque»",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_objeciones|objection_3|Ícono@span1>svg1": {
     "n": 83,
     "nombre": "Ícono «adorno»",
     "parte": "E1-I6 · E: dudas con «aunque»",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_objeciones|objection_3|Título@div1>h31": {
     "n": 84,
     "nombre": "Título «Aguanta unos 50 cm de agua, aunque llueva toda la noche»",
     "parte": "E1-I6 · E: dudas con «aunque»",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_objeciones|objection_3|Texto@div1>p1": {
     "n": 85,
     "nombre": "Texto «Funda de neopreno y tira de hule en todo el contorno.»",
     "parte": "E1-I6 · E: dudas con «aunque»",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_objeciones|objection_4|Ícono@span1>svg1": {
     "n": 86,
     "nombre": "Ícono «adorno»",
     "parte": "E1-I6 · E: dudas con «aunque»",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_objeciones|objection_4|Título@div1>h31": {
     "n": 87,
     "nombre": "Título «Le queda, aunque su entrada sea ancha»",
     "parte": "E1-I6 · E: dudas con «aunque»",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_objeciones|objection_4|Texto@div1>p1": {
     "n": 88,
     "nombre": "Texto «5 tamaños de 69 a 120 cm, y a la medida hasta 2.5 m de anch…»",
     "parte": "E1-I6 · E: dudas con «aunque»",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_objeciones||Texto@div1>p2": {
     "n": 89,
@@ -21394,67 +21394,67 @@
     "n": 90,
     "nombre": "Texto «¿Y qué dicen quienes ya la tienen?»",
     "parte": "E1-I7 · E: dónde se usa",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_usos||Título@div1>h21": {
     "n": 91,
     "nombre": "Título «En su casa, su cochera o su negocio»",
     "parte": "E1-I7 · E: dónde se usa",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_usos|place_casa|foto:place_casa|image": {
     "n": 92,
     "nombre": "Foto «g06-d1-cierre-puerta-roja-real.webp · Puerta roja con marco de cantera»",
     "parte": "E1-I7 · E: dónde se usa",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_usos|place_casa|Título@div2>h31": {
     "n": 93,
     "nombre": "Título «En su casa»",
     "parte": "E1-I7 · E: dónde se usa",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_usos|place_casa|Texto@div2>p1": {
     "n": 94,
     "nombre": "Texto «En la puerta de la calle o la del patio, por donde se mete …»",
     "parte": "E1-I7 · E: dónde se usa",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_usos|place_cochera|foto:place_cochera|image": {
     "n": 95,
     "nombre": "Foto «MXNiZTJkAA-card-small.jpeg · Cochera de un cliente con la compuerta Di»",
     "parte": "E1-I7 · E: dónde se usa",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_usos|place_cochera|Título@div2>h31": {
     "n": 96,
     "nombre": "Título «En su cochera»",
     "parte": "E1-I7 · E: dónde se usa",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_usos|place_cochera|Texto@div2>p1": {
     "n": 97,
     "nombre": "Texto «Con la compuerta hecha a la medida, hasta 2.5 m de ancho.»",
     "parte": "E1-I7 · E: dónde se usa",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_usos|place_negocio|foto:place_negocio|image": {
     "n": 98,
     "nombre": "Foto «fGEWjtz7Cm-card-small.jpg · Entrada de un negocio con la compuerta Dil»",
     "parte": "E1-I7 · E: dónde se usa",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_usos|place_negocio|Título@div2>h31": {
     "n": 99,
     "nombre": "Título «En su negocio»",
     "parte": "E1-I7 · E: dónde se usa",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_usos|place_negocio|Texto@div2>p1": {
     "n": 100,
     "nombre": "Texto «Para que el agua no le eche a perder la mercancía.»",
     "parte": "E1-I7 · E: dónde se usa",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_usos||Texto@div1>p2": {
     "n": 101,
@@ -21466,109 +21466,109 @@
     "n": 102,
     "nombre": "Texto «¿Cuál es la que usted necesita?»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas||Título@div1>h21": {
     "n": 103,
     "nombre": "Título «Lo que dicen quienes ya la tienen»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas||Texto@div1>div1>p1>strong1": {
     "n": 104,
     "nombre": "Texto «4.9»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas||Ícono@div1>div1>p1>span1": {
     "n": 105,
     "nombre": "Ícono «4.9 de 5 estrellas»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas||Texto@div1>div1>p1>span2": {
     "n": 106,
     "nombre": "Texto «de 5 en 238 reseñas»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas|review_1|Foto@div1>img1": {
     "n": 107,
     "nombre": "Foto «ddacd39a-42e3-4a40-931a-2773db43a6b0-card-small.jpg · Compuerta de Jos»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas|review_1|Ícono@figure1>span1": {
     "n": 108,
     "nombre": "Ícono «5 de 5 estrellas»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas|review_1|Texto@figure1>blockquote1": {
     "n": 109,
     "nombre": "Texto ««Increible! No descansaba en las noches cuando habia tormen…»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas|review_1|Texto@figure1>figcaption1": {
     "n": 110,
     "nombre": "Texto «Jose R. R.»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas|review_2|Foto@div1>img1": {
     "n": 111,
     "nombre": "Foto «8bd4b952-58ea-4ffd-b582-b2765607241a-card-small.jpg · Compuerta de Fer»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas|review_2|Ícono@figure1>span1": {
     "n": 112,
     "nombre": "Ícono «5 de 5 estrellas»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas|review_2|Texto@figure1>blockquote1": {
     "n": 113,
     "nombre": "Texto ««Excelente producto! Fácil de instalar y queda bien firme, …»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas|review_2|Texto@figure1>figcaption1": {
     "n": 114,
     "nombre": "Texto «Fer Z.»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas|review_3|Foto@div1>img1": {
     "n": 115,
     "nombre": "Foto «hRFy2ybCEn-card-small.jpg · Compuerta de Verónica S. puesta en su entr»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas|review_3|Ícono@figure1>span1": {
     "n": 116,
     "nombre": "Ícono «5 de 5 estrellas»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas|review_3|Texto@figure1>blockquote1": {
     "n": 117,
     "nombre": "Texto ««ya la probamos en una tormenta fuerte en Ciudad de México.…»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas|review_3|Texto@figure1>figcaption1": {
     "n": 118,
     "nombre": "Texto «Verónica S.»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas||Enlace@div1>a1": {
     "n": 119,
     "nombre": "Enlace «Ver las 238 reseñas»",
     "parte": "E1-I8 · E: tres reseñas con foto",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_resenas_cortas||Texto@div1>p2": {
     "n": 120,
@@ -21586,43 +21586,43 @@
     "n": 122,
     "nombre": "Título «Elija lo que necesita»",
     "parte": "E1-I9 · E: familia de productos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_familia|product_compuerta|Enlace@a1": {
     "n": 123,
     "nombre": "Enlace «Compuerta anti-inundacionesPara entradas de 69 a 120 cm. De…»",
     "parte": "E1-I9 · E: familia de productos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_familia|product_medida|Enlace@a1": {
     "n": 124,
     "nombre": "Enlace «Compuerta XXL a su medidaPara entradas de hasta 2.5 m de an…»",
     "parte": "E1-I9 · E: familia de productos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_familia|product_mini|Enlace@a1": {
     "n": 125,
     "nombre": "Enlace «Mini compuerta30 cm de alto, para filtraciones ligeras. $3,…»",
     "parte": "E1-I9 · E: familia de productos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_familia|product_tapon|Enlace@a1": {
     "n": 126,
     "nombre": "Enlace «Tapón para coladeraPara el agua que sale por la coladera.De…»",
     "parte": "E1-I9 · E: familia de productos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_familia|product_repuestos|Enlace@a1": {
     "n": 127,
     "nombre": "Enlace «RepuestosFunda, tira de hule y plastilina de secado rápido.…»",
     "parte": "E1-I9 · E: familia de productos",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_fundador||foto:|image": {
     "n": 128,
     "nombre": "Foto «oficina.jpg · El equipo de Diluvium en su oficina de Los Mochis»",
     "parte": "E1-I10 · E: hecha en Los Mochis (nota del equipo)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_fundador||Texto@div1>div2>p1": {
     "n": 129,
@@ -21634,49 +21634,49 @@
     "n": 130,
     "nombre": "Título «Una empresa de Los Mochis, con nombre y cara»",
     "parte": "E1-I10 · E: hecha en Los Mochis (nota del equipo)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_fundador||Texto@div1>div2>div1>p1": {
     "n": 131,
     "nombre": "Texto «Cada año veíamos a familias perder lo que les costó años. E…»",
     "parte": "E1-I10 · E: hecha en Los Mochis (nota del equipo)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_fundador||Texto@div1>div2>div1>p2": {
     "n": 132,
     "nombre": "Texto «Después de meses de prueba y error llegó la compuerta que h…»",
     "parte": "E1-I10 · E: hecha en Los Mochis (nota del equipo)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_fundador||Texto@div1>div2>div1>p3": {
     "n": 133,
     "nombre": "Texto «Luis y el equipo de Diluvium»",
     "parte": "E1-I10 · E: hecha en Los Mochis (nota del equipo)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_fundador||Botón@div1>div2>div2>button1": {
     "n": 134,
     "nombre": "Botón «Véanos en Shark Tank México»",
     "parte": "E1-I10 · E: hecha en Los Mochis (nota del equipo)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_fundador||Título@div1>div2>div2>dialog1>div1>h21": {
     "n": 135,
     "nombre": "Título «Temporada 10 Shark Tank México»",
     "parte": "E1-I10 · E: hecha en Los Mochis (nota del equipo)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_fundador||Botón@div1>div2>div2>dialog1>div1>button1": {
     "n": 136,
     "nombre": "Botón «Cerrar»",
     "parte": "E1-I10 · E: hecha en Los Mochis (nota del equipo)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_fundador||Enlace@div1>div2>div2>a1": {
     "n": 137,
     "nombre": "Enlace «Conozca toda nuestra historia»",
     "parte": "E1-I10 · E: hecha en Los Mochis (nota del equipo)",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_dudas_portada||Texto@div1>p1": {
     "n": 138,
@@ -21688,103 +21688,103 @@
     "n": 139,
     "nombre": "Título «Lo que más nos preguntan»",
     "parte": "E1-I11 · E: preguntas",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_dudas_portada|question_queda|Botón@summary1": {
     "n": 140,
     "nombre": "Botón «¿Me va a quedar en mi puerta?+−»",
     "parte": "E1-I11 · E: preguntas",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_dudas_portada|question_queda|Texto@div1>p1": {
     "n": 141,
     "nombre": "Texto «Mida el ancho de su entrada de marco a marco o de pared a p…»",
     "parte": "E1-I11 · E: preguntas",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_dudas_portada|question_perforar|Botón@summary1": {
     "n": 142,
     "nombre": "Botón «¿Hay que perforar o hacer obra?+−»",
     "parte": "E1-I11 · E: preguntas",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_dudas_portada|question_perforar|Texto@div1>p1": {
     "n": 143,
     "nombre": "Texto «No. La entrada se queda tal como está, porque la compuerta …»",
     "parte": "E1-I11 · E: preguntas",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_dudas_portada|question_agua|Botón@summary1": {
     "n": 144,
     "nombre": "Botón «¿De verdad no pasa el agua? ¿Hasta qué altura?+−»",
     "parte": "E1-I11 · E: preguntas",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_dudas_portada|question_agua|Texto@div1>p1": {
     "n": 145,
     "nombre": "Texto «Detiene hasta 50 cm de agua. Lleva una funda de neopreno im…»",
     "parte": "E1-I11 · E: preguntas",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_dudas_portada|question_llega|Botón@summary1": {
     "n": 146,
     "nombre": "Botón «¿Cuándo llega?+−»",
     "parte": "E1-I11 · E: preguntas",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_dudas_portada|question_llega|Texto@div1>p1": {
     "n": 147,
     "nombre": "Texto «En 3 a 5 días hábiles a cualquier parte de México, con enví…»",
     "parte": "E1-I11 · E: preguntas",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_dudas_portada|question_garantia|Botón@summary1": {
     "n": 148,
     "nombre": "Botón «¿Qué garantía tiene?+−»",
     "parte": "E1-I11 · E: preguntas",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_dudas_portada|question_garantia|Texto@div1>p1": {
     "n": 149,
-    "nombre": "Texto «Le queda o se la cambiamos. Si su compuerta no le queda a s…»",
+    "nombre": "Texto «1 año de garantía. Si quiere cambiar de tamaño o pedir un r…»",
     "parte": "E1-I11 · E: preguntas",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_dudas_portada||Texto@div1>div2>div1>p1": {
     "n": 150,
     "nombre": "Texto «¿No está su duda?»",
     "parte": "E1-I11 · E: preguntas",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_dudas_portada||Texto@div1>div2>div1>p2": {
     "n": 151,
     "nombre": "Texto «Escríbanos y le contesta una persona del equipo.»",
     "parte": "E1-I11 · E: preguntas",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_dudas_portada||Enlace@div1>div2>a1": {
     "n": 152,
     "nombre": "Enlace «Preguntar por WhatsApp»",
     "parte": "E1-I11 · E: preguntas",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_cierre_portada||foto:|image": {
     "n": 153,
     "nombre": "Foto «g14-c1-cierre-tormenta-puerta-ovalo.webp · Puerta de madera con ventan»",
     "parte": "E1-I12 · E: cierre",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_cierre_portada||Texto@div1>div2>p1": {
     "n": 154,
     "nombre": "Texto «Póngala antes de la próxima tormenta. Llega en 3 a 5 días h…»",
     "parte": "E1-I12 · E: cierre",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_cierre_portada||Título@div1>div2>h21": {
     "n": 155,
     "nombre": "Título «Las lluvias regresan cada año»",
     "parte": "E1-I12 · E: cierre",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_cierre_portada||Texto@div1>div2>p2": {
     "n": 156,
@@ -21796,187 +21796,187 @@
     "n": 157,
     "nombre": "Texto «Envío gratis a todo México»",
     "parte": "E1-I12 · E: cierre",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_cierre_portada|chip_2|Texto@": {
     "n": 158,
     "nombre": "Texto «1 año de garantía»",
     "parte": "E1-I12 · E: cierre",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_cierre_portada|chip_3|Texto@": {
     "n": 159,
     "nombre": "Texto «Pago seguro con Mercado Pago»",
     "parte": "E1-I12 · E: cierre",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_cierre_portada||Enlace@div1>div2>div1>a1": {
     "n": 160,
     "nombre": "Enlace «Ver la compuerta»",
     "parte": "E1-I12 · E: cierre",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_cierre_portada||Enlace@div1>div2>div1>a2": {
     "n": 161,
     "nombre": "Enlace «Pregúntenos por WhatsApp»",
     "parte": "E1-I12 · E: cierre",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada||foto:|logo": {
     "n": 162,
     "nombre": "Foto «Logo_HD_bueno_2aa64086-2790-4e59-a134-df7f5be55eaa.png · Diluvium»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada||Texto@div1>div1>p1": {
     "n": 163,
     "nombre": "Texto «Compuertas contra inundaciones hechas en Los Mochis, Sinalo…»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada|contact_whatsapp|Enlace@a1": {
     "n": 164,
     "nombre": "Enlace «WhatsApp (668) 241 9579»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada|contact_telefono|Enlace@a1": {
     "n": 165,
     "nombre": "Enlace «Llámenos al (668) 241 9579»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada|contact_correo|Enlace@a1": {
     "n": 166,
     "nombre": "Enlace «contacto@diluvium.com.mx»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada||Texto@div1>nav1>p1": {
     "n": 167,
     "nombre": "Texto «Productos»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada|link_producto_1|Enlace@a1": {
     "n": 168,
     "nombre": "Enlace «Compuerta anti-inundaciones»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada|link_producto_2|Enlace@a1": {
     "n": 169,
     "nombre": "Enlace «Mini compuerta (30 cm de alto)»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada|link_producto_3|Enlace@a1": {
     "n": 170,
     "nombre": "Enlace «Compuerta XXL a su medida»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada|link_producto_4|Enlace@a1": {
     "n": 171,
     "nombre": "Enlace «Tapón para coladera»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada|link_producto_5|Enlace@a1": {
     "n": 172,
     "nombre": "Enlace «Funda de repuesto»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada|link_producto_6|Enlace@a1": {
     "n": 173,
     "nombre": "Enlace «Tira de hule de repuesto»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada|link_producto_7|Enlace@a1": {
     "n": 174,
     "nombre": "Enlace «Plastilina de secado rápido»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada||Texto@div1>nav2>p1": {
     "n": 175,
     "nombre": "Texto «Diluvium»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada|link_pagina_1|Enlace@a1": {
     "n": 176,
     "nombre": "Enlace «Productos»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada|link_pagina_2|Enlace@a1": {
     "n": 177,
     "nombre": "Enlace «Contacto»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada|link_pagina_3|Enlace@a1": {
     "n": 178,
     "nombre": "Enlace «Nosotros»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada|link_pagina_4|Enlace@a1": {
     "n": 179,
     "nombre": "Enlace «Blog»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada||Enlace@div2>ul1>li1>a1": {
     "n": 180,
     "nombre": "Enlace «Facebook (se abre en otra pestaña)»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada||Enlace@div2>ul1>li2>a1": {
     "n": 181,
     "nombre": "Enlace «YouTube (se abre en otra pestaña)»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada||Enlace@div2>ul1>li3>a1": {
     "n": 182,
     "nombre": "Enlace «Instagram (se abre en otra pestaña)»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada||Enlace@div2>ul1>li4>a1": {
     "n": 183,
     "nombre": "Enlace «LinkedIn (se abre en otra pestaña)»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada||Enlace@div2>ul2>li1>a1": {
     "n": 184,
     "nombre": "Enlace «Términos del servicio»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada||Enlace@div2>ul2>li2>a1": {
     "n": 185,
     "nombre": "Enlace «Política de reembolso»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada||Enlace@div2>ul2>li3>a1": {
     "n": 186,
     "nombre": "Enlace «Política de privacidad»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_pie_portada||Texto@div2>ul2>li4": {
     "n": 187,
     "nombre": "Texto «© 2026 Diluvium»",
     "parte": "E1-I13 · E: pie de página",
-    "visto": "2026-12-02"
+    "visto": "2026-12-03"
    },
    "e_entrada||Texto@div1>div2>div1>div1>span1": {
     "n": 188,
@@ -22007,6 +22007,12 @@
     "nombre": "Botón «Seguir viendo la página»",
     "parte": "E1-I2 · E: primera pantalla (promesa y video real)",
     "visto": "2026-12-02"
+   },
+   "e_entrada||Foto@div1>div2>div1>div1>img1": {
+    "n": 193,
+    "nombre": "Foto «97ace9cb89da49c5be7042aaedb7e317.thumbnail.0000000000.jpg»",
+    "parte": "E1-I2 · E: primera pantalla (promesa y video real)",
+    "visto": "2026-12-03"
    }
   }
  }

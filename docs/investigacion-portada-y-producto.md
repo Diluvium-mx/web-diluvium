@@ -127,7 +127,13 @@ Cada parte abre una pregunta que la siguiente contesta.
      Es la más fuerte y la de más riesgo.
    - **C. «No pasa el agua o se la reponemos».** Durante 1 año, si bien puesta y con el agua a menos de 50 cm deja pasar
      agua, se repone o se devuelve el dinero. Garantía sobre el resultado.
-   - Cualquiera que elija debe quedar igual en la política de devoluciones de la página nueva.
+   - **Decisión del 2-dic-2026.** La política de devoluciones se queda exactamente como en la tienda actual, sin cambiar
+     nada (palabra del dueño). `contenido/politicas.json` no se toca (se comparó palabra por palabra con
+     diluvium.com.mx el 2-dic-2026). Se quitaron las oraciones de quién paga el envío, también la de «Envío y
+     devoluciones» en las 7 fichas de E («no va con como nos comunicamos en Diluvium»).
+   - **Decisión del 3-dic-2026: se descarta la A.** El aviso de garantía es el mismo en B, C, D y E, y es el de la tienda
+     de hoy: «1 año de garantía. Por defectos de fábrica. Si algo falla, le ayudamos. Y si no le convence, tiene 1 año
+     para devolverla en su estado original y sin daños.» «Le queda o se la cambiamos» ya no sale en ninguna versión.
 3. **Bonos con nombre y valor.** Pendiente de que el dueño diga cuáles son reales. Idea de Hormozi: en vez de bajar el
    precio, se suman cosas que resuelven lo siguiente que la persona va a necesitar, cada una con un nombre y un valor
    honesto, para que todo junto valga más de lo que paga. Ejemplos: «Medición acompañada por WhatsApp», «Guía Casa lista

@@ -145,6 +145,8 @@ const ETIQUETAS_EXTRA: Record<string, string> = {
   zoom: "Acercamiento de la foto",
   zoom_before: "Acercamiento de la foto de antes",
   zoom_after: "Acercamiento de la foto de después",
+  spin: "Carpeta de la funda que gira (3D)",
+  spin_frames: "Cuadros de la vuelta",
 };
 
 function campos(base: string, ajustes: Ajustes, esquema: CampoEsquema[] | undefined): CampoMapa[] {

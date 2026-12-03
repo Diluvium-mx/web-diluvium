@@ -9,7 +9,7 @@
     "rating_text": "",
     "sold_text": "",
     "heading": "",
-    "subheading": "No toda filtración de agua es una inundación. La Mini Compuerta detiene encharcamientos y filtraciones ligeras: lluvia que se mete por la puerta sin que sea una emergencia.",
+    "subheading": "No toda filtración de agua es una inundación. La Mini Compuerta detiene encharcamientos y filtraciones ligeras, como la lluvia que se mete por la puerta sin que sea una emergencia.",
     "price_note": "Hasta 6 meses sin intereses con tarjeta de crédito",
     "size_heading": "Elija su tamaño",
     "measure_text": "¿Cómo medir?",
@@ -21,7 +21,7 @@
     "error_text": "Elija el tamaño de su entrada para continuar.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20me%20interesa%20la%20Mini%20Compuerta%2C%20%C2%BFme%20ayudan%20con%20una%20duda%20antes%20de%20comprarla%3F",
     "trust_heading": "",
-    "marketplace_text": "Encuéntrenos en:",
+    "marketplace_text": "Encuéntrenos en",
     "media_caption": "",
     "gallery_style": "normal",
     "include_product_media": false,
@@ -100,10 +100,9 @@
      "id": "foto_5",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/files/IMG5.jpg",
-      "alt": "Mini Compuerta Anti-Inundaciones (30cm altura)",
-      "focal": "50% 50%",
-      "zoom": 0.65
+      "image": "/media/files/mini-prueba-lodo-6738.jpg",
+      "alt": "Mini Compuerta deteniendo agua de lodo en una prueba",
+      "focal": "50% 60%"
      }
     },
     {

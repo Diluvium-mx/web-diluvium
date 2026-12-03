@@ -64,6 +64,9 @@ function medios(seccionId: string, bloques: Bloque[], incluirProducto: boolean, 
         antes: { src: texto(a, "image_before"), alt: texto(a, "alt_before"), etiqueta: texto(a, "label_before"), estilo: estiloFoto(a, "image_before"), marca: marcaEditar(seccionId, b.id, "image_before") },
         despues: { src: texto(a, "image_after"), alt: texto(a, "alt_after"), etiqueta: texto(a, "label_after"), estilo: estiloFoto(a, "image_after"), marca: marcaEditar(seccionId, b.id, "image_after") },
       });
+    } else if (b.tipo === "image" && texto(a, "spin") && texto(a, "image")) {
+      // La funda que gira (dueño, 3-dic-2026): la foto de la pieza queda de miniatura.
+      propios.push({ tipo: "giro", carpeta: texto(a, "spin"), cuadros: Number(a.spin_frames) || 36, poster: texto(a, "image"), alt: texto(a, "alt") || alt, marca: marcaEditar(seccionId, b.id, "image") });
     } else if (b.tipo === "image" && texto(a, "image")) {
       propios.push({ tipo: "imagen", src: texto(a, "image"), alt: texto(a, "alt") || alt, estilo: estiloFoto(a), marca: marcaEditar(seccionId, b.id, "image") });
     } else if (b.tipo === "video" && texto(a, "video")) {
@@ -74,7 +77,7 @@ function medios(seccionId: string, bloques: Bloque[], incluirProducto: boolean, 
   const p = buscarProducto(nombreProducto);
   if (!p) return propios;
   // Las fotos del producto que la versión ya puso arriba no se repiten.
-  const usadas = new Set(propios.flatMap((m) => (m.tipo === "imagen" ? [m.src] : m.tipo === "video" ? [m.src] : [])));
+  const usadas = new Set(propios.flatMap((m) => (m.tipo === "imagen" ? [m.src] : m.tipo === "video" ? [m.src] : m.tipo === "giro" ? [m.poster] : [])));
   const delProducto: MedioGaleria[] = mediosProducto(p)
     .filter((m) => !usadas.has(m.src))
     .map((m) =>

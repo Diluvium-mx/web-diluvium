@@ -5959,6 +5959,18 @@
        "tipo": "numero",
        "etiqueta": "Zoom",
        "diseno": false
+      },
+      {
+       "clave": "spin",
+       "tipo": "texto",
+       "etiqueta": "Spin",
+       "diseno": false
+      },
+      {
+       "clave": "spin_frames",
+       "tipo": "numero",
+       "etiqueta": "Spin frames",
+       "diseno": false
       }
      ]
     },
@@ -7010,6 +7022,18 @@
        "clave": "zoom",
        "tipo": "numero",
        "etiqueta": "Zoom",
+       "diseno": false
+      },
+      {
+       "clave": "spin",
+       "tipo": "texto",
+       "etiqueta": "Spin",
+       "diseno": false
+      },
+      {
+       "clave": "spin_frames",
+       "tipo": "numero",
+       "etiqueta": "Spin frames",
        "diseno": false
       }
      ]
@@ -9745,6 +9769,18 @@
        "tipo": "numero",
        "etiqueta": "Zoom",
        "diseno": false
+      },
+      {
+       "clave": "spin",
+       "tipo": "texto",
+       "etiqueta": "Spin",
+       "diseno": false
+      },
+      {
+       "clave": "spin_frames",
+       "tipo": "numero",
+       "etiqueta": "Spin frames",
+       "diseno": false
       }
      ]
     },
@@ -11919,6 +11955,18 @@
        "clave": "zoom",
        "tipo": "numero",
        "etiqueta": "Zoom",
+       "diseno": false
+      },
+      {
+       "clave": "spin",
+       "tipo": "texto",
+       "etiqueta": "Spin",
+       "diseno": false
+      },
+      {
+       "clave": "spin_frames",
+       "tipo": "numero",
+       "etiqueta": "Spin frames",
        "diseno": false
       }
      ]

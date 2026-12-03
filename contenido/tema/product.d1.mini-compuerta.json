@@ -9,7 +9,7 @@
     "badge": "Para filtraciones ligeras",
     "rating_text": "",
     "heading": "",
-    "text": "No toda filtración de agua es una inundación. La Mini Compuerta detiene encharcamientos y filtraciones ligeras: lluvia que se mete por la puerta sin que sea una emergencia.",
+    "text": "No toda filtración de agua es una inundación. La Mini Compuerta detiene encharcamientos y filtraciones ligeras, como la lluvia que se mete por la puerta sin que sea una emergencia.",
     "photo_text": "Foto {n} de {total}",
     "zoom_text": "Ampliar",
     "close_text": "Cerrar",
@@ -74,10 +74,9 @@
      "id": "foto_5",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/files/IMG5.jpg",
-      "alt": "Mini Compuerta Anti-Inundaciones (30cm altura)",
-      "focal": "50% 50%",
-      "zoom": 0.65
+      "image": "/media/files/mini-prueba-lodo-6738.jpg",
+      "alt": "Mini Compuerta deteniendo agua de lodo en una prueba",
+      "focal": "50% 60%"
      }
     },
     {
@@ -291,7 +290,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Qué incluye?",
-      "description": "<p>Todo lo necesario para instalarla: la Mini Compuerta de acero expandible, su funda hecha a la medida, una tira de hule que va al contorno para el sello hermético, una llave y un dado para ajustar los tornillos, y plastilina de secado rápido para sellar las esquinas.</p>"
+      "description": "<p>Trae la Mini Compuerta de acero expandible, su funda hecha a la medida, una tira de hule para el contorno que hace el sello hermético, una llave y un dado para ajustar los tornillos, y plastilina de secado rápido para sellar las esquinas. Es todo lo necesario para instalarla.</p>"
      }
     },
     {

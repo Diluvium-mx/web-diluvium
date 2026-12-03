@@ -6,12 +6,15 @@
 // 28-nov-2026 (dueño): se quitó el brinco al pasar de foto (mientras la tira se deslizaba, el contador iba saltando por
 // las fotos de en medio). Ahora, al pasar con flecha o miniatura, el número cambia una vez y espera a que la tira llegue.
 // Ampliada, también se desliza con el dedo, y detrás se ve la misma página, difuminada.
+// 3-dic-2026 (dueño): la funda de repuesto lleva una foto que gira con el dedo (Funda3D); ahí deslizar de lado la gira y
+// se pasa de foto con las flechas o las miniaturas.
 
 import Image from "next/image";
 import { useRef, useState, type CSSProperties, type UIEvent } from "react";
+import { Funda3D } from "../landing/Funda3D";
 import { IconoTache } from "../landing/piezas";
 
-type Foto = { src: string; alt: string; estilo?: CSSProperties; marca?: Record<string, string> };
+type Foto = { src: string; alt: string; estilo?: CSSProperties; marca?: Record<string, string>; giro?: { carpeta: string; cuadros: number } };
 
 function Flecha({ lado, etiqueta, alTocar, oculta, grande = false }: { lado: "izq" | "der"; etiqueta: string; alTocar: () => void; oculta: boolean; grande?: boolean }) {
   return (
@@ -79,7 +82,11 @@ export function GaleriaD({ fotos, textos }: { fotos: Foto[]; textos: { contador:
         >
           {fotos.map((f, i) => (
             <div key={f.src + i} className="relative aspect-square w-full shrink-0 snap-start overflow-hidden bg-[#f4f6f8]">
-              <Image src={f.src} alt={f.alt} fill sizes="(min-width: 1024px) 620px, 100vw" preload={i === 0} loading={i < 2 ? "eager" : "lazy"} className="object-cover" style={f.estilo} {...f.marca} />
+              {f.giro ? (
+                <Funda3D carpeta={f.giro.carpeta} cuadros={f.giro.cuadros} alt={f.alt} marca={f.marca} />
+              ) : (
+                <Image src={f.src} alt={f.alt} fill sizes="(min-width: 1024px) 620px, 100vw" preload={i === 0} loading={i < 2 ? "eager" : "lazy"} className="object-cover" style={f.estilo} {...f.marca} />
+              )}
             </div>
           ))}
         </div>
@@ -95,7 +102,8 @@ export function GaleriaD({ fotos, textos }: { fotos: Foto[]; textos: { contador:
         <button
           type="button"
           onClick={ampliar}
-          className="absolute right-3 bottom-3 flex min-h-12 cursor-pointer items-center gap-2 rounded-xl bg-white px-4 text-[17px] font-semibold text-[#0b2545] shadow-[0_6px_18px_rgba(11,37,69,0.3)]"
+          // En la funda que gira, «Ampliar» se esconde: taparía «Frente» y «Atrás» (y ahí no hace falta).
+          className={`absolute right-3 bottom-3 flex min-h-12 cursor-pointer items-center gap-2 rounded-xl bg-white px-4 text-[17px] font-semibold text-[#0b2545] shadow-[0_6px_18px_rgba(11,37,69,0.3)] ${fotos[actual]?.giro ? "hidden" : ""}`}
         >
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
             <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
@@ -135,7 +143,11 @@ export function GaleriaD({ fotos, textos }: { fotos: Foto[]; textos: { contador:
           <div ref={tiraGrande} onScroll={alDeslizarGrande} className="flex h-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {fotos.map((f, i) => (
               <div key={f.src + i} className="relative h-full w-full shrink-0 snap-center">
-                <Image src={f.src} alt={f.alt} fill sizes="100vw" loading={Math.abs(i - actual) <= 1 ? "eager" : "lazy"} className="object-contain p-2" />
+                {f.giro ? (
+                  <Funda3D carpeta={f.giro.carpeta} cuadros={f.giro.cuadros} alt={f.alt} />
+                ) : (
+                  <Image src={f.src} alt={f.alt} fill sizes="100vw" loading={Math.abs(i - actual) <= 1 ? "eager" : "lazy"} className="object-contain p-2" />
+                )}
               </div>
             ))}
           </div>

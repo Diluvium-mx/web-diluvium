@@ -121,7 +121,7 @@ export function PasosVersion({ seccion }: PropsSeccion) {
                   Paso {i + 1}
                 </span>
                 <h3 className="m-0 mb-1.5 font-titulo text-[19px] leading-tight font-medium md:text-[21px]">
-                  <span className="sr-only">Paso {i + 1}: </span>
+                  <span className="sr-only">Paso {i + 1}. </span>
                   {formato(textoVersion(p.ajustes, "heading"))}
                 </h3>
                 <p className="m-0 text-[16px] leading-[1.5] text-texto-suave">{formato(textoVersion(p.ajustes, "text"))}</p>

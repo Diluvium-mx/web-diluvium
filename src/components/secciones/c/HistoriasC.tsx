@@ -36,7 +36,7 @@ export function HistoriasC({ seccion }: PropsSeccion) {
                 </span>
                 <div>
                   <h3 className="titulo-c m-0 font-titulo text-[23px] leading-tight font-medium">
-                    <span className="sr-only">Paso {i + 1}: </span>
+                    <span className="sr-only">Paso {i + 1}. </span>
                     {formato(textoVersion(b.ajustes, "heading"))}
                   </h3>
                   {texto(b.ajustes, "text") && <p className="m-0 mt-2 text-[18px] leading-[1.55]">{formato(textoVersion(b.ajustes, "text"))}</p>}

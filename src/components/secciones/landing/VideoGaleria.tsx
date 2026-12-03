@@ -9,6 +9,7 @@
 // - botón de sonido abajo a la derecha y una barra fina con el avance.
 // No baja nada hasta que llegan a él (preload="none"): la página abre igual de rápido.
 
+import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 type Props = {
@@ -28,6 +29,12 @@ type Props = {
   /** El video no tiene sonido de verdad (herramientas/videos-sonido.mjs): sin botón de sonido ni «Toca para oír»
    *  (dueño, 23-nov-2026: no hay motivo para ofrecerlo). */
   sinSonido?: boolean;
+  /** Foto al instante (dueño, 3-dic-2026; portada de E): el primer cuadro del video («poster») sale como foto
+   *  que el navegador pide antes que todo lo demás. El video aparece encima, sin brinco, cuando ya está corriendo.
+   *  Solo para el video de la primera pantalla. */
+  fotoInmediata?: boolean;
+  /** Ancho con que se ve la foto al instante (atributo sizes), para que el teléfono baje la foto del tamaño justo. */
+  tamanos?: string;
 };
 
 function Icono({ d, className = "size-8" }: { d: string; className?: string }) {
@@ -43,10 +50,12 @@ const PAUSA = "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z";
 const SIN_SONIDO = "M4 9v6h4l5 4V5L8 9H4zm12.6 3l2.7-2.7-1.1-1.1-2.7 2.7-2.7-2.7-1.1 1.1 2.7 2.7-2.7 2.7 1.1 1.1 2.7-2.7 2.7 2.7 1.1-1.1z";
 const CON_SONIDO = "M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z";
 
-export function VideoGaleria({ src, poster, alt, activo, estilo, marca, conSonido = false, ajuste = "cover", tocaParaOir = "Toque para oír", sinSonido = false }: Props) {
+export function VideoGaleria({ src, poster, alt, activo, estilo, marca, conSonido = false, ajuste = "cover", tocaParaOir = "Toque para oír", sinSonido = false, fotoInmediata = false, tamanos = "100vw" }: Props) {
   const video = useRef<HTMLVideoElement>(null);
   const barra = useRef<HTMLDivElement>(null);
   const [andando, setAndando] = useState(false);
+  // Con la foto al instante, el video queda transparente hasta que de verdad corre (se ve la foto mientras baja).
+  const [yaCorrio, setYaCorrio] = useState(!fotoInmediata);
   const [cargando, setCargando] = useState(false);
   const [mudo, setMudo] = useState(!conSonido);
   const [destello, setDestello] = useState<"play" | "pausa" | null>(null);
@@ -120,23 +129,38 @@ export function VideoGaleria({ src, poster, alt, activo, estilo, marca, conSonid
 
   return (
     <div className="absolute inset-0 bg-tinta">
+      {fotoInmediata && poster && (
+        <Image
+          src={poster}
+          alt=""
+          aria-hidden="true"
+          fill
+          priority
+          sizes={tamanos}
+          className={ajuste === "contain" ? "object-contain" : "object-cover"}
+          style={estilo}
+        />
+      )}
       <video
         ref={video}
         src={src}
-        poster={poster}
+        poster={fotoInmediata ? undefined : poster}
         muted
         loop
         playsInline
         preload="none"
         disablePictureInPicture
         aria-label={alt}
-        className={`absolute inset-0 size-full ${ajuste === "contain" ? "object-contain" : "object-cover"}`}
+        className={`absolute inset-0 size-full ${ajuste === "contain" ? "object-contain" : "object-cover"} ${fotoInmediata ? `transition-opacity duration-300 ${yaCorrio ? "opacity-100" : "opacity-0"}` : ""}`}
         style={estilo}
         {...marca}
         onPlay={() => setAndando(true)}
         onPause={() => setAndando(false)}
         onWaiting={() => setCargando(true)}
-        onPlaying={() => setCargando(false)}
+        onPlaying={() => {
+          setCargando(false);
+          setYaCorrio(true);
+        }}
         onCanPlay={() => setCargando(false)}
       />
 

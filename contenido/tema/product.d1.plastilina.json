@@ -124,7 +124,7 @@
      "tipo": "spec",
      "ajustes": {
       "label": "¿Se vuelve a usar?",
-      "value": "No: se pone nueva en cada instalación"
+      "value": "No. Se pone nueva en cada instalación"
      }
     }
    ]

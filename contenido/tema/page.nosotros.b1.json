@@ -8,7 +8,7 @@
     "fondo": "blanco",
     "subheading": "Nuestra historia",
     "heading": "Protegiendo hogares, ==un desafío a la vez==",
-    "text": "El problema era evidente: cada año, miles de hogares y negocios sufrían por inundaciones. Viviendo en México, es imposible ignorar el daño que causan las lluvias intensas.",
+    "text": "El problema era evidente. Cada año, miles de hogares y negocios sufrían por inundaciones. Viviendo en México, es imposible ignorar el daño que causan las lluvias intensas.",
     "image": "/media/arcads/aprobadas/g10-nosotros-despues-inundacion.webp",
     "alt": "Sala y comedor de una casa después de una inundación, con lodo en el piso y los muebles amontonados",
     "focal": "50% 50%",
@@ -31,7 +31,7 @@
      "ajustes": {
       "subheading": "El problema",
       "heading": "En una inundación no solo se pierden cosas",
-      "text": "Cuando una tormenta inunda una casa, no solo se pierden objetos: se pierden años de esfuerzo, tranquilidad y recuerdos que no se reemplazan con dinero. **Las pérdidas materiales son evidentes, pero el impacto emocional que sufren las familias es aún mayor.**\n\nLo que más nos impresionó es que **hay familias que sufren de esto cada año**, una realidad que nos motivó a buscar una solución.",
+      "text": "Cuando una tormenta inunda una casa, no solo se pierden objetos. Se pierden años de esfuerzo, tranquilidad y recuerdos que no se reemplazan con dinero. **Las pérdidas materiales son evidentes, pero el impacto emocional que sufren las familias es aún mayor.**\n\nLo que más nos impresionó es que **hay familias que sufren de esto cada año**, una realidad que nos motivó a buscar una solución.",
       "image": "/media/files/Frame_720.jpg",
       "alt": "Una cocina inundada"
      }
@@ -42,7 +42,7 @@
      "ajustes": {
       "subheading": "La idea",
       "heading": "Nuestra propia versión, pensada para México",
-      "text": "Encontramos soluciones efectivas en otros países, pero con costo muy elevado para el mercado mexicano.\n\nFue entonces que **decidimos crear nuestra propia versión: más económica, más práctica, y pensada para las necesidades reales en México.**\n\nComo buenos emprendedores pusimos manos a la obra y después de meses de prueba y error, finalmente llegamos a un prototipo funcional.",
+      "text": "Encontramos soluciones efectivas en otros países, pero con costo muy elevado para el mercado mexicano.\n\nFue entonces que **decidimos crear nuestra propia versión, más económica, más práctica y pensada para las necesidades reales en México.**\n\nComo buenos emprendedores pusimos manos a la obra y después de meses de prueba y error, finalmente llegamos a un prototipo funcional.",
       "image": "/media/files/7453CB00-0FC6-43F1-967E-293CC2D0D04F.jpg",
       "alt": "Fabricando una compuerta en el taller",
       "focal": "50% 40%"
@@ -115,7 +115,7 @@
     "ola_espejo": true,
     "subheading": "También hemos tenido",
     "heading": "🏆 Reconocimientos y premios",
-    "text": "Nuestro esfuerzo ha sido reconocido en varias ocasiones, lo que nos motiva a seguir creciendo:"
+    "text": "Nuestro esfuerzo ha sido reconocido en varias ocasiones, lo que nos motiva a seguir creciendo."
    },
    "bloques": [
     {
