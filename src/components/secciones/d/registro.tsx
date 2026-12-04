@@ -6,6 +6,7 @@ import type { PropsSeccion } from "../registro";
 import { EncabezadoD } from "./EncabezadoD";
 import { PortadaD } from "./PortadaD";
 import { AsistenteD } from "./AsistenteD";
+import { MedirD } from "./MedirD";
 import { FichaD } from "./FichaD";
 import { ResenasD } from "./ResenasD";
 import { DudasD } from "./DudasD";
@@ -21,6 +22,7 @@ export const PIEZAS_D: Record<string, ComponentType<PropsSeccion>> = {
   "d-encabezado": EncabezadoD,
   "d-portada": PortadaD,
   "d-asistente": AsistenteD,
+  "d-medir": MedirD,
   "d-ficha": FichaD,
   "d-resenas": ResenasD,
   "d-dudas": DudasD,

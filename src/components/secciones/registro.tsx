@@ -4,6 +4,7 @@ import type { ComponentType } from "react";
 import { PIEZAS_CD } from "./cd/registro";
 import { PIEZAS_D } from "./d/registro";
 import { PIEZAS_E } from "./e/registro";
+import { PIEZAS_F } from "./f/registro";
 import type { Seccion } from "@/lib/contenido";
 import type { Producto } from "@/components/producto/catalogo";
 import { Espaciador } from "./Espaciador";
@@ -146,6 +147,8 @@ const PIEZAS: Record<string, PiezaSeccion> = {
   ...PIEZAS_D,
   // Versión E (1-dic-2026): src/components/secciones/e.
   ...PIEZAS_E,
+  // Versión F (4-dic-2026): src/components/secciones/f.
+  ...PIEZAS_F,
 };
 
 function Pendiente({ seccion }: { seccion: Seccion }) {

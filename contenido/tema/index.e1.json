@@ -142,13 +142,12 @@
    "tipo": "e-entrada",
    "ajustes": {
     "heading": "Que el agua se quede afuera",
-    "text": "Se ajusta a presión en el marco de su puerta y detiene hasta 50 cm de agua.",
     "video": "/media/videos/97ace9cb89da49c5be7042aaedb7e317.HD-720p-1.6Mbps-49405165.mp4",
     "video_poster": "/media/files/97ace9cb89da49c5be7042aaedb7e317.thumbnail.0000000000.jpg",
     "alt": "Prueba real con agua. La compuerta Diluvium detiene el agua y del otro lado el piso queda seco",
     "focal_video": "50% 50%",
     "sound_hint": "Toque para oír",
-    "rating_text": "de 5 en {resenas} reseñas",
+    "rating_text": "+2000 ventas",
     "rating_link": "#resenas",
     "shark_text": "Como lo viste en Shark Tank",
     "shark_logo": "/media/files/shark-tank-logo-recortado.png",
@@ -168,14 +167,12 @@
    "ajustes": {
     "fondo": "gris",
     "heading": "Una sola lluvia fuerte puede costarle años de esfuerzo",
-    "text": "El agua entra por debajo de la puerta en minutos. Se echan a perder la sala, el refri, los colchones y las paredes. Y después hay que sacar el lodo.",
     "image": "/media/arcads/aprobadas/g10-nosotros-despues-inundacion.webp",
     "alt": "Sala y comedor de una casa después de una inundación, con lodo en el piso y los muebles amontonados",
     "focal": "50% 50%",
     "stat": "157 mil pesos",
     "stat_text": "pagaron en promedio las aseguradoras por cada casa dañada en las lluvias de octubre de 2025.",
     "stat_source": "Fuente AMIS (Asociación Mexicana de Instituciones de Seguros), informe de enero de 2026.",
-    "review_photo": "/media/resenas/TNE24anmk3-card-small.jpeg",
     "bridge": "¿Y si el agua simplemente no entrara?"
    },
    "bloques": []
@@ -185,8 +182,7 @@
    "tipo": "e-resultado",
    "ajustes": {
     "fondo": "blanco",
-    "heading": "Llueve afuera. Adentro todo sigue seco.",
-    "text": "Con la compuerta puesta, el agua se queda del otro lado de la puerta. Usted duerme tranquilo aunque llueva toda la noche.",
+    "heading": "Mientras llueve afuera. Adentro todo sigue seco.",
     "image_before": "/media/arcads/aprobadas/g18a-d1-sin-compuerta.webp",
     "alt_before": "Sin compuerta, el agua del patio entra por la puerta e inunda toda la casa",
     "label_before": "Sin compuerta",
@@ -228,12 +224,15 @@
    "tipo": "e-pasos",
    "ajustes": {
     "fondo": "gris",
-    "heading": "Lista en 3 pasos",
+    "heading": "Lista en 3 simples pasos",
+    "table_size": "Tamaño",
+    "table_width": "Ancho de entrada",
+    "table_links": true,
     "video": "/media/videos/e0b1071e2bbb46cd99b06fd9e2389483.HD-720p-1.6Mbps-46437998.mp4",
     "video_poster": "/media/videos/asi-se-pone-inicio.jpg",
     "alt": "Video de cómo se pone la compuerta en una puerta y de la prueba con agua",
     "focal_video": "50% 50%",
-    "caption": "Así se pone, de principio a fin.",
+    "caption": "Video de instalación de Compuerta Estándar ",
     "sound_hint": "Toque para oír",
     "bridge": "¿Y si nunca ha instalado nada?"
    },
@@ -242,24 +241,33 @@
      "id": "step_1",
      "tipo": "step",
      "ajustes": {
-      "heading": "Mida su puerta",
-      "text": "De marco a marco, con una cinta métrica. Si tiene dudas, le ayudamos por WhatsApp."
+      "heading": "Mida el ancho de su entrada",
+      "image": "/media/files/puerta_buena.jpg",
+      "alt": "Puerta con una flecha que marca el ancho, de marco a marco",
+      "focal": "50% 50%",
+      "zoom": 1.3
      }
     },
     {
      "id": "step_2",
      "tipo": "step",
      "ajustes": {
-      "heading": "Llega en 3 a 5 días hábiles",
-      "text": "Con envío gratis a cualquier parte de México."
+      "heading": "Elija su tamaño",
+      "image": "/media/files/Frame_598.jpg",
+      "alt": "Tabla de tamaños de la compuerta",
+      "focal": "50% 50%",
+      "zoom": 1
      }
     },
     {
      "id": "step_3",
      "tipo": "step",
      "ajustes": {
-      "heading": "Se coloca en 10 minutos",
-      "text": "Se ajusta a presión con su gato mecánico y se quita en 5 cuando pasa la lluvia."
+      "heading": "Llega a casa lista para poner",
+      "image": "/media/files/Frame_603.jpg",
+      "alt": "Dibujo de una puerta con la compuerta puesta",
+      "focal": "50% 53%",
+      "zoom": 1.22
      }
     }
    ]
@@ -278,8 +286,7 @@
      "tipo": "objection",
      "ajustes": {
       "icon": "herramienta",
-      "heading": "Se pone fácil, aunque nunca haya instalado nada",
-      "text": "Se ajusta a presión en unos 10 minutos. No necesita albañil."
+      "heading": "Se pone fácil, aunque nunca haya instalado nada"
      }
     },
     {
@@ -287,8 +294,7 @@
      "tipo": "objection",
      "ajustes": {
       "icon": "casa",
-      "heading": "Queda firme, aunque no perfore su puerta",
-      "text": "Hace presión contra el marco y su entrada se queda tal como está."
+      "heading": "Queda firme, aunque no perfore su puerta"
      }
     },
     {
@@ -296,8 +302,7 @@
      "tipo": "objection",
      "ajustes": {
       "icon": "agua",
-      "heading": "Aguanta unos 50 cm de agua, aunque llueva toda la noche",
-      "text": "Funda de neopreno y tira de hule en todo el contorno."
+      "heading": "Aguanta unos 50 cm de agua, aunque llueva toda la noche"
      }
     },
     {
@@ -305,8 +310,7 @@
      "tipo": "objection",
      "ajustes": {
       "icon": "medida",
-      "heading": "Le queda, aunque su entrada sea ancha",
-      "text": "{tamanos} tamaños de {desde} a {hasta} cm, y a la medida hasta 2.5 m de ancho."
+      "heading": "Le queda, aunque su entrada sea ancha"
      }
     }
    ]
@@ -317,7 +321,7 @@
    "ajustes": {
     "fondo": "gris",
     "heading": "En su casa, su cochera o su negocio",
-    "bridge": "¿Y qué dicen quienes ya la tienen?"
+    "bridge": "¿Cuantos tienen su compuerta de Diluvium?"
    },
    "bloques": [
     {
@@ -356,36 +360,77 @@
    ]
   },
   {
-   "id": "e_resenas_cortas",
-   "tipo": "e-resenas-cortas",
+   "id": "e_resenas_portada",
+   "tipo": "e-resenas",
    "ajustes": {
     "fondo": "blanco",
-    "heading": "Lo que dicen quienes ya la tienen",
-    "rating_text": "de 5 en {resenas} reseñas",
-    "button_text": "Ver las {resenas} reseñas",
-    "button_link": "/products/compuerta-anti-inundaciones#resenas",
-    "bridge": "¿Cuál es la que usted necesita?"
+    "heading": "Más de 2000 compuertas han protegido estos hogares en todo México 👇🏻",
+    "summary_text": "+2,000 compuertas vendidas",
+    "min_stars": 1,
+    "all_text": "Todas",
+    "more_button": "Ver 10 reseñas más de {n}",
+    "read_more_text": "Ver más",
+    "viewer_title": "Reseña {n} de {total}",
+    "prev_button": "Anterior",
+    "next_button": "Siguiente",
+    "close_text": "Cerrar",
+    "bridge": "¿Qué protección necesita para las lluvias fuertes?"
    },
    "bloques": [
     {
-     "id": "review_1",
-     "tipo": "review",
+     "id": "tema_1",
+     "tipo": "topic",
      "ajustes": {
-      "photo": "/media/resenas/ddacd39a-42e3-4a40-931a-2773db43a6b0-card-small.jpg"
+      "text": "Fácil de poner",
+      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
      }
     },
     {
-     "id": "review_2",
-     "tipo": "review",
+     "id": "tema_2",
+     "tipo": "topic",
      "ajustes": {
-      "photo": "/media/resenas/8bd4b952-58ea-4ffd-b582-b2765607241a-card-small.jpg"
+      "text": "Buena calidad",
+      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
      }
     },
     {
-     "id": "review_3",
-     "tipo": "review",
+     "id": "tema_3",
+     "tipo": "topic",
      "ajustes": {
-      "photo": "/media/resenas/hRFy2ybCEn-card-small.jpg"
+      "text": "Llegó rápido",
+      "words": "llego, envio, entrega, rapido"
+     }
+    },
+    {
+     "id": "tema_4",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Tranquilidad",
+      "words": "tranquil, paz, duerm, dormir, preocup"
+     }
+    },
+    {
+     "id": "tema_5",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "No pasa el agua",
+      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
+     }
+    },
+    {
+     "id": "tema_6",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buen servicio",
+      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
+     }
+    },
+    {
+     "id": "hidden_1",
+     "tipo": "hidden_review",
+     "ajustes": {
+      "name": "Guadalupe",
+      "text": "Mi puerta mide 3.90, no me funciona"
      }
     }
    ]
@@ -465,12 +510,11 @@
    "tipo": "e-fundador",
    "ajustes": {
     "fondo": "blanco",
-    "heading": "Una empresa de Los Mochis, con nombre y cara",
-    "text": "Cada año veíamos a familias perder lo que les costó años. Encontramos soluciones en otros países, pero muy caras para México. Así que hicimos la nuestra, más práctica y pensada para las casas de aquí.\n\nDespués de meses de prueba y error llegó la compuerta que hoy protege a más de 2,000 familias. La fabricamos en Los Mochis y le atiende una persona del equipo, no un robot.",
-    "signature": "Luis y el equipo de Diluvium",
-    "image": "/media/files/oficina.jpg",
-    "alt": "El equipo de Diluvium en su oficina de Los Mochis",
-    "focal": "50% 50%",
+    "heading": "No solo vendemos compuertas. Protegemos hogares.",
+    "text": "Cada año veíamos a familias perder lo que les costó años. Encontramos soluciones en otros países, pero muy básicas para México. Así que hicimos la nuestra, más práctica y pensada para las casas de aquí.\n\nDespués de meses de prueba y error llegó la compuerta que hoy protege a miles de familias en todo México. ",
+    "signature": "-Equipo de Diluvium",
+    "image": "/media/arcads/aprobadas/c1-ayuda-empleado-celular-sin-fondo.png",
+    "alt": "Empleado de Diluvium con su celular, listo para atenderle",
     "shark_text": "Véanos en Shark Tank México",
     "shark_logo": "/media/files/shark-tank-logo-recortado.png",
     "shark_video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
@@ -479,7 +523,8 @@
     "shark_alt": "Luis en el set de Shark Tank México",
     "shark_close": "Seguir viendo la página",
     "link": "/pages/nosotros",
-    "link_text": "Conozca toda nuestra historia"
+    "link_text": "Conozca toda nuestra historia",
+    "image_cutout": true
    },
    "bloques": []
   },

@@ -6,7 +6,8 @@
 // que están puestas en la sección.
 //
 // Las tarjetas se reparten a la izquierda y a la derecha una y una (1 izq., 2 der., 3 izq.…), así se leen de izquierda
-// a derecha igual que el orden de las flechas. data-el conserva los números del mapa que tenían antes.
+// a derecha igual que el orden de las flechas. Las que se agregan con «Ver más» van a la columna que termina más arriba
+// (dueño, 4-dic-2026), para que ninguna quede sola. data-el conserva los números del mapa que tenían antes.
 //
 // Todas las reseñas de la tienda (21-nov-2026, dueño): primero las 6 elegidas en la sección y abajo «Ver más», que
 // agrega 6 más cada vez hasta llegar a todas (como el «Ver más» de las reseñas de la tienda de hoy). En la reseña en
@@ -15,7 +16,7 @@
 //
 // Más cómodo (21-nov-2026, dueño):
 //   - con 18 o más reseñas abiertas aparece una flecha flotante que lleva a la siguiente parte (B1-P4), para no bajar
-//     todas a mano;
+//     todas a mano (solo con las reseñas llenando la pantalla y tras recorrer una pantalla dentro de ellas);
 //   - la reseña en grande siempre mide lo mismo: «Anterior» y «Siguiente» no se mueven de lugar aunque cambie la foto.
 //     La foto se ve completa en un cuadro fijo y lo que sobra se llena con la misma foto difuminada, sin oscurecer y
 //     con el difuminado que se elige en el editor (solo CSS: es la
@@ -26,9 +27,10 @@
 // la foto) y arriba a la derecha dice cuál es («2/5»). Deslizar fuera de la foto sigue pasando de reseña.
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { conValores, TEXTOS_MURO, type TextosMuro, type TextosResenaNueva } from "./textos";
 import { TarjetaInvitar, type ProductoResena } from "./EscribirResenaVersion";
+import { useFlechaResenas } from "./flechaResenas";
 
 const PARA_FLECHA = 18;
 
@@ -76,6 +78,33 @@ export type TarjetaMuro = {
 const COMPLETA_HASTA = 200;
 const CORTE = 150;
 const DE_A = 6;
+
+// Reparto en columnas (dueño, 4-dic-2026): cada reseña nueva va a la columna que termina más arriba, así las de puro
+// texto también llenan la izquierda y las columnas terminan parejas (antes iban una y una, y como las fotos miden
+// distinto la derecha quedaba muy abajo, sola). Las 6 elegidas siguen una y una.
+/** Alto aproximado de una tarjeta en px para un ancho de columna dado (foto completa + estrellas, nombre y texto). */
+function altoEstimado(t: TarjetaMuro, ancho: number): number {
+  const foto = t.foto && t.ancho > 0 ? (ancho * t.alto) / t.ancho : 0;
+  const texto = t.texto.trim();
+  const letras = texto.length > COMPLETA_HASTA ? CORTE + 16 : texto.length;
+  const porRenglon = Math.max(8, (ancho - 28) / 7.4);
+  return foto + 30 + 16 + 30 + 8 + Math.max(1, Math.ceil(letras / porRenglon)) * 21.75;
+}
+
+/** Columnas de las tarjetas [desde, hasta): cada una a la columna más baja (empate: la de la izquierda). */
+function repartir(todas: TarjetaMuro[], desde: number, hasta: number, fines: number[], ancho: number, hueco: number): number[] {
+  const alturas = [...fines];
+  const cols: number[] = [];
+  for (let i = desde; i < hasta; i++) {
+    let c = 0;
+    alturas.forEach((h, k) => {
+      if (h < alturas[c] - 1) c = k;
+    });
+    cols.push(c);
+    alturas[c] += altoEstimado(todas[i], ancho) + hueco;
+  }
+  return cols;
+}
 
 /** El texto cortado en la última palabra completa antes de CORTE, sin puntuación colgando. */
 function cortar(texto: string): string {
@@ -155,11 +184,49 @@ export function MuroResenas({
   const ventana = useRef<HTMLDialogElement>(null);
   const muro = useRef<HTMLDivElement>(null);
   const inicioDedo = useRef<number | null>(null);
-  const [aLaVista, setALaVista] = useState(false);
-  const todas = [...elegidas, ...mas];
+  const todas = useMemo(() => [...elegidas, ...mas], [elegidas, mas]);
   const total = todas.length;
   const tarjetas = todas.slice(0, cuantas);
-  const verMas = () => setCuantas((c) => Math.min(total, c + DE_A));
+  const enCompu = useSyncExternalStore(suscribirCompu, () => window.matchMedia(COMPU).matches, () => false);
+  const n = enCompu ? 3 : 2;
+  const columnasEl = useRef<(HTMLUListElement | null)[]>([]);
+  // Columna de cada reseña agregada con «Ver más» (las elegidas van una y una). Se calcula al agregarlas, midiendo
+  // dónde termina hoy cada columna; si cambia el número de columnas (celular ↔ computadora) se vuelve a calcular todo.
+  const [reparto, setReparto] = useState<{ n: number; col: number[] }>({ n: 2, col: [] });
+  const colDe = (i: number) => (i < elegidas.length ? i % n : reparto.n === n ? (reparto.col[i - elegidas.length] ?? i % n) : i % n);
+
+  /** Abre reseñas hasta «hasta», cada nueva en la columna más corta. */
+  function abrirHasta(hasta: number) {
+    const fin = Math.min(total, hasta);
+    if (fin <= cuantas) return;
+    const uls = columnasEl.current.slice(0, n);
+    const ancho = uls[0]?.clientWidth || 160;
+    const hueco = uls[0] ? parseFloat(getComputedStyle(uls[0]).rowGap) || 12 : 12;
+    const fines = uls.map((ul) => {
+      if (!ul) return 0;
+      let f = 0;
+      for (const li of ul.children) {
+        const e = li as HTMLElement;
+        if (e.dataset.invitar === undefined) f = Math.max(f, e.offsetTop - ul.offsetTop + e.offsetHeight + hueco);
+      }
+      return f;
+    });
+    const previas = reparto.n === n ? reparto.col.slice(0, Math.max(0, cuantas - elegidas.length)) : [];
+    const desde = elegidas.length + previas.length;
+    setReparto({ n, col: [...previas, ...repartir(todas, desde, fin, fines, ancho, hueco)] });
+    setCuantas(fin);
+  }
+  const verMas = () => abrirHasta(cuantas + DE_A);
+
+  // Si cambia el número de columnas con reseñas extra abiertas, se reparte todo otra vez con medidas aproximadas.
+  useEffect(() => {
+    if (reparto.n === n || cuantas <= elegidas.length) return;
+    const ancho = columnasEl.current[0]?.clientWidth || 160;
+    const fines = Array.from({ length: n }, () => 0);
+    for (let i = 0; i < elegidas.length; i++) fines[i % n] += altoEstimado(todas[i], ancho) + 12;
+    const cuadro = requestAnimationFrame(() => setReparto({ n, col: repartir(todas, elegidas.length, cuantas, fines, ancho, 12) }));
+    return () => cancelAnimationFrame(cuadro);
+  }, [n, reparto.n, cuantas, elegidas.length, todas]);
 
   useEffect(() => {
     const d = ventana.current;
@@ -168,14 +235,8 @@ export function MuroResenas({
     if (abierta === null && d.open) d.close();
   }, [abierta]);
 
-  // La flecha flotante solo mientras el muro está en pantalla.
-  useEffect(() => {
-    const el = muro.current;
-    if (!el || cuantas < PARA_FLECHA) return;
-    const obs = new IntersectionObserver(([e]) => setALaVista(e.isIntersecting));
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [cuantas]);
+  // La flecha flotante 337: cuándo sale está en flechaResenas.ts (igual en B y C).
+  const flecha = useFlechaResenas(muro, cuantas >= PARA_FLECHA, cuantas);
 
   /** Lleva a la parte que sigue después de las reseñas (B1-P4), justo debajo del encabezado fijo. */
   function saltar() {
@@ -190,7 +251,7 @@ export function MuroResenas({
   const ir = (i: number) => {
     const n = Math.min(total - 1, Math.max(0, i));
     // Pasar de la última a la vista agrega las siguientes 6 al muro.
-    if (n >= cuantas) setCuantas((c) => Math.min(total, Math.max(c + DE_A, n + 1)));
+    if (n >= cuantas) abrirHasta(Math.max(cuantas + DE_A, n + 1));
     setAbierta(n);
     setFotoDe({ resena: -1, i: 0 });
   };
@@ -201,14 +262,11 @@ export function MuroResenas({
   const irFoto = (i: number) => abierta !== null && setFotoDe({ resena: abierta, i: Math.max(0, Math.min(fotosT.length - 1, i)) });
   const inicioDedoFoto = useRef<number | null>(null);
   const siguienteAgrega = abierta !== null && abierta === cuantas - 1 && cuantas < total;
-  const enCompu = useSyncExternalStore(suscribirCompu, () => window.matchMedia(COMPU).matches, () => false);
-  const n = enCompu ? 3 : 2;
-  const columnas = Array.from({ length: n }, (_, c) => tarjetas.filter((_, i) => i % n === c));
+  const columnas = Array.from({ length: n }, (_, c) => tarjetas.filter((_, i) => colDe(i) === c));
 
   // La tarjeta para escribir una reseña va al final de la columna que termina más arriba (el hueco que dejan las fotos
   // y los textos de distinto largo). Se vuelve a medir al cargar las fotos, al abrir «Ver más» y al cambiar el ancho;
   // se mide sin contarla a ella, así no brinca de una columna a otra.
-  const columnasEl = useRef<(HTMLUListElement | null)[]>([]);
   const [colInvitar, setColInvitar] = useState<number | null>(null);
   useEffect(() => {
     if (!invitar) return;
@@ -257,7 +315,7 @@ export function MuroResenas({
           </ul>
         ))}
       </div>
-      {cuantas >= PARA_FLECHA && aLaVista && (
+      {cuantas >= PARA_FLECHA && flecha && (
         <button
           type="button"
           onClick={saltar}

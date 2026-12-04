@@ -9,8 +9,9 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { formato } from "./formato";
+import { elegir, irATamanos } from "./eleccion";
 
-export type TamanoPaso = { nombre: string; medidas: string };
+export type TamanoPaso = { nombre: string; medidas: string; /** Con enlace, la fila lleva a la ficha con ese tamaño ya elegido. */ enlace?: string; id?: number };
 /** La tabla de tamaños como foto (Mini de B1, 24-nov-2026: su tabla A–G), en lugar de la tabla con la flecha. */
 export type FotoTabla = { src: string; alt: string; ancho: number; alto: number; estilo?: CSSProperties; marca?: Record<string, string> };
 export type VariantePasos = "a" | "b" | "c";
@@ -116,6 +117,53 @@ export function TablaAnimada({ tamanos, columnas = ["Tamaño", "Ancho de entrada
   );
 }
 
+/** La tabla de tamaños sin la flecha (Portada 184 de B1, dueño 3-dic-2026): cada fila lleva a la página del producto
+ *  con ese tamaño ya elegido. En la propia página del producto lo elige ahí mismo. */
+function TablaEnlaces({ tamanos, columnas = ["Tamaño", "Ancho de entrada"] }: { tamanos: TamanoPaso[]; columnas?: [string, string] }) {
+  return (
+    <div className="mx-auto w-full max-w-[320px]">
+      <table className="w-full border-separate border-spacing-0 overflow-hidden rounded-xl border border-linea text-[16px]">
+        <thead>
+          <tr className="bg-marino text-white">
+            <th className="h-10 px-2.5 text-left font-titulo text-[15px] font-medium whitespace-nowrap">{columnas[0]}</th>
+            <th className="h-10 px-2.5 text-left font-titulo text-[15px] font-medium whitespace-nowrap">{columnas[1]}</th>
+            <th className="w-8" aria-hidden="true" />
+          </tr>
+        </thead>
+        <tbody>
+          {tamanos.map((t) => (
+            <tr key={t.nombre} className="relative bg-white transition-colors hover:bg-[#fdf1dd] has-[:focus-visible]:bg-[#fdf1dd]">
+              <td className="h-11 border-t border-linea px-2.5 whitespace-nowrap text-tinta">
+                <a
+                  href={t.enlace}
+                  data-evento="elige_tamano"
+                  onClick={(e) => {
+                    // En la página del producto (Producto de B1, dueño 3-dic-2026) no se recarga: se elige ese tamaño ahí
+                    // mismo y baja a los tamaños.
+                    if (t.id === undefined || !document.getElementById("tamanos")) return;
+                    e.preventDefault();
+                    elegir(t.id);
+                    irATamanos();
+                  }}
+                  className="font-semibold text-tinta no-underline after:absolute after:inset-0 focus-visible:outline-none"
+                >
+                  {t.nombre}
+                </a>
+              </td>
+              <td className="h-11 border-t border-linea px-2.5 whitespace-nowrap text-tinta tabular-nums">{t.medidas}</td>
+              <td className="h-11 border-t border-linea pr-2 text-right text-boton" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="ml-auto size-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function Dibujo({ paso }: { paso: PasoMedir }) {
   if (!paso.imagen) return null;
   return (
@@ -137,7 +185,10 @@ export function TablaFoto({ foto }: { foto: FotoTabla }) {
 }
 
 function Visual({ paso, tamanos, columnas }: { paso: PasoMedir; tamanos: TamanoPaso[]; columnas?: [string, string] }) {
-  if (paso.tabla) return paso.fotoTabla ? <TablaFoto foto={paso.fotoTabla} /> : <TablaAnimada tamanos={tamanos} columnas={columnas} />;
+  if (paso.tabla) {
+    if (paso.fotoTabla) return <TablaFoto foto={paso.fotoTabla} />;
+    return tamanos[0]?.enlace ? <TablaEnlaces tamanos={tamanos} columnas={columnas} /> : <TablaAnimada tamanos={tamanos} columnas={columnas} />;
+  }
   return <Dibujo paso={paso} />;
 }
 

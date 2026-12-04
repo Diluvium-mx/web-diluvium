@@ -13,6 +13,7 @@ import { texto } from "@/lib/contenido";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { rellenar, textoVersion } from "./datos";
 import { formato } from "./formato";
+import { Estrellas } from "./piezas";
 import { medidasImagen } from "../ImagenBanner";
 import { MuroResenas } from "./MuroResenas";
 import { TEXTOS_MURO, TEXTOS_RESENA_NUEVA } from "./textos";
@@ -111,7 +112,19 @@ export function ResenasVersion({ seccion, producto }: PropsSeccion) {
       <div className="marco-version">
         <div className="mb-8 max-w-[44rem] md:mb-10">
           <h2 id="titulo-resenas" className="titulo-version m-0 text-[28px] md:text-[38px]">
-            {formato(titulo)}
+            {/* «{estrellas}» en el título (Portada de B1, dueño 3-dic-2026): las estrellas van a la derecha del número y lo
+                que sigue baja a su propia línea («4.9 de 5 ★★★★★» y abajo «Más de 2,000 compuertas vendidas»). */}
+            {titulo.includes("{estrellas}") ? (
+              <>
+                {formato(titulo.split("{estrellas}")[0].trim())}{" "}
+                <span className="inline-block align-[-1px] md:align-[-2px]">
+                  <Estrellas className="size-[22px] md:size-[30px]" />
+                </span>
+                <span className="block">{formato(titulo.split("{estrellas}")[1].trim())}</span>
+              </>
+            ) : (
+              formato(titulo)
+            )}
           </h2>
           {texto(a, "subheading") && <p className="m-0 mt-3 text-[17px] text-texto-suave">{formato(textoVersion(a, "subheading"))}</p>}
         </div>

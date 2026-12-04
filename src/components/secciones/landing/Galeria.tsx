@@ -71,7 +71,8 @@ export function Galeria({
   tocaParaOir,
 }: {
   medios: MedioGaleria[];
-  forma?: "normal" | "baja";
+  /** «cuadrada» (versión E, dueño 4-dic-2026): todas las fotos y videos 1:1 en celular, tableta y computadora. */
+  forma?: "normal" | "baja" | "cuadrada";
   pie?: string;
   /** Pista del antes y después («← Arrastra la línea →»). */
   pista?: string;
@@ -108,7 +109,8 @@ export function Galeria({
   }, [medios.length]);
 
   if (!medios.length) return null;
-  const alto = forma === "baja" ? "aspect-[16/10] md:aspect-[16/10] lg:aspect-square" : "aspect-[4/3] md:aspect-[16/10] lg:aspect-square";
+  const alto =
+    forma === "cuadrada" ? "aspect-square" : forma === "baja" ? "aspect-[16/10] md:aspect-[16/10] lg:aspect-square" : "aspect-[4/3] md:aspect-[16/10] lg:aspect-square";
 
   return (
     <div className="min-w-0">

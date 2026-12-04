@@ -9,7 +9,7 @@
 // El tamaño elegido lo comparten la barra de compra del celular y este bloque (eleccion.ts).
 
 import Image from "next/image";
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { conMensaje, type Tamano } from "./datos";
 import { agregarElegido, elegir, useElegido } from "./eleccion";
 import { ComoMedir } from "./ComoMedir";
@@ -158,6 +158,13 @@ export function CompraFicha({
   const unico = tamanos.length === 1;
   // Para la tabla de «Ver pasos clave»: solo los tamaños con medidas.
   const pasos = tamanos.filter((t) => t.medidas).map((t) => ({ nombre: t.nombre, medidas: t.medidas }));
+
+  // Con ?variant=… en la dirección (la tabla de tamaños de la portada de B1, dueño 3-dic-2026), ese tamaño llega elegido.
+  useEffect(() => {
+    const id = Number(new URLSearchParams(window.location.search).get("variant"));
+    const t = tamanos.find((x) => x.id === id);
+    if (t && !(t.existencias !== null && t.existencias <= 0)) elegir(t.id);
+  }, [tamanos]);
 
   function alMedir(valor: string) {
     setMedida(valor);

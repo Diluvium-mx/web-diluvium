@@ -14,7 +14,8 @@
 // todas a mano. Solo mientras la lista está en pantalla.
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useFlechaResenas } from "../landing/flechaResenas";
 import { IconoTache } from "../landing/piezas";
 import { EstrellaC } from "./comun";
 
@@ -40,16 +41,9 @@ export function ListaResenasC({ resenas, temas, textos }: { resenas: R[]; temas:
   const ventana = useRef<HTMLDialogElement>(null);
   const dedo = useRef<number | null>(null);
   const listaRef = useRef<HTMLUListElement>(null);
-  const [aLaVista, setALaVista] = useState(false);
   const conFlecha = cuantas > AL_ABRIR;
-  // La flecha flotante solo mientras la lista está en pantalla.
-  useEffect(() => {
-    const el = listaRef.current;
-    if (!el || !conFlecha) return;
-    const obs = new IntersectionObserver(([e]) => setALaVista(e.isIntersecting));
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [conFlecha]);
+  // La flecha flotante: sale y se va con las mismas reglas que en B (landing/flechaResenas.ts; dueño, 4-dic-2026).
+  const aLaVista = useFlechaResenas(listaRef, conFlecha, `${cuantas}|${tema}`);
   /** Lleva a la parte que sigue después de las reseñas, justo debajo del encabezado fijo. */
   function saltar() {
     let siguiente = listaRef.current?.closest("section")?.nextElementSibling ?? null;

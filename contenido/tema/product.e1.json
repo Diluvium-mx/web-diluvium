@@ -9,7 +9,7 @@
     "heading": "",
     "rating_text": "de 5 en {resenas} reseñas",
     "rating_link": "#resenas",
-    "shark_text": "Salió en Shark Tank",
+    "shark_text": "Como lo viste en Shark Tank",
     "shark_logo": "/media/files/shark-tank-logo-recortado.png",
     "shark_video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
     "shark_popup_title": "Temporada 10 Shark Tank México",
@@ -32,8 +32,6 @@
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, estoy viendo la {producto} en su página, ¿me ayudan con una duda antes de comprar?",
     "whatsapp_text": "¿Dudas? Escríbanos por WhatsApp",
-    "policy_text": "Ver la política de devoluciones",
-    "policy_link": "/policies/refund-policy",
     "bar_button": "Elegir mi tamaño",
     "bar_before": "antes",
     "sound_hint": "Toque para oír",
@@ -151,46 +149,62 @@
    "tipo": "e-pila",
    "ajustes": {
     "fondo": "gris",
-    "heading": "Todo esto llega a su puerta",
-    "total_text": "Todo por {precio}",
+    "heading": "Esto trae la caja",
+    "total_text": "La solución definitiva contra inundaciones",
     "compare_text": "Una sola inundación puede costar mucho más. En las lluvias de octubre de 2025, las aseguradoras pagaron en promedio 157 mil pesos por cada casa dañada.",
-    "compare_source": "Fuente AMIS (Asociación Mexicana de Instituciones de Seguros), informe de enero de 2026."
+    "compare_source": "Fuente AMIS (Asociación Mexicana de Instituciones de Seguros), informe de enero de 2026.",
+    "compare_image": "/media/arcads/aprobadas/g10-nosotros-despues-inundacion.webp",
+    "compare_alt": "Sala y comedor de una casa después de una inundación, con lodo en el piso y los muebles amontonados",
+    "focal_compare_image": "50% 50%"
    },
    "bloques": [
     {
      "id": "item_compuerta",
      "tipo": "item",
      "ajustes": {
+      "image": "/media/arcads/aprobadas/recorte-compuerta.png",
+      "alt": "Compuerta de acero expandible con su funda",
+      "heading": "Compuerta de acero expandible",
+      "text": "Con su gato mecánico, se ajusta a presión en el marco de su puerta."
+     }
+    },
+    {
+     "id": "item_funda",
+     "tipo": "item",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/b1-productos8-funda-celular.jpg",
+      "alt": "Funda de neopreno negra con el logo de Diluvium",
+      "heading": "Funda de neopreno hecha a la medida",
+      "text": "Impermeable, para que no pase el agua."
+     }
+    },
+    {
+     "id": "item_tira",
+     "tipo": "item",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/b1-tira-centrada.jpg",
+      "alt": "Rollo de tira de hule negra",
+      "heading": "Tira de hule para el contorno",
+      "text": "Sella todo el contorno de la compuerta."
+     }
+    },
+    {
+     "id": "item_plastilina",
+     "tipo": "item",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/b1-plastilina-centrada.jpg",
+      "alt": "Barra de plastilina de secado rápido",
+      "heading": "Plastilina de secado rápido",
+      "text": "Para sellar las esquinas."
+     }
+    },
+    {
+     "id": "item_llave",
+     "tipo": "item",
+     "ajustes": {
       "icon": "herramienta",
-      "heading": "Compuerta de acero con funda de neopreno",
-      "text": "Se ajusta a presión y detiene hasta 50 cm de agua."
-     }
-    },
-    {
-     "id": "item_envio",
-     "tipo": "item",
-     "ajustes": {
-      "icon": "envio",
-      "heading": "Envío gratis a todo México",
-      "text": "Llega en 3 a 5 días hábiles."
-     }
-    },
-    {
-     "id": "item_meses",
-     "tipo": "item",
-     "ajustes": {
-      "icon": "meses",
-      "heading": "Hasta 6 meses sin intereses",
-      "text": "De {mensual} al mes con tarjeta de crédito."
-     }
-    },
-    {
-     "id": "item_garantia",
-     "tipo": "item",
-     "ajustes": {
-      "icon": "devolucion",
-      "heading": "1 año de garantía",
-      "text": "Por defectos de fábrica. Si algo falla, le ayudamos. Y si no le convence, tiene 1 año para devolverla en su estado original y sin daños."
+      "heading": "Llave para los tornillos",
+      "text": "Para girar todos los tornillos al colocarla."
      }
     }
    ]
@@ -211,7 +225,6 @@
       "alt": "La compuerta puesta en la puerta, afuera el patio inundado y adentro el piso seco",
       "heading": "Detiene hasta 50 cm de agua",
       "text": "Funda de neopreno impermeable y tira de hule en todo el contorno. El agua se queda afuera.",
-      "review_photo": "/media/resenas/06cb46a3-51df-4576-b708-ed9fb21ee890-card-small.jpg",
       "focal": "50% 50%"
      }
     },
@@ -221,9 +234,8 @@
      "ajustes": {
       "image": "/media/arcads/aprobadas/g03-c1-paso2-la-pone-afuera.webp",
       "alt": "Unas manos colocan la compuerta en el marco de cantera de la puerta",
-      "heading": "Se pone en 10 minutos, aunque nunca haya instalado nada",
+      "heading": "Se pone en minutos, aunque nunca haya instalado nada",
       "text": "Se ajusta a presión con su gato mecánico. Cuando pasa la lluvia, se quita en 5.",
-      "review_photo": "/media/resenas/e8daf552-f812-4069-9a92-cf2664815bd0-card-small.jpg",
       "focal": "50% 50%"
      }
     },
@@ -233,9 +245,8 @@
      "ajustes": {
       "image": "/media/arcads/aprobadas/b1-portada92-partes.jpg",
       "alt": "Partes de la compuerta, funda de neopreno, gato mecánico, tornillos y marco de acero",
-      "heading": "No perfora su puerta",
+      "heading": "No modifica su entrada",
       "text": "Hace presión contra el marco con su gato mecánico. Su entrada se queda tal como está.",
-      "review_photo": "/media/resenas/e4a8bdf1-0b99-44d4-b265-73ea291c8396-card-small.jpg",
       "focal": "50% 50%"
      }
     },
@@ -243,6 +254,7 @@
      "id": "benefit_mexico",
      "tipo": "benefit",
      "ajustes": {
+      "video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
       "image": "/media/files/Frame_864.jpg",
       "alt": "Luis en el set de Shark Tank México",
       "heading": "Hecha en México, vista en Shark Tank",
@@ -258,7 +270,7 @@
    "tipo": "e-video",
    "ajustes": {
     "fondo": "gris",
-    "heading": "Mire cómo se pone en 10 minutos",
+    "heading": "Mire cómo se pone en minutos",
     "text": "Del empaque a la puerta, y al final la prueba con agua.",
     "video": "/media/videos/e0b1071e2bbb46cd99b06fd9e2389483.HD-720p-1.6Mbps-46437998.mp4",
     "video_poster": "/media/videos/asi-se-pone-inicio.jpg",
@@ -297,12 +309,63 @@
     "heading": "Lo que dicen quienes ya la tienen",
     "summary_text": "+2,000 compuertas vendidas",
     "min_stars": 1,
-    "prev_button": "Página anterior",
-    "next_button": "Página siguiente",
-    "page_text": "Página {n} de {total}",
+    "all_text": "Todas",
+    "more_button": "Ver 10 reseñas más de {n}",
+    "read_more_text": "Ver más",
+    "viewer_title": "Reseña {n} de {total}",
+    "prev_button": "Anterior",
+    "next_button": "Siguiente",
     "close_text": "Cerrar"
    },
    "bloques": [
+    {
+     "id": "tema_1",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Fácil de poner",
+      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
+     }
+    },
+    {
+     "id": "tema_2",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buena calidad",
+      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
+     }
+    },
+    {
+     "id": "tema_3",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Llegó rápido",
+      "words": "llego, envio, entrega, rapido"
+     }
+    },
+    {
+     "id": "tema_4",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Tranquilidad",
+      "words": "tranquil, paz, duerm, dormir, preocup"
+     }
+    },
+    {
+     "id": "tema_5",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "No pasa el agua",
+      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
+     }
+    },
+    {
+     "id": "tema_6",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buen servicio",
+      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
+     }
+    },
     {
      "id": "hidden_1",
      "tipo": "hidden_review",
@@ -338,15 +401,6 @@
      }
     },
     {
-     "id": "fold_caja",
-     "tipo": "fold",
-     "ajustes": {
-      "heading": "Qué viene en la caja",
-      "show": true,
-      "description": "<ul><li>La compuerta de acero expandible, con su gato mecánico</li><li>Su funda de neopreno hecha a la medida</li><li>La tira de hule para el contorno</li><li>Plastilina de secado rápido para sellar las esquinas</li><li>Una llave para girar los tornillos</li></ul>"
-     }
-    },
-    {
      "id": "fold_envio",
      "tipo": "fold",
      "ajustes": {
@@ -359,7 +413,7 @@
      "tipo": "fold",
      "ajustes": {
       "heading": "Garantía",
-      "description": "<p>1 año de garantía por defectos de fábrica. Si algo falla, escríbanos por WhatsApp y le ayudamos.</p><p>Y si no le convence, tiene 1 año para devolverla en su estado original y sin daños.</p>"
+      "description": "<p>1 año de garantía por defectos de fábrica. Si algo falla, escríbanos por WhatsApp y le ayudamos.</p>"
      }
     },
     {
@@ -399,7 +453,8 @@
      "tipo": "spec",
      "ajustes": {
       "label": "Peso",
-      "value": "Alrededor de 13 kg"
+      "value": "Alrededor de 13 kg",
+      "jump": true
      }
     },
     {
@@ -407,7 +462,8 @@
      "tipo": "spec",
      "ajustes": {
       "label": "Grosor",
-      "value": "4 cm"
+      "value": "4 cm",
+      "jump": true
      }
     },
     {
@@ -415,7 +471,8 @@
      "tipo": "spec",
      "ajustes": {
       "label": "Marco que necesita",
-      "value": "Firme y plano, de al menos 4 cm"
+      "value": "Firme y plano, de al menos 4 cm",
+      "jump": true
      }
     },
     {
@@ -459,7 +516,7 @@
     "fondo": "blanco",
     "heading": "Preguntas antes de comprar",
     "other_question": "¿No está su duda?",
-    "other_text": "Escríbanos y le contesta una persona del equipo.",
+    "other_text": "Escríbanos y le contestamos al momento. ",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
     "whatsapp_text": "Preguntar por WhatsApp"
@@ -477,7 +534,7 @@
      "id": "question_perforar",
      "tipo": "question",
      "ajustes": {
-      "heading": "¿Hay que perforar o hacer obra?",
+      "heading": "¿Hay que perforar o modificar mi entrada?",
       "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puede quitar cuando quiera o dejarla puesta por meses.</p>"
      }
     },
@@ -487,22 +544,6 @@
      "ajustes": {
       "heading": "¿De verdad no pasa el agua? ¿Hasta qué altura?",
       "description": "<p>Detiene hasta 50 cm de agua. Lleva una funda de neopreno impermeable y una tira de hule en todo el contorno, y trae plastilina de secado rápido para sellar las esquinas.</p>"
-     }
-    },
-    {
-     "id": "question_peso",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Cuánto pesa? ¿La puedo poner yo solo?",
-      "description": "<p>Pesa alrededor de 13 kg y la puede poner una sola persona. Se carga con las dos manos y se ajusta girando su gato mecánico.</p>"
-     }
-    },
-    {
-     "id": "question_marco",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Y si el marco de mi puerta no es parejo?",
-      "description": "<p>La tira de hule del contorno absorbe pequeñas grietas y ligeros desniveles, y la plastilina sella las esquinas. Si su marco tiene un desnivel grande, mándenos una foto por WhatsApp y le decimos si se puede.</p>"
      }
     },
     {
@@ -528,30 +569,6 @@
       "heading": "¿Cómo pago?",
       "description": "<p>Con tarjeta de crédito o débito a través de Mercado Pago, con hasta 6 meses sin intereses con tarjeta de crédito, o con PayPal. Si prefiere transferencia o depósito, escríbanos por WhatsApp.</p>"
      }
-    },
-    {
-     "id": "question_instalan",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Ustedes la instalan?",
-      "description": "<p>No hace falta. Está hecha para que usted la coloque en unos 10 minutos cuando va a llover y la quite en 5 cuando pasa la lluvia. El video de esta página le enseña cómo.</p>"
-     }
-    },
-    {
-     "id": "question_puesta",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿La puedo dejar puesta toda la temporada?",
-      "description": "<p>Sí. Muchos clientes la dejan puesta de agosto a diciembre y la guardan cuando terminan las lluvias. Es reutilizable y dura de 5 a 7 años.</p>"
-     }
-    },
-    {
-     "id": "question_factura",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Me dan factura?",
-      "description": "<p>Sí. Mándenos sus datos por WhatsApp después de su compra y le facturamos al momento.</p>"
-     }
     }
    ]
   },
@@ -561,6 +578,9 @@
    "ajustes": {
     "fondo": "gris",
     "heading": "El agua también puede salir por la coladera",
+    "video": "/media/videos/70f9873d92ad4624a0afd21a1e295751.HD-720p-1.6Mbps-46623892.mp4",
+    "video_alt": "Video de cómo se coloca el tapón inflable en una coladera",
+    "sound_hint": "Toque para oír",
     "producto": "tapon-inflable-anti-inundaciones",
     "image": "/media/arcads/aprobadas/recorte-tapon.png",
     "alt": "Tapón inflable para coladera",

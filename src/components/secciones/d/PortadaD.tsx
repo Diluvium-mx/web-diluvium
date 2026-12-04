@@ -24,8 +24,9 @@ export function PortadaD({ seccion }: PropsSeccion) {
   const datos = seccion.bloques.filter((b) => b.tipo === "fact").map((b) => ({ id: b.id, valor: textoVersion(b.ajustes, "value"), texto: textoVersion(b.ajustes, "text") }));
   return (
     <section data-seccion="d-portada" aria-labelledby="titulo-portada-d" className="bg-white text-[#1f2a37]">
-      {/* Sin la franja de datos (dueño, 30-nov-2026: se quitó el recuadro 41-46), menos aire abajo. */}
-      <div className={`marco-version grid gap-6 pt-6 lg:grid-cols-2 lg:items-center lg:gap-14 lg:pt-12 ${datos.length ? "pb-10 lg:pb-14" : "pb-6 lg:pb-10"}`}>
+      {/* Sin la franja de datos (dueño, 30-nov-2026: se quitó el recuadro 41-46), menos aire abajo. Sin el texto de abajo
+          del título (27) y con menos aire entre las estrellas y las fotos (dueño, 3-dic-2026). */}
+      <div className={`marco-version grid gap-4 pt-6 lg:grid-cols-2 lg:items-center lg:gap-14 lg:pt-12 ${datos.length ? "pb-10 lg:pb-14" : "pb-6 lg:pb-10"}`}>
         <div>
           {texto(a, "badge") && <Etiqueta a={a} />}
           <h1 id="titulo-portada-d" className="titulo-version m-0 mt-3 text-[36px] leading-[1.08] text-[#0b2545] md:text-[56px]">

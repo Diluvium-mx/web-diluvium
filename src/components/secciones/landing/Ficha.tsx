@@ -158,11 +158,14 @@ export function FichaVersion({ seccion, producto }: PropsSeccion) {
   const listaConfianza = confianza.length > 0 && (
     <ul className={`m-0 grid list-none grid-cols-2 gap-x-3 gap-y-3 p-0 ${tituloConfianza ? "" : "mt-5 border-t border-linea pt-4"}`}>
       {confianza.map((c) => (
-        <li key={c.id} data-pieza={c.id} className="flex items-start gap-2.5">
-          <IconoConfianza nombre={texto(c.ajustes, "icon")} />
-          <span className="text-[14.5px] leading-[1.35]">
+        // Sin texto debajo (dueño, 4-dic-2026: Producto B 85, 88, 91, 94), el ícono va en un círculo centrado con su título.
+        <li key={c.id} data-pieza={c.id} className={`flex gap-2.5 ${texto(c.ajustes, "text") ? "items-start" : "items-center"}`}>
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-niebla">
+            <IconoConfianza nombre={texto(c.ajustes, "icon")} />
+          </span>
+          <span className="text-[15px] leading-[1.25]">
             <strong className="block font-bold text-marino">{rellenar(texto(c.ajustes, "heading"), venta)}</strong>
-            <span className="text-texto-suave">{rellenar(texto(c.ajustes, "text"), venta)}</span>
+            {texto(c.ajustes, "text") && <span className="text-texto-suave">{rellenar(texto(c.ajustes, "text"), venta)}</span>}
           </span>
         </li>
       ))}

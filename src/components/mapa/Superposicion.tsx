@@ -50,6 +50,8 @@ const CARGAR: Record<ArchivoMapa, () => Promise<{ default: unknown }>> = {
   "page.nosotros.e1": () => import("@contenido/tema/page.nosotros.e1.json"),
   "blog.e1": () => import("@contenido/tema/blog.e1.json"),
   "article.e1": () => import("@contenido/tema/article.e1.json"),
+  "index.f1": () => import("@contenido/tema/index.f1.json"),
+  "product.f1": () => import("@contenido/tema/product.f1.json"),
   "collection.b1": () => import("@contenido/tema/collection.b1.json"),
   "product.b1.mini-compuerta": () => import("@contenido/tema/product.b1.mini-compuerta.json"),
   "product.b1.medida-especial": () => import("@contenido/tema/product.b1.medida-especial.json"),

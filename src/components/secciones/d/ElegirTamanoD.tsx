@@ -129,6 +129,14 @@ export function ElegirTamanoD({
   const [verBarra, setVerBarra] = useState(false);
   const conBarra = !!barra;
 
+  // Con ?variant=… en la dirección (los tamaños de la portada de D, dueño 3-dic-2026), ese tamaño llega elegido.
+  useEffect(() => {
+    const id = Number(new URLSearchParams(window.location.search).get("variant"));
+    const t = tamanos.find((x) => x.id === id);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- se lee la dirección una vez al abrir
+    if (t && t.existencias !== 0) setElegido(t.id);
+  }, [tamanos]);
+
   // La barra se ve mientras el botón de la caja no esté en la pantalla (arriba o abajo). Se revisa al bajar.
   useEffect(() => {
     if (!conBarra) return;

@@ -79,6 +79,7 @@ export function ElegirTamanoC({
   enlaceWhatsapp,
   logo,
   altoCompuerta = 60,
+  botones = false,
 }: {
   tamanos: TamanoC[];
   textos: TextosTamano;
@@ -89,6 +90,10 @@ export function ElegirTamanoC({
   logo?: string;
   /** Alto de la compuerta en cm (60 la estándar, 30 la Mini), para dibujarla a escala. */
   altoCompuerta?: number;
+  /** En el Producto (C1-P 14; dueño, 3-dic-2026: propuesta V1): botones de tamaño como los de B y D, sin las puertas
+   *  dibujadas. La medida en grande y el nombre abajo; el elegido con borde naranja, fondo naranja muy claro y una
+   *  palomita en la esquina. El último suelto va al centro. */
+  botones?: boolean;
 }) {
   const [elegido, setElegido] = useState<number | undefined>(tamanos.length === 1 ? tamanos[0].id : undefined);
   const [aviso, setAviso] = useState("");
@@ -112,11 +117,34 @@ export function ElegirTamanoC({
         <>
           <p className="m-0 font-titulo text-[21px] leading-snug font-medium">{textos.pregunta}</p>
           {textos.ayuda && <p className="m-0 mt-1 text-[16px] text-(--c-suave)">{textos.ayuda}</p>}
-          <div className="mt-4 grid grid-cols-2 gap-3" role="group" aria-label={textos.pregunta}>
-            {tamanos.map((x) => {
+          <div className={`mt-4 grid grid-cols-2 ${botones ? "gap-2.5" : "gap-3"}`} role="group" aria-label={textos.pregunta}>
+            {tamanos.map((x, k) => {
               const si = x.id === elegido;
               const agotado = x.existencias === 0;
               const r = rango(x.medidas);
+              if (botones) {
+                // El último suelto va al centro (el cuadro de WhatsApp va abajo, a lo ancho).
+                const solo = k === tamanos.length - 1 && tamanos.length % 2 === 1;
+                return (
+                  <button
+                    key={x.id}
+                    type="button"
+                    disabled={agotado}
+                    aria-pressed={si}
+                    onClick={() => elegir(x.id)}
+                    className={`relative flex min-h-[72px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 px-2 py-2 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${solo ? "col-span-2 mx-auto w-[calc(50%-5px)]" : ""} ${si ? "border-boton bg-[#fff6e8]" : "border-(--c-linea-media) bg-white hover:border-(--c-linea-fuerte)"}`}
+                  >
+                    {si && (
+                      <span className="absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full bg-boton text-white" aria-hidden="true">
+                        <Palomita />
+                      </span>
+                    )}
+                    <span className="font-titulo text-[20px] leading-tight font-bold">{conMedidas ? x.medidas : x.nombre}</span>
+                    {conMedidas && <span className="text-[15px] leading-tight text-(--c-suave)">{x.nombre}</span>}
+                    {agotado && <span className="text-[15px] font-semibold">{textos.agotado}</span>}
+                  </button>
+                );
+              }
               return (
                 <button
                   key={x.id}
@@ -145,9 +173,13 @@ export function ElegirTamanoC({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-evento="toca_whatsapp"
-                className="flex flex-col items-center justify-center gap-2.5 rounded-2xl border-[2.5px] border-dashed border-[#1a7f37] bg-white px-3 py-4 text-center text-[#14632f]"
+                className={
+                  botones
+                    ? "col-span-2 flex items-center gap-3 rounded-xl border-2 border-dashed border-[#1a7f37] bg-white px-3 py-2.5 text-left text-[#14632f]"
+                    : "flex flex-col items-center justify-center gap-2.5 rounded-2xl border-[2.5px] border-dashed border-[#1a7f37] bg-white px-3 py-4 text-center text-[#14632f]"
+                }
               >
-                <span className="flex size-12 items-center justify-center rounded-full bg-[#e3f5e8]">
+                <span className={`flex shrink-0 items-center justify-center rounded-full bg-[#e3f5e8] ${botones ? "size-10" : "size-12"}`}>
                   <IconoWhatsapp className="size-7" />
                 </span>
                 <span className="text-[16.5px] leading-snug font-semibold">{textos.masAncha}</span>

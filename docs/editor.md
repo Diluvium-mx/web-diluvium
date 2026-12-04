@@ -47,6 +47,7 @@ termina en «:» ni deja espacios por llenar. Se cambia en Textos (campos «Mens
 | Editor · C | `http://localhost:3100/editor/c` | las 13 de C1 (portada, producto, productos, Mini, XXL, Tapón, Funda, Tira de hule, Plastilina, Contacto, Nosotros, Blog y Artículo) |
 | Editor · D | `http://localhost:3100/editor/d` | las mismas 13 de D1 |
 | Editor · E | `http://localhost:3100/editor/e` | las mismas 13 de E1 (1-dic-2026) |
+| Editor · F | `http://localhost:3100/editor/f` | portada y ficha de F1 (4-dic-2026) |
 
 Cada uno funciona igual (Fotos, Mapa y Textos) y solo muestra las páginas de su versión; si un enlace lleva a una
 página de otra versión, sale el aviso «Estás viendo otra página». Los números del mapa van con su versión: C1-I3,

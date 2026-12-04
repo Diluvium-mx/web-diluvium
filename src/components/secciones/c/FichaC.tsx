@@ -77,7 +77,7 @@ export function FichaC({ seccion, producto }: PropsSeccion) {
           />
           {a.show_delivery !== false && <EntregaC prefijo={tx(a, "delivery_text", "Si la pide hoy, llega entre el")} y={tx(a, "delivery_and", "y el")} />}
           <div className="mt-5 rounded-3xl bg-(--c-fondo) p-5">
-            {venta && <ElegirTamanoC tamanos={venta.tamanos} textos={textosTamano(a)} enlaceMasAncha={esPropio ? whatsappAncha(a) : undefined} enlaceWhatsapp={whatsappAngosta(a)} logo={logoPuerta(a)} altoCompuerta={Number(a.gate_height) || 60} />}
+            {venta && <ElegirTamanoC tamanos={venta.tamanos} textos={textosTamano(a)} enlaceMasAncha={esPropio ? whatsappAncha(a) : undefined} enlaceWhatsapp={whatsappAngosta(a)} logo={logoPuerta(a)} altoCompuerta={Number(a.gate_height) || 60} botones />}
           </div>
           {a.show_description === true && (producto?.descripcionHtml ?? "").trim() && (
             <div className="mt-5 rounded-3xl border-2 border-(--c-linea) p-5">

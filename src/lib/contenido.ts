@@ -50,6 +50,9 @@ import t_contacto_e1 from "@contenido/tema/page.contact.e1.json";
 import t_nosotros_e1 from "@contenido/tema/page.nosotros.e1.json";
 import t_blog_e1 from "@contenido/tema/blog.e1.json";
 import t_articulo_e1 from "@contenido/tema/article.e1.json";
+// Versión F1 (4-dic-2026): la de bebbia.com (docs/estudio-bebbia.md); una ficha para todos los productos.
+import t_portada_f1 from "@contenido/tema/index.f1.json";
+import t_producto_f1 from "@contenido/tema/product.f1.json";
 // Las demás páginas de B1 (23-nov-2026): Contacto, Nosotros, Blog, artículo, Productos y las fichas de los demás productos.
 import contactoB1 from "@contenido/tema/page.contact.b1.json";
 import nosotrosB1 from "@contenido/tema/page.nosotros.b1.json";
@@ -128,6 +131,8 @@ const PLANTILLAS = {
   "nosotros.e1": t_nosotros_e1 as Plantilla,
   "blog.e1": t_blog_e1 as Plantilla,
   "articulo.e1": t_articulo_e1 as Plantilla,
+  "portada.f1": t_portada_f1 as Plantilla,
+  "producto.f1": t_producto_f1 as Plantilla,
   "contacto.b1": contactoB1 as Plantilla,
   "nosotros.b1": nosotrosB1 as Plantilla,
   "blog.b1": blogB1 as Plantilla,

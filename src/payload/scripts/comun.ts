@@ -110,6 +110,8 @@ export const PLANTILLAS: Record<string, string> = {
   "page.nosotros.e1": "Nosotros · versión E1 (prueba)",
   "blog.e1": "Blog · versión E1 (prueba)",
   "article.e1": "Artículo del blog · versión E1 (prueba)",
+  "index.f1": "Portada · versión F1 (prueba)",
+  "product.f1": "Producto · versión F1 (prueba)",
 };
 
 const POR_TIPO = new Map(ESQUEMA.secciones.map((s) => [s.tipo, s]));

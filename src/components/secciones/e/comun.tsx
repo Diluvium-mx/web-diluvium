@@ -12,6 +12,7 @@ import Image from "next/image";
 import resenas from "@contenido/resenas.json";
 import { calificacionTienda } from "@/components/resenas/calificaciones";
 import { datosVenta, pesos, rellenar, type DatosVenta } from "../landing/datos";
+import { PuenteBoton } from "./PuenteBoton";
 
 export { BOTON_D as BOTON_E, BOTON_D_MARINO as BOTON_E_MARINO, BOTON_D_CONTORNO as BOTON_E_CONTORNO, BOTON_D_WHATSAPP as BOTON_E_WHATSAPP, TARJETA_D as TARJETA_E } from "../d/comun";
 export { claseFondoD as claseFondoE, IconoD as IconoE, CalificacionD as CalificacionE } from "../d/comun";
@@ -49,16 +50,21 @@ export function resenaPorFoto(foto: string): ResenaPublicada | undefined {
   return foto ? RESENAS.find((r) => r.fotos.includes(foto)) : undefined;
 }
 
-/** La pregunta que deja cada parte de la portada para que la siguiente la conteste (NN/g: que se note que hay más). */
+/** La pregunta que deja cada parte de la portada para que la siguiente la conteste (NN/g: que se note que hay más). Al
+ *  tocarla (la pregunta o la flecha) lleva a la parte siguiente (PuenteBoton, dueño 4-dic-2026). */
 export function Puente({ children, oscuro = false }: { children?: React.ReactNode; oscuro?: boolean }) {
   if (!children) return null;
   return (
-    <p className={`m-0 mt-9 flex flex-col items-center gap-1 text-center font-titulo text-[19px] leading-snug font-semibold md:mt-12 md:text-[21px] ${oscuro ? "text-white" : "text-[#0b2545]"}`}>
-      {children}
-      <svg viewBox="0 0 24 24" className="size-7 text-[#e08a00] motion-safe:animate-bounce" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-        <path d="M6 9l6 6 6-6" />
-      </svg>
-    </p>
+    <div className="mt-9 flex justify-center md:mt-12">
+      <PuenteBoton
+        className={`flex min-h-12 cursor-pointer flex-col items-center gap-1 rounded-lg border-0 bg-transparent px-3 py-1 text-center font-titulo text-[19px] leading-snug font-semibold md:text-[21px] ${oscuro ? "text-white" : "text-[#0b2545]"}`}
+      >
+        {children}
+        <svg viewBox="0 0 24 24" className="size-7 text-[#e08a00] motion-safe:animate-bounce" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </PuenteBoton>
+    </div>
   );
 }
 

@@ -10,7 +10,7 @@
 // arriba de las reseñas.)
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent } from "react";
 import { IconoTache } from "../landing/piezas";
 import { EstrellaD } from "./comun";
 
@@ -134,8 +134,7 @@ function Pagina({ resenas, abrir }: { resenas: ResenaD[]; abrir: (r: ResenaD) =>
   );
 }
 
-/** «cabeza» (opcional, la usa E): lo que va arriba del mazo en lugar del recuadro azul con el número. D no la pasa. */
-export function ResenasDCliente({ resenas, numero, textos, cabeza }: { resenas: ResenaD[]; numero: string; textos: TextosResenasD; cabeza?: ReactNode }) {
+export function ResenasDCliente({ resenas, numero, textos }: { resenas: ResenaD[]; numero: string; textos: TextosResenasD }) {
   // Primero las que traen foto y al final las que no (dueño), cada grupo en el orden de la tienda.
   const ordenadas = [...resenas.filter((r) => r.fotos.length), ...resenas.filter((r) => !r.fotos.length)];
   const porPagina = usePorPagina();
@@ -280,15 +279,13 @@ export function ResenasDCliente({ resenas, numero, textos, cabeza }: { resenas: 
 
   return (
     <div>
-      {cabeza ?? (
-        <div className="flex items-center gap-5 rounded-xl bg-[#0b2545] p-5 text-white">
-          <span className="font-titulo text-[56px] leading-none font-bold">{numero}</span>
-          <div>
-            <Estrellas n={5} clase="size-7" />
-            <p className="m-0 mt-1 text-[17px]">{textos.total.replace("{n}", String(resenas.length))}</p>
-          </div>
+      <div className="flex items-center gap-5 rounded-xl bg-[#0b2545] p-5 text-white">
+        <span className="font-titulo text-[56px] leading-none font-bold">{numero}</span>
+        <div>
+          <Estrellas n={5} clase="size-7" />
+          <p className="m-0 mt-1 text-[17px]">{textos.total.replace("{n}", String(resenas.length))}</p>
         </div>
-      )}
+      </div>
 
       {n === 1 ? (
         <div className="mt-4">

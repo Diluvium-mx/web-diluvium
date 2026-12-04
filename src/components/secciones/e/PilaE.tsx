@@ -1,10 +1,14 @@
 // Sección «e-pila»: lo que recibe, en una sola pila (investigación, producto › 7; Hormozi: subir el valor en vez de bajar
-// el precio). Piezas «item»: ícono, título y texto, cada una con su palomita. Abajo, el total («total_text», con
+// el precio). Piezas «item»: foto chica o ícono, título y texto, cada una con su palomita. Desde el 4-dic-2026 (dueño) la
+// pila es lo que trae la caja, con una foto chica de cada cosa. Abajo, el total («total_text», con
 // {precio}) y la comparación con lo que cuesta una inundación («compare_text» y su fuente «compare_source»; un dato
-// real, nunca inventado). Sin bonos hasta que el dueño diga cuáles son reales (decisión del 1-dic-2026).
+// real, nunca inventado), con una foto que lo ilustra debajo («compare_image», dueño 4-dic-2026: «Producto 72»). Sin
+// bonos hasta que el dueño diga cuáles son reales (decisión del 1-dic-2026).
 
+import Image from "next/image";
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
+import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { datosVenta } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { claseFondoE, IconoE, rellenarE, TituloE } from "./comun";
@@ -23,9 +27,15 @@ export function PilaE({ seccion, producto }: PropsSeccion) {
           <ul className="m-0 grid list-none p-0">
             {cosas.map((b, i) => (
               <li key={b.id} data-pieza={b.id} className={`flex items-start gap-4 px-4 py-4 md:px-6 ${i ? "border-t border-[#dde2e8]" : ""}`}>
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#fff4d1] text-[#7a5200]">
-                  <IconoE nombre={texto(b.ajustes, "icon") || "palomita"} className="size-6" />
-                </span>
+                {texto(b.ajustes, "image") ? (
+                  <span className="relative size-16 shrink-0 overflow-hidden rounded-lg border border-[#dde2e8] bg-white">
+                    <Image src={texto(b.ajustes, "image")} alt={texto(b.ajustes, "alt")} fill sizes="64px" className="object-contain p-1" style={estiloFoto(b.ajustes)} {...marcaEditar(seccion.id, b.id, "image")} />
+                  </span>
+                ) : (
+                  <span className="flex size-16 shrink-0 items-center justify-center rounded-lg bg-[#fff4d1] text-[#7a5200]">
+                    <IconoE nombre={texto(b.ajustes, "icon") || "palomita"} className="size-8" />
+                  </span>
+                )}
                 <div className="min-w-0 flex-1">
                   <p className="m-0 flex items-start gap-2 font-titulo text-[20px] leading-snug font-semibold text-[#0b2545]">{formato(rellenarE(texto(b.ajustes, "heading"), venta))}</p>
                   {texto(b.ajustes, "text") && <p className="m-0 mt-1 text-[17px] leading-[1.5]">{formato(rellenarE(texto(b.ajustes, "text"), venta))}</p>}
@@ -42,6 +52,19 @@ export function PilaE({ seccion, producto }: PropsSeccion) {
           <div className="mt-5 rounded-xl border-l-[6px] border-[#b42318] bg-white p-5">
             <p className="m-0 text-[18px] leading-[1.55]">{formato(t("compare_text"))}</p>
             {texto(a, "compare_source") && <p className="m-0 mt-2 text-[15px] leading-snug text-[#4a5568]">{t("compare_source")}</p>}
+            {texto(a, "compare_image") && (
+              <div className="relative mt-4 aspect-[4/3] overflow-hidden rounded-lg bg-[#e6eaef]">
+                <Image
+                  src={texto(a, "compare_image")}
+                  alt={texto(a, "compare_alt")}
+                  fill
+                  sizes="(min-width: 900px) 820px, calc(100vw - 72px)"
+                  className="object-cover"
+                  style={estiloFoto(a, "compare_image")}
+                  {...marcaEditar(seccion.id, "", "compare_image")}
+                />
+              </div>
+            )}
           </div>
         )}
       </div>

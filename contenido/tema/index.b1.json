@@ -62,7 +62,8 @@
     "button_text": "Proteger mi casa",
     "button_link": "/products/compuerta-anti-inundaciones",
     "guarantees": "Envío gratis · Garantía de 1 año · Hasta 6 MSI",
-    "media_caption": "Deslice para comparar los costales contra la compuerta Diluvium."
+    "media_caption": "Deslice para comparar los costales contra la compuerta Diluvium.",
+    "show_price": false
    },
    "bloques": [
     {
@@ -125,7 +126,7 @@
    "ajustes": {
     "fondo": "blanco",
     "ola": "ninguna",
-    "heading": "{calificacion} de 5 en más de 200 reseñas",
+    "heading": "{calificacion} de 5 {estrellas} Más de 2,000 compuertas vendidas",
     "subheading": "¿Qué opinan nuestros clientes de Diluvium?",
     "layout": "dos_columnas",
     "more_button": "Ver más",
@@ -214,10 +215,10 @@
     "ola": "capas",
     "heading": "La solución definitiva\nContra inundaciones",
     "heading_before": "Lo de siempre",
-    "image_before": "/media/files/Antes_1.jpg",
-    "alt_before": "Entrada tapada con costales de arena y una tabla",
+    "image_before": "/media/arcads/aprobadas/g20a-b1-portada73-antes-costales.webp",
+    "alt_before": "Entrada tapada con costales de arena",
     "heading_after": "Con Diluvium",
-    "image_after": "/media/files/Despues_1.jpg",
+    "image_after": "/media/arcads/aprobadas/g20b-b1-portada79-despues-compuerta.webp",
     "alt_after": "La misma entrada protegida con la compuerta Diluvium",
     "focal_before": "50% 100%",
     "zoom_before": 1,
@@ -320,7 +321,7 @@
      "id": "benefit_3",
      "tipo": "benefit",
      "ajustes": {
-      "image": "/media/arcads/aprobadas/b1-portada92-partes.jpg",
+      "image": "/media/arcads/aprobadas/g19-b1-portada92-partes-burbujas.jpg",
       "alt": "Partes de la compuerta, funda de neopreno, gato mecánico, tornillos y marco de acero",
       "heading": "Acero que aguanta olas y golpes",
       "text": "Marco de acero de alta resistencia, hecho para la presión del agua y los movimientos bruscos.",
@@ -380,7 +381,8 @@
     "table_note": "Mida el ancho de su entrada de marco a marco.",
     "table_size": "Tamaño",
     "table_width": "Ancho de entrada",
-    "button_action": "video"
+    "button_action": "video",
+    "table_links": true
    },
    "bloques": [
     {
@@ -413,7 +415,7 @@
      "ajustes": {
       "image": "/media/files/Frame_603.jpg",
       "alt": "Dibujo de una puerta con la compuerta puesta",
-      "heading": "Recíbala y colóquela",
+      "heading": "Llega a casa lista para poner",
       "text": "Llega en 3 a 5 días hábiles y la coloca en 10 minutos.",
       "focal": "50% 53%",
       "zoom": 1.22

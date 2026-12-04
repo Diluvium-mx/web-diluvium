@@ -27,7 +27,7 @@ export function ConfianzaD({ seccion }: PropsSeccion) {
     <section data-seccion="d-confianza" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "blanco")} py-12 md:py-20`}>
       <div className="marco-version">
         <EtiquetaD>{formato(textoVersion(a, "subheading"))}</EtiquetaD>
-        <TituloD id={`titulo-${seccion.id}`}>{formato(textoVersion(a, "heading"))}</TituloD>
+        <TituloD id={`titulo-${seccion.id}`} raya={a.title_line !== false}>{formato(textoVersion(a, "heading"))}</TituloD>
         {texto(a, "text") && <p className="m-0 mt-4 max-w-[44rem] text-[18px] leading-[1.6]">{formato(textoVersion(a, "text"))}</p>}
 
         {texto(a, "shark_heading") && (

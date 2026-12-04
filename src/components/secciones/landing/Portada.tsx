@@ -185,8 +185,10 @@ export function PortadaVersion({ seccion }: PropsSeccion) {
   const logos = seccion.bloques.filter((b) => b.tipo === "logo");
   const mosaico = !antesDespues && !tamanos && fotos.length > 1;
 
-  const precio = venta ? pesos(venta.precio) : "";
-  const precioAntes = venta?.precioAntes ? pesos(venta.precioAntes) : null;
+  // «show_price» = false (Portada 31-33 de B1, dueño 3-dic-2026): la portada no lleva precio, solo la página del producto.
+  const conPrecio = a.show_price !== false;
+  const precio = venta && conPrecio ? pesos(venta.precio) : "";
+  const precioAntes = venta?.precioAntes && conPrecio ? pesos(venta.precioAntes) : null;
   const boton = r("button_text");
   const enlace = texto(a, "button_link") || venta?.enlace || "#";
   const pie = r("media_caption");

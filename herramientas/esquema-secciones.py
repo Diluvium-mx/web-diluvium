@@ -120,7 +120,7 @@ SECCIONES = {
     "d-articulo": "D: artículo del blog",
     # Versión D (25-nov-2026).
     "d-encabezado": "D: franja de avisos y encabezado", "d-portada": "D: primera pantalla",
-    "d-asistente": "D: asistente para elegir el tamaño", "d-ficha": "D: ficha del producto",
+    "d-asistente": "D: asistente para elegir el tamaño", "d-medir": "D: video de dónde medir y tamaños", "d-ficha": "D: ficha del producto",
     "d-resenas": "D: todas las reseñas por páginas", "d-dudas": "D: las dudas más comunes",
     "d-confianza": "D: Shark Tank, dónde más nos encuentras y garantía", "d-especificaciones": "D: ficha técnica",
     "d-otros": "D: otros productos", "d-pagos": "D: formas de pago", "d-cierre": "D: cierre", "d-pie": "D: pie de página",
@@ -133,12 +133,18 @@ SECCIONES = {
     "e-dudas": "E: preguntas", "e-cierre": "E: cierre", "e-pie": "E: pie de página",
     "e-ficha": "E: ficha del producto (precio, tamaños y compra)", "e-pila": "E: lo que recibe (la pila)",
     "e-beneficios": "E: beneficios con su prueba", "e-video": "E: video «Así se instala»",
-    "e-resenas": "E: todas las reseñas con barras", "e-plegables": "E: secciones plegables",
+    "e-resenas": "E: todas las reseñas", "e-plegables": "E: secciones plegables",
     "e-despues": "E: lo que va a necesitar después", "e-otros": "E: otros productos",
     "e-titulo": "E: título de la página", "e-productos": "E: productos en tarjetas",
     "e-contacto": "E: formas de contacto y formulario", "e-historia": "E: historia (línea de tiempo)",
     "e-premios": "E: reconocimientos y premios", "e-cita": "E: mensaje con firma", "e-blog": "E: artículos del blog",
     "e-articulo": "E: artículo del blog",
+    "f-encabezado": "F: encabezado y franja de la promoción", "f-entrada": "F: primera pantalla (promesa, precio y video)",
+    "f-equipo": "F: la compuerta con puntos y todo incluido", "f-respaldo": "F: respaldo (Shark Tank, hecha en México)",
+    "f-asesor": "F: formulario que abre WhatsApp", "f-resenas": "F: reseñas con flechas", "f-pasos": "F: 3 pasos en ola",
+    "f-calculadora": "F: calculadora de lo que cuesta cada temporada", "f-recorrido": "F: recorrido del agua capa por capa",
+    "f-preguntas": "F: preguntas con buscador", "f-cierre": "F: cierre azul", "f-franja": "F: franja de la hecha a la medida",
+    "f-pie": "F: pie de página", "f-barra": "F: barra flotante de compra", "f-configurador": "F: ficha (configurador por pasos)",
 }
 
 BLOQUES = {
@@ -164,7 +170,7 @@ BLOQUES = {
     "option": "Respuesta del asistente (lleva a un producto o a otra página)", "spec": "Dato de la ficha técnica",
     # Versión E (1-dic-2026).
     "guarantee": "Junto al botón (ícono y texto: garantía, pago seguro, devolución)",
-    "objection": "Duda con «aunque» (ícono, título y texto)", "place": "Lugar donde se usa (foto, título y texto)",
+    "objection": "Duda con «aunque» (ícono y título)", "place": "Lugar donde se usa (foto, título y texto)",
     "fold": "Sección plegable (con «content» = ficha muestra la ficha técnica; «show» apagado la oculta)",
     "hidden_review": "Reseña que no se muestra (nombre y texto tal como aparecen)",
 }
@@ -189,6 +195,8 @@ def etiqueta_en_seccion(tipo: str, clave: str) -> str | None:
         return "Fondo (claro, blanco o noche)"
     if clave == "fondo" and tipo.startswith(("d-", "e-")):
         return "Fondo (blanco, gris o marino)"
+    if clave == "fondo" and tipo.startswith("f-"):
+        return "Fondo (blanco o cielo)"
     return None
 
 
@@ -229,6 +237,10 @@ FIJAS = {
     "total_text": "Total de la pila ({precio})",
     "compare_text": "Comparación con lo que cuesta una inundación",
     "compare_source": "Comparación: fuente",
+    "compare_image": "Comparación: foto que la ilustra",
+    "jump": "Mostrar la flecha para saltar la ficha técnica en este dato",
+    "skip_label": "Flecha de la ficha técnica: lo que dice a quien no ve",
+    "compare_alt": "Comparación: descripción de la foto",
     "proof_text": "Prueba (si no hay reseña)",
     "play_text": "Video: texto del botón de play",
     "min_stars": "Desde cuántas estrellas entran al mazo (1 = todas)",

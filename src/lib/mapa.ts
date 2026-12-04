@@ -80,6 +80,9 @@ export const PAGINAS_MAPA = {
   "page.nosotros.e1": { version: "E1", letra: "N", nombre: "Nosotros", ruta: "/v/e1/pages/nosotros" },
   "blog.e1": { version: "E1", letra: "B", nombre: "Blog", ruta: "/v/e1/blogs/blog" },
   "article.e1": { version: "E1", letra: "A", nombre: "Artículo", ruta: "/v/e1/blogs/blog/por-que-aumentan-las-inundaciones-en-nuestras-ciudades" },
+  // Versión F (4-dic-2026), con su editor (/editor/f). Una sola ficha para todos los productos.
+  "index.f1": { version: "F1", letra: "I", nombre: "Portada", ruta: "/v/f1" },
+  "product.f1": { version: "F1", letra: "P", nombre: "Producto", ruta: "/v/f1/products/compuerta-anti-inundaciones" },
 } as const;
 export type ArchivoMapa = keyof typeof PAGINAS_MAPA;
 

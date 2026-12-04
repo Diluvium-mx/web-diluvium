@@ -1,12 +1,15 @@
 // Sección «e-despues»: lo que va a necesitar después (investigación, producto › 13): el tapón para la coladera, en una
 // tarjeta con su foto, su precio del catálogo y su botón. El paquete compuerta y tapón (aprobado por el dueño el
-// 1-dic-2026) espera su precio: solo se ve con «show_bundle» encendido y «bundle_price» escrito.
+// 1-dic-2026) espera su precio: solo se ve con «show_bundle» encendido y «bundle_price» escrito. Entre el título y la
+// tarjeta, un video que corre solo y se pausa al tocarlo («video», como Portada 29; dueño 4-dic-2026).
 
 import Image from "next/image";
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
+import { tieneSonido } from "@/lib/videos";
 import { datosVenta, pesos, tx } from "../landing/datos";
+import { VideoAutomatico } from "../landing/VideoAutomatico";
 import { formato } from "../landing/formato";
 import { BOTON_E, BOTON_E_MARINO, claseFondoE, rellenarE, TARJETA_E, TituloE } from "./comun";
 
@@ -23,6 +26,20 @@ export function DespuesE({ seccion, producto }: PropsSeccion) {
     <section data-seccion={seccion.tipo} id={seccion.id} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoE(texto(a, "fondo") || "gris")} py-12 md:py-20`}>
       <div className="marco-version max-w-[900px]">
         <TituloE id={`titulo-${seccion.id}`}>{formato(t("heading"))}</TituloE>
+        {texto(a, "video") && (
+          <div className="relative mx-auto mt-7 aspect-square max-w-[480px] overflow-hidden rounded-xl bg-[#0b2545]">
+            <VideoAutomatico
+              src={texto(a, "video")}
+              poster={texto(a, "video_poster")}
+              alt={texto(a, "video_alt")}
+              estilo={estiloFoto(a, "video")}
+              tocaParaOir={tx(a, "sound_hint", "Toque para oír")}
+              sinSonido={!tieneSonido(texto(a, "video"))}
+              marca={marcaEditar(seccion.id, "", "video")}
+              tamanos="(min-width: 640px) 480px, calc(100vw - 32px)"
+            />
+          </div>
+        )}
         <div className={`${TARJETA_E} mt-7 grid overflow-hidden sm:grid-cols-[220px_minmax(0,1fr)]`}>
           <div className="relative aspect-[4/3] bg-white sm:aspect-auto sm:min-h-[220px]">
             {foto && <Image src={foto} alt={texto(a, "alt")} fill sizes="(min-width: 640px) 220px, calc(100vw - 32px)" className="object-contain p-4" style={estiloFoto(a)} {...marcaEditar(seccion.id, "", "image")} />}

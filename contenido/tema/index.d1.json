@@ -166,8 +166,8 @@
     "badge": "Así como lo vio en Shark Tank México",
     "badge_logo": "/media/files/shark-tank-logo-recortado.png",
     "heading": "Detenga el paso de agua por su puerta, en minutos.",
-    "rating_text": "más de 200 reseñas",
-    "text": "Se ajusta a presión en el marco de su puerta, sin modificaciones costosas, y protege lo más valioso de su hogar en temporada de lluvias.",
+    "rating_text": "más de 2,000 compuertas vendidas",
+    "text": "",
     "image_before": "/media/arcads/aprobadas/g18a-d1-sin-compuerta.webp",
     "alt_before": "Sin compuerta, el agua del patio entra por la puerta e inunda toda la casa",
     "label_before": "Sin compuerta",
@@ -178,7 +178,7 @@
     "button_text": "Proteger ahora",
     "button_link": "/products/compuerta-anti-inundaciones",
     "help_text": "Ayúdame a elegir mi tamaño",
-    "help_link": "#asistente",
+    "help_link": "#elegir-tamano",
     "show_price": false,
     "badge_video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
     "badge_popup_title": "Temporada 10 Shark Tank México",
@@ -213,80 +213,21 @@
    ]
   },
   {
-   "id": "d_asistente",
-   "tipo": "d-asistente",
+   "id": "d_medir_portada",
+   "tipo": "d-medir",
    "ajustes": {
     "fondo": "gris",
-    "heading": "¿Qué compuerta y qué tamaño necesita?",
-    "image": "/media/files/Frame_734.jpg",
-    "alt": "Compuerta Diluvium puesta en una entrada",
-    "focal": "50% 100%",
-    "step_text": "Paso {n} de 3",
-    "question_1": "¿Qué pasa en su casa cuando llueve fuerte?",
-    "size_question": "¿Qué tan ancha es su entrada?",
-    "wider_text": "Más de {hasta} cm",
-    "wider_subtext": "Se la hacemos a la medida",
-    "wider_link": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
-    "result_heading": "¡Listo! Esta es la suya",
-    "result_text": "Le recomendamos la",
-    "chosen_text": "Tamaño",
-    "add_button": "Añadir al carrito",
-    "sold_out": "Agotado",
-    "missing_text": "Primero elija su tamaño.",
-    "restart_text": "Volver a empezar",
-    "back_text": "Atrás",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
-    "whatsapp_message": "Hola, ¿me ayudan a medir mi entrada para elegir el tamaño de la compuerta?",
-    "whatsapp_text": "¿Dudas? Le ayudamos por WhatsApp",
-    "video_intro": "¿No sabe cómo medir? Mire el video",
+    "subheading": "Elija su tamaño",
+    "heading": "Mida y toque su tamaño",
+    "title_line": false,
+    "producto": "compuerta-anti-inundaciones",
     "video": "/media/videos/donde-medir.mp4",
     "video_poster": "/media/videos/donde-medir-inicio.jpg",
-    "video_text": "Mire dónde medir"
+    "video_text": "Mire dónde medir",
+    "video_alt": "Video de dónde medir su entrada para elegir el tamaño de la compuerta",
+    "sold_out": "Agotado"
    },
-   "bloques": [
-    {
-     "id": "option_inundacion",
-     "tipo": "option",
-     "ajustes": {
-      "icon": "agua",
-      "text": "Entra mucha agua a mi casa",
-      "producto": "compuerta-anti-inundaciones",
-      "short_name": "Compuerta estándar",
-      "image": "/media/arcads/aprobadas/recorte-compuerta.png",
-      "alt": "Compuerta Anti-Inundaciones Diluvium"
-     }
-    },
-    {
-     "id": "option_filtracion",
-     "tipo": "option",
-     "ajustes": {
-      "icon": "gota",
-      "text": "Se mete un poco de agua o se encharca",
-      "subtext": "Mini compuerta de 30 cm de alto, para filtraciones ligeras",
-      "producto": "mini-compuerta",
-      "short_name": "Mini compuerta",
-      "image": "/media/arcads/aprobadas/recorte-mini.png",
-      "alt": "Mini compuerta Diluvium de 30 cm"
-     }
-    },
-    {
-     "id": "option_coladera",
-     "tipo": "option",
-     "ajustes": {
-      "icon": "coladera",
-      "text": "El agua sale por la coladera",
-      "subtext": "Tapón inflable que se mete en la tubería",
-      "producto": "tapon-inflable-anti-inundaciones",
-      "size_question": "¿De qué medida es el tubo de su coladera?",
-      "size_help": "Quite la tapa y mida el tubo por dentro. Toque la que corresponda.",
-      "result_text": "Le recomendamos el",
-      "result_button": "Ver el tapón inflable",
-      "short_name": "Tapón inflable",
-      "image": "/media/arcads/aprobadas/recorte-tapon.png",
-      "alt": "Tapón inflable Diluvium"
-     }
-    }
-   ]
+   "bloques": []
   },
   {
    "id": "d_confianza_portada",
@@ -306,7 +247,8 @@
     "shark_link_text": "Ver el video en YouTube",
     "stores_heading": "Dónde más nos encuentra",
     "guarantee_heading": "1 año de garantía",
-    "guarantee_text": "Por defectos de fábrica. Si algo falla, le ayudamos. Y si no le convence, tiene 1 año para devolverla en su estado original y sin daños."
+    "guarantee_text": "Por defectos de fábrica. Si algo falla, le ayudamos. Y si no le convence, tiene 1 año para devolverla en su estado original y sin daños.",
+    "title_line": false
    },
    "bloques": [
     {
@@ -340,12 +282,66 @@
     "heading": "Lo que dicen quienes ya la tienen",
     "text": "",
     "total_text": "{n} reseñas publicadas",
-    "prev_button": "Página anterior",
-    "next_button": "Página siguiente",
-    "page_text": "Página {n} de {total}",
+    "title_line": false,
+    "topics_text": "Lo que más dicen",
+    "all_text": "Todas",
+    "more_button": "Ver 10 reseñas más de {n}",
+    "read_more_text": "Ver más",
+    "viewer_title": "Reseña {n} de {total}",
+    "prev_button": "Anterior",
+    "next_button": "Siguiente",
     "close_text": "Cerrar"
    },
-   "bloques": []
+   "bloques": [
+    {
+     "id": "tema_1",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Fácil de poner",
+      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
+     }
+    },
+    {
+     "id": "tema_2",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buena calidad",
+      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
+     }
+    },
+    {
+     "id": "tema_3",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Llegó rápido",
+      "words": "llego, envio, entrega, rapido"
+     }
+    },
+    {
+     "id": "tema_4",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Tranquilidad",
+      "words": "tranquil, paz, duerm, dormir, preocup"
+     }
+    },
+    {
+     "id": "tema_5",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "No pasa el agua",
+      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
+     }
+    },
+    {
+     "id": "tema_6",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buen servicio",
+      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
+     }
+    }
+   ]
   },
   {
    "id": "d_dudas_portada",

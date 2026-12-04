@@ -339,7 +339,7 @@ con el estilo de D y su tipo `e-…`). Se le habla de «usted». Cada parte llev
 - **Portada (11 partes de la investigación):** barra delgada con la oferta y encabezado con el logo al centro y WhatsApp
   y carrito a la derecha también en el celular (`e-encabezado`); la promesa con el video real del agua, la
   calificación, el sello de Shark Tank que abre su ventana y «Ver la compuerta», sin precio (`e-entrada`); lo que está
-  en juego con el dato de la AMIS (`e-problema`); el resultado (`e-resultado`); 3 pasos con video (`e-pasos`); dudas
+  en juego con el dato de la AMIS (`e-problema`); el resultado (`e-resultado`); 3 pasos clave como los de B (tarjetas con el dibujo de la puerta, la tabla de tamaños que lleva a cada tamaño y la puerta con la compuerta; dueño, 3-dic-2026) y el video de cómo se pone (`e-pasos`); dudas
   con «aunque» (`e-objeciones`); dónde se usa (`e-usos`); 3 reseñas con foto y «Ver las 238 reseñas»
   (`e-resenas-cortas`); los productos con «desde» (`e-familia`); la nota de Los Mochis con Shark Tank
   (`e-fundador`); 5 preguntas (`e-dudas`) y el cierre con la temporada de lluvias (`e-cierre`). Cada parte termina con
@@ -372,12 +372,54 @@ con el estilo de D y su tipo `e-…`). Se le habla de «usted». Cada parte llev
   oración de quién paga el envío si la medida estuvo mal (el dueño la quitó el 2-dic). La política de hoy
   (`contenido/politicas.json`) no se toca. No hay línea junto al botón (el dueño la quitó). La XXL, el tapón y los
   repuestos dicen lo mismo que sus páginas de hoy.
-- **Reseñas (dueño, 1-dic-2026):** sin barras por estrella; arriba del mazo, un recuadro blanco con la calificación,
-  las 5 estrellas debajo y `summary_text` («+2,000 compuertas vendidas»; `{n}` = cuántas reseñas), que entra en el
-  mazo de D por su ajuste opcional `cabeza`. La reseña de 1 estrella de la XXL no sale en el mazo (pieza
-  «hidden_review» con nombre y texto, en `product.e1` y `product.e1.medida-especial`); la calificación sigue contando
-  todas las publicadas, igual que la tienda. «Qué viene en la caja» ya se ve en la compuerta, la Mini y la XXL (el dueño confirmó
+- **Reseñas (dueño, 1-dic y 4-dic-2026):** sin barras por estrella; un recuadro blanco con la calificación, las 5
+  estrellas debajo y `summary_text` («+2,000 compuertas vendidas»; `{n}` = cuántas reseñas). Debajo, el sistema de
+  reseñas de C (`c/ListaResenasC`: temas con cuántas lo dicen, piezas «topic», y la lista de 10 en 10) con los colores
+  de E por variables (`PALETA_E` en `e/ResenasE.tsx`). D usa el mismo sistema desde el 4-dic-2026 (`d/ResenasD.tsx`,
+  sus 4 plantillas con reseñas). La reseña de 1 estrella de la XXL no sale (pieza «hidden_review» con nombre y texto,
+  en `product.e1` y `product.e1.medida-especial`); la calificación sigue contando todas las publicadas, igual que la
+  tienda.
+- **Ficha y portada (dueño, 4-dic-2026):** galería en cuadrado 1:1 (`Galeria` con `forma="cuadrada"`); Shark Tank debajo
+  del recuadro de compra, por fuera; sin el enlace a la política de devoluciones en la compuerta; foto que ilustra el
+  dato de la AMIS en la pila (`compare_image`, la sala después de la inundación). En la portada, la pregunta con la
+  flecha naranja de cada parte lleva a la parte siguiente al tocarla (`e/PuenteBoton.tsx`).
+- **Ficha, más cambios (dueño, 4-dic-2026):** la pila es «Esto trae la caja» (compuerta, funda, tira, plastilina y
+  llave, cada una con su foto chica o ícono; el total dice «La solución definitiva contra inundaciones»); los
+  beneficios ya no llevan reseñas y el de Shark Tank muestra el video de YouTube (`video` en la pieza «benefit»); sin
+  «Lo que más dicen» sobre los temas de las reseñas; al final de la ficha técnica, una flecha lleva a «Qué viene en la
+  caja» y lo abre (`e/IrAPliegue.tsx`); solo 6 preguntas; en «Lo que va a necesitar después», el video del tapón que
+  corre solo y se pausa al tocarlo (`video`). «Qué viene en la caja» ya se ve en la compuerta, la Mini y la XXL (el dueño confirmó
   la lista de la ficha de D el 1-dic-2026).
+- **Portada, más cambios (dueño, 4-dic-2026):** sin el texto bajo el título en la primera pantalla, «lo que está en
+  juego» y «el resultado»; las dudas con «aunque» son solo ícono y título, en renglones dentro de un recuadro; en lugar
+  de tres reseñas que mandaban a la ficha, va el bloque entero de reseñas (`e-resenas`, el sistema de C con sus temas,
+  y la pregunta `bridge` al final); la nota del equipo usa el empleado recortado de C sobre su recuadro
+  (`image_cutout`, como `c-ayuda`) con un título corto. `e/ResenasCortasE.tsx` ya no lo usa la portada; no se borró.
+- **Ficha técnica y caja (dueño, 4-dic-2026, después):** la flecha al final de la tabla se cambió por la flecha
+  flotante de B (la del muro de reseñas): aparece mientras se ven los datos marcados con `jump` (peso, grosor y marco)
+  y lleva a lo que sigue después de la tabla (`e/SaltarFicha.tsx`; `e/IrAPliegue.tsx` ya no se usa, no se borró). Se
+  quitó el plegable «Qué viene en la caja» de la compuerta, porque ya lo dice «Esto trae la caja». En la portada, «lo
+  que está en juego» ya no lleva reseña.
 - **Textos con datos:** además de los de siempre, `{resenas}` (reseñas publicadas) y `{mensual}` (`rellenarE`).
 - **Dato de la inundación:** AMIS, comunicado de enero de 2026 citado por El Cronista y Publimetro (9-ene-2026): en
   las lluvias de octubre de 2025 se pagaron 404 millones por 2,578 viviendas, unos 157 mil pesos por siniestro.
+## Versión F1 (4-dic-2026)
+Replica cómo vende bebbia.com, contada con la compuerta (estudio y tabla de equivalencias en `docs/estudio-bebbia.md`).
+`/v/f1` y `/v/f1/products/<producto>`, con su editor (`/editor/f`) y sus plantillas `index.f1.json` y `product.f1.json`
+(«… · versión F1 (prueba)» en el administrador). Piezas en `src/components/secciones/f/` (tipos `f-…`, registradas en
+`f/registro.tsx`), sin piezas de las otras versiones a la vista (por dentro usa el mismo carrito y los mismos datos).
+- **Portada (orden de Bebbia):** encabezado con enlaces a cada parte, carrito y «Comprar», y la franja del precio
+  (`f-encabezado`); promesa con precio, meses, «Mire cómo se pone su compuerta» (abre el video), pago protegido, la
+  foto con la compuerta recortada y 2 datos (`f-entrada`); la compuerta con puntos que se tocan y «Todo lo que
+  necesita, en una caja» (`f-equipo`); Shark Tank y hecha en México (`f-respaldo`); formulario que abre WhatsApp con
+  nombre, medida y ciudad, sin guardar nada (`f-asesor`); reseñas con flechas (`f-resenas`); 3 pasos en ola
+  (`f-pasos`); calculadora de lo que cuesta cada temporada sin compuerta, con valores de ejemplo (`f-calculadora`);
+  así detiene el agua capa por capa (`f-recorrido`); preguntas con buscador (`f-preguntas`); cierre azul
+  (`f-cierre`); la hecha a la medida (`f-franja`); pie (`f-pie`) y barra flotante que se cierra (`f-barra`).
+- **Ficha (`f-configurador`):** el configurador de Bebbia, una sola plantilla para los 7 productos (el producto sale
+  de la dirección). Barra de avance con el producto y el precio; luego ¿Cuánto mide su entrada? (si los tamaños traen
+  medidas), Elija su tamaño (si hay más de uno) y Revise su pedido con lo que viene en la caja (piezas «include» con
+  su producto), los meses del tamaño elegido, las garantías y «Añadir al carrito». Lleva su propio encabezado sin
+  enlaces, sin franja y sin «Comprar».
+- **Pendiente:** Contacto, Nosotros, Blog y Productos de F (sus enlaces van a las páginas de la tienda). El panel del
+  carrito es el de D.

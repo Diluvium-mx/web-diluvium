@@ -46,6 +46,7 @@ const ARCHIVO_FICHA: Partial<Record<string, string>> = {
   "producto.e1.funda": "product.e1.funda",
   "producto.e1.tira": "product.e1.tira",
   "producto.e1.plastilina": "product.e1.plastilina",
+  "producto.f1": "product.f1",
 };
 
 export function generateStaticParams() {

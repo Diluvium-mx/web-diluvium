@@ -38,6 +38,13 @@ export function PasosVersion({ seccion }: PropsSeccion) {
           marca: marcaEditar(seccion.id, "", "table_image"),
         }
       : undefined;
+    // «table_links» (Portada 184 de B1, dueño 3-dic-2026): la tabla del paso 2 ya no se anima y cada tamaño lleva a la
+    // página del producto con ese tamaño elegido (?variant=…); en el Producto de B1 lo elige ahí mismo. La de la ventana
+    // «¿Cómo medir?» queda igual.
+    const tamanosTarjeta =
+      seccion.ajustes.table_links === true && venta
+        ? (venta.tamanos ?? []).filter((t) => t.medidas).map((t) => ({ nombre: t.nombre, medidas: t.medidas, enlace: `${venta.enlace}?variant=${t.id}`, id: t.id }))
+        : tamanos;
     const columnas: [string, string] = [tx(seccion.ajustes, "table_size", "Tamaño"), tx(seccion.ajustes, "table_width", "Ancho de entrada")];
     const tarjetas: PasoMedir[] = pasos.map((p, i) => ({
       titulo: textoVersion(p.ajustes, "heading", venta),
@@ -56,7 +63,7 @@ export function PasosVersion({ seccion }: PropsSeccion) {
           <h2 id="titulo-pasos" className="titulo-version m-0 mb-6 text-[28px] md:mb-8 md:text-[38px] lg:mb-10">
             {formato(textoVersion(seccion.ajustes, "heading"))}
           </h2>
-          <PasosMedir variante="a" tamanos={tamanos} pasos={tarjetas} columnas={columnas} enFila />
+          <PasosMedir variante="a" tamanos={tamanosTarjeta} pasos={tarjetas} columnas={columnas} enFila />
           {boton && (
             <div className="mt-6 flex justify-center md:mt-8">
               {/* «button_action» = video (Portada 117, dueño 24-nov-2026): el botón abre el video «¿Cómo medir?» del producto

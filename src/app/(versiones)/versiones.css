@@ -243,6 +243,18 @@ html:has(.version dialog[open]) { overflow: hidden; }
 .pista-c-onda { animation: pista-c-onda 2.4s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) { .pista-c-onda, .pista-c-dedo { animation: none; } .pista-c-onda { opacity: 0; } }
 
+/* C: la mano de la columna de fotos chicas del Producto (C1-P 276, dueño 3-dic-2026). Al abrir la página baja un poco
+   el dedo, sube como deslizando (la columna se mueve con ella) y regresa. 1.8 s, una sola vez. */
+@keyframes mano-c-desliza {
+  0% { transform: translateY(0) scale(1); }
+  12% { transform: translateY(0) scale(0.9); }
+  45% { transform: translateY(-44px) scale(0.9); }
+  58% { transform: translateY(-44px) scale(1); }
+  100% { transform: translateY(0) scale(1); }
+}
+.mano-c-desliza { display: inline-block; animation: mano-c-desliza 1.8s ease-in-out both; }
+@media (prefers-reduced-motion: reduce) { .mano-c-desliza { animation: none; } }
+
 /* D: con la barra de compra fija abajo a la vista (ElegirTamanoD, data-barra-compra en <html>), el botón flotante de
    WhatsApp sube para no taparla (celular y tableta; en la computadora no hay barra). */
 @media (max-width: 1023.98px) {
@@ -301,3 +313,7 @@ html, body { overflow-x: clip; }
   .medida-ancho-izq, .medida-ancho-der, .medida-angosto-izq, .medida-angosto-der { animation: none; }
 }
 
+
+/* Versión F (4-dic-2026): la foto de cada etapa del recorrido entra suave; el configurador cambia de pantalla igual. */
+@keyframes aparecer { from { opacity: 0; transform: scale(1.04); } }
+@keyframes f-entra { from { opacity: 0; transform: translateY(12px); } }

@@ -81,7 +81,7 @@ export function FichaE({ seccion, producto }: PropsSeccion) {
     <section data-seccion={seccion.tipo} id="comprar" aria-labelledby={`titulo-${seccion.id}`} className="bg-white pb-12 text-[#1f2a37] lg:pt-10 lg:pb-16">
       <div className="marco-version px-0 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start lg:gap-14 lg:px-[var(--margen-version)]">
         <div className="lg:sticky lg:top-28">
-          {medios.length > 0 && <Galeria medios={medios} forma="baja" tocaParaOir={tx(a, "sound_hint", "Toque para oír")} />}
+          {medios.length > 0 && <Galeria medios={medios} forma="cuadrada" tocaParaOir={tx(a, "sound_hint", "Toque para oír")} />}
         </div>
         <div className="marco-version pt-4 lg:px-0 lg:pt-0">
           <h1 id={`titulo-${seccion.id}`} className="titulo-version m-0 text-[30px] leading-[1.1] text-[#0b2545] md:text-[42px]">
@@ -92,24 +92,6 @@ export function FichaE({ seccion, producto }: PropsSeccion) {
               <a href={tx(a, "rating_link", "#resenas")} data-evento="calificacion_ficha" className="inline-flex min-h-11 items-center no-underline">
                 <CalificacionE numero={calificacion()} texto={t("rating_text")} />
               </a>
-            )}
-            {sharkVideo && (
-              <VentanaSharkTank
-                className="group inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-left text-[16px] leading-tight font-bold text-[#0b2545]"
-                etiqueta={t("shark_text")}
-                titulo={tx(a, "shark_popup_title", "Shark Tank México")}
-                foto={texto(a, "shark_image") || undefined}
-                alt={texto(a, "shark_alt") || undefined}
-                video={sharkVideo}
-                cerrar={tx(a, "shark_close", "Seguir viendo la compuerta")}
-              >
-                {sharkLogo && (
-                  <span className="flex h-8 w-11 shrink-0 items-center justify-center">
-                    <Image src={sharkLogo} alt="" width={160} height={128} className="h-full w-auto object-contain" />
-                  </span>
-                )}
-                <span className="underline decoration-[#ffc83d] decoration-[3px] underline-offset-4">{t("shark_text")}</span>
-              </VentanaSharkTank>
             )}
           </div>
           {venta && (
@@ -176,6 +158,27 @@ export function FichaE({ seccion, producto }: PropsSeccion) {
                   },
                 }}
               />
+            </div>
+          )}
+          {/* Shark Tank debajo del recuadro de compra, por fuera (dueño, 4-dic-2026: «Producto 23 abajo de 49»). */}
+          {sharkVideo && (
+            <div className="mt-4">
+              <VentanaSharkTank
+                className="group inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-left text-[16px] leading-tight font-bold text-[#0b2545]"
+                etiqueta={t("shark_text")}
+                titulo={tx(a, "shark_popup_title", "Shark Tank México")}
+                foto={texto(a, "shark_image") || undefined}
+                alt={texto(a, "shark_alt") || undefined}
+                video={sharkVideo}
+                cerrar={tx(a, "shark_close", "Seguir viendo la compuerta")}
+              >
+                {sharkLogo && (
+                  <span className="flex h-8 w-11 shrink-0 items-center justify-center">
+                    <Image src={sharkLogo} alt="" width={160} height={128} className="h-full w-auto object-contain" />
+                  </span>
+                )}
+                <span className="underline decoration-[#ffc83d] decoration-[3px] underline-offset-4">{t("shark_text")}</span>
+              </VentanaSharkTank>
             </div>
           )}
           {texto(a, "other_link") && (

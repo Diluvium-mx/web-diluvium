@@ -160,6 +160,21 @@ VERSIONES.push({
   enContra: "Es nueva; está en revisión.",
 });
 
+// Versión F (4-dic-2026): replica cómo vende bebbia.com (docs/estudio-bebbia.md), contada con la compuerta. La ficha es
+// el configurador por pasos y sirve para todos los productos (no lleva «fichas»). Se le habla de «usted».
+VERSIONES.push({
+  clave: "f1",
+  etiqueta: "F1",
+  nombre: "Como Bebbia, paso a paso",
+  plantilla: "portada.f1",
+  ficha: "producto.f1",
+  cambiaFicha: "La ficha es un configurador como el de Bebbia: barra de avance con el producto y el precio, y una pregunta por pantalla (cuánto mide su entrada, su tamaño, revisar y añadir al carrito).",
+  cambia: "Portada con el orden de Bebbia: promesa con precio y meses, la compuerta con puntos que se tocan, Shark Tank, un formulario que abre WhatsApp, reseñas, 3 pasos, una calculadora de lo que cuesta cada temporada, el recorrido del agua capa por capa, preguntas con buscador y barra flotante.",
+  prueba: "Que una página clara de servicio, con calculadora y una pregunta a la vez para comprar, convenza más que una tienda larga.",
+  aFavor: "Copia la forma de vender de una marca grande que vende por anuncios, con cuentas y pasos que guían.",
+  enContra: "Es nueva; está en revisión. Sus páginas de Contacto, Nosotros y Blog son las de la tienda.",
+});
+
 export function version(clave: string): Version | undefined {
   return VERSIONES.find((v) => v.clave === clave);
 }

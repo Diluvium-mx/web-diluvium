@@ -1,17 +1,16 @@
 "use client";
 
-// Fotos del Producto de C (dueño, 26-nov-2026: la vitrina queda solo para la portada; aquí algo completamente distinto).
-// Forma elegida (F2, 26-nov-2026), en los 7 productos de C: como los estados de WhatsApp, una foto tras otra con
-// rayitas arriba; tocar a la derecha pasa a la siguiente, a la izquierda regresa, y dejar el dedo encima la detiene.
-// Las otras formas que se propusieron (mosaico, partes, lupa, cine y cuadrícula) se quitaron al elegir esta.
-// Pista de que hay más fotos (dueño, 27-nov-2026): solo la mano, sin flechas ni texto, en la página y también en el
-// editor. A la derecha, un dedo que toca la foto una y otra vez (con una onda donde toca) hasta que la persona la toca.
-// En el editor (modo Fotos) tocar la foto la elige para cambiarla, así que ahí se pasa de foto tocando las rayitas de
-// arriba o «1 de 15».
-// La funda que gira (Funda3D, dueño 3-dic-2026) se queda el triple de tiempo y no avanza mientras la giran.
+// Fotos del Producto de C (dueño, 3-dic-2026: propuesta VF6, en lugar de los estados de WhatsApp que se usaban desde el
+// 26-nov-2026). Todas las fotos chicas en una columna a la izquierda y la grande a la derecha: se toca la chica y cambia
+// la grande, sin que nada pase solo. Se ven todas desde el principio, pensado para 40 a 60 años.
+// La columna se mueve con el dedo, y para que se note (dueño, 3-dic-2026): abajo hay una mano (C1-P 276) mientras quedan
+// fotos más abajo, y al abrir la página la mano hace el gesto de deslizar y la columna se mueve un poco con ella y regresa.
+// Si la persona la toca antes, ya no se mueve sola.
+// En el editor (modo Fotos) tocar la foto grande la elige para cambiarla; se cambia de foto con las chicas.
+// La funda que gira (Funda3D, dueño 3-dic-2026) va en la grande; su foto queda de miniatura.
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Funda3D } from "../landing/Funda3D";
 
 export type FotoProducto = {
@@ -23,24 +22,8 @@ export type FotoProducto = {
   giro?: { carpeta: string; cuadros: number };
 };
 
-const foto = (f: FotoProducto, sizes: string, extra = "") => <Image src={f.src} alt={f.alt} fill sizes={sizes} className={`object-cover ${extra}`} style={f.estilo} {...f.marca} />;
-
-const DURA = 3500;
-/** Modo del editor local cuando la página se ve dentro de él («fotos», «textos»…; data-editor-modo en <html>). */
-function useModoEditor() {
-  return useSyncExternalStore(
-    (avisar) => {
-      const mira = new MutationObserver(avisar);
-      mira.observe(document.documentElement, { attributes: true, attributeFilter: ["data-editor-modo"] });
-      return () => mira.disconnect();
-    },
-    () => document.documentElement.dataset.editorModo ?? "",
-    () => "",
-  );
-}
-
-/** Dedo que señala (para la pista de «toca aquí»). */
-function Dedo({ className = "size-9" }: { className?: string }) {
+/** Mano que señala con el dedo (C1-P 276; dueño, 3-dic-2026: en lugar de la flechita). */
+function Mano({ className = "size-9" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="#fff" stroke="var(--c-tinta)" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true" focusable="false">
       <path d="M9 11.5V4.8a1.6 1.6 0 0 1 3.2 0v5.4l.1-1.3a1.5 1.5 0 0 1 3 .2v1.4l.1-.6a1.5 1.5 0 0 1 2.9.4v1.2l.2-.4a1.4 1.4 0 0 1 2.6.9c0 3.5-.6 5.6-1.6 7.1-1 1.6-2.7 2.4-4.8 2.4h-1.4c-2 0-3.3-.8-4.6-2.4l-2.9-3.7a1.5 1.5 0 0 1 2.2-2l1 1Z" />
@@ -48,142 +31,144 @@ function Dedo({ className = "size-9" }: { className?: string }) {
   );
 }
 
-function Estados({ fotos }: { fotos: FotoProducto[] }) {
+export function GaleriaProductoC({ fotos }: { fotos: FotoProducto[] }) {
   const [i, setI] = useState(0);
-  // La mano se quita en cuanto la persona toca la foto.
-  const [tocada, setTocada] = useState(false);
-  const [avance, setAvance] = useState(0);
-  // El avance de la rayita vive en una referencia: así el cambio de foto se pide una sola vez (antes se pedía dentro de
-  // otro cambio de estado y, en desarrollo, React lo repetía y se saltaba una foto).
-  const avanceActual = useRef(0);
-  const quieto = useRef(false);
-  // Cuánto dura la foto de ahora (la funda que gira, el triple).
-  const dura = useRef(DURA);
-  useEffect(() => {
-    dura.current = fotos[i]?.giro ? DURA * 3 : DURA;
-  }, [i, fotos]);
-  const caja = useRef<HTMLDivElement>(null);
+  const columna = useRef<HTMLDivElement>(null);
+  // ¿Quedan fotos más abajo en la columna? (para la flechita).
+  const [masAbajo, setMasAbajo] = useState(false);
+  // La persona ya movió o tocó la columna: se acaba la demostración.
+  const tocada = useRef(false);
+  // La mano está haciendo el gesto de deslizar (al mismo tiempo que la columna se mueve sola).
+  const [desliza, setDesliza] = useState(false);
+  // La mano (276) solo se ve al abrir la página: se va unos segundos después de su animación (dueño, 3-dic-2026).
+  const [conMano, setConMano] = useState(true);
   const varias = fotos.length > 1;
-  // En el editor, modo «Fotos»: no avanza sola ni cambia al tocar (tocar elige la foto); se pasa con las flechas.
-  const enEditor = useModoEditor() === "fotos";
+
+  // Con pocas fotos no hay nada más abajo: la flechita solo sale si la columna se puede mover (y se revisa si cambia
+  // de tamaño).
   useEffect(() => {
-    if (!varias || enEditor) return;
-    let cuadro = 0;
-    let antes = performance.now();
-    let visible = true;
-    const mira = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
-    if (caja.current) mira.observe(caja.current);
-    const paso = (ahora: number) => {
-      const dt = Math.min(ahora - antes, 100);
-      antes = ahora;
-      if (!quieto.current && visible && !document.hidden) {
-        avanceActual.current += dt / dura.current;
-        if (avanceActual.current >= 1) {
-          avanceActual.current = 0;
-          setI((x) => (x + 1) % fotos.length);
-        }
-        setAvance(avanceActual.current);
-      }
-      cuadro = requestAnimationFrame(paso);
-    };
-    cuadro = requestAnimationFrame(paso);
+    const el = columna.current;
+    if (!el) return;
+    const checa = () => setMasAbajo(el.scrollTop + el.clientHeight < el.scrollHeight - 4);
+    const revisa = new ResizeObserver(checa);
+    // También la primera foto chica: al principio mide 0 y la columna todavía no sabe cuánto se puede mover.
+    revisa.observe(el);
+    if (el.firstElementChild) revisa.observe(el.firstElementChild);
+    // Y por si el navegador tarda en avisar el tamaño, se revisa también al entrar a la pantalla y un poco después.
+    const mira = new IntersectionObserver(checa);
+    mira.observe(el);
+    const t = setTimeout(checa, 600);
     return () => {
-      cancelAnimationFrame(cuadro);
+      revisa.disconnect();
       mira.disconnect();
+      clearTimeout(t);
     };
-  }, [varias, enEditor, fotos.length]);
-  const ir = (d: number) => {
-    if (!varias) return;
-    setI((x) => (x + d + fotos.length) % fotos.length);
-    avanceActual.current = 0;
-    setAvance(0);
+  }, [fotos.length]);
+
+  // La primera vez que la columna se ve casi completa, baja sola un poco y regresa.
+  useEffect(() => {
+    const el = columna.current;
+    if (!el || !varias || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let t1: ReturnType<typeof setTimeout> | undefined;
+    let t2: ReturnType<typeof setTimeout> | undefined;
+    let t3: ReturnType<typeof setTimeout> | undefined;
+    let t4: ReturnType<typeof setTimeout> | undefined;
+    let t5: ReturnType<typeof setTimeout> | undefined;
+    const mira = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting || tocada.current) return;
+        mira.disconnect();
+        const baja = Math.min(el.scrollHeight - el.clientHeight, el.clientHeight * 0.45);
+        if (baja <= 0) return;
+        // La mano sube con el dedo pegado a la columna y las fotos chicas suben con ella (como al deslizar para ver
+        // más abajo); luego todo regresa a su lugar.
+        // Tiempos al compás de la animación «mano-c-desliza» (1.8 s): el dedo apoya, sube y regresa.
+        t1 = setTimeout(() => {
+          if (tocada.current) return;
+          setDesliza(true);
+          t4 = setTimeout(() => !tocada.current && el.scrollTo({ top: baja, behavior: "smooth" }), 220);
+        }, 700);
+        t2 = setTimeout(() => {
+          if (!tocada.current) el.scrollTo({ top: 0, behavior: "smooth" });
+        }, 1750);
+        t3 = setTimeout(() => setDesliza(false), 2600);
+        t5 = setTimeout(() => setConMano(false), 5000);
+      },
+      { threshold: 0.6 },
+    );
+    mira.observe(el);
+    return () => {
+      mira.disconnect();
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+      clearTimeout(t4);
+      clearTimeout(t5);
+    };
+  }, [varias]);
+
+  // Sin animación (movimiento reducido o si la tocan antes), la mano también se va a los pocos segundos.
+  useEffect(() => {
+    const t = setTimeout(() => setConMano(false), 8000);
+    return () => clearTimeout(t);
+  }, []);
+
+  if (!fotos.length) return null;
+  const actual = fotos[i];
+  const alMover = () => {
+    const el = columna.current;
+    if (el) setMasAbajo(el.scrollTop + el.clientHeight < el.scrollHeight - 4);
   };
-  const irA = (k: number) => {
-    setI(k);
-    avanceActual.current = 0;
-    setAvance(0);
-  };
-  const toque = useRef(0);
+
   return (
-    <div
-      ref={caja}
-      className="relative aspect-[4/5] cursor-pointer overflow-hidden rounded-3xl bg-(--c-tinta) select-none [-webkit-touch-callout:none]"
-      onPointerDown={() => {
-        quieto.current = true;
-        toque.current = performance.now();
-      }}
-      onPointerUp={(e: PointerEvent<HTMLDivElement>) => {
-        quieto.current = false;
-        // Un toque corto cambia de foto; dejar el dedo encima solo la detiene.
-        if (!enEditor && performance.now() - toque.current < 300) {
-          const r = e.currentTarget.getBoundingClientRect();
-          ir(e.clientX - r.left < r.width * 0.35 ? -1 : 1);
-          setTocada(true);
-        }
-      }}
-      onPointerLeave={() => (quieto.current = false)}
-      // Si el dedo empieza a bajar la página encima de la foto, el navegador cancela el toque: se reanuda.
-      onPointerCancel={() => (quieto.current = false)}
-      onContextMenu={(e) => e.preventDefault()}
-      role="region"
-      aria-roledescription="carrusel"
-      aria-label="Fotos del producto"
-    >
-      {fotos.map((f, k) => (
-        <div key={f.src + k} className={`absolute inset-0 transition-opacity duration-500 ${k === i ? "opacity-100" : "opacity-0"}`} aria-hidden={k !== i}>
-          {Math.abs(k - i) <= 1 || (i === fotos.length - 1 && k === 0)
-            ? f.giro
-              ? <Funda3D carpeta={f.giro.carpeta} cuadros={f.giro.cuadros} alt={f.alt} marca={f.marca} onTocar={(t) => (quieto.current = t)} />
-              : foto(f, "(min-width: 1024px) 620px, 100vw")
-            : null}
-        </div>
-      ))}
+    <div className="flex gap-2 lg:gap-3" role="region" aria-label="Fotos del producto">
       {varias && (
-        <div className={`absolute inset-x-3 flex gap-1 ${enEditor ? "top-0" : "top-3"} ${fotos[i]?.giro ? "drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]" : ""}`}>
-          {fotos.map((f, k) => {
-            const raya = (
-              <span className="block h-1 overflow-hidden rounded-full bg-white/40">
-                <span className="block h-full bg-white" style={{ width: `${k < i ? 100 : k === i ? (enEditor ? 100 : avance * 100) : 0}%` }} />
-              </span>
-            );
-            // En el editor cada rayita es un botón (alto, para atinarle) que lleva a esa foto.
-            return enEditor ? (
-              <button key={f.src + k} type="button" onClick={() => irA(k)} aria-label={`Foto ${k + 1}`} className="flex-1 cursor-pointer py-3">
-                {raya}
+        <div className="relative w-[68px] shrink-0 lg:w-[92px]">
+          <div
+            ref={columna}
+            onScroll={alMover}
+            onPointerDown={() => (tocada.current = true)}
+            onWheel={() => (tocada.current = true)}
+            className="absolute inset-0 flex flex-col gap-2 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {fotos.map((f, k) => (
+              <button
+                key={f.src + k}
+                type="button"
+                onClick={() => setI(k)}
+                aria-label={`Ver la foto ${k + 1} de ${fotos.length}`}
+                aria-current={k === i}
+                className={`relative aspect-square w-full shrink-0 cursor-pointer overflow-hidden rounded-xl border-[3px] bg-(--c-fondo) ${k === i ? "border-(--c-acento)" : "border-transparent opacity-80 hover:opacity-100"}`}
+              >
+                <Image src={f.src} alt="" fill sizes="(min-width: 1024px) 92px, 68px" className="object-cover" style={f.estilo} />
               </button>
-            ) : (
-              <span key={f.src + k} className="flex-1">
-                {raya}
-              </span>
-            );
-          })}
+            ))}
+          </div>
+          {/* Abajo, un desvanecido mientras quedan fotos más abajo, y la mano (276) que dice que la columna se desliza; la
+              mano se va sola unos segundos después de su animación. */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute -inset-x-1 -bottom-px flex h-24 items-end justify-center bg-gradient-to-t from-white from-25% via-white/85 via-55% to-transparent pb-1 transition-opacity duration-300 ${masAbajo || desliza ? "opacity-100" : "opacity-0"}`}
+          >
+            <span className={`drop-shadow-[0_3px_6px_rgba(6,24,47,0.45)] transition-opacity duration-500 ${desliza ? "mano-c-desliza" : ""} ${conMano ? "opacity-100" : "opacity-0"}`}>
+              <Mano className="size-10" />
+            </span>
+          </div>
         </div>
       )}
-      {varias && !tocada && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-1/2">
-          <span className="pista-c-dedo absolute top-1/2 right-7 -mt-6 drop-shadow-[0_4px_10px_rgba(0,0,0,0.55)]">
-            {/* La onda sale de la punta del dedo. */}
-            <span className="pista-c-onda absolute top-[-14px] left-[-3px] size-10 rounded-full border-[3px] border-white" />
-            <Dedo className="relative size-12" />
-          </span>
-        </div>
-      )}
-      {varias &&
-        (enEditor ? (
-          <button type="button" onClick={() => ir(1)} aria-label="Siguiente foto" className="absolute right-3 bottom-3 cursor-pointer rounded-full bg-black/55 px-3 py-1 text-[14px] font-semibold text-white">
-            {i + 1} de {fotos.length}
-          </button>
+      <div className="relative aspect-[4/5] min-w-0 flex-1 overflow-hidden rounded-3xl bg-(--c-fondo)">
+        {actual.giro ? (
+          <Funda3D key={actual.src} carpeta={actual.giro.carpeta} cuadros={actual.giro.cuadros} alt={actual.alt} marca={actual.marca} />
         ) : (
+          <Image key={actual.src} src={actual.src} alt={actual.alt} fill sizes="(min-width: 1024px) 560px, 80vw" priority={i === 0} className="object-cover" style={actual.estilo} {...actual.marca} />
+        )}
+        {varias && (
           // Con la funda que gira, sube para no tapar «Atrás».
-          <span className={`absolute right-3 rounded-full bg-black/55 px-3 py-1 text-[14px] font-semibold text-white ${fotos[i]?.giro ? "bottom-16" : "bottom-3"}`}>
+          <span className={`absolute left-3 rounded-full bg-black/55 px-3 py-1 text-[15px] font-semibold text-white ${actual.giro ? "bottom-16" : "bottom-3"}`} aria-live="polite">
             {i + 1} de {fotos.length}
           </span>
-        ))}
+        )}
+      </div>
     </div>
   );
-}
-
-export function GaleriaProductoC({ fotos }: { fotos: FotoProducto[] }) {
-  if (!fotos.length) return null;
-  return <Estados fotos={fotos} />;
 }

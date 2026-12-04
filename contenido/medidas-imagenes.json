@@ -1,4 +1,148 @@
 {
+ "/media/3d/funda/cuadro-00.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-01.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-02.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-03.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-04.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-05.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-06.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-07.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-08.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-09.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-10.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-11.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-12.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-13.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-14.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-15.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-16.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-17.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-18.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-19.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-20.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-21.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-22.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-23.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-24.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-25.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-26.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-27.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-28.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-29.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-30.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-31.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-32.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-33.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-34.webp": [
+  800,
+  757
+ ],
+ "/media/3d/funda/cuadro-35.webp": [
+  800,
+  757
+ ],
  "/media/arcads/aprobadas/b1-plastilina-centrada.jpg": [
   800,
   800
@@ -143,6 +287,18 @@
   960,
   1280
  ],
+ "/media/arcads/aprobadas/g19-b1-portada92-partes-burbujas.jpg": [
+  1600,
+  1200
+ ],
+ "/media/arcads/aprobadas/g20a-b1-portada73-antes-costales.webp": [
+  1024,
+  768
+ ],
+ "/media/arcads/aprobadas/g20b-b1-portada79-despues-compuerta.webp": [
+  1024,
+  768
+ ],
  "/media/arcads/aprobadas/nosotros-prueba-lodo-6736.jpg": [
   1200,
   900
@@ -158,6 +314,82 @@
  "/media/arcads/aprobadas/recorte-tapon.png": [
   600,
   600
+ ],
+ "/media/arcads/aprobadas/tipoA-v2-1-puerta-blanca-cochera.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoA-v2-2-puerta-madera-cantera.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoA-v2-3-puerta-pino-banqueta.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoB-1-abierta-sala-comedor.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoB-2-abierta-sala-casa-azul.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoB-3-abierta-cocina-comedor.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoB-4-angulo-sala-casa-blanca.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoB-5-angulo-comedor-casa-salmon.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoB-6-angulo-escalera-casa-verde.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoC-2-reja-abierta-puerta-nogal.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoD-1-agua-puerta-madera-sandalias.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoD-2-agua-desde-arriba-terracota.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoD-5-tira-dos-lados-casa-verde.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoD-5.2-tira-dos-lados-casa-verde-sin-planta.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoD-6-tira-completa-marca-lodo-casa-terracota.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoE-1-desde-adentro-porche.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoE-2-desde-adentro-calle-inundada.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoE-3-desde-adentro-cochera.webp": [
+  768,
+  1024
+ ],
+ "/media/arcads/aprobadas/tipoF-1-medida-especial-fonda-herreria.webp": [
+  768,
+  1024
  ],
  "/media/articles/18f26f99-1686-418a-b568-f6f23f868bec_480x480.png": [
   360,
@@ -238,6 +470,22 @@
  "/media/editor/2026-11-30-c1e71944-922e-436a-a33f-168203e44e9a-eofu.png": [
   1024,
   1024
+ ],
+ "/media/f/recorrido-funda.jpg": [
+  480,
+  480
+ ],
+ "/media/f/recorrido-gato.jpg": [
+  480,
+  480
+ ],
+ "/media/f/recorrido-marco.jpg": [
+  480,
+  480
+ ],
+ "/media/f/recorrido-tornillos.jpg": [
+  480,
+  480
  ],
  "/media/files/0f6dc8a163ee49a7880a0d90cfe862be.thumbnail.0000000000_small.jpg": [
   67,

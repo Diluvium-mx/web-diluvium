@@ -1,0 +1,125 @@
+{
+ "fuente": "Versión F1 (4-dic-2026): la ficha es el configurador de Bebbia, una pregunta por pantalla (docs/estudio-bebbia.md). Sirve para todos los productos.",
+ "secciones": [
+  {
+   "id": "f_encabezado_ficha",
+   "tipo": "f-encabezado",
+   "ajustes": {
+    "logo": "/media/files/Logo_Diluvium_horizontal_sin_fondo.png",
+    "button_text": "",
+    "button_link": "/products/compuerta-anti-inundaciones",
+    "offer_label": "",
+    "offer_text": "",
+    "offer_before": "",
+    "offer_button": "",
+    "offer_link": "",
+    "menu_text": "Menú",
+    "close_text": "Cerrar",
+    "cart_label": "Carrito, {n} artículos"
+   },
+   "bloques": []
+  },
+  {
+   "id": "f_configurador",
+   "tipo": "f-configurador",
+   "ajustes": {
+    "producto": "compuerta-anti-inundaciones",
+    "promo_text": "Envío gratis y 6 meses sin intereses",
+    "step_text": "Paso {n} de {total}",
+    "measure_heading": "¿Cuánto mide su entrada?",
+    "measure_text": "Mida el ancho de marco a marco, en la parte de abajo, y escríbalo en centímetros.",
+    "measure_image": "/media/files/puerta_buena.jpg",
+    "measure_alt": "Puerta con una flecha que marca el ancho, de marco a marco",
+    "measure_placeholder": "Ej. 95",
+    "measure_button": "Ver mi tamaño",
+    "measure_help": "Si su entrada tiene marco, mida por dentro del marco.",
+    "skip_text": "Ya sé mi tamaño",
+    "size_heading": "Elija su tamaño",
+    "size_text": "Cada tamaño se abre para varias medidas.",
+    "fit_badge": "Le queda",
+    "sold_out": "Agotado",
+    "continue_button": "Continuar",
+    "for_text": "Para su entrada de {cm} cm, este es el tamaño que le queda.",
+    "review_heading": "Revise su pedido",
+    "include_heading": "Qué viene en la caja",
+    "months_text": "6 meses sin intereses de {mensual}",
+    "shipping_text": "Envío gratis, llega en 3 a 5 días hábiles",
+    "add_button": "Añadir al carrito",
+    "back_button": "Regresar",
+    "change_text": "Cambiar",
+    "wider_text": "Su entrada de {cm} cm es más ancha que los tamaños de línea. Se la hacemos a su medida.",
+    "wider_button": "Ver la hecha a la medida",
+    "wider_link": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
+    "narrower_text": "Su entrada de {cm} cm es más angosta que nuestro tamaño más chico. Escríbanos y revisamos su caso.",
+    "narrower_mini_text": "Su entrada de {cm} cm es más angosta que la compuerta estándar. La Mini compuerta puede quedarle, o escríbanos y revisamos su caso.",
+    "mini_button": "Ver la Mini compuerta",
+    "mini_link": "/products/mini-compuerta",
+    "narrow_message": "Hola, mi entrada mide {cm} cm, ¿qué compuerta me recomiendan?",
+    "whatsapp_button": "Revisar mi caso por WhatsApp",
+    "help_text": "¿Necesita ayuda para elegir?",
+    "help_button": "Escríbanos por WhatsApp",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, estoy viendo la {producto} en su página, ¿me ayudan con una duda antes de comprar?",
+    "secure_text": "Compra segura con Mercado Pago"
+   },
+   "bloques": [
+    {
+     "id": "include_66",
+     "tipo": "include",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones",
+      "text": "La compuerta de acero expandible, con su gato mecánico"
+     }
+    },
+    {
+     "id": "include_67",
+     "tipo": "include",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones",
+      "text": "Su funda de neopreno hecha a la medida"
+     }
+    },
+    {
+     "id": "include_68",
+     "tipo": "include",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones",
+      "text": "La tira de hule para el contorno"
+     }
+    },
+    {
+     "id": "include_69",
+     "tipo": "include",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones",
+      "text": "Plastilina de secado rápido para sellar las esquinas"
+     }
+    },
+    {
+     "id": "include_70",
+     "tipo": "include",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones",
+      "text": "Una llave para girar los tornillos"
+     }
+    },
+    {
+     "id": "guarantee_71",
+     "tipo": "guarantee",
+     "ajustes": {
+      "icon": "garantia",
+      "text": "1 año de garantía contra defectos de fábrica"
+     }
+    },
+    {
+     "id": "guarantee_72",
+     "tipo": "guarantee",
+     "ajustes": {
+      "icon": "pago",
+      "text": "Pago seguro con tarjeta en Mercado Pago, o con PayPal"
+     }
+    }
+   ]
+  }
+ ]
+}
