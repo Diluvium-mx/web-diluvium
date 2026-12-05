@@ -20,6 +20,7 @@ Los comandos se corren desde la raíz del proyecto.
 | Correr JavaScript en una página (en vivo o réplica) | `node herramientas/inspeccionar.mjs <url> <vista> '<expresión>'` | pantalla |
 | Lo que leen Google y las redes (título, descripción, fichas) | `python3 -I herramientas/extraer-seo.py` | `contenido/seo.json` |
 | Comparar eso mismo contra el sitio en vivo | `node herramientas/comparar-seo.mjs [paginas]` | pantalla |
+| **Revisar los textos de las versiones** (sin «:» ni «·», de «usted», sin «sin obras ni taladro»; corre solo dentro de `npm run check`) | `npm run textos [-- b1 c1]` | pantalla |
 | **Comparar la réplica contra el sitio en vivo** | `npm run comparar -- <pagina> <ruta> [vistas] [indices]` | `comparaciones/` |
 | Capturas y medidas del carrito **con productos** en vivo (agrega como visitante, sin analítica) | `node herramientas/capturar-carrito.mjs [vistas]` | `docs/sitio-actual/capturas/2026-11-04/`, `docs/sitio-actual/medidas/carrito-*` |
 | Comparar el carrito lateral y /cart con productos | `node herramientas/comparar-carrito.mjs [vistas]` | `comparaciones/carrito/` |

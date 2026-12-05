@@ -39,6 +39,7 @@ Next.js **16.4.6** (App Router; las APIs cambiaron: leer `node_modules/next/dist
 - `src/components/secciones/<Pieza>.tsx`: una pieza por tipo de sección del tema, registrada en `registro.tsx`.
 - `herramientas/`: captura, medición y **comparación** contra el sitio en vivo (`docs/herramientas.md`).
 - Comandos: `npm run dev` (puerto 3100) · `npm run typecheck` · `npm run lint` · `npm run check` ·
+  `npm run textos` (reglas de textos del dueño; correrlo antes de entregar textos) ·
   `npm run comparar -- portada / celular,compu`.
 
 ## Reglas duras
