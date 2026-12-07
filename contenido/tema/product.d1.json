@@ -13,7 +13,12 @@
     "menu_text": "Menú",
     "close_text": "Cerrar",
     "products_heading": "Productos",
-    "pages_heading": "Diluvium"
+    "pages_heading": "Diluvium",
+    "cart_label": "Carrito, {n} artículos",
+    "help_title": "¿No sabe cuál necesita?",
+    "help_button": "Le ayudamos por WhatsApp",
+    "help_image": "/media/arcads/aprobadas/c1-ayuda-empleado-celular-sin-fondo.png",
+    "help_alt": "Empleado de Diluvium con su celular, listo para atenderle"
    },
    "bloques": [
     {
@@ -41,30 +46,13 @@
      }
     },
     {
-     "id": "link_producto_1",
-     "tipo": "link",
-     "ajustes": {
-      "text": "Todos los productos",
-      "url": "/collections/all-products",
-      "group": "productos"
-     }
-    },
-    {
      "id": "link_producto_2",
      "tipo": "link",
      "ajustes": {
-      "text": "Compuerta anti-inundaciones",
+      "text": "Compuerta",
       "url": "/products/compuerta-anti-inundaciones",
-      "group": "productos"
-     }
-    },
-    {
-     "id": "link_producto_3",
-     "tipo": "link",
-     "ajustes": {
-      "text": "Mini compuerta (30 cm de alto)",
-      "url": "/products/mini-compuerta",
-      "group": "productos"
+      "group": "productos",
+      "image": "/media/files/Frame697.jpg"
      }
     },
     {
@@ -73,7 +61,18 @@
      "ajustes": {
       "text": "Compuerta XXL a su medida",
       "url": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
-      "group": "productos"
+      "group": "productos",
+      "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg"
+     }
+    },
+    {
+     "id": "link_producto_3",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Mini compuerta",
+      "url": "/products/mini-compuerta",
+      "group": "productos",
+      "image": "/media/files/IMG1.jpg"
      }
     },
     {
@@ -82,7 +81,17 @@
      "ajustes": {
       "text": "Tapón para coladera",
       "url": "/products/tapon-inflable-anti-inundaciones",
-      "group": "productos"
+      "group": "productos",
+      "image": "/media/products/Frame237.png"
+     }
+    },
+    {
+     "id": "link_producto_1",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Repuestos y accesorios",
+      "url": "/collections/all-products",
+      "group": "repuestos"
      }
     },
     {
@@ -91,7 +100,8 @@
      "ajustes": {
       "text": "Funda de repuesto",
       "url": "/products/funda-de-repuesto-compuerta-anti-inundaciones",
-      "group": "productos"
+      "group": "repuesto",
+      "image": "/media/products/6.Funda1.1_451c30d4-4312-433a-9e38-636f215c6816.png"
      }
     },
     {
@@ -100,7 +110,8 @@
      "ajustes": {
       "text": "Tira de hule de repuesto",
       "url": "/products/accesorio-tira-de-hule-de-repuesto",
-      "group": "productos"
+      "group": "repuesto",
+      "image": "/media/products/Tiradehule.png"
      }
     },
     {
@@ -109,7 +120,8 @@
      "ajustes": {
       "text": "Plastilina de secado rápido",
       "url": "/products/accesorio-plastilina-de-secado-rapido",
-      "group": "productos"
+      "group": "repuesto",
+      "image": "/media/products/Accesorio3.png"
      }
     },
     {
@@ -118,7 +130,8 @@
      "ajustes": {
       "text": "Inicio",
       "url": "/",
-      "group": "principal"
+      "group": "principal",
+      "icon": "casa"
      }
     },
     {
@@ -136,7 +149,8 @@
      "ajustes": {
       "text": "Contacto",
       "url": "/pages/contact",
-      "group": "principal"
+      "group": "principal",
+      "icon": "telefono"
      }
     },
     {
@@ -145,7 +159,8 @@
      "ajustes": {
       "text": "Nosotros",
       "url": "/pages/nosotros",
-      "group": "principal"
+      "group": "principal",
+      "icon": "personas"
      }
     },
     {
@@ -154,7 +169,8 @@
      "ajustes": {
       "text": "Blog",
       "url": "/blogs/blog",
-      "group": "principal"
+      "group": "principal",
+      "icon": "blog"
      }
     }
    ]
@@ -216,8 +232,9 @@
      "id": "foto_3",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/editor/2026-11-23-whatsapp-image-2025-09-25-at-11-13-16-a-m-7cyk.jpg",
-      "alt": "Compuerta Anti-Inundaciones"
+      "image": "/media/arcads/aprobadas/tipoE-1-real-departamento-pasillo.webp",
+      "alt": "Desde adentro de un departamento, la compuerta Diluvium puesta en la puerta y el pasillo afuera",
+      "focal": "50% 50%"
      }
     },
     {
@@ -300,15 +317,17 @@
      "ajustes": {
       "icon": "herramienta",
       "heading": "Llave para los tornillos",
-      "text": "Para girar todos los tornillos al colocarla."
+      "text": "Para girar todos los tornillos al colocarla.",
+      "image": "/media/versiones/d-llave-centrada.jpg",
+      "alt": "Llave para girar los tornillos de la compuerta"
      }
     },
     {
      "id": "item_plastilina",
      "tipo": "item",
      "ajustes": {
-      "image": "/media/arcads/aprobadas/b1-plastilina-centrada.jpg",
-      "alt": "Barra de plastilina de secado rápido",
+      "image": "/media/versiones/d-plastilina-sombra.jpg",
+      "alt": "Dos barras de plastilina de secado rápido, verde y blanca",
       "heading": "Plastilina de secado rápido",
       "text": "Para sellar las esquinas."
      }

@@ -76,8 +76,9 @@
      "id": "foto_3",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/editor/2026-11-23-whatsapp-image-2025-09-25-at-11-13-16-a-m-7cyk.jpg",
-      "alt": "Compuerta Anti-Inundaciones"
+      "image": "/media/arcads/aprobadas/x3-real-vista-desde-arriba-mosaico.webp",
+      "alt": "La compuerta Diluvium puesta, vista desde arriba",
+      "focal": "50% 50%"
      }
     },
     {
@@ -118,40 +119,45 @@
      "id": "foto_8",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/files/Frame_629.jpg",
-      "alt": "Compuerta puesta en una puerta de herrería blanca"
+      "image": "/media/arcads/aprobadas/tipoC-real-1-ejemplo32-reja-abierta.webp",
+      "alt": "Reja de herrería abierta hacia afuera y la compuerta Diluvium puesta en el marco de la puerta de madera",
+      "focal": "50% 50%"
      }
     },
     {
      "id": "foto_9",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/files/Frame_734.jpg",
-      "alt": "Compuerta puesta en una puerta de madera con vitrales"
+      "image": "/media/arcads/aprobadas/tipoB-1-abierta-sala-comedor.webp",
+      "alt": "Puerta abierta con la compuerta Diluvium puesta y la sala y el comedor secos atrás",
+      "focal": "50% 50%"
      }
     },
     {
      "id": "foto_10",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/files/Despues_1.jpg",
-      "alt": "Compuerta puesta en una puerta doble de madera"
+      "image": "/media/arcads/aprobadas/tipoA-v2-1-puerta-blanca-cochera.webp",
+      "alt": "Puerta blanca junto a la cochera con la compuerta Diluvium puesta",
+      "focal": "50% 50%"
      }
     },
     {
      "id": "foto_11",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/files/Hero_2.jpg",
-      "alt": "Compuerta puesta en una puerta de madera con vidrio"
+      "image": "/media/arcads/aprobadas/tipoD-6-tira-completa-marca-lodo-casa-terracota.webp",
+      "alt": "Al día siguiente, la marca de lodo en la compuerta y en la pared, y adentro limpio",
+      "focal": "50% 50%"
      }
     },
     {
      "id": "foto_12",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
-      "alt": "Compuerta puesta en una puerta doble de vidrio"
+      "image": "/media/arcads/aprobadas/tipoF-nueva2-real-puerta-vidrio-pared-verde.webp",
+      "alt": "Compuerta Diluvium puesta en una puerta de aluminio y vidrio",
+      "focal": "50% 50%"
      }
     },
     {

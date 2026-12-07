@@ -344,8 +344,8 @@
      "id": "place_casa",
      "tipo": "place",
      "ajustes": {
-      "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
-      "alt": "Puerta roja con marco de cantera y la compuerta Diluvium puesta",
+      "image": "/media/arcads/aprobadas/tipoB-2-abierta-sala-casa-azul.webp",
+      "alt": "Casa azul con la puerta abierta y la compuerta Diluvium puesta en la entrada",
       "heading": "En su casa",
       "text": "En la puerta de la calle o la del patio, por donde se mete el agua.",
       "focal": "50% 50%"
@@ -355,11 +355,11 @@
      "id": "place_cochera",
      "tipo": "place",
      "ajustes": {
-      "image": "/media/resenas/MXNiZTJkAA-card-small.jpeg",
-      "alt": "Cochera de un cliente con la compuerta Diluvium puesta en toda la entrada",
+      "image": "/media/arcads/aprobadas/tipoE-3-real-cochera-carro-planta.webp",
+      "alt": "Desde adentro, la compuerta Diluvium puesta y afuera la cochera con el carro",
       "heading": "En su cochera",
       "text": "Con la compuerta hecha a la medida, hasta 2.5 m de ancho.",
-      "focal": "50% 60%"
+      "focal": "50% 50%"
      }
     },
     {

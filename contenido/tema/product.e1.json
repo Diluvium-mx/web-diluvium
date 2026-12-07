@@ -110,10 +110,9 @@
      "id": "foto_4",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/editor/2026-11-23-whatsapp-image-2025-09-25-at-11-13-16-a-m-7cyk.jpg",
-      "alt": "Compuerta anti-inundaciones puesta en la entrada de una casa",
-      "focal": "27% 74%",
-      "zoom": 1.3
+      "image": "/media/arcads/aprobadas/x2-real-manos-poniendola-puerta-roja.webp",
+      "alt": "Una persona pone la compuerta Diluvium desde adentro de la puerta",
+      "focal": "50% 50%"
      }
     },
     {
@@ -244,8 +243,8 @@
      "id": "benefit_puerta",
      "tipo": "benefit",
      "ajustes": {
-      "image": "/media/arcads/aprobadas/b1-portada92-partes.jpg",
-      "alt": "Partes de la compuerta, funda de neopreno, gato mecánico, tornillos y marco de acero",
+      "image": "/media/arcads/aprobadas/tipoC-nueva1-v2-herreria-afuera-compuerta-adentro.webp",
+      "alt": "Puerta de herrería abierta hacia afuera y la compuerta Diluvium adentro, sin modificar la entrada",
       "heading": "No modifica su entrada",
       "text": "Hace presión contra el marco con su gato mecánico. Su entrada se queda tal como está.",
       "focal": "50% 50%"

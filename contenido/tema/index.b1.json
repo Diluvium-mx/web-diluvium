@@ -291,12 +291,11 @@
      "id": "benefit_5",
      "tipo": "benefit",
      "ajustes": {
-      "image": "/media/files/Frame_734.jpg",
-      "alt": "Compuerta Diluvium en una entrada de puerta doble",
+      "image": "/media/arcads/aprobadas/tipoB-4-angulo-sala-casa-blanca.webp",
+      "alt": "Compuerta Diluvium a la medida de una puerta de acero abierta, con la sala seca atrás",
       "heading": "Para su medida exacta",
       "text": "{tamanos} tamaños de {desde} a {hasta} cm, y hecha a la medida hasta 2.5 m de ancho.",
-      "focal": "50% 100%",
-      "zoom": 1
+      "focal": "50% 50%"
      }
     },
     {

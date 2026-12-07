@@ -5061,6 +5061,11 @@ export interface Plantilla {
             close_text?: string | null;
             products_heading?: string | null;
             pages_heading?: string | null;
+            cart_label?: string | null;
+            help_title?: string | null;
+            help_button?: string | null;
+            help_image?: (number | null) | Medio;
+            help_alt?: string | null;
             bloques?:
               | (
                   | {
@@ -5077,6 +5082,8 @@ export interface Plantilla {
                       text?: string | null;
                       url?: string | null;
                       group?: string | null;
+                      image?: (number | null) | Medio;
+                      icon?: string | null;
                       id?: string | null;
                       blockName?: string | null;
                       blockType: 's88-b00';
@@ -12198,6 +12205,11 @@ export interface PlantillasSelect<T extends boolean = true> {
               close_text?: T;
               products_heading?: T;
               pages_heading?: T;
+              cart_label?: T;
+              help_title?: T;
+              help_button?: T;
+              help_image?: T;
+              help_alt?: T;
               bloques?:
                 | T
                 | {
@@ -12209,6 +12221,8 @@ export interface PlantillasSelect<T extends boolean = true> {
                           text?: T;
                           url?: T;
                           group?: T;
+                          image?: T;
+                          icon?: T;
                           id?: T;
                           blockName?: T;
                         };

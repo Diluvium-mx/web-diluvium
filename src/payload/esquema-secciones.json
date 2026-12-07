@@ -9379,6 +9379,36 @@
      "tipo": "texto",
      "etiqueta": "Menú: título de las demás páginas",
      "diseno": false
+    },
+    {
+     "clave": "cart_label",
+     "tipo": "texto",
+     "etiqueta": "Carrito: nombre para quien no ve la pantalla ({n} = artículos)",
+     "diseno": false
+    },
+    {
+     "clave": "help_title",
+     "tipo": "texto",
+     "etiqueta": "Menú: pregunta junto al empleado",
+     "diseno": false
+    },
+    {
+     "clave": "help_button",
+     "tipo": "texto",
+     "etiqueta": "Menú: botón de WhatsApp junto al empleado",
+     "diseno": false
+    },
+    {
+     "clave": "help_image",
+     "tipo": "imagen",
+     "etiqueta": "Menú: foto del empleado (recortada, sin fondo)",
+     "diseno": false
+    },
+    {
+     "clave": "help_alt",
+     "tipo": "texto",
+     "etiqueta": "Menú: descripción de la foto del empleado",
+     "diseno": false
     }
    ],
    "bloques": [
@@ -9404,6 +9434,18 @@
        "clave": "group",
        "tipo": "texto",
        "etiqueta": "Grupo del menú (productos, principal o ayuda)",
+       "diseno": false
+      },
+      {
+       "clave": "image",
+       "tipo": "imagen",
+       "etiqueta": "Imagen",
+       "diseno": false
+      },
+      {
+       "clave": "icon",
+       "tipo": "texto",
+       "etiqueta": "Ícono",
        "diseno": false
       }
      ]
