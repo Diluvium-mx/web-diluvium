@@ -80,7 +80,6 @@
    "tipo": "d-especificaciones",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Ficha técnica",
     "heading": "Medidas y material",
     "note": "¿Dudas sobre cuál necesita? Escríbanos por WhatsApp y le ayudamos."
    },
@@ -124,7 +123,6 @@
    "tipo": "d-otros",
    "ajustes": {
     "fondo": "gris",
-    "subheading": "También le puede servir",
     "heading": "Otros productos",
     "from_text": "Desde",
     "button_text": "Ver producto"

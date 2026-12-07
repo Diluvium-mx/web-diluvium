@@ -8,10 +8,10 @@
     "logo": "/media/files/Logo_Diluvium_horizontal_sin_fondo.png",
     "button_text": "Comprar",
     "button_link": "/products/compuerta-anti-inundaciones",
-    "offer_label": "Precio especial",
-    "offer_text": "Desde {precio} y 6 meses sin intereses",
-    "offer_before": "{precio_antes}",
-    "offer_button": "Aprovechar",
+    "offer_label": "",
+    "offer_text": "Envío gratis a todo México y 6 meses sin intereses",
+    "offer_before": "",
+    "offer_button": "Elegir mi tamaño",
     "offer_link": "/products/compuerta-anti-inundaciones",
     "menu_text": "Menú",
     "close_text": "Cerrar",
@@ -22,28 +22,36 @@
      "id": "link_12",
      "tipo": "link",
      "ajustes": {
-      "text": "Qué es",
-      "url": "/#f_equipo"
+      "text": "Compuerta",
+      "url": "/products/compuerta-anti-inundaciones"
      }
     },
     {
      "id": "link_13",
      "tipo": "link",
      "ajustes": {
-      "text": "Cómo se pone",
-      "url": "/#f_pasos"
+      "text": "A la medida",
+      "url": "/products/compuerta-anti-inundaciones-hecha-a-la-medida"
      }
     },
     {
      "id": "link_14",
      "tipo": "link",
      "ajustes": {
-      "text": "Calcule su gasto",
-      "url": "/#f_calculadora"
+      "text": "Mini compuerta",
+      "url": "/products/mini-compuerta"
      }
     },
     {
      "id": "link_15",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Tapón",
+      "url": "/products/tapon-inflable-anti-inundaciones"
+     }
+    },
+    {
+     "id": "link_16",
      "tipo": "link",
      "ajustes": {
       "text": "Preguntas",
@@ -51,11 +59,11 @@
      }
     },
     {
-     "id": "link_16",
+     "id": "link_17",
      "tipo": "link",
      "ajustes": {
-      "text": "A la medida",
-      "url": "/products/compuerta-anti-inundaciones-hecha-a-la-medida"
+      "text": "Contacto",
+      "url": "/pages/contact"
      }
     }
    ]
@@ -103,101 +111,6 @@
       "icon": "estrella",
       "number": "{calificacion} de 5",
       "text": "en {resenas} reseñas"
-     }
-    }
-   ]
-  },
-  {
-   "id": "f_equipo",
-   "tipo": "f-equipo",
-   "ajustes": {
-    "fondo": "blanco",
-    "image": "/media/arcads/aprobadas/recorte-compuerta.png",
-    "alt": "La compuerta Diluvium por detrás, con su funda, su gato mecánico y su marco de acero",
-    "hint": "Toque los puntos para conocer la compuerta",
-    "heading": "Todo lo que necesita, ==en una caja==.",
-    "text": "La compuerta Diluvium es una barrera de acero que se pone en el marco de su puerta cuando va a llover. **Llega lista para poner, con todo lo que necesita.**",
-    "badge_heading": "1 año de garantía",
-    "badge_text": "Por defectos de fábrica",
-    "quote": "Se guarda en poco espacio y se usa de 5 a 7 años."
-   },
-   "bloques": [
-    {
-     "id": "point_19",
-     "tipo": "point",
-     "ajustes": {
-      "x": "22",
-      "y": "22",
-      "heading": "Funda de neopreno",
-      "text": "Impermeable y hecha a la medida. Cubre toda la compuerta para que el agua no pase."
-     }
-    },
-    {
-     "id": "point_20",
-     "tipo": "point",
-     "ajustes": {
-      "x": "50",
-      "y": "52",
-      "heading": "Gato mecánico",
-      "text": "Se gira con la mano y hace presión contra el marco. Así queda firme sin perforar."
-     }
-    },
-    {
-     "id": "point_21",
-     "tipo": "point",
-     "ajustes": {
-      "x": "50",
-      "y": "77",
-      "heading": "Tornillos de abajo",
-      "text": "Sellan la parte de abajo contra el piso."
-     }
-    },
-    {
-     "id": "point_22",
-     "tipo": "point",
-     "ajustes": {
-      "x": "80",
-      "y": "45",
-      "heading": "Marco de acero",
-      "text": "Es expandible y muy resistente. Se abre hasta el ancho de su entrada."
-     }
-    },
-    {
-     "id": "feature_23",
-     "tipo": "feature",
-     "ajustes": {
-      "icon": "herramienta",
-      "heading": "Se pone en 10 minutos",
-      "text": "Se ajusta a presión con su gato mecánico. No necesita albañil ni herramientas especiales. Cuando pasa la lluvia, se quita en 5."
-     }
-    },
-    {
-     "id": "feature_24",
-     "tipo": "feature",
-     "ajustes": {
-      "icon": "casa",
-      "heading": "No perfora su puerta",
-      "text": "Hace presión contra el marco y su entrada se queda tal como está. Sin modificaciones costosas.",
-      "note": "$0 en albañil"
-     }
-    },
-    {
-     "id": "feature_25",
-     "tipo": "feature",
-     "ajustes": {
-      "icon": "agua",
-      "heading": "Detiene hasta 50 cm de agua",
-      "text": "Funda de neopreno impermeable y tira de hule en todo el contorno. La plastilina de secado rápido sella las esquinas."
-     }
-    },
-    {
-     "id": "feature_26",
-     "tipo": "feature",
-     "ajustes": {
-      "icon": "envio",
-      "heading": "Envío gratis a todo México",
-      "text": "Llega en 3 a 5 días hábiles a cualquier parte de México. En zonas extendidas puede tardar un poco más.",
-      "note": "$0 de envío"
      }
     }
    ]
@@ -293,6 +206,91 @@
    "bloques": []
   },
   {
+   "id": "f_empresa",
+   "tipo": "f-empresa",
+   "ajustes": {
+    "fondo": "cielo",
+    "subheading": "Quiénes somos",
+    "heading": "Nacimos para que su familia ==duerma tranquila== cuando llueve.",
+    "text": "Vimos a muchas familias perder cada año lo que tanto les costó. Las soluciones de otros países eran muy caras, así que **creamos nuestra propia compuerta, pensada para México.**\n\nLa fabricamos en nuestro taller en Los Mochis, Sinaloa, y nos presentamos en la temporada 10 de Shark Tank México.",
+    "image": "/media/files/7453CB00-0FC6-43F1-967E-293CC2D0D04F.jpg",
+    "focal": "50% 40%",
+    "alt": "Fabricando una compuerta en el taller de Diluvium",
+    "link_text": "Conozca nuestra historia",
+    "link": "/pages/nosotros",
+    "awards_heading": "Reconocimientos y premios",
+    "awards_text": "Nuestro esfuerzo ha sido reconocido en varias ocasiones, lo que nos motiva a seguir creciendo.",
+    "video_close": "Seguir viendo la página"
+   },
+   "bloques": [
+    {
+     "id": "award_shark",
+     "tipo": "award",
+     "ajustes": {
+      "image": "/media/files/Frame_864.jpg",
+      "focal": "50% 15%",
+      "alt": "Luis en el set de Shark Tank México",
+      "heading": "Temporada 10 Shark Tank México",
+      "video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
+      "video_text": "Ver el programa"
+     }
+    },
+    {
+     "id": "award_calidad",
+     "tipo": "award",
+     "ajustes": {
+      "image": "/media/files/efa26da4-9212-47bd-9505-e11b44a1a765_1.jpg",
+      "focal": "50% 20%",
+      "alt": "Luis con el premio a la calidad",
+      "heading": "Premio Oro y Plata a la Calidad",
+      "text": "Galardonados a nivel nacional en la Ciudad de México"
+     }
+    },
+    {
+     "id": "award_acelera",
+     "tipo": "award",
+     "ajustes": {
+      "image": "/media/files/480881100_1042952801187486_2810394445159684620_n_1.jpg",
+      "alt": "Premio Acelera y Envía 2023, primer lugar para Diluvium",
+      "heading": "Ganador del premio «Acelera y Envía»",
+      "text": "Elaborado por Wortev y Estafeta"
+     }
+    },
+    {
+     "id": "award_innovacion",
+     "tipo": "award",
+     "ajustes": {
+      "image": "/media/files/Frame_718.jpg",
+      "alt": "Luis presentando el proyecto Control de Inundaciones",
+      "heading": "Primer lugar en Innovación Estatal",
+      "text": "Instituto Sinaloense de la Juventud",
+      "focal": "50% 30%"
+     }
+    },
+    {
+     "id": "award_posible",
+     "tipo": "award",
+     "ajustes": {
+      "image": "/media/files/IMG_3514_2.jpg",
+      "alt": "Cartel del campamento POSiBLE",
+      "heading": "Seleccionados campamento nacional POSiBLE",
+      "text": "Programa nacional de emprendimiento y networking"
+     }
+    },
+    {
+     "id": "award_municipal",
+     "tipo": "award",
+     "ajustes": {
+      "image": "/media/files/Frame_721.jpg",
+      "alt": "Entrega de un reconocimiento a Luis",
+      "heading": "Ganador en emprendimiento, premio municipal de la juventud",
+      "text": "Otorgado por el Instituto Municipal de la Juventud",
+      "focal": "50% 35%"
+     }
+    }
+   ]
+  },
+  {
    "id": "f_pasos",
    "tipo": "f-pasos",
    "ajustes": {
@@ -366,93 +364,6 @@
     "cleanup": 600
    },
    "bloques": []
-  },
-  {
-   "id": "f_recorrido",
-   "tipo": "f-recorrido",
-   "ajustes": {
-    "fondo": "blanco",
-    "heading": "Así detiene el agua, ==capa por capa==.",
-    "text": "Siga el camino del agua, parte por parte.",
-    "prev_button": "Anterior",
-    "start_button": "Empezar recorrido",
-    "next_button": "Siguiente",
-    "again_button": "Ver otra vez"
-   },
-   "bloques": [
-    {
-     "id": "stage_35",
-     "tipo": "stage",
-     "ajustes": {
-      "label": "Agua de la calle",
-      "kicker": "Punto de partida",
-      "heading": "Así llega el agua a su puerta",
-      "text": "En una lluvia fuerte el agua de la calle sube y entra por debajo de la puerta en minutos.",
-      "image": "/media/arcads/aprobadas/g18a-d1-sin-compuerta.webp",
-      "alt": "Sin compuerta, el agua del patio entra por la puerta e inunda la casa"
-     }
-    },
-    {
-     "id": "stage_36",
-     "tipo": "stage",
-     "ajustes": {
-      "label": "Funda",
-      "kicker": "Primera capa",
-      "heading": "Una funda que no deja pasar el agua",
-      "text": "La funda de neopreno impermeable cubre toda la compuerta de acero.",
-      "image": "/media/f/recorrido-funda.jpg",
-      "alt": "Esquina de la funda de neopreno de la compuerta"
-     }
-    },
-    {
-     "id": "stage_37",
-     "tipo": "stage",
-     "ajustes": {
-      "label": "Tira de hule",
-      "kicker": "Segunda capa",
-      "heading": "Sella todo el contorno",
-      "text": "La tira de hule va alrededor de la compuerta y absorbe pequeñas grietas y ligeros desniveles del marco.",
-      "image": "/media/arcads/aprobadas/b1-tira-centrada.jpg",
-      "alt": "Tira de hule de la compuerta"
-     }
-    },
-    {
-     "id": "stage_38",
-     "tipo": "stage",
-     "ajustes": {
-      "label": "Plastilina",
-      "kicker": "Tercera capa",
-      "heading": "Tapa las esquinas",
-      "text": "La plastilina de secado rápido sella las esquinas, donde el marco y el piso se juntan.",
-      "image": "/media/arcads/aprobadas/b1-plastilina-centrada.jpg",
-      "alt": "Plastilina de secado rápido"
-     }
-    },
-    {
-     "id": "stage_39",
-     "tipo": "stage",
-     "ajustes": {
-      "label": "Gato mecánico",
-      "kicker": "Cuarta capa",
-      "heading": "Queda firme contra el marco",
-      "text": "Al girar el gato, la compuerta hace presión contra el marco. No se perfora nada.",
-      "image": "/media/f/recorrido-gato.jpg",
-      "alt": "Gato mecánico al centro de la compuerta"
-     }
-    },
-    {
-     "id": "stage_40",
-     "tipo": "stage",
-     "ajustes": {
-      "label": "Su casa",
-      "kicker": "Llegada",
-      "heading": "Adentro todo sigue seco",
-      "text": "El agua se queda del otro lado de la puerta. Detiene hasta 50 cm de agua.",
-      "image": "/media/arcads/aprobadas/g18b-d1-con-diluvium-real.webp",
-      "alt": "Con la compuerta Diluvium, el agua se queda afuera y el piso de adentro sigue seco"
-     }
-    }
-   ]
   },
   {
    "id": "f_preguntas",
@@ -604,8 +515,8 @@
    "ajustes": {
     "fondo": "blanco",
     "heading": "Su casa protegida antes de la próxima lluvia.",
-    "offer_label": "Precio especial",
-    "offer_text": "Desde {precio} o 6 meses de {mensual}",
+    "offer_label": "",
+    "offer_text": "",
     "button_text": "Elegir mi tamaño",
     "button_link": "/products/compuerta-anti-inundaciones",
     "whatsapp_text": "Prefiero preguntar por WhatsApp",
@@ -625,7 +536,7 @@
      "id": "check_47",
      "tipo": "check",
      "ajustes": {
-      "text": "Sin perforar"
+      "text": "6 meses sin intereses"
      }
     },
     {
@@ -650,18 +561,6 @@
      }
     }
    ]
-  },
-  {
-   "id": "f_franja",
-   "tipo": "f-franja",
-   "ajustes": {
-    "icon": "medida",
-    "heading": "¿Su entrada mide más de {hasta} cm? También se la hacemos.",
-    "text": "Compuerta XXL hecha a su medida, para cocheras, negocios y puertas dobles de hasta 2.5 m.",
-    "button_text": "Ver la hecha a la medida",
-    "button_link": "/products/compuerta-anti-inundaciones-hecha-a-la-medida"
-   },
-   "bloques": []
   },
   {
    "id": "f_pie",

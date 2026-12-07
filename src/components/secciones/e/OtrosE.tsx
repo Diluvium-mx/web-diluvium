@@ -35,7 +35,11 @@ export function OtrosE({ seccion, producto }: PropsSeccion) {
                   <span className="flex flex-1 flex-col p-3 md:p-4">
                     <span className="block font-titulo text-[17px] leading-snug font-semibold text-[#0b2545] md:text-[19px]">{textoVersion(b.ajustes, "heading") || venta!.nombre}</span>
                     <span className="mt-auto block pt-2 text-[15px] text-[#4a5568]">{varios ? tx(a, "from_text", "Desde") : " "}</span>
-                    <span className="block font-titulo text-[22px] font-bold text-[#0b2545]">{pesos(venta!.precio)}</span>
+                    <span className="block">
+                      <span className="font-titulo text-[22px] font-bold text-[#0b2545]">{pesos(venta!.precio)}</span>
+                      {/* El precio de antes siempre tachado, como en la ficha (revisión de la noche, 7-dic-2026). */}
+                      {venta!.precioAntes && <s className="ml-2 text-[15px] text-[#4a5568]">{pesos(venta!.precioAntes)}</s>}
+                    </span>
                     <span className="mt-2 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#0b2545] px-3 text-[16px] font-semibold text-white">{tx(a, "button_text", "Ver producto")}</span>
                   </span>
                 </a>

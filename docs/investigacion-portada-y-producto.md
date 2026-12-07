@@ -145,6 +145,11 @@ Cada parte abre una pregunta que la siguiente contesta.
 7. **Cuánto cuesta una inundación.** Aprobado. Buscar un dato confiable de México (con fuente) para comparar con el
    precio.
 
+8. **La portada es solo el negocio (7-dic-2026).** Palabra del dueño: la portada es únicamente para mostrar el negocio y
+   la empresa; la página de producto es para mostrar el producto y el servicio que se vende. Por eso el punto 9 de la
+   portada recomendada (la familia de productos en tarjetas) ya **no** va en la portada, y antes de poner algo en una
+   de las dos páginas se pregunta «¿esto es la empresa o el producto?». Vale para todas las versiones.
+
 Todo esto se implementa en la **versión E** (pedido del dueño, 1-dic-2026), hecha en su propio chat.
 
 ## Siguiente paso propuesto

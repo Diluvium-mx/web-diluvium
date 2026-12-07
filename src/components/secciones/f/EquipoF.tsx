@@ -7,11 +7,12 @@ import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { marcaEditar, estiloFoto } from "@/lib/mapa";
 import { formato } from "../landing/formato";
-import { claseFondoF, InsigniaF, rellenarF, TituloF } from "./comun";
+import { claseFondoF, InsigniaF, rellenarF, soloOtroProducto, TituloF } from "./comun";
 import { EquipoFCliente } from "./EquipoFCliente";
 
-export function EquipoF({ seccion }: PropsSeccion) {
+export function EquipoF({ seccion, producto }: PropsSeccion) {
   const a = seccion.ajustes;
+  if (soloOtroProducto(a, producto)) return null;
   const t = (clave: string) => rellenarF(texto(a, clave));
   const puntos = seccion.bloques
     .filter((b) => b.tipo === "point" && texto(b.ajustes, "heading"))

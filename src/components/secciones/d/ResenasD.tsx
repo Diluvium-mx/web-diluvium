@@ -5,15 +5,22 @@
 // al abrir y de 10 en 10, que se abre en grande. Los colores de C se cambian por los de D con sus variables
 // (PALETA_D), sin tocar la pieza de C. Con «product_filter» (p. ej. la XXL), solo las de ese producto, y el número de
 // arriba es el de esas reseñas; sin filtro, el de la tienda.
+//
+// Revisión del 7-dic-2026 (la portada cuenta la historia, la ficha ayuda a decidir): con piezas «featured» (la foto de
+// una reseña publicada) la parte sale corta, como en la portada: solo esas reseñas con su foto y el botón «Ver las {n}
+// reseñas», que lleva a todas en la ficha («all_link»). Con «show_bars» (la ficha) van las barras de estrellas bajo el
+// recuadro azul, en porcentaje de todas las reseñas publicadas.
 
 import resenas from "@contenido/resenas.json";
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
+import { marcaEditar } from "@/lib/mapa";
 import { calificacion, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import type { CSSProperties } from "react";
 import { ListaResenasC } from "../c/ListaResenasC";
-import { claseFondoD, EstrellaD, EtiquetaD, TituloD } from "./comun";
+import Image from "next/image";
+import { BOTON_D_MARINO, claseFondoD, EstrellaD, TARJETA_D, TituloD } from "./comun";
 
 type Resena = { nombre: string; calificacion: number | string; texto: string; fotos: string[]; producto?: { url?: string } | null };
 
@@ -53,12 +60,19 @@ export function ResenasD({ seccion }: PropsSeccion) {
       };
     });
   if (!lista.length) return null;
+  // Las reseñas escogidas (piezas «featured»), en el orden de la plantilla.
+  const escogidas = seccion.bloques
+    .filter((b) => b.tipo === "featured" && texto(b.ajustes, "photo"))
+    .map((b) => ({ id: b.id, r: lista.find((r) => r.fotos.includes(texto(b.ajustes, "photo"))) }))
+    .filter((x): x is { id: string; r: (typeof lista)[number] } => Boolean(x.r));
+  // Barras de estrellas: porcentaje de cada calificación entre todas las publicadas (también las de 1 estrella).
+  const publicadas = (resenas.pagina as Resena[]).filter((r) => !filtro || r.producto?.url === filtro);
+  const barras = a.show_bars === true && publicadas.length ? [5, 4, 3, 2, 1].map((e) => ({ e, pct: Math.round((publicadas.filter((r) => Number(r.calificacion) === e).length / publicadas.length) * 100) })) : [];
   const numero = filtro ? (Math.round((lista.reduce((s, r) => s + r.estrellas, 0) / lista.length) * 10) / 10).toFixed(1) : calificacion();
   return (
-    <section data-seccion="d-resenas" id="resenas" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "blanco")} py-12 md:py-20`}>
+    <section data-seccion="d-resenas" id="resenas" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "blanco")} py-8 md:py-12`}>
       <div className="marco-version max-w-[1040px]">
-        <EtiquetaD>{formato(textoVersion(a, "subheading"))}</EtiquetaD>
-        <TituloD id={`titulo-${seccion.id}`} raya={a.title_line !== false}>{formato(textoVersion(a, "heading"))}</TituloD>
+        <TituloD id={`titulo-${seccion.id}`}>{formato(textoVersion(a, "heading"))}</TituloD>
         {texto(a, "text") && <p className="m-0 mt-4 text-[18px] leading-[1.6]">{formato(textoVersion(a, "text"))}</p>}
         <div className="mt-7 flex items-center gap-5 rounded-xl bg-[#0b2545] p-5 text-white md:max-w-[480px]">
           <span className="font-titulo text-[56px] leading-none font-bold">{numero}</span>
@@ -71,6 +85,51 @@ export function ResenasD({ seccion }: PropsSeccion) {
             <p className="m-0 mt-1 text-[17px]">{tx(a, "total_text", "{n} reseñas publicadas").replace("{n}", String(lista.length))}</p>
           </div>
         </div>
+        {barras.length > 0 && (
+          <ul className="m-0 mt-4 grid list-none gap-2 p-0 md:max-w-[480px]" aria-label={tx(a, "bars_label", "Cuántas reseñas hay de cada calificación")}>
+            {barras.map(({ e, pct }) => (
+              <li key={e} className="flex items-center gap-3 text-[17px] font-semibold text-[#0b2545]">
+                <span className="flex w-10 shrink-0 items-center gap-1">
+                  {e}
+                  <EstrellaD className="size-4 text-estrella" />
+                </span>
+                <span className="h-3 flex-1 overflow-hidden rounded-full bg-[#dde2e8]">
+                  <span className="block h-full rounded-full bg-estrella" style={{ width: `${pct}%` }} />
+                </span>
+                <span className="w-12 shrink-0 text-right text-[#4a5568]">{pct}%</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {escogidas.length > 0 ? (
+          <>
+            <ul className="m-0 mt-6 grid list-none gap-4 p-0 md:grid-cols-3">
+              {escogidas.map(({ id, r }) => (
+                <li key={id} data-pieza={id} className={`${TARJETA_D} overflow-hidden`}>
+                  <div className="relative aspect-[4/3] bg-[#dde2e8]">
+                    <Image src={r.foto} alt={`Foto de ${r.nombre} con su compuerta Diluvium`} fill sizes="(min-width: 768px) 330px, calc(100vw - 32px)" className="object-cover" {...marcaEditar(seccion.id, id, "photo")} />
+                  </div>
+                  <div className="p-5">
+                    <span className="flex text-estrella" role="img" aria-label={`${r.estrellas} de 5 estrellas`}>
+                      {Array.from({ length: r.estrellas }, (_, i) => (
+                        <EstrellaD key={i} />
+                      ))}
+                    </span>
+                    <p className="m-0 mt-2 text-[18px] leading-[1.55]">«{r.texto}»</p>
+                    <p className="m-0 mt-2 font-titulo text-[17px] font-semibold text-[#0b2545]">{r.nombre}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            {texto(a, "all_button") && (
+              <div className="mt-7 text-center">
+                <a href={tx(a, "all_link", "/products/compuerta-anti-inundaciones#resenas")} data-evento="ver_resenas" className={BOTON_D_MARINO}>
+                  {tx(a, "all_button", "Ver las {n} reseñas").replace("{n}", String(lista.length))}
+                </a>
+              </div>
+            )}
+          </>
+        ) : (
         <div className="mt-6" style={PALETA_D}>
           <ListaResenasC
             resenas={lista}
@@ -87,6 +146,7 @@ export function ResenasD({ seccion }: PropsSeccion) {
             }}
           />
         </div>
+        )}
       </div>
     </section>
   );

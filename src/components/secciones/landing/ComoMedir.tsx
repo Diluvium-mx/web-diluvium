@@ -51,6 +51,7 @@ export function ComoMedir({
   variante = "a",
   textos = TEXTOS_COMO_MEDIR,
   conPasos = true,
+  iconoVideo = false,
 }: {
   texto: string;
   className: string;
@@ -59,6 +60,8 @@ export function ComoMedir({
   textos?: TextosComoMedir;
   /** Sin «Ver pasos clave» debajo del video (Portada 215, dueño 24-nov-2026: ahí los pasos ya se ven en la página). */
   conPasos?: boolean;
+  /** Círculo con el triángulo de «reproducir» antes del texto, para que se note que abre un video (Portada 117, dueño 7-dic-2026). */
+  iconoVideo?: boolean;
 }) {
   const ventana = useRef<HTMLDialogElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
@@ -127,9 +130,17 @@ export function ComoMedir({
           setVista("video");
           setAbierta(true);
         }}
-        className={className}
+        className={iconoVideo ? `group gap-2.5 ${className}` : className}
       >
+        {iconoVideo && (
+          <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-marino text-white transition-colors group-hover:bg-white group-hover:text-marino">
+            <svg viewBox="0 0 24 24" className="size-[18px] translate-x-px" fill="currentColor" focusable="false">
+              <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
+            </svg>
+          </span>
+        )}
         {texto}
+        {iconoVideo && <span className="sr-only"> (video)</span>}
       </button>
       <dialog
         ref={ventana}

@@ -72,7 +72,7 @@ export function EncabezadoFCliente({
                 <li key={e.id}>
                   <a
                     href={e.url}
-                    className="rounded-full px-3.5 py-2 font-titulo text-[16px] font-semibold text-[#0b2545] no-underline hover:bg-[#eef5ff]"
+                    className="rounded-full px-2 py-2 font-titulo text-[16px] font-semibold whitespace-nowrap text-[#0b2545] no-underline hover:bg-[#eef5ff] xl:px-3.5"
                   >
                     {e.texto}
                   </a>
@@ -184,15 +184,18 @@ export function EncabezadoFCliente({
             </li>
           ))}
         </ul>
-        <div className="px-5">
-          <a
-            href={boton.url}
-            onClick={() => menu.current?.close()}
-            className="flex min-h-14 items-center justify-center rounded-full bg-[#155eeb] font-titulo text-[18px] font-bold text-white no-underline"
-          >
-            {boton.texto}
-          </a>
-        </div>
+        {/* Sin texto (la ficha, donde la compra ya está en la página) no sale el botón vacío. */}
+        {boton.texto && (
+          <div className="px-5">
+            <a
+              href={boton.url}
+              onClick={() => menu.current?.close()}
+              className="flex min-h-14 items-center justify-center rounded-full bg-[#155eeb] font-titulo text-[18px] font-bold text-white no-underline"
+            >
+              {boton.texto}
+            </a>
+          </div>
+        )}
       </dialog>
 
       {carrito &&

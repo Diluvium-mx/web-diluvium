@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { IconoTache } from "../landing/piezas";
 
-export function VentanaFichaD({ etiqueta, titulo, boton, cerrar, children }: { etiqueta: string; titulo: string; boton: string; cerrar: string; children: ReactNode }) {
+export function VentanaFichaD({ titulo, boton, cerrar, children }: { titulo: string; boton: string; cerrar: string; children: ReactNode }) {
   const ventana = useRef<HTMLDialogElement>(null);
   const [abierta, setAbierta] = useState(false);
   useEffect(() => {
@@ -30,7 +30,7 @@ export function VentanaFichaD({ etiqueta, titulo, boton, cerrar, children }: { e
           </svg>
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[14px] font-bold tracking-[0.06em] text-[#9a6700] uppercase">{etiqueta}</span>
+          {/* Sin la etiqueta café «Ficha técnica» arriba del título (dueño, 7-dic-2026: no hay doble título). */}
           <span className="block font-titulo text-[20px] leading-tight font-semibold text-[#0b2545]">{titulo}</span>
           <span className="mt-0.5 block text-[16px] font-semibold text-[#0b2545] underline decoration-2 underline-offset-4">{boton}</span>
         </span>

@@ -167,6 +167,10 @@ negocio).
   `landing-articulo`. Cada sección puede llevar `fondo` (blanco, niebla, cielo o marino) y `ola` (la ola de arriba:
   corta, larga, capas o pie; `ola_espejo` la voltea). Las plantillas se arman con los textos reales de la tienda; se
   editan en el administrador y en el editor local como la portada y el producto.
+  Ficha de B1 (dueño, 7-dic-2026, revisión de portada contra ficha): antes de las reseñas lleva beneficios,
+  `landing-video` (video con controles en la página, `VideoPagina.tsx`) y `landing-caja` (lo que trae la caja,
+  `Caja.tsx`); el botón de Shark Tank es una pieza `logo` con `popup_video` dentro de la ficha. La portada usa el
+  mismo muro de reseñas que la ficha (`dos_columnas`) con 4 elegidas, y «Ver más» abre las demás ahí mismo.
 - **Contenido:** portada en `contenido/tema/index.b1.json` («Portada · versión B1 (prueba)») y ficha en
   `product.b1.json` («Producto · versión B1 (prueba)»…). Las secciones son de tipo
   `landing-*` (`src/components/secciones/landing/`); la ficha es `landing-ficha` (`Ficha.tsx`, `Galeria.tsx`,
@@ -400,6 +404,10 @@ con el estilo de D y su tipo `e-…`). Se le habla de «usted». Cada parte llev
   y lleva a lo que sigue después de la tabla (`e/SaltarFicha.tsx`; `e/IrAPliegue.tsx` ya no se usa, no se borró). Se
   quitó el plegable «Qué viene en la caja» de la compuerta, porque ya lo dice «Esto trae la caja». En la portada, «lo
   que está en juego» ya no lleva reseña.
+- **Menú (dueño, 5-dic-2026, propuesta D «ayuda primero»):** cabe en una pantalla. Arriba el empleado recortado dentro
+  del recuadro azul con «help_title» y el botón de WhatsApp («help_button», «help_image»); los productos en cuadros con
+  foto (grupo «productos», `image`); el renglón «Repuestos y accesorios» (grupo «repuestos») con las fotos chicas de los
+  «repuesto»; las páginas en cuatro cuadros con ícono (grupo «principal», `icon` casa, telefono, personas o blog).
 - **Textos con datos:** además de los de siempre, `{resenas}` (reseñas publicadas) y `{mensual}` (`rellenarE`).
 - **Dato de la inundación:** AMIS, comunicado de enero de 2026 citado por El Cronista y Publimetro (9-ene-2026): en
   las lluvias de octubre de 2025 se pagaron 404 millones por 2,578 viviendas, unos 157 mil pesos por siniestro.

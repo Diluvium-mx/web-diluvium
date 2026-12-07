@@ -5,6 +5,8 @@
 // razones en renglones grandes con palomita (piezas «point»), el botón «Ver la compuerta» que lleva al producto (dueño,
 // 27-nov-2026: toda portada debe llevar al producto, como B y D) y el de WhatsApp. «Ver tamaños y precios» pasó al
 // final de «Compra con confianza» (ConfianzaC).
+// Revisión del 7-dic-2026 (C1-I2): «Ver la compuerta» sube arriba de envío y meses, para que en el celular no lo tape la
+// barra de abajo, y junto a las estrellas va el sello de Shark Tank («shark_video»: abre su ventana).
 
 import Image from "next/image";
 import type { PropsSeccion } from "../registro";
@@ -15,6 +17,7 @@ import { formato } from "../landing/formato";
 import { IconoWhatsapp } from "../landing/piezas";
 import { BOTON_C, BOTON_WHATSAPP_C, CalificacionC, DatosConIcono, PalomitaC } from "./comun";
 import { CarruselGiratorioC } from "./CarruselGiratorioC";
+import { SelloSharkC } from "./SelloSharkC";
 
 export function PortadaC({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -30,7 +33,7 @@ export function PortadaC({ seccion }: PropsSeccion) {
     <section data-seccion="c-portada" aria-labelledby="titulo-portada-c" className="bg-(--c-fondo) text-(--c-texto)">
       {/* Cada pieza va suelta y .portada-c (versiones.css) les da su orden. En la computadora: el texto a la izquierda y
           la vitrina a la derecha. */}
-      <div className="portada-c marco-version flex flex-col gap-3 pt-6 pb-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-14 lg:gap-y-3 lg:pt-12 lg:pb-12">
+      <div className="portada-c marco-version flex flex-col gap-2 pt-6 pb-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-14 lg:gap-y-3 lg:pt-12 lg:pb-12">
         {texto(a, "subheading") && (
           <p className="pc-etiqueta m-0 font-titulo text-[16px] font-semibold text-(--c-acento)">
             <span>{formato(textoVersion(a, "subheading"))}</span>
@@ -39,8 +42,9 @@ export function PortadaC({ seccion }: PropsSeccion) {
         <h1 id="titulo-portada-c" className="pc-titulo titulo-version titulo-c m-0 text-[36px] leading-[1.1] md:text-[54px]">
           {formato(textoVersion(a, "heading"))}
         </h1>
-        <div className="pc-calif">
+        <div className="pc-calif flex flex-wrap items-center gap-x-4 gap-y-0">
           <CalificacionC numero={calificacion()} texto={tx(a, "rating_text", "más de 200 reseñas")} />
+          <SelloSharkC a={a} className="min-h-10!" />
         </div>
         {texto(a, "text") && <p className="pc-texto m-0 text-[19px] leading-[1.55]">{formato(textoVersion(a, "text"))}</p>}
         {fotos.length > 0 ? (
@@ -74,7 +78,9 @@ export function PortadaC({ seccion }: PropsSeccion) {
           </ul>
         )}
         {(producto || whatsapp) && (
-          <div className="pc-boton mt-3 grid gap-3">
+          // El botón va justo después del texto, antes de envío y meses (style order 5, igual que pc-texto; manda el
+          // orden del código): así en el celular no lo tapa la barra de WhatsApp y Llamar (dueño, 7-dic-2026).
+          <div className="pc-boton mt-1 grid gap-3 lg:mt-3" style={{ order: 5 }}>
             {producto && (
               <a href={producto} data-evento="boton_portada" className={BOTON_C}>
                 {textoVersion(a, "button_text")} →

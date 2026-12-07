@@ -2,7 +2,7 @@
 
 // B1: foto de antes y después que se desliza. Se arrastra desde cualquier punto de la foto (mouse o dedo), se puede
 // tocar para saltar ahí y se mueve con las flechas del teclado (Inicio/Fin a los extremos). Al primer movimiento se
-// esconde la pista «Desliza».
+// esconde la pista «Deslice».
 //
 // Fluido en el celular (14-nov-2026): al arrastrar no se vuelve a dibujar nada con React. La posición vive en una
 // referencia y, una vez por cuadro (requestAnimationFrame), solo se mueven tres capas con `transform`, que el
@@ -51,7 +51,7 @@ export function Comparador({
   desvanecerEtiquetas?: boolean;
   /** Cada cuántos ms se repite la invitación a deslizar (sin límite) mientras nadie toque la foto. */
   repetirCada?: number;
-  /** Texto de la pista de arriba (editable); si no, «← Desliza →» o «← Arrastra la línea →». */
+  /** Texto de la pista de arriba (editable); si no, «← Deslice →» o «← Arrastre la línea →» (de usted, dueño). */
   pista?: string;
 }) {
   // Solo para lectores de pantalla y la pista: se actualiza al soltar o con el teclado, no en cada movimiento.
@@ -304,7 +304,7 @@ export function Comparador({
           movido ? "opacity-0" : "opacity-100"
         }`}
       >
-        {pista || (enFoto ? "← Desliza →" : "← Arrastra la línea →")}
+        {pista || (enFoto ? "← Deslice →" : "← Arrastre la línea →")}
       </span>
     </div>
   );

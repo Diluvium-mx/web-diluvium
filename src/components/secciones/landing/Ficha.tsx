@@ -31,6 +31,7 @@ import { Estrellas, Foto, IconoPalomita } from "./piezas";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { limpiarHtml } from "@/components/comunes/Texto";
 import { tieneSonido } from "@/lib/videos";
+import { VentanaSharkTank } from "./VentanaSharkTank";
 
 type Resena = { nombre: string; calificacion: number; texto: string; fotos: string[] };
 const PUBLICADAS = resenas.pagina as Resena[];
@@ -142,6 +143,8 @@ export function FichaVersion({ seccion, producto }: PropsSeccion) {
   const puntos = seccion.bloques.filter((b) => b.tipo === "point" && texto(b.ajustes, "text"));
   const tiendas = seccion.bloques.filter((b) => b.tipo === "marketplace" && texto(b.ajustes, "link"));
   const resena = seccion.bloques.find((b) => b.tipo === "review");
+  // Shark Tank (dueño, 7-dic-2026): la misma pieza «logo» con «popup_video» que la portada.
+  const shark = seccion.bloques.find((b) => b.tipo === "logo" && texto(b.ajustes, "popup_video"));
   const tituloConfianza = r("trust_heading");
 
   const precio = pesos(venta.precio);
@@ -180,7 +183,7 @@ export function FichaVersion({ seccion, producto }: PropsSeccion) {
             medios={galeria}
             forma={texto(a, "gallery_style") === "baja" ? "baja" : "normal"}
             pie={r("media_caption")}
-            pista={tx(a, "drag_hint", "← Arrastra la línea →")}
+            pista={tx(a, "drag_hint", "← Arrastre la línea →")}
             tocaParaOir={tx(a, "sound_hint", "Toque para oír")}
           />
         </div>
@@ -294,6 +297,39 @@ export function FichaVersion({ seccion, producto }: PropsSeccion) {
                 </li>
               ))}
             </ul>
+          )}
+
+          {/* Shark Tank (revisión de portada contra ficha, dueño 7-dic-2026): la ficha no lo tenía. Va debajo de la compra,
+              donde la persona decide, y abre la misma ventana con la foto y el video del programa que la portada. */}
+          {shark && (
+            <VentanaSharkTank
+              marca={{ "data-pieza": shark.id }}
+              className="mt-4 flex min-h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl border-2 border-linea bg-white px-3 py-1.5 text-[15px] font-semibold text-marino shadow-[0_2px_6px_-3px_rgba(12,30,51,0.35)] transition-colors hover:border-marino"
+              etiqueta={`${texto(shark.ajustes, "text")} ${texto(shark.ajustes, "alt") || "Shark Tank México"}`.trim()}
+              titulo={texto(shark.ajustes, "popup_title") || "Shark Tank México"}
+              foto={texto(shark.ajustes, "popup_image") || undefined}
+              alt={texto(shark.ajustes, "popup_alt") || undefined}
+              video={texto(shark.ajustes, "popup_video")}
+            >
+              {texto(shark.ajustes, "text") && <span className="text-texto-suave">{texto(shark.ajustes, "text")}</span>}
+              {texto(shark.ajustes, "image") && (
+                // En su marco para que el acercamiento del editor no se salga.
+                <picture className="block shrink-0 overflow-hidden rounded-md">
+                  <Foto
+                    src={texto(shark.ajustes, "image")}
+                    alt={texto(shark.ajustes, "alt")}
+                    sizes="120px"
+                    className="h-10 w-auto"
+                    style={estiloFoto(shark.ajustes)}
+                    marca={marcaEditar(seccion.id, shark.id, "image")}
+                  />
+                </picture>
+              )}
+              {texto(shark.ajustes, "name") && <span>{texto(shark.ajustes, "name")}</span>}
+              <svg viewBox="0 0 24 24" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </VentanaSharkTank>
           )}
 
           {/* «show_description» (23-nov-2026): la descripción del producto del catálogo, para los repuestos y accesorios,

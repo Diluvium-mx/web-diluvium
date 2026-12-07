@@ -74,7 +74,7 @@ export function Galeria({
   /** «cuadrada» (versión E, dueño 4-dic-2026): todas las fotos y videos 1:1 en celular, tableta y computadora. */
   forma?: "normal" | "baja" | "cuadrada";
   pie?: string;
-  /** Pista del antes y después («← Arrastra la línea →»). */
+  /** Pista del antes y después («← Arrastre la línea →»). */
   pista?: string;
   tocaParaOir?: string;
 }) {

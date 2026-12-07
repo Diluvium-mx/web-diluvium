@@ -10,7 +10,7 @@ import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { conMensaje, datosVenta, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { IconoWhatsapp } from "../landing/piezas";
-import { claseFondoD, EtiquetaD, TARJETA_D, TituloD } from "./comun";
+import { claseFondoD, TARJETA_D, TituloD } from "./comun";
 import { VideoMedirC } from "../c/VideosC";
 import { producto as productoCatalogo } from "@/components/producto/catalogo";
 import { AsistenteDCliente, type OpcionAsistente, type TextosAsistente } from "./AsistenteDCliente";
@@ -63,10 +63,9 @@ export function AsistenteD({ seccion }: PropsSeccion) {
   const whatsapp = texto(a, "whatsapp_link");
   const video = texto(a, "video");
   return (
-    <section data-seccion="d-asistente" id="asistente" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "gris")} scroll-mt-24 py-12 md:py-20`}>
+    <section data-seccion="d-asistente" id="asistente" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "gris")} scroll-mt-24 py-8 md:py-12`}>
       <div className="marco-version grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-14">
         <div>
-          <EtiquetaD>{formato(textoVersion(a, "subheading"))}</EtiquetaD>
           <TituloD id={`titulo-${seccion.id}`}>{formato(textoVersion(a, "heading"))}</TituloD>
           {texto(a, "text") && <p className="m-0 mt-4 text-[18px] leading-[1.6]">{formato(textoVersion(a, "text"))}</p>}
           {foto && (

@@ -103,12 +103,19 @@ SECCIONES = {
     "landing-contacto": "Versión: formas de contacto y formulario", "landing-historia": "Versión: historia por capítulos",
     "landing-premios": "Versión: reconocimientos y premios", "landing-cita": "Versión: mensaje con firma",
     "landing-blog": "Versión: artículos del blog", "landing-articulo": "Versión: artículo del blog",
+    # Ficha de B1 (dueño, 7-dic-2026): lo que trae la caja y el video de cómo se pone.
+    "landing-caja": "Versión: lo que trae la caja", "landing-video": "Versión: video con controles",
     # Versión C (24-nov-2026).
     "c-encabezado": "C: encabezado", "c-portada": "C: primera pantalla", "c-historias": "C: así funciona (paso a paso)",
     "c-cifras": "C: cifras", "c-tamanos": "C: elegir tamaño", "c-resenas": "C: reseñas",
     "c-preguntas": "C: preguntas frecuentes", "c-cierre": "C: cierre con sello", "c-pie": "C: pie de página",
     "c-ficha": "C: ficha del producto", "c-ayuda": "C: te atiende una persona", "c-confianza": "C: compra con confianza",
     "c-pagos": "C: formas de pago", "c-barra": "C: barra de WhatsApp y teléfono (celular)",
+    # Revisión de portada y ficha de C (7-dic-2026).
+    "c-caja": "C: qué viene en la caja", "c-beneficios": "C: beneficios", "c-video": "C: video de cómo se pone",
+    "c-detalles": "C: detalles plegables", "c-tapon": "C: tapón para la coladera", "c-problema": "C: el problema (lo que está en juego)",
+    "c-resultado": "C: antes y después", "c-objeciones": "C: dudas resueltas", "c-usos": "C: dónde se pone",
+    "c-resenas-cortas": "C: tres reseñas con foto", "c-familia": "C: nuestros productos",
     # Páginas secundarias de C y D (25-nov-2026): la misma pieza con el aspecto de cada versión.
     "c-titulo": "C: título de la página", "c-productos": "C: productos en tarjetas",
     "c-contacto": "C: formas de contacto y formulario", "c-historia": "C: historia por capítulos",
@@ -125,6 +132,11 @@ SECCIONES = {
     "d-confianza": "D: Shark Tank, dónde más nos encuentras y garantía", "d-especificaciones": "D: ficha técnica",
     "d-otros": "D: otros productos", "d-pagos": "D: formas de pago", "d-cierre": "D: cierre", "d-pie": "D: pie de página",
     "d-barra": "D: botón flotante de WhatsApp",
+    # Versión D, revisión del 7-dic-2026: la historia de la portada y las partes nuevas de la ficha.
+    "d-problema": "D: lo que está en juego", "d-resultado": "D: el resultado (video de la prueba con agua)",
+    "d-pasos": "D: su puerta protegida en 3 pasos", "d-objeciones": "D: dudas con «aunque»", "d-usos": "D: dónde se usa",
+    "d-pila": "D: esto trae la caja", "d-beneficios": "D: beneficios con cita de reseña",
+    "d-video": "D: video «Así se instala»", "d-despues": "D: tapón para la coladera (lo que necesita después)",
     # Versión E (1-dic-2026): docs/investigacion-portada-y-producto.md.
     "e-encabezado": "E: barra de la oferta y encabezado", "e-entrada": "E: primera pantalla (promesa y video real)",
     "e-problema": "E: lo que está en juego", "e-resultado": "E: el resultado", "e-pasos": "E: plan en 3 pasos",
@@ -145,6 +157,8 @@ SECCIONES = {
     "f-calculadora": "F: calculadora de lo que cuesta cada temporada", "f-recorrido": "F: recorrido del agua capa por capa",
     "f-preguntas": "F: preguntas con buscador", "f-cierre": "F: cierre azul", "f-franja": "F: franja de la hecha a la medida",
     "f-pie": "F: pie de página", "f-barra": "F: barra flotante de compra", "f-configurador": "F: ficha (configurador por pasos)",
+    "f-prueba": "F: foto, reseñas y Shark Tank (arriba de la ficha)", "f-confianza": "F: reseñas con foto y garantía (ficha)",
+    "f-empresa": "F: quiénes somos y premios (portada)",
 }
 
 BLOQUES = {
@@ -173,6 +187,9 @@ BLOQUES = {
     "objection": "Duda con «aunque» (ícono y título)", "place": "Lugar donde se usa (foto, título y texto)",
     "fold": "Sección plegable (con «content» = ficha muestra la ficha técnica; «show» apagado la oculta)",
     "hidden_review": "Reseña que no se muestra (nombre y texto tal como aparecen)",
+    # Versión D (7-dic-2026).
+    "use": "Lugar donde se usa (foto, título y texto)", "featured": "Reseña escogida (se elige por su foto)",
+    "extra": "Lo que viene con la compra (ícono y texto)",
 }
 
 # Nombres de campos que dependen de la pieza (24-nov-2026): en «Fotos de un artículo», «image» es la de arriba e
@@ -239,7 +256,13 @@ FIJAS = {
     "compare_source": "Comparación: fuente",
     "compare_image": "Comparación: foto que la ilustra",
     "jump": "Mostrar la flecha para saltar la ficha técnica en este dato",
+    "help_title": "Menú: pregunta junto al empleado",
+    "help_button": "Menú: botón de WhatsApp junto al empleado",
+    "help_image": "Menú: foto del empleado (recortada, sin fondo)",
+    "help_alt": "Menú: descripción de la foto del empleado",
     "skip_label": "Flecha de la ficha técnica: lo que dice a quien no ve",
+    "open_count": "Cuántas reseñas se ven al abrir (vacío = 5)",
+    "first_button": "Botón para ver todas las reseñas ({n} = cuántas son)",
     "compare_alt": "Comparación: descripción de la foto",
     "proof_text": "Prueba (si no hay reseña)",
     "play_text": "Video: texto del botón de play",
@@ -273,6 +296,19 @@ FIJAS = {
     "video_alt": "Video: descripción para quien no lo ve",
     "badge_link": "Etiqueta: enlace (a dónde lleva al tocarla)",
     "badge_logo": "Etiqueta: logo a un lado",
+    # Versión D, revisión del 7-dic-2026.
+    "badge_video": "Etiqueta: video de YouTube (abre la ventana de Shark Tank)",
+    "badge_popup_title": "Ventana de Shark Tank: título", "badge_popup_image": "Ventana de Shark Tank: foto",
+    "badge_popup_alt": "Ventana de Shark Tank: descripción de la foto",
+    "shark_badge": "Shark Tank: texto de la etiqueta junto al título",
+    "shark_popup_image": "Shark Tank: foto de la ventana", "shark_popup_alt": "Shark Tank: descripción de la foto de la ventana",
+    "all_button": "Botón para ver todas las reseñas ({n} = cuántas son)", "all_link": "Botón de todas las reseñas: a dónde lleva",
+    "show_bars": "Mostrar las barras de estrellas", "bars_label": "Barras de estrellas: nombre para quien no ve la pantalla",
+    "card_text": "Tarjeta: texto", "hide_until_scroll": "Esconder hasta pasar el botón de comprar",
+    "secure_text": "Pago seguro: texto debajo del botón", "secure_label": "Pago seguro: nombre de los logos para quien no ve",
+    "show_price": "Mostrar el precio", "whatsapp_heading": "Título arriba del botón de WhatsApp",
+    "quote": "Cita de una reseña publicada (palabras del cliente)", "quote_name": "Cita: nombre como aparece en la reseña",
+    "popup_title": "Ventana del video: título", "stars_label": "Estrellas: nombre para quien no ve la pantalla",
     "price_prefix": "Texto antes del precio",
     "help_link": "Botón del asistente: enlace",
     "other_link": "Enlace a otro producto",

@@ -33,15 +33,29 @@ function Flecha({ izquierda = false, className = "size-6" }: { izquierda?: boole
   );
 }
 
-export function ListaResenasC({ resenas, temas, textos }: { resenas: R[]; temas: { id: string; nombre: string }[]; textos: Textos }) {
+export function ListaResenasC({
+  resenas,
+  temas,
+  textos,
+  alAbrir = AL_ABRIR,
+  primerBoton,
+}: {
+  resenas: R[];
+  temas: { id: string; nombre: string }[];
+  textos: Textos;
+  /** Cuántas se ven al abrir (5 si no se dice). La portada de E pone 3 (dueño, 7-dic-2026). */
+  alAbrir?: number;
+  /** Texto del botón mientras solo se ven las del principio ({n} = todas las de la lista); después, «verMas». */
+  primerBoton?: string;
+}) {
   const [tema, setTema] = useState<string | null>(null);
-  const [cuantas, setCuantas] = useState(AL_ABRIR);
+  const [cuantas, setCuantas] = useState(alAbrir);
   const [abierta, setAbierta] = useState<number | null>(null);
   const [foto, setFoto] = useState(0);
   const ventana = useRef<HTMLDialogElement>(null);
   const dedo = useRef<number | null>(null);
   const listaRef = useRef<HTMLUListElement>(null);
-  const conFlecha = cuantas > AL_ABRIR;
+  const conFlecha = cuantas > alAbrir;
   // La flecha flotante: sale y se va con las mismas reglas que en B (landing/flechaResenas.ts; dueño, 4-dic-2026).
   const aLaVista = useFlechaResenas(listaRef, conFlecha, `${cuantas}|${tema}`);
   /** Lleva a la parte que sigue después de las reseñas, justo debajo del encabezado fijo. */
@@ -55,7 +69,7 @@ export function ListaResenasC({ resenas, temas, textos }: { resenas: R[]; temas:
   const lista = tema ? resenas.filter((r) => r.temas.includes(tema)) : resenas;
   const elegir = (t: string | null) => {
     setTema(t);
-    setCuantas(AL_ABRIR);
+    setCuantas(alAbrir);
   };
   const abrir = (i: number) => {
     setAbierta(i);
@@ -146,7 +160,7 @@ export function ListaResenasC({ resenas, temas, textos }: { resenas: R[]; temas:
             data-evento="ver_mas_resenas"
             className="inline-flex min-h-[60px] w-full cursor-pointer flex-wrap items-center justify-center gap-x-2 rounded-2xl border-[2.5px] border-(--c-tinta) bg-white px-7 font-titulo text-[18px] font-medium text-(--c-tinta) hover:bg-(--c-tinta) hover:text-white sm:w-auto"
           >
-            {textos.verMas.replace("{n}", String(lista.length - cuantas))}
+            {primerBoton && cuantas <= alAbrir ? primerBoton.replace("{n}", String(lista.length)) : textos.verMas.replace("{n}", String(lista.length - cuantas))}
           </button>
         </div>
       )}

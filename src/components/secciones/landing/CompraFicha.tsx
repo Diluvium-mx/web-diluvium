@@ -289,7 +289,8 @@ export function CompraFicha({
         <fieldset id="tamanos" className="m-0 scroll-mt-28 border-0 p-0" aria-describedby={aviso ? idAviso : undefined}>
           <legend className="float-left flex min-h-9 items-center p-0 font-titulo text-[17px] font-medium">
             {formato(titulo)}
-            {actual && <span className="ml-2 font-sans text-[15px] font-semibold text-texto-suave">· {actual.nombre}</span>}
+            {/* Sin «·» (regla del dueño): el tamaño elegido va aparte, en gris. */}
+            {actual && <span className="ml-2.5 font-sans text-[15px] font-semibold text-texto-suave">{actual.nombre}</span>}
           </legend>
           {textoMedir && !textoAyuda && (
             <ComoMedir

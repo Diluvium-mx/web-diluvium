@@ -83,8 +83,10 @@ export function ProductosVersion({ seccion }: PropsSeccion) {
                     {calif && (
                       <p className="m-0 mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13.5px] font-semibold sm:mt-3 sm:text-[14px]">
                         <Estrellas className="size-4" />
-                        <span>
-                          {calif.promedio.toFixed(1)} · {calif.total} {tx(a, "reviews_text", "reseñas")}
+                        {/* Sin «·» (regla del dueño): calificación en negritas y reseñas en gris, como en C y D. */}
+                        <strong>{calif.promedio.toFixed(1)}</strong>
+                        <span className="font-normal text-texto-suave">
+                          {calif.total} {tx(a, "reviews_text", "reseñas")}
                         </span>
                       </p>
                     )}

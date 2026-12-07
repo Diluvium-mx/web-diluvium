@@ -1,14 +1,14 @@
 // Estilos de las páginas secundarias de C y D (25-nov-2026). Las dos son para el cliente ideal (40 a 60 años, en el
 // celular): letra de 18 px o más, botones de 56 px o más y mucho contraste. Se ven distintas:
 //   C: fondos azul muy claro, esquinas muy redondas, etiqueta azul arriba del título (comun.tsx de C).
-//   D: blanco con azul marino y una rayita amarilla debajo de cada título (como una tienda grande: andafacil.com),
-//      tarjetas con borde fino y sombra suave, migas de pan arriba del título. Usa los botones y fondos de d/comun.tsx.
+//   D: blanco con azul marino (como una tienda grande: andafacil.com), tarjetas con borde fino y sombra suave, migas
+//      de pan arriba del título. Sin etiqueta arriba del título ni rayita amarilla debajo (dueño, 7-dic-2026). Usa los botones y fondos de d/comun.tsx.
 // En los dos, comprar es naranja (el de la marca) y WhatsApp verde.
 
 import type { ReactNode } from "react";
 import { BOTON_C, BOTON_C_SEC, BOTON_WHATSAPP_C, claseFondoC, Etiqueta, TITULO_C } from "../c/comun";
 import type { ClasesFormulario } from "../landing/FormularioVersion";
-import { BOTON_D, BOTON_D_MARINO, BOTON_D_WHATSAPP, claseFondoD, EtiquetaD } from "../d/comun";
+import { BOTON_D, BOTON_D_MARINO, BOTON_D_WHATSAPP, claseFondoD } from "../d/comun";
 
 export type Estilo = "c" | "d";
 
@@ -44,7 +44,8 @@ export const ESTILOS = {
     insignia: "bg-(--c-acento) text-white",
   },
   d: {
-    seccion: "py-12 md:py-20",
+    // Dueño, 7-dic-2026: juntar lo más posible los espacios en blanco.
+    seccion: "py-8 md:py-12",
     h1: "titulo-version m-0 mt-1.5 text-[36px] leading-[1.1] text-[#0b2545] md:text-[50px]",
     h2: "titulo-version m-0 mt-1.5 text-[30px] leading-[1.15] text-[#0b2545] md:text-[40px]",
     h3: "titulo-version m-0 text-[24px] leading-[1.2] text-[#0b2545] md:text-[28px]",
@@ -72,15 +73,16 @@ export function clasesFormulario(estilo: Estilo): ClasesFormulario {
   };
 }
 
-/** Lo que va arriba del título: en C la etiqueta azul; en D la etiqueta en mayúsculas (la de las piezas de D). */
+/** Lo que va arriba del título: en C la etiqueta azul; en D nada (dueño, 7-dic-2026: no hay doble título). */
 export function Arriba({ estilo, children, oscuro = false }: { estilo: Estilo; children?: ReactNode; oscuro?: boolean }) {
-  if (!children) return null;
-  return estilo === "c" ? <Etiqueta oscuro={oscuro}>{children}</Etiqueta> : <EtiquetaD oscuro={oscuro}>{children}</EtiquetaD>;
+  if (!children || estilo === "d") return null;
+  return <Etiqueta oscuro={oscuro}>{children}</Etiqueta>;
 }
 
-/** En D, la rayita amarilla debajo de cada título (como en las piezas de D); en C, nada. */
-export function Raya({ estilo }: { estilo: Estilo }) {
-  return estilo === "d" ? <span className="mt-3 block h-1.5 w-16 rounded-full bg-[#ffc83d]" aria-hidden="true" /> : null;
+/** La rayita amarilla debajo de cada título era de D; el dueño la quitó el 7-dic-2026, así que ya no pinta nada. */
+export function Raya(props: { estilo: Estilo }) {
+  void props;
+  return null;
 }
 
 /** Flecha «›» para botones y migas de pan. */

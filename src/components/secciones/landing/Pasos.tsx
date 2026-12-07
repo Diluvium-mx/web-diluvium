@@ -83,6 +83,7 @@ export function PasosVersion({ seccion }: PropsSeccion) {
                   }}
                   className={CLASE_BOTON_SECUNDARIO}
                   conPasos={false}
+                  iconoVideo
                 />
               ) : (
                 <VentanaTabla

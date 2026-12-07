@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { conMensaje, datosVenta, pesos } from "@/components/secciones/landing/datos";
+import { conMensaje } from "@/components/secciones/landing/datos";
 import { CLASE_BOTON, CLASE_ENLACE, Estrellas, IconoWhatsapp } from "@/components/secciones/landing/piezas";
 import { VentanaSharkTank } from "@/components/secciones/landing/VentanaSharkTank";
-import { producto } from "@/components/producto/catalogo";
 import { FICHA_G, WHATSAPP, type Entrada } from "./config";
 import { notaTienda, resenasConFoto } from "./datosG";
 import { NivelAgua } from "./NivelAgua";
@@ -211,67 +210,44 @@ function Resenas() {
   );
 }
 
-/** La familia de productos en renglones, de la más alta a la más chica. Aquí sí va el precio («desde»). */
-function Productos() {
-  const desde = (handle: string) => {
-    const v = producto(handle)?.variantes;
-    return v?.length ? pesos(Math.min(...v.map((x) => x.precio))) : "";
-  };
-  const venta = datosVenta();
-  const filas = [
-    {
-      href: FICHA_G,
-      foto: "/media/arcads/aprobadas/recorte-compuerta.png",
-      nombre: "Compuerta Anti-Inundaciones",
-      para: `Aguanta hasta 50 cm de agua. Para puertas de ${venta?.desde ?? 69} a ${venta?.hasta ?? 120} cm de ancho.`,
-      precio: desde("compuerta-anti-inundaciones"),
-      principal: true,
-    },
-    {
-      href: "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
-      foto: "/media/arcads/aprobadas/tipoF-1-medida-especial-fonda-herreria.webp",
-      nombre: "Compuerta hecha a la medida",
-      para: "Para cocheras, negocios y entradas de 121 a 250 cm de ancho.",
-      precio: desde("compuerta-anti-inundaciones-hecha-a-la-medida"),
-    },
-    {
-      href: "/products/mini-compuerta",
-      foto: "/media/arcads/aprobadas/recorte-mini.png",
-      nombre: "Mini Compuerta",
-      para: "Mide 30 cm de alto. Para donde el agua sube poco.",
-      precio: desde("mini-compuerta"),
-    },
-    {
-      href: "/products/tapon-inflable-anti-inundaciones",
-      foto: "/media/arcads/aprobadas/recorte-tapon.png",
-      nombre: "Tapón inflable",
-      para: "Tapa la coladera para que el agua no regrese por el drenaje.",
-      precio: desde("tapon-inflable-anti-inundaciones"),
-    },
-  ];
+// Reconocimientos (dueño, 7-dic-2026): la portada solo enseña la empresa; la familia de productos con precios ya no va
+// aquí (va en las fichas). G ya tiene su historia («Hecha en Los Mochis»), así que aquí van los premios, los mismos de
+// Nosotros. Shark Tank abre su ventana con el video.
+const PREMIOS = [
+  { foto: "/media/files/efa26da4-9212-47bd-9505-e11b44a1a765_1.jpg", focal: "50% 20%", alt: "Luis con el premio a la calidad", titulo: "Premio Oro y Plata a la Calidad", texto: "Galardonados a nivel nacional en la Ciudad de México" },
+  { foto: "/media/files/480881100_1042952801187486_2810394445159684620_n_1.jpg", focal: "50% 50%", alt: "Premio Acelera y Envía 2023, primer lugar Diluvium", titulo: "Ganador del premio «Acelera y Envía»", texto: "Elaborado por Wortev y Estafeta" },
+  { foto: "/media/files/Frame_718.jpg", focal: "50% 30%", alt: "Luis presentando el proyecto Control de Inundaciones", titulo: "Primer lugar en Innovación Estatal", texto: "Instituto Sinaloense de la Juventud" },
+  { foto: "/media/files/IMG_3514_2.jpg", focal: "50% 50%", alt: "Cartel del campamento POSiBLE", titulo: "Seleccionados en el campamento nacional POSiBLE", texto: "Programa nacional de emprendimiento" },
+  { foto: "/media/files/Frame_721.jpg", focal: "50% 35%", alt: "Entrega de un reconocimiento a Luis", titulo: "Premio municipal de la juventud en emprendimiento", texto: "Instituto Municipal de la Juventud" },
+];
+
+function Reconocimientos() {
   return (
-    <section aria-labelledby="g-productos" className="bg-niebla py-14 lg:py-24">
+    <section aria-labelledby="g-premios" className="bg-niebla py-14 lg:py-24">
       <div className="marco-version">
-        <Titulo id="g-productos">Elija según su entrada</Titulo>
-        <ul className="m-0 mt-8 list-none divide-y divide-linea overflow-hidden rounded-2xl bg-white p-0 lg:mt-10">
-          {filas.map((f) => (
-            <li key={f.nombre}>
-              <Link href={f.href} className="group grid grid-cols-[80px_minmax(0,1fr)] items-center gap-4 p-4 hover:bg-niebla/60 sm:grid-cols-[120px_minmax(0,1fr)_auto] sm:gap-6 sm:p-5">
-                <div className={`relative aspect-square overflow-hidden rounded-xl ${f.foto.endsWith(".png") ? "bg-niebla" : ""}`}>
-                  <Image src={f.foto} alt="" fill sizes="120px" className={f.foto.endsWith(".png") ? "object-contain p-2" : "object-cover"} />
-                </div>
-                <div>
-                  <h3 className={`m-0 font-titulo leading-tight font-bold text-tinta group-hover:underline ${f.principal ? "text-[22px] sm:text-[26px]" : "text-[19px] sm:text-[22px]"}`}>
-                    {f.nombre}
-                  </h3>
-                  <p className="m-0 mt-1 max-w-[52ch] text-[16px] leading-6 text-texto-suave">{f.para}</p>
-                  <p className="m-0 mt-1.5 text-[16px] font-bold text-marino sm:hidden">Desde {f.precio}</p>
-                </div>
-                <p className="m-0 hidden text-right sm:block">
-                  <span className="block text-[14px] text-texto-suave">Desde</span>
-                  <span className="font-titulo text-[24px] font-extrabold text-marino">{f.precio}</span>
-                </p>
-              </Link>
+        <Titulo id="g-premios">Reconocidos por nuestro trabajo</Titulo>
+        <p className="m-0 mt-3 max-w-[52ch] text-[18px] leading-7 text-texto-suave">Premios y programas que han respaldado a Diluvium.</p>
+        <ul className="m-0 mt-8 grid list-none grid-cols-2 gap-3 p-0 sm:gap-4 lg:mt-10 lg:grid-cols-3">
+          <li className="overflow-hidden rounded-2xl bg-white">
+            <VentanaSharkTank {...SHARK} etiqueta="Ver a Diluvium en Shark Tank México" className="group block w-full cursor-pointer text-left">
+              <span className="relative block aspect-[4/3] overflow-hidden">
+                <Image src={SHARK.foto} alt={SHARK.alt} fill sizes="(min-width: 1024px) 400px, 50vw" className="object-cover" style={{ objectPosition: "50% 15%" }} />
+              </span>
+              <span className="block p-4">
+                <span className="block font-titulo text-[17px] leading-tight font-bold text-tinta group-hover:underline sm:text-[19px]">{SHARK.titulo}</span>
+                <span className="mt-1 block text-[15px] font-semibold text-marino">Ver el video</span>
+              </span>
+            </VentanaSharkTank>
+          </li>
+          {PREMIOS.map((p) => (
+            <li key={p.titulo} className="overflow-hidden rounded-2xl bg-white">
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <Image src={p.foto} alt={p.alt} fill sizes="(min-width: 1024px) 400px, 50vw" className="object-cover" style={{ objectPosition: p.focal }} />
+              </div>
+              <div className="p-4">
+                <h3 className="m-0 font-titulo text-[17px] leading-tight font-bold text-tinta sm:text-[19px]">{p.titulo}</h3>
+                <p className="m-0 mt-1 text-[15px] leading-5 text-texto-suave">{p.texto}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -349,8 +325,8 @@ export function PortadaG({ entrada }: { entrada: Entrada }) {
       <ConYSin />
       <Pasos />
       <Resenas />
-      <Productos />
       <Historia />
+      <Reconocimientos />
       <Cierre />
     </>
   );

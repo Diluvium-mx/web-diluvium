@@ -8,7 +8,7 @@ import { texto } from "@/lib/contenido";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { datosVenta, pesos, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
-import { claseFondoD, EtiquetaD, TARJETA_D, TituloD } from "./comun";
+import { claseFondoD, TARJETA_D, TituloD } from "./comun";
 
 export function OtrosD({ seccion, producto }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -18,9 +18,8 @@ export function OtrosD({ seccion, producto }: PropsSeccion) {
     .filter((x) => x.venta);
   if (!tarjetas.length) return null;
   return (
-    <section data-seccion="d-otros" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "gris")} py-12 md:py-20`}>
+    <section data-seccion="d-otros" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "gris")} py-8 md:py-12`}>
       <div className="marco-version">
-        <EtiquetaD>{formato(textoVersion(a, "subheading"))}</EtiquetaD>
         <TituloD id={`titulo-${seccion.id}`}>{formato(textoVersion(a, "heading"))}</TituloD>
         <ul className="m-0 mt-7 grid list-none grid-cols-2 gap-3 p-0 md:gap-5 lg:grid-cols-4">
           {tarjetas.map(({ b, venta }) => {

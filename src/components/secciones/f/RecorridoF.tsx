@@ -6,11 +6,12 @@ import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { tx } from "../landing/datos";
-import { claseFondoF, rellenarF, TituloF } from "./comun";
+import { claseFondoF, rellenarF, soloOtroProducto, TituloF } from "./comun";
 import { RecorridoFCliente } from "./RecorridoFCliente";
 
-export function RecorridoF({ seccion }: PropsSeccion) {
+export function RecorridoF({ seccion, producto }: PropsSeccion) {
   const a = seccion.ajustes;
+  if (soloOtroProducto(a, producto)) return null;
   const etapas = seccion.bloques
     .filter((b) => b.tipo === "stage" && texto(b.ajustes, "heading"))
     .map((b) => ({

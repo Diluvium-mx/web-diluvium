@@ -5,6 +5,7 @@ import { PIEZAS_CD } from "./cd/registro";
 import { PIEZAS_D } from "./d/registro";
 import { PIEZAS_E } from "./e/registro";
 import { PIEZAS_F } from "./f/registro";
+import { PIEZAS_C } from "./c/registro";
 import type { Seccion } from "@/lib/contenido";
 import type { Producto } from "@/components/producto/catalogo";
 import { Espaciador } from "./Espaciador";
@@ -71,6 +72,8 @@ import { PremiosVersion } from "./landing/Premios";
 import { CitaVersion } from "./landing/Cita";
 import { BlogVersion } from "./landing/Blog";
 import { ArticuloVersion } from "./landing/ArticuloVersion";
+import { CajaVersion } from "./landing/Caja";
+import { VideoPaginaVersion } from "./landing/VideoPagina";
 
 // `producto` llega en las páginas de producto (el de esa página); en las demás páginas no viene.
 /** «slugArticulo»: el artículo del blog de la página (/v/<versión>/blogs/blog/<artículo>), para «landing-articulo». */
@@ -128,6 +131,8 @@ const PIEZAS: Record<string, PiezaSeccion> = {
   "landing-cita": CitaVersion,
   "landing-blog": BlogVersion,
   "landing-articulo": ArticuloVersion,
+  "landing-caja": CajaVersion,
+  "landing-video": VideoPaginaVersion,
   // Versión C (24-nov-2026): partes completamente nuevas (src/components/secciones/c).
   "c-encabezado": EncabezadoC,
   "c-portada": PortadaC,
@@ -143,6 +148,7 @@ const PIEZAS: Record<string, PiezaSeccion> = {
   "c-confianza": ConfianzaC,
   "c-pagos": PagosC,
   "c-barra": BarraAyudaC,
+  ...PIEZAS_C,
   ...PIEZAS_CD,
   ...PIEZAS_D,
   // Versión E (1-dic-2026): src/components/secciones/e.

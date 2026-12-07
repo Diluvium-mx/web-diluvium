@@ -170,7 +170,6 @@
    "tipo": "d-especificaciones",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Ficha técnica",
     "heading": "Medidas y material",
     "note": "¿No sabe qué medida es su tubería? Mándenos una foto por WhatsApp y le ayudamos."
    },
@@ -230,7 +229,6 @@
    "tipo": "d-resenas",
    "ajustes": {
     "fondo": "gris",
-    "subheading": "Reseñas de clientes",
     "heading": "Lo que dicen del tapón",
     "text": "",
     "product_filter": "/products/tapon-inflable-anti-inundaciones",
@@ -300,7 +298,6 @@
    "tipo": "d-dudas",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Antes de comprar",
     "heading": "Las {n} dudas más comunes",
     "other_question": "¿No está su duda?",
     "other_text": "Escríbanos y le contesta una persona del equipo.",
@@ -356,7 +353,6 @@
    "tipo": "d-otros",
    "ajustes": {
     "fondo": "gris",
-    "subheading": "También le puede servir",
     "heading": "Otros productos",
     "from_text": "Desde",
     "button_text": "Ver producto"

@@ -1,5 +1,6 @@
 // Piezas propias de la versión D (25-nov-2026): portada, ficha, asistente para elegir el tamaño, reseñas por páginas,
-// las 12 dudas, confianza, ficha técnica, otros productos, encabezado, pie y WhatsApp flotante.
+// las 12 dudas, confianza, ficha técnica, otros productos, encabezado, pie y WhatsApp flotante. Desde el 7-dic-2026,
+// también la historia de la portada (HistoriaD) y las partes nuevas de la ficha (FichaExtrasD).
 
 import type { ComponentType } from "react";
 import type { PropsSeccion } from "../registro";
@@ -17,6 +18,8 @@ import { PagosD } from "./PagosD";
 import { CierreD } from "./CierreD";
 import { PieD } from "./PieD";
 import { BarraD } from "./BarraD";
+import { ObjecionesD, PasosD, ProblemaD, ResultadoD, UsosD } from "./HistoriaD";
+import { BeneficiosD, DespuesD, PilaD, VideoD } from "./FichaExtrasD";
 
 export const PIEZAS_D: Record<string, ComponentType<PropsSeccion>> = {
   "d-encabezado": EncabezadoD,
@@ -33,4 +36,13 @@ export const PIEZAS_D: Record<string, ComponentType<PropsSeccion>> = {
   "d-cierre": CierreD,
   "d-pie": PieD,
   "d-barra": BarraD,
+  "d-problema": ProblemaD,
+  "d-resultado": ResultadoD,
+  "d-pasos": PasosD,
+  "d-objeciones": ObjecionesD,
+  "d-usos": UsosD,
+  "d-pila": PilaD,
+  "d-beneficios": BeneficiosD,
+  "d-video": VideoD,
+  "d-despues": DespuesD,
 };

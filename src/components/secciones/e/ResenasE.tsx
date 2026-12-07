@@ -8,7 +8,9 @@
 // piezas «hidden_review» (nombre y texto como aparecen) sacan una reseña en particular (el dueño quitó la de 1 estrella
 // de la XXL el 1-dic-2026); la calificación sigue contando todas las publicadas, igual que la tienda. Con
 // «product_filter» (p. ej. la XXL), solo las de ese producto. En la portada (dueño, 4-dic-2026) va este mismo bloque
-// entero, sin mandar a la ficha, y termina con la pregunta para la parte siguiente («bridge»).
+// entero, sin mandar a la ficha, y termina con la pregunta para la parte siguiente («bridge»). Desde el 7-dic-2026
+// (dueño) la portada abre con 3 («open_count») y el botón «Ver las {n} reseñas» («first_button»); al tocarlo siguen
+// apareciendo ahí mismo de 10 en 10.
 
 import type { CSSProperties } from "react";
 import type { PropsSeccion } from "../registro";
@@ -83,6 +85,8 @@ export function ResenasE({ seccion }: PropsSeccion) {
             <ListaResenasC
               resenas={lista}
               temas={temas.map(({ id, nombre }) => ({ id, nombre }))}
+              alAbrir={typeof a.open_count === "number" && a.open_count > 0 ? a.open_count : undefined}
+              primerBoton={texto(a, "first_button") ? textoVersion(a, "first_button") : undefined}
               textos={{
                 temas: texto(a, "topics_text"),
                 todas: tx(a, "all_text", "Todas"),

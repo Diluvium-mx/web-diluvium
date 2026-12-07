@@ -4,10 +4,11 @@
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { tx } from "../landing/datos";
-import { IconoF, rellenarF } from "./comun";
+import { IconoF, rellenarF, soloOtroProducto } from "./comun";
 
-export function FranjaF({ seccion }: PropsSeccion) {
+export function FranjaF({ seccion, producto }: PropsSeccion) {
   const a = seccion.ajustes;
+  if (soloOtroProducto(a, producto)) return null;
   return (
     <section data-seccion={seccion.tipo} className="bg-[#0b2545] text-white">
       <div className="marco-version flex flex-col gap-4 py-7 sm:flex-row sm:items-center sm:gap-5">

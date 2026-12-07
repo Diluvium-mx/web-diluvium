@@ -40,6 +40,8 @@ export function FamiliaE({ seccion }: PropsSeccion) {
                         <span className="block">
                           <span className="text-[15px] text-[#4a5568]">{varios || principal ? tx(a, "from_text", "Desde") : ""} </span>
                           <span className="font-titulo text-[22px] font-bold text-[#0b2545]">{pesos(venta.precio)}</span>
+                          {/* El precio de antes siempre tachado, como en la ficha (revisión de la noche, 7-dic-2026). */}
+                          {venta.precioAntes && <s className="ml-2 text-[15px] text-[#4a5568]">{pesos(venta.precioAntes)}</s>}
                         </span>
                       )}
                       <span className="mt-2 flex min-h-11 items-center justify-center rounded-lg bg-[#0b2545] px-3 text-center text-[16px] font-semibold text-white">

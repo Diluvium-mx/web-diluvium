@@ -161,15 +161,6 @@
      }
     },
     {
-     "id": "review_2",
-     "tipo": "review",
-     "ajustes": {
-      "image": "/media/resenas/ddacd39a-42e3-4a40-931a-2773db43a6b0-card-small.jpg",
-      "focal": "50% 50%",
-      "zoom": 1
-     }
-    },
-    {
      "id": "review_3",
      "tipo": "review",
      "ajustes": {
@@ -195,15 +186,6 @@
       "focal": "50% 50%",
       "zoom": 1
      }
-    },
-    {
-     "id": "review_6",
-     "tipo": "review",
-     "ajustes": {
-      "image": "/media/resenas/e4a8bdf1-0b99-44d4-b265-73ea291c8396-card-small.jpg",
-      "focal": "50% 50%",
-      "zoom": 1
-     }
     }
    ]
   },
@@ -213,7 +195,7 @@
    "ajustes": {
     "fondo": "cielo",
     "ola": "capas",
-    "heading": "La solución definitiva\nContra inundaciones",
+    "heading": "Adiós a los costales de arena",
     "heading_before": "Lo de siempre",
     "image_before": "/media/arcads/aprobadas/g20a-b1-portada73-antes-costales.webp",
     "alt_before": "Entrada tapada con costales de arena",
@@ -290,45 +272,9 @@
    "ajustes": {
     "fondo": "blanco",
     "ola": "corta",
-    "heading": "Hecha para que el agua no pase"
+    "heading": "Tranquilidad cada temporada de lluvias"
    },
    "bloques": [
-    {
-     "id": "benefit_1",
-     "tipo": "benefit",
-     "ajustes": {
-      "image": "/media/arcads/aprobadas/g04-c1-paso3-agua-afuera-real.webp",
-      "alt": "Agua de la inundación afuera y piso seco adentro, detrás de la compuerta",
-      "heading": "Detiene hasta 50 cm de agua",
-      "text": "Funda de neopreno impermeable y tira de hule en todo el contorno. El agua se queda afuera.",
-      "focal": "50% 50%",
-      "zoom": 1
-     }
-    },
-    {
-     "id": "benefit_2",
-     "tipo": "benefit",
-     "ajustes": {
-      "image": "/media/arcads/aprobadas/g03-c1-paso2-la-pone-afuera.webp",
-      "alt": "Unas manos colocan la compuerta en el marco de cantera de la puerta",
-      "heading": "Lista en minutos, sin modificaciones costosas",
-      "text": "Se ajusta a presión con su gato mecánico, sin perforar ni modificar su entrada. Cuando avisan tormenta, le da tiempo.",
-      "focal": "50% 50%",
-      "zoom": 1
-     }
-    },
-    {
-     "id": "benefit_3",
-     "tipo": "benefit",
-     "ajustes": {
-      "image": "/media/arcads/aprobadas/g19-b1-portada92-partes-burbujas.jpg",
-      "alt": "Partes de la compuerta, funda de neopreno, gato mecánico, tornillos y marco de acero",
-      "heading": "Acero que aguanta olas y golpes",
-      "text": "Marco de acero de alta resistencia, hecho para la presión del agua y los movimientos bruscos.",
-      "focal": "50% 50%",
-      "zoom": 1
-     }
-    },
     {
      "id": "benefit_4",
      "tipo": "benefit",
@@ -357,11 +303,11 @@
      "id": "benefit_6",
      "tipo": "benefit",
      "ajustes": {
-      "image": "/media/files/Frame_643.jpg",
-      "alt": "Calle inundada y la compuerta frenando el agua en la entrada",
+      "image": "/media/arcads/aprobadas/g23-b1-portada101-de-noche-real.webp",
+      "alt": "De noche, la compuerta Diluvium puesta en la entrada y la casa iluminada y seca adentro",
       "heading": "Duerma tranquilo, aunque llueva fuerte",
       "text": "Las tormentas suelen llegar de noche. La compuerta mantiene el agua afuera y a su familia a salvo.",
-      "focal": "50% 100%",
+      "focal": "50% 50%",
       "zoom": 1
      }
     }
@@ -375,7 +321,7 @@
     "ola": "capas",
     "ola_espejo": true,
     "heading": "3 pasos clave",
-    "button_text": "Ver video",
+    "button_text": "¿Cómo puedo medir mi entrada?",
     "layout": "tarjetas",
     "table_heading": "Tabla de tamaños",
     "table_note": "Mida el ancho de su entrada de marco a marco.",
@@ -424,6 +370,31 @@
    ]
   },
   {
+   "id": "landing_quienes_b1",
+   "tipo": "landing-historia",
+   "ajustes": {
+    "fondo": "niebla",
+    "ola": "corta",
+    "heading": "Quiénes somos"
+   },
+   "bloques": [
+    {
+     "id": "chapter_quienes",
+     "tipo": "chapter",
+     "ajustes": {
+      "subheading": "Hecha en Los Mochis",
+      "heading": "Nacimos para que su familia duerma tranquila cuando llueve",
+      "text": "Vimos a muchas familias perder cada año lo que tanto les costó. Las soluciones de otros países eran muy caras, así que **creamos nuestra propia compuerta, pensada para México.**\n\nLa fabricamos en nuestro taller en Los Mochis, Sinaloa, y nos presentamos en la temporada 10 de Shark Tank México.",
+      "image": "/media/files/7453CB00-0FC6-43F1-967E-293CC2D0D04F.jpg",
+      "alt": "Fabricando una compuerta en el taller de Diluvium",
+      "focal": "50% 40%",
+      "link_text": "Conozca nuestra historia",
+      "link": "/pages/nosotros"
+     }
+    }
+   ]
+  },
+  {
    "id": "landing_preguntas_b1",
    "tipo": "landing-preguntas",
    "ajustes": {
@@ -460,14 +431,6 @@
      }
     },
     {
-     "id": "question_4",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Y si mi piso o mi marco están chuecos?",
-      "description": "<p>La tira de hule absorbe imperfecciones como pequeñas grietas y ligeros desniveles. Si el marco es muy irregular, habría que arreglarlo antes de colocar la compuerta.</p>"
-     }
-    },
-    {
      "id": "question_5",
      "tipo": "question",
      "ajustes": {
@@ -481,32 +444,6 @@
      "ajustes": {
       "heading": "¿Cuándo llega y si no me convence?",
       "description": "<p>Llega en 3 a 5 días hábiles a cualquier parte de México (puede variar en zona extendida) y el envío es gratis. Si no está satisfecho, tiene 1 año para devolverla en su estado original y sin daños. Escríbanos y le decimos cómo.</p>"
-     }
-    },
-    {
-     "id": "question_factura",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Me dan factura?",
-      "description": "<p>Sí. Mándenos sus datos fiscales y su constancia de situación fiscal por WhatsApp o a contacto@diluvium.com.mx y le enviamos su factura.</p>",
-      "whatsapp_message": "Hola, necesito factura de mi compra, ¿qué datos les mando?"
-     }
-    },
-    {
-     "id": "question_6",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Cómo pago?",
-      "description": "<p>Con tarjeta de crédito o débito (hasta 6 meses sin intereses con tarjeta de crédito) o con PayPal. Si prefiere transferencia o depósito, escríbanos por WhatsApp.</p>",
-      "whatsapp_message": "Hola, quiero pagar mi compuerta por transferencia o depósito, ¿me pasan los datos?"
-     }
-    },
-    {
-     "id": "question_7",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Qué incluye?",
-      "description": "<p>La compuerta de acero expandible, su funda hecha a la medida, la tira de hule para el contorno, una llave para girar los tornillos de abajo y plastilina de secado rápido.</p>"
      }
     }
    ]

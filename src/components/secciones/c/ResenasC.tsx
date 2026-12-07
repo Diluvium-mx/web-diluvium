@@ -4,6 +4,8 @@
 // Los temas son piezas «topic»: su nombre y las palabras que lo cuentan (separadas por comas; sin acentos ni
 // mayúsculas), así se cambian en el editor. Todas las reseñas publicadas de 2 estrellas o más; con «product_filter»,
 // solo las de ese producto (la XXL, las hechas a la medida).
+// Con «show_bars» (dueño, 7-dic-2026: ficha de C), junto a la calificación van las barras de cuántas reseñas tiene cada
+// número de estrellas, contando todas las publicadas (también las de 1 estrella); el total es el de todas.
 
 import resenas from "@contenido/resenas.json";
 import type { PropsSeccion } from "../registro";
@@ -25,8 +27,10 @@ export function ResenasC({ seccion }: PropsSeccion) {
   const temas = seccion.bloques
     .filter((b) => b.tipo === "topic" && texto(b.ajustes, "text"))
     .map((b) => ({ id: b.id, nombre: textoVersion(b.ajustes, "text"), palabras: sinAcentos(texto(b.ajustes, "words")).split(",").map((p) => p.trim()).filter(Boolean) }));
-  const lista = (resenas.pagina as Resena[])
-    .filter((r) => Number(r.calificacion) >= MINIMO_ESTRELLAS && (!filtro || r.producto?.url === filtro))
+  const todas = (resenas.pagina as Resena[]).filter((r) => !filtro || r.producto?.url === filtro);
+  const barras = a.show_bars === true;
+  const lista = todas
+    .filter((r) => Number(r.calificacion) >= MINIMO_ESTRELLAS)
     .map((r, i) => {
       const t = sinAcentos(r.texto);
       return {
@@ -47,15 +51,36 @@ export function ResenasC({ seccion }: PropsSeccion) {
         <h2 id={`titulo-${seccion.id}`} className={`${TITULO_C} titulo-c`}>
           {formato(textoVersion(a, "heading"))}
         </h2>
-        <p className="m-0 mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-(--c-tinta)">
-          <span className="font-titulo text-[48px] leading-none font-semibold">{calificacion()}</span>
-          <span className="flex text-estrella" role="img" aria-label={`${calificacion()} de 5 estrellas`}>
-            {[0, 1, 2, 3, 4].map((i) => (
-              <EstrellaC key={i} className="size-7" />
-            ))}
-          </span>
-          <span className="w-full text-[18px] text-(--c-suave)">{tx(a, "rating_text", "{total} reseñas publicadas").replace("{total}", String(lista.length))}</span>
-        </p>
+        <div className={barras ? "mt-4 grid gap-5 md:grid-cols-[auto_minmax(0,26rem)] md:items-center md:gap-12" : ""}>
+          <p className={`m-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-(--c-tinta) ${barras ? "" : "mt-4"}`}>
+            <span className="font-titulo text-[48px] leading-none font-semibold">{calificacion()}</span>
+            <span className="flex text-estrella" role="img" aria-label={`${calificacion()} de 5 estrellas`}>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <EstrellaC key={i} className="size-7" />
+              ))}
+            </span>
+            <span className="w-full text-[18px] text-(--c-suave)">{tx(a, "rating_text", "{total} reseñas publicadas").replace("{total}", String(barras ? todas.length : lista.length))}</span>
+          </p>
+          {barras && (
+            <ul className="m-0 grid list-none gap-2 p-0" aria-label={tx(a, "bars_label", "Reseñas por número de estrellas")}>
+              {[5, 4, 3, 2, 1].map((n) => {
+                const cuantas = todas.filter((r) => Math.round(Number(r.calificacion)) === n).length;
+                return (
+                  <li key={n} className="grid grid-cols-[3.2rem_minmax(0,1fr)_2.8rem] items-center gap-3 text-[17px] text-(--c-tinta)">
+                    <span className="flex items-center gap-1 font-semibold">
+                      {n}
+                      <EstrellaC className="size-4.5 text-estrella" />
+                    </span>
+                    <span className="h-3 overflow-hidden rounded-full bg-(--c-linea)" aria-hidden="true">
+                      <span className="block h-full rounded-full bg-estrella" style={{ width: `${todas.length ? (cuantas / todas.length) * 100 : 0}%` }} />
+                    </span>
+                    <span className="text-right text-(--c-suave)">{cuantas}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
         <div className="mt-6">
           <ListaResenasC
             resenas={lista}

@@ -16,10 +16,9 @@ export function EspecificacionesD({ seccion, producto }: PropsSeccion) {
   const datos = seccion.bloques.filter((b) => b.tipo === "spec" && texto(b.ajustes, "label"));
   if (!datos.length) return null;
   return (
-    <section data-seccion="d-especificaciones" aria-label={textoVersion(a, "subheading", venta) || "Ficha técnica"} className={`${claseFondoD(texto(a, "fondo") || "blanco")} py-6 md:py-10`}>
+    <section data-seccion="d-especificaciones" aria-label={textoVersion(a, "heading", venta) || "Ficha técnica"} className={`${claseFondoD(texto(a, "fondo") || "blanco")} py-6 md:py-10`}>
       <div className="marco-version max-w-[900px]">
         <VentanaFichaD
-          etiqueta={textoVersion(a, "subheading", venta)}
           titulo={textoVersion(a, "heading", venta)}
           boton={tx(a, "button_text", "Ver la ficha completa")}
           cerrar={tx(a, "close_text", "Cerrar")}

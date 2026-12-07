@@ -1,16 +1,18 @@
 // Sección «d-barra»: el botón verde de WhatsApp flotando abajo a la derecha en todas las páginas de D (como en
-// Andafacil), con su texto corto para que se entienda qué es. El mensaje ya dice desde qué página escriben.
+// Andafacil), con su texto corto para que se entienda qué es. El mensaje ya dice desde qué página escriben. Con
+// «hide_until_scroll» (la ficha) sale hasta que el cliente pasa la caja de compra (MostrarAlPasarCompraD).
 
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { conMensaje, tx } from "../landing/datos";
 import { IconoWhatsapp } from "../landing/piezas";
+import { MostrarAlPasarCompraD } from "./BarraDCliente";
 
 export function BarraD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
   const whatsapp = texto(a, "whatsapp_link");
   if (!whatsapp) return null;
-  return (
+  const boton = (
     <a
       data-seccion="d-barra"
       href={conMensaje(whatsapp, tx(a, "whatsapp_message", "Hola, vi su página, ¿me pueden dar información sobre la compuerta anti-inundaciones?"))}
@@ -23,4 +25,5 @@ export function BarraD({ seccion }: PropsSeccion) {
       {tx(a, "whatsapp_text", "¿Dudas? Escríbanos")}
     </a>
   );
+  return a.hide_until_scroll === true ? <MostrarAlPasarCompraD>{boton}</MostrarAlPasarCompraD> : boton;
 }

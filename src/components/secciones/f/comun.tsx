@@ -29,6 +29,16 @@ export const BOTON_F_CONTORNO =
 /** Tarjeta blanca de F. */
 export const TARJETA_F = "rounded-[22px] bg-white shadow-[0_12px_40px_-18px_rgba(11,37,69,0.28)]";
 
+/**
+ * Partes de un solo producto en la ficha de F, que sirve para todos (dueño, 7-dic-2026: la portada es la empresa y la
+ * ficha el producto). Con «producto» puesto, la parte sale solo en la ficha de ese producto; sin producto (la portada)
+ * o sin «producto», sale siempre.
+ */
+export function soloOtroProducto(ajustes: Record<string, unknown>, producto?: { nombre: string }): boolean {
+  const propio = typeof ajustes.producto === "string" ? ajustes.producto.trim() : "";
+  return !!propio && !!producto && producto.nombre !== propio;
+}
+
 /** Fondo de cada parte: blanco o cielo (azul muy claro). */
 export function claseFondoF(fondo: unknown): string {
   return fondo === "cielo" ? "bg-[#eef5ff]" : "bg-white";

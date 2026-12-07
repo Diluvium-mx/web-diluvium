@@ -17,7 +17,7 @@ export function CierreD({ seccion }: PropsSeccion) {
   const chips = seccion.bloques.filter((b) => b.tipo === "chip").map((b) => ({ id: b.id, icono: texto(b.ajustes, "icon"), texto: textoVersion(b.ajustes, "text") }));
   return (
     <section data-seccion="d-cierre" aria-labelledby={`titulo-${seccion.id}`} className="bg-[#0b2545] text-white">
-      <div className={`marco-version grid gap-8 py-12 md:py-16 ${foto ? "lg:grid-cols-2 lg:items-center lg:gap-14" : ""}`}>
+      <div className={`marco-version grid gap-8 py-8 md:py-12 ${foto ? "lg:grid-cols-2 lg:items-center lg:gap-14" : ""}`}>
         {foto && (
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl lg:order-2">
             <Image src={foto} alt={texto(a, "alt")} fill sizes="(min-width: 1024px) 560px, calc(100vw - 32px)" className="object-cover" style={estiloFoto(a)} {...marcaEditar(seccion.id, "", "image")} />

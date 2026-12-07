@@ -137,14 +137,15 @@ export function ElegirTamanoD({
     if (t && t.existencias !== 0) setElegido(t.id);
   }, [tamanos]);
 
-  // La barra se ve mientras el botón de la caja no esté en la pantalla (arriba o abajo). Se revisa al bajar.
+  // La barra se ve solo cuando el botón de la caja ya quedó arriba, al bajar (D1-P2, revisión del 7-dic-2026: al abrir
+  // la ficha tapaba el título y el precio). Se revisa al bajar.
   useEffect(() => {
     if (!conBarra) return;
     let pendiente = 0;
     const revisar = () => {
       pendiente = 0;
       const r = boton.current?.getBoundingClientRect();
-      if (r) setVerBarra(r.bottom < 0 || r.top > window.innerHeight);
+      if (r) setVerBarra(r.bottom < 0);
     };
     const alMover = () => {
       if (!pendiente) pendiente = requestAnimationFrame(revisar);

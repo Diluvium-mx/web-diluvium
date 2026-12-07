@@ -18,6 +18,9 @@ import { FranjaF } from "./FranjaF";
 import { PieF } from "./PieF";
 import { BarraF } from "./BarraF";
 import { FichaF } from "./FichaF";
+import { PruebaF } from "./PruebaF";
+import { ConfianzaF } from "./ConfianzaF";
+import { EmpresaF } from "./EmpresaF";
 
 export const PIEZAS_F: Record<string, ComponentType<PropsSeccion>> = {
   "f-encabezado": EncabezadoF,
@@ -35,4 +38,7 @@ export const PIEZAS_F: Record<string, ComponentType<PropsSeccion>> = {
   "f-pie": PieF,
   "f-barra": BarraF,
   "f-configurador": FichaF,
+  "f-prueba": PruebaF,
+  "f-confianza": ConfianzaF,
+  "f-empresa": EmpresaF,
 };

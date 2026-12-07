@@ -7,7 +7,7 @@ import { texto } from "@/lib/contenido";
 import { datosVenta, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { VideoMedirC } from "../c/VideosC";
-import { claseFondoD, EtiquetaD, TituloD } from "./comun";
+import { claseFondoD, TituloD } from "./comun";
 
 export function MedirD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -17,8 +17,7 @@ export function MedirD({ seccion }: PropsSeccion) {
   return (
     <section data-seccion="d-medir" id="elegir-tamano" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(a.fondo)} scroll-mt-20 py-10 lg:py-14`}>
       <div className="marco-version max-w-[640px]">
-        <EtiquetaD>{textoVersion(a, "subheading")}</EtiquetaD>
-        <TituloD id={`titulo-${seccion.id}`} raya={a.title_line !== false}>
+        <TituloD id={`titulo-${seccion.id}`}>
           {formato(textoVersion(a, "heading"))}
         </TituloD>
         {video && (

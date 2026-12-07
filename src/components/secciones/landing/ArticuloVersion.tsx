@@ -109,7 +109,8 @@ export function ArticuloVersion({ seccion, slugArticulo }: PropsSeccion) {
           <time dateTime={art.publicado}>{art.fecha}</time>
           {art.autor && (
             <>
-              {" · "}
+              {/* Sin «·» (regla del dueño): fecha y autor separados con punto. */}
+              {". "}
               {tx(a, "author_prefix", "Por")} {art.autor}
             </>
           )}

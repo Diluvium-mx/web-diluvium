@@ -9,6 +9,10 @@
 // el precio enorme con el de antes tachado y el %, «Desde» si los tamaños cuestan distinto, y abajo los meses sin
 // intereses con lo que se paga cada mes («months_text» con {mensual}; solo la compuerta estándar los tiene). Y la barra
 // de compra fija abajo en el celular (ElegirTamanoD).
+// Revisión del 7-dic-2026 (la ficha ayuda a decidir y comprar hoy): con «shark_badge» la etiqueta de Shark Tank (abre
+// su ventana con el video) va arriba del título en lugar de la amarilla; con «rating_link» las estrellas llevan a las
+// reseñas; y bajo el botón de añadir, dentro de la caja, el aviso de garantía completo («guarantee_text») y el pago
+// seguro con los logos de las tarjetas, Mercado Pago y PayPal («secure_text»).
 
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
@@ -16,7 +20,9 @@ import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { calificacion, conMensaje, datosVenta, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { IconoWhatsapp } from "../landing/piezas";
+import { LogoMastercard, LogoMercadoPago, LogoPaypal, LogoVisa } from "@/components/pago/Iconos";
 import { BOTON_D_WHATSAPP, CalificacionD, ChipsD, DatosGrandesD, IconoD } from "./comun";
+import { EtiquetaSharkD } from "./PortadaD";
 import { GaleriaD } from "./GaleriaD";
 import { ElegirTamanoD, PrecioD } from "./ElegirTamanoD";
 
@@ -55,8 +61,28 @@ export function FichaD({ seccion, producto }: PropsSeccion) {
           <GaleriaD fotos={fotos} textos={{ contador: tx(a, "photo_text", "Foto {n} de {total}"), ampliar: tx(a, "zoom_text", "Ampliar"), cerrar: tx(a, "close_text", "Cerrar") }} />
         </div>
         <div className="marco-version pt-5 lg:px-0 lg:pt-0">
-          {texto(a, "badge") && <p className="m-0 mb-3 inline-flex rounded-md bg-[#ffc83d] px-3 py-1 text-[15px] font-bold text-[#0b2545]">{textoVersion(a, "badge", venta)}</p>}
-          {texto(a, "rating_text") && <CalificacionD numero={calificacion()} texto={textoVersion(a, "rating_text", venta)} />}
+          {texto(a, "shark_badge") ? (
+            <div className="mb-3">
+              <EtiquetaSharkD
+                texto={textoVersion(a, "shark_badge")}
+                video={texto(a, "shark_video")}
+                logo={texto(a, "shark_logo")}
+                titulo={tx(a, "shark_popup_title", "Shark Tank México")}
+                foto={texto(a, "shark_popup_image")}
+                alt={texto(a, "shark_popup_alt")}
+              />
+            </div>
+          ) : (
+            texto(a, "badge") && <p className="m-0 mb-3 inline-flex rounded-md bg-[#ffc83d] px-3 py-1 text-[15px] font-bold text-[#0b2545]">{textoVersion(a, "badge", venta)}</p>
+          )}
+          {texto(a, "rating_text") &&
+            (texto(a, "rating_link") ? (
+              <a href={texto(a, "rating_link")} data-evento="ver_resenas" className="inline-block no-underline hover:opacity-80">
+                <CalificacionD numero={calificacion()} texto={textoVersion(a, "rating_text", venta)} />
+              </a>
+            ) : (
+              <CalificacionD numero={calificacion()} texto={textoVersion(a, "rating_text", venta)} />
+            ))}
           <h1 id="titulo-ficha-d" className="titulo-version m-0 mt-2 text-[32px] leading-[1.1] text-[#0b2545] md:text-[44px]">
             {formato(titulo)}
           </h1>
@@ -85,6 +111,36 @@ export function FichaD({ seccion, producto }: PropsSeccion) {
                   falta: tx(a, "missing_text", "Primero elija su tamaño."),
                 }}
               />
+            )}
+            {texto(a, "guarantee_text") && (
+              <p className="m-0 mt-5 flex items-start gap-3 border-t border-[#dde2e8] pt-4 text-[17px] leading-[1.5]">
+                <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-[#0b2545] text-[#ffc83d]">
+                  <IconoD nombre="garantia" className="size-5" />
+                </span>
+                <span>{formato(textoVersion(a, "guarantee_text", venta))}</span>
+              </p>
+            )}
+            {texto(a, "secure_text") && (
+              <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+                <span className="flex items-center gap-2 text-[17px] font-semibold text-[#0b2545]">
+                  <IconoD nombre="pago" className="size-5" />
+                  {textoVersion(a, "secure_text")}
+                </span>
+                <span className="flex gap-1.5" role="list" aria-label={tx(a, "secure_label", "Formas de pago")}>
+                  <span role="listitem">
+                    <LogoVisa className="h-7 w-11" />
+                  </span>
+                  <span role="listitem">
+                    <LogoMastercard className="h-7 w-11" />
+                  </span>
+                  <span role="listitem">
+                    <LogoMercadoPago className="h-7 w-11" />
+                  </span>
+                  <span role="listitem" className="flex h-7 w-11 items-center justify-center rounded-[3px] border border-[#dde2e8] bg-white">
+                    <LogoPaypal className="text-[10.5px]" />
+                  </span>
+                </span>
+              </div>
             )}
           </div>
           {whatsapp && texto(a, "whatsapp_heading") && (

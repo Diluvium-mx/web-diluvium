@@ -51,7 +51,7 @@ export function PortadaD({ seccion }: PropsSeccion) {
                 <figcaption className="py-1.5 text-center text-[14px] font-bold tracking-wide text-white uppercase md:text-[16px]" style={{ background: f.color }}>
                   {f.etiqueta}
                 </figcaption>
-                <div className="relative aspect-[3/5] bg-[#f4f6f8] lg:aspect-[3/4]">
+                <div className="relative aspect-square bg-[#f4f6f8] lg:aspect-[3/4]">
                   <Image src={f.src} alt={f.alt} fill priority sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" style={estiloFoto(a, f.campo)} {...marcaEditar(seccion.id, "", f.campo)} />
                 </div>
               </figure>
@@ -66,20 +66,25 @@ export function PortadaD({ seccion }: PropsSeccion) {
         )}
         <div>
           {venta && a.show_price !== false && (
-            <div>
+            <div className="mb-5">
               {texto(a, "price_prefix") && <p className="m-0 mb-1.5 text-[17px] font-semibold text-[#4a5568]">{textoVersion(a, "price_prefix")}</p>}
               <PrecioD precio={venta.precio} antes={venta.precioAntes} grande />
             </div>
           )}
-          <ChipsD className="mt-4" datos={chips} />
-          <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
+          {/* El botón va enseguida de las fotos y antes de los datos, para que se vea sin bajar en el celular (D1-I2,
+              revisión del 7-dic-2026). «Ayúdame a elegir mi tamaño» solo sale si la plantilla trae «help_text»: la
+              portada ya no elige tamaño, eso es trabajo de la ficha. */}
+          <div className="grid gap-3 sm:flex sm:flex-wrap">
             <a href={tx(a, "button_link", "/products/compuerta-anti-inundaciones")} data-evento="boton_portada" className={BOTON_D}>
               {tx(a, "button_text", "Comprar ahora")}
             </a>
-            <a href={tx(a, "help_link", "#asistente")} data-evento="boton_asistente" className={BOTON_D_MARINO}>
-              {tx(a, "help_text", "Ayúdame a elegir mi tamaño")}
-            </a>
+            {texto(a, "help_text") && (
+              <a href={tx(a, "help_link", "#asistente")} data-evento="boton_asistente" className={BOTON_D_MARINO}>
+                {textoVersion(a, "help_text")}
+              </a>
+            )}
           </div>
+          <ChipsD className="mt-5" datos={chips} />
         </div>
       </div>
       {datos.length > 0 && (
@@ -93,11 +98,23 @@ export function PortadaD({ seccion }: PropsSeccion) {
 
 /** La etiqueta de arriba: el logo (si hay) y el texto en amarillo; con enlace, toda es un botón con su flecha. */
 function Etiqueta({ a }: { a: PropsSeccion["seccion"]["ajustes"] }) {
-  const enlace = texto(a, "badge_link");
-  // Con «badge_video» (216, dueño 1-dic-2026) abre una ventana con la foto y el video de Shark Tank en vez de mandar a
-  // la mitad de Nosotros.
-  const video = texto(a, "badge_video");
-  const logo = texto(a, "badge_logo");
+  return (
+    <EtiquetaSharkD
+      texto={textoVersion(a, "badge")}
+      enlace={texto(a, "badge_link")}
+      video={texto(a, "badge_video")}
+      logo={texto(a, "badge_logo")}
+      titulo={tx(a, "badge_popup_title", "Shark Tank México")}
+      foto={texto(a, "badge_popup_image")}
+      alt={texto(a, "badge_popup_alt")}
+    />
+  );
+}
+
+/** La etiqueta amarilla con el logo de Shark Tank. Con «video» abre la ventana con la foto y el video de Shark Tank
+ *  (216, dueño 1-dic-2026); con «enlace» lleva a esa dirección. También la usa la ficha junto al título (FichaD, revisión
+ *  del 7-dic-2026). */
+export function EtiquetaSharkD({ texto: etiqueta, enlace, video, logo, titulo, foto, alt }: { texto: string; enlace?: string; video?: string; logo?: string; titulo: string; foto?: string; alt?: string }) {
   const contenido = (
     <>
       {logo && (
@@ -106,7 +123,7 @@ function Etiqueta({ a }: { a: PropsSeccion["seccion"]["ajustes"] }) {
         </span>
       )}
       <span className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-[#ffc83d] px-3 py-1 text-[15px] leading-tight font-bold text-[#0b2545]">
-        {textoVersion(a, "badge")}
+        {etiqueta}
         {(enlace || video) && (
           <svg viewBox="0 0 24 24" className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
             <path d="M9 6l6 6-6 6" />
@@ -119,10 +136,10 @@ function Etiqueta({ a }: { a: PropsSeccion["seccion"]["ajustes"] }) {
     return (
       <VentanaSharkTank
         className="group inline-flex cursor-pointer items-center gap-2 text-left"
-        etiqueta={textoVersion(a, "badge")}
-        titulo={tx(a, "badge_popup_title", "Shark Tank México")}
-        foto={texto(a, "badge_popup_image") || undefined}
-        alt={texto(a, "badge_popup_alt") || undefined}
+        etiqueta={etiqueta}
+        titulo={titulo}
+        foto={foto || undefined}
+        alt={alt || undefined}
         video={video}
       >
         {contenido}

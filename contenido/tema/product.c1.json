@@ -19,16 +19,30 @@
    "ajustes": {
     "producto": "compuerta-anti-inundaciones",
     "heading": "",
-    "rating_text": "más de 200 reseñas",
-    "shipping_text": "Envío gratis a todo México",
-    "months_text": "Hasta 6 meses sin intereses",
+    "rating_text": "{total} reseñas",
+    "rating_link": "#resenas",
+    "shark_text": "Salió en Shark Tank México",
+    "shark_logo": "/media/files/shark-tank-logo-recortado.png",
+    "shark_video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
+    "shark_popup_title": "Temporada 10 Shark Tank México",
+    "shark_image": "/media/files/Frame_864.jpg",
+    "shark_alt": "Luis en el set de Shark Tank México",
+    "shark_close": "Seguir viendo la compuerta",
+    "from_text": "Desde",
+    "shipping_text": "Envío gratis, llega en 3 a 5 días hábiles",
+    "months_text": "6 meses sin intereses de {mensual}",
     "delivery_text": "Si la pide hoy, llega entre el",
     "delivery_and": "y el",
-    "size_question": "¿Cuál se parece a su entrada?",
+    "size_question": "Elija su tamaño",
+    "measure_text": "¿Cómo medir?",
+    "video_heading": "¿Cómo medir su entrada?",
     "chosen_text": "Elegida",
     "size_result": "Eligió la",
     "size_list": "Primero elija su tamaño",
     "add_button": "Añadir al carrito",
+    "sticky_bar": true,
+    "bar_button": "Elegir mi tamaño",
+    "bar_whatsapp": "Escríbanos por WhatsApp",
     "sold_out": "Agotado",
     "wider_text": "¿Más de 120cm? Cuéntenos más sobre el ancho de su acceso por WhatsApp.",
     "narrower_text": "¿Su entrada mide menos de {desde} cm?",
@@ -166,30 +180,12 @@
      }
     },
     {
-     "id": "trust_envio",
-     "tipo": "trust",
-     "ajustes": {
-      "icon": "envio",
-      "text": "Envío gratis",
-      "subtext": "Llega en 3 a 5 días hábiles"
-     }
-    },
-    {
      "id": "trust_garantia",
      "tipo": "trust",
      "ajustes": {
       "icon": "garantia",
       "text": "1 año de garantía",
-      "subtext": "Por defectos de fábrica"
-     }
-    },
-    {
-     "id": "trust_meses",
-     "tipo": "trust",
-     "ajustes": {
-      "icon": "meses",
-      "text": "Hasta 6 meses sin intereses",
-      "subtext": "Con tarjeta de crédito"
+      "subtext": "Por defectos de fábrica. Si algo falla, le ayudamos. Y si no le convence, tiene 1 año para devolverla en su estado original y sin daños."
      }
     },
     {
@@ -198,76 +194,164 @@
      "ajustes": {
       "icon": "pago",
       "text": "Pago seguro",
-      "subtext": "Tarjeta con Mercado Pago o PayPal"
-     }
-    },
-    {
-     "id": "point_1",
-     "tipo": "point",
-     "ajustes": {
-      "text": "Funda de neopreno impermeable y tira de hule en todo el contorno"
-     }
-    },
-    {
-     "id": "point_2",
-     "tipo": "point",
-     "ajustes": {
-      "text": "Marco de acero de alta resistencia que se ajusta a presión"
-     }
-    },
-    {
-     "id": "point_3",
-     "tipo": "point",
-     "ajustes": {
-      "text": "Reutilizable, con vida útil de 5 a 7 años"
+      "subtext": "Con tarjeta en Mercado Pago o con PayPal"
      }
     }
    ]
   },
   {
-   "id": "c_historias_producto",
-   "tipo": "c-historias",
+   "id": "c_caja_producto",
+   "tipo": "c-caja",
    "ajustes": {
     "fondo": "claro",
-    "subheading": "Así funciona",
-    "heading": "Proteja su casa en 4 pasos sencillos",
-    "text": "No necesita herramientas ni a un albañil."
+    "subheading": "Lo que recibe",
+    "heading": "Esto trae la caja",
+    "text": "Todo lo que necesita para ponerla. No tiene que comprar nada más."
    },
    "bloques": [
     {
-     "id": "slide_1",
-     "tipo": "slide",
+     "id": "item_compuerta",
+     "tipo": "item",
      "ajustes": {
-      "image": "/media/arcads/aprobadas/g02-c1-paso1-lleva-frente.webp",
-      "alt": "Un hombre lleva la compuerta hacia la puerta de su casa",
-      "heading": "Avisan tormenta"
+      "image": "/media/arcads/aprobadas/recorte-compuerta.png",
+      "alt": "Compuerta de acero expandible con su funda",
+      "heading": "Compuerta de acero expandible",
+      "text": "Con su gato mecánico, se ajusta a presión en el marco de su puerta."
      }
     },
     {
-     "id": "slide_2",
-     "tipo": "slide",
+     "id": "item_funda",
+     "tipo": "item",
      "ajustes": {
-      "image": "/media/arcads/aprobadas/g03-c1-paso2-gira-gato-adentro.webp",
-      "alt": "Desde adentro, una mano gira el gato de la compuerta puesta en la puerta",
-      "heading": "La coloca en minutos"
+      "image": "/media/arcads/aprobadas/b1-productos8-funda-celular.jpg",
+      "alt": "Funda de neopreno negra con el logo de Diluvium",
+      "heading": "Funda de neopreno hecha a la medida",
+      "text": "Impermeable, para que no pase el agua."
      }
     },
     {
-     "id": "slide_3",
-     "tipo": "slide",
+     "id": "item_tira",
+     "tipo": "item",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/b1-tira-centrada.jpg",
+      "alt": "Rollo de tira de hule negra",
+      "heading": "Tira de hule para el contorno",
+      "text": "Sella todo el contorno de la compuerta."
+     }
+    },
+    {
+     "id": "item_plastilina",
+     "tipo": "item",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/b1-plastilina-centrada.jpg",
+      "alt": "Barra de plastilina de secado rápido",
+      "heading": "Plastilina de secado rápido",
+      "text": "Para sellar las esquinas."
+     }
+    },
+    {
+     "id": "item_llave",
+     "tipo": "item",
+     "ajustes": {
+      "heading": "Llave para los tornillos",
+      "text": "Para girar los tornillos al colocarla."
+     }
+    }
+   ]
+  },
+  {
+   "id": "c_beneficios_producto",
+   "tipo": "c-beneficios",
+   "ajustes": {
+    "fondo": "blanco",
+    "subheading": "Por qué funciona",
+    "heading": "Hecha para que el agua se quede afuera"
+   },
+   "bloques": [
+    {
+     "id": "benefit_agua",
+     "tipo": "benefit",
      "ajustes": {
       "image": "/media/arcads/aprobadas/g04-c1-paso3-agua-afuera-real.webp",
-      "alt": "La compuerta puesta en la puerta. Afuera el patio inundado y adentro el piso seco",
-      "heading": "El agua se queda afuera"
+      "alt": "La compuerta puesta en la puerta, afuera el patio inundado y adentro el piso seco",
+      "heading": "Detiene hasta 50 cm de agua",
+      "text": "Funda de neopreno impermeable y tira de hule en todo el contorno. El agua se queda afuera.",
+      "focal": "50% 50%"
      }
     },
     {
-     "id": "slide_4",
-     "tipo": "slide",
+     "id": "benefit_facil",
+     "tipo": "benefit",
      "ajustes": {
-      "image": "/media/arcads/aprobadas/g05-c1-paso4-la-guarda.webp",
-      "alt": "La compuerta guardada, recargada en la pared",
-      "heading": "Pasa la lluvia y la guarda"
+      "image": "/media/arcads/aprobadas/g03-c1-paso2-la-pone-afuera.webp",
+      "alt": "Unas manos colocan la compuerta en el marco de cantera de la puerta",
+      "heading": "Se pone en minutos",
+      "text": "Se ajusta a presión con su gato mecánico, aunque nunca haya instalado nada. Su entrada se queda tal como está.",
+      "focal": "51% 18%",
+      "zoom": 1.05
+     }
+    },
+    {
+     "id": "benefit_dura",
+     "tipo": "benefit",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/b1-portada92-partes.jpg",
+      "alt": "Partes de la compuerta, funda de neopreno, gato mecánico, tornillos y marco de acero",
+      "heading": "Dura de 5 a 7 años",
+      "text": "Marco de acero de alta resistencia. Al pasar la lluvia se quita, se guarda y la vuelve a usar la siguiente temporada.",
+      "focal": "50% 50%"
+     }
+    },
+    {
+     "id": "benefit_shark",
+     "tipo": "benefit",
+     "ajustes": {
+      "image": "/media/files/Frame_864.jpg",
+      "alt": "Luis en el set de Shark Tank México",
+      "heading": "Vista en Shark Tank México",
+      "text": "La fabricamos en Los Mochis, Sinaloa, y la presentamos en la temporada 10 de Shark Tank México.",
+      "video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
+      "video_text": "Ver el video del programa",
+      "popup_title": "Temporada 10 Shark Tank México",
+      "close_text": "Seguir viendo la compuerta",
+      "focal": "50% 15%"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c_video_producto",
+   "tipo": "c-video",
+   "ajustes": {
+    "fondo": "claro",
+    "subheading": "Así se pone",
+    "heading": "Mire cómo se pone en minutos",
+    "text": "Del empaque a la puerta, y al final la prueba con agua.",
+    "video": "/media/videos/e0b1071e2bbb46cd99b06fd9e2389483.HD-720p-1.6Mbps-46437998.mp4",
+    "video_poster": "/media/videos/asi-se-pone-inicio.jpg",
+    "alt": "Video de cómo se pone la compuerta en una puerta y de la prueba con agua",
+    "play_text": "Ver cómo se pone"
+   },
+   "bloques": [
+    {
+     "id": "step_1",
+     "tipo": "step",
+     "ajustes": {
+      "heading": "Selle las esquinas con la plastilina"
+     }
+    },
+    {
+     "id": "step_2",
+     "tipo": "step",
+     "ajustes": {
+      "heading": "Ponga la compuerta en el marco"
+     }
+    },
+    {
+     "id": "step_3",
+     "tipo": "step",
+     "ajustes": {
+      "heading": "Gire el gato hasta que quede firme"
      }
     }
    ]
@@ -287,7 +371,8 @@
     "viewer_title": "Reseña {n} de {total}",
     "prev_button": "Anterior",
     "next_button": "Siguiente",
-    "close_text": "Cerrar"
+    "close_text": "Cerrar",
+    "show_bars": true
    },
    "bloques": [
     {
@@ -341,106 +426,117 @@
    ]
   },
   {
-   "id": "c_confianza_producto",
-   "tipo": "c-confianza",
+   "id": "c_detalles_producto",
+   "tipo": "c-detalles",
    "ajustes": {
     "fondo": "claro",
-    "subheading": "Compre con confianza",
-    "heading": "Más de 2,000 familias ya la tienen"
+    "subheading": "Antes de comprar",
+    "heading": "Medidas y materiales"
    },
    "bloques": [
     {
-     "id": "reason_shark",
-     "tipo": "reason",
+     "id": "fold_medidas",
+     "tipo": "fold",
      "ajustes": {
-      "image": "/media/files/SHARK_TANK_LOGO.png",
-      "heading": "Salimos en Shark Tank México",
-      "text": "Presentamos nuestra compuerta en el programa.",
-      "popup_video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
-      "popup_title": "Temporada 10 Shark Tank México",
-      "popup_image": "/media/files/Frame_864.jpg",
-      "popup_alt": "Luis en el set de Shark Tank México"
+      "heading": "Medidas por tamaño",
+      "content": "medidas",
+      "description": "<p>Mida el ancho de su entrada de marco a marco o de pared a pared y elija el tamaño donde quepa esa medida. Si su entrada mide más de {hasta} cm, se la hacemos a la medida.</p>"
      }
     },
     {
-     "id": "reason_meli",
-     "tipo": "reason",
+     "id": "fold_materiales",
+     "tipo": "fold",
      "ajustes": {
-      "image": "/media/files/idS7VeI30G_1772158270429.jpg",
-      "heading": "También estamos en Mercado Libre",
-      "text": "Con reseñas de compradores reales.",
-      "link": "https://articulo.mercadolibre.com.mx/MLM-1966051269-compuerta-anti-inundaciones-defensa-proteccion-contra-agua-_JM"
+      "heading": "Materiales",
+      "content": "materiales"
      }
     },
     {
-     "id": "reason_amazon",
-     "tipo": "reason",
+     "id": "fold_envio",
+     "tipo": "fold",
      "ajustes": {
-      "image": "/media/files/Amazon_icon-icons.com_66787.svg",
-      "heading": "Y en Amazon",
-      "text": "Si prefiere comprar ahí, también nos encuentra.",
-      "link": "https://a.co/d/02c3Uywk"
+      "heading": "Envío y devoluciones",
+      "description": "<p>El envío es gratis a todo México y llega en 3 a 5 días hábiles. En zonas extendidas puede tardar un poco más.</p><p>Si no le convence, tiene 1 año para devolverla en su estado original y sin daños. Escríbanos y le decimos cómo.</p>"
      }
     },
     {
-     "id": "reason_garantia",
-     "tipo": "reason",
+     "id": "fold_garantia",
+     "tipo": "fold",
      "ajustes": {
-      "heading": "1 año de garantía",
-      "text": "Por defectos de fábrica. Si algo falla, le ayudamos. Y si no le convence, tiene 1 año para devolverla en su estado original y sin daños."
-     }
-    }
-   ]
-  },
-  {
-   "id": "c_ayuda_producto",
-   "tipo": "c-ayuda",
-   "ajustes": {
-    "fondo": "blanco",
-    "image": "/media/arcads/aprobadas/c1-ayuda-empleado-celular-sin-fondo.png",
-    "image_cutout": true,
-    "alt": "Empleado de Diluvium con su celular, listo para atenderle",
-    "subheading": "Estamos para ayudarle",
-    "heading": "Y atender su problema de inundaciones",
-    "text": "Somos el equipo de Diluvium en Los Mochis, Sinaloa. Escríbanos o llámenos y le ayudamos a medir su entrada, elegir su tamaño y hacer su pedido.",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
-    "whatsapp_message": "Hola, quiero hablar con alguien de Diluvium, ¿me pueden atender?",
-    "whatsapp_text": "Escríbanos por WhatsApp",
-    "phone_link": "tel:+526682419579",
-    "phone_text": "Llámenos al (668) 241 9579"
-   },
-   "bloques": []
-  },
-  {
-   "id": "c_pagos_producto",
-   "tipo": "c-pagos",
-   "ajustes": {
-    "fondo": "claro",
-    "subheading": "Formas de pago",
-    "heading": "Pague como prefiera",
-    "months_text": "Hasta 6 meses sin intereses con tarjeta de crédito",
-    "invoice_text": "¿Necesita factura? Mándenos su constancia de situación fiscal y se la enviamos."
-   },
-   "bloques": [
-    {
-     "id": "method_tarjeta",
-     "tipo": "method",
-     "ajustes": {
-      "heading": "Tarjeta"
+      "heading": "Garantía",
+      "description": "<p>1 año de garantía por defectos de fábrica. Si algo falla, escríbanos por WhatsApp y le ayudamos.</p>"
      }
     },
     {
-     "id": "method_paypal",
-     "tipo": "method",
+     "id": "spec_1",
+     "tipo": "spec",
      "ajustes": {
-      "heading": "PayPal"
+      "label": "Detiene",
+      "value": "Hasta 50 cm de agua"
      }
     },
     {
-     "id": "method_transferencia",
-     "tipo": "method",
+     "id": "spec_2",
+     "tipo": "spec",
      "ajustes": {
-      "heading": "Transferencia"
+      "label": "Material",
+      "value": "Acero de alta resistencia, forrado con una funda de neopreno impermeable"
+     }
+    },
+    {
+     "id": "spec_3",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Sello",
+      "value": "Tira de hule en todo el contorno y plastilina de secado rápido para las esquinas"
+     }
+    },
+    {
+     "id": "spec_4",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Peso",
+      "value": "Alrededor de 13 kg"
+     }
+    },
+    {
+     "id": "spec_5",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Grosor",
+      "value": "4 cm"
+     }
+    },
+    {
+     "id": "spec_6",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Marco que necesita",
+      "value": "Firme y plano, de al menos 4 cm"
+     }
+    },
+    {
+     "id": "spec_7",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Colocación",
+      "value": "En unos 10 minutos, a presión contra el marco. Se quita en 5."
+     }
+    },
+    {
+     "id": "spec_8",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Vida útil",
+      "value": "De 5 a 7 años, reutilizable"
+     }
+    },
+    {
+     "id": "spec_9",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Hecha en",
+      "value": "Los Mochis, Sinaloa, México"
      }
     }
    ]
@@ -451,7 +547,7 @@
    "ajustes": {
     "fondo": "blanco",
     "subheading": "Preguntas frecuentes",
-    "heading": "Lo que más nos preguntan",
+    "heading": "Preguntas antes de comprar",
     "other_question": "¿Tiene otra pregunta?",
     "other_text": "Le contesta una persona del equipo.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
@@ -534,15 +630,32 @@
    ]
   },
   {
+   "id": "c_tapon_producto",
+   "tipo": "c-tapon",
+   "ajustes": {
+    "fondo": "claro",
+    "subheading": "Para la coladera",
+    "heading": "El agua también puede salir por la coladera",
+    "text": "Cuando el drenaje se satura, el agua sale por las coladeras del patio o del baño. El tapón se mete en la tubería y, al inflarlo, la cierra.",
+    "producto": "tapon-inflable-anti-inundaciones",
+    "image": "/media/arcads/aprobadas/recorte-tapon.png",
+    "alt": "Tapón inflable para coladera",
+    "card_heading": "Tapón inflable para coladera",
+    "from_text": "Desde",
+    "button_text": "Ver el tapón"
+   },
+   "bloques": []
+  },
+  {
    "id": "c_cierre_producto",
    "tipo": "c-cierre",
    "ajustes": {
     "image": "/media/arcads/aprobadas/g14-c1-cierre-tormenta-puerta-ovalo.webp",
     "alt": "La compuerta Diluvium detiene el agua en la puerta de una casa durante una lluvia fuerte",
-    "heading": "Que la próxima lluvia no le tome por sorpresa",
+    "heading": "Elija su tamaño y proteja su casa hoy",
     "text": "Envío gratis a todo México, pago seguro y 1 año de garantía.",
-    "button_text": "Proteger mi casa",
-    "button_link": "/products/compuerta-anti-inundaciones",
+    "button_text": "Elegir mi tamaño",
+    "button_link": "#tamanos",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20duda%20antes%20de%20comprar%20la%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
     "whatsapp_text": "Pregúntenos por WhatsApp",
     "seal_text": "1 AÑO DE GARANTÍA • ENVÍO GRATIS • PAGO SEGURO • "
@@ -582,18 +695,6 @@
      }
     }
    ]
-  },
-  {
-   "id": "c_barra_producto",
-   "tipo": "c-barra",
-   "ajustes": {
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
-    "whatsapp_message": "Hola, vi su página, ¿me pueden dar información sobre la compuerta anti-inundaciones?",
-    "whatsapp_text": "WhatsApp",
-    "phone_link": "tel:+526682419579",
-    "phone_text": "Llamar"
-   },
-   "bloques": []
   }
  ]
 }

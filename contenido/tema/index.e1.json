@@ -15,43 +15,41 @@
     "close_text": "Cerrar",
     "products_heading": "Productos",
     "pages_heading": "Diluvium",
-    "cart_label": "Carrito, {n} artículos"
+    "cart_label": "Carrito, {n} artículos",
+    "help_title": "¿No sabe cuál necesita?",
+    "help_button": "Le ayudamos por WhatsApp",
+    "help_image": "/media/arcads/aprobadas/c1-ayuda-empleado-celular-sin-fondo.png",
+    "help_alt": "Empleado de Diluvium con su celular, listo para atenderle"
    },
    "bloques": [
-    {
-     "id": "link_producto_1",
-     "tipo": "link",
-     "ajustes": {
-      "text": "Todos los productos",
-      "url": "/collections/all-products",
-      "group": "productos"
-     }
-    },
     {
      "id": "link_producto_2",
      "tipo": "link",
      "ajustes": {
-      "text": "Compuerta anti-inundaciones",
+      "text": "Compuerta",
       "url": "/products/compuerta-anti-inundaciones",
-      "group": "productos"
-     }
-    },
-    {
-     "id": "link_producto_3",
-     "tipo": "link",
-     "ajustes": {
-      "text": "Mini compuerta (30 cm de alto)",
-      "url": "/products/mini-compuerta",
-      "group": "productos"
+      "group": "productos",
+      "image": "/media/files/Frame697.jpg"
      }
     },
     {
      "id": "link_producto_4",
      "tipo": "link",
      "ajustes": {
-      "text": "Compuerta XXL a su medida",
+      "text": "Compuerta hecha a la medida",
       "url": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
-      "group": "productos"
+      "group": "productos",
+      "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg"
+     }
+    },
+    {
+     "id": "link_producto_3",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Mini compuerta",
+      "url": "/products/mini-compuerta",
+      "group": "productos",
+      "image": "/media/files/IMG1.jpg"
      }
     },
     {
@@ -60,7 +58,17 @@
      "ajustes": {
       "text": "Tapón para coladera",
       "url": "/products/tapon-inflable-anti-inundaciones",
-      "group": "productos"
+      "group": "productos",
+      "image": "/media/products/Frame237.png"
+     }
+    },
+    {
+     "id": "link_producto_1",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Repuestos y accesorios",
+      "url": "/collections/all-products",
+      "group": "repuestos"
      }
     },
     {
@@ -69,7 +77,8 @@
      "ajustes": {
       "text": "Funda de repuesto",
       "url": "/products/funda-de-repuesto-compuerta-anti-inundaciones",
-      "group": "productos"
+      "group": "repuesto",
+      "image": "/media/products/6.Funda1.1_451c30d4-4312-433a-9e38-636f215c6816.png"
      }
     },
     {
@@ -78,7 +87,8 @@
      "ajustes": {
       "text": "Tira de hule de repuesto",
       "url": "/products/accesorio-tira-de-hule-de-repuesto",
-      "group": "productos"
+      "group": "repuesto",
+      "image": "/media/products/Tiradehule.png"
      }
     },
     {
@@ -87,7 +97,8 @@
      "ajustes": {
       "text": "Plastilina de secado rápido",
       "url": "/products/accesorio-plastilina-de-secado-rapido",
-      "group": "productos"
+      "group": "repuesto",
+      "image": "/media/products/Accesorio3.png"
      }
     },
     {
@@ -96,7 +107,8 @@
      "ajustes": {
       "text": "Inicio",
       "url": "/",
-      "group": "principal"
+      "group": "principal",
+      "icon": "casa"
      }
     },
     {
@@ -114,7 +126,8 @@
      "ajustes": {
       "text": "Contacto",
       "url": "/pages/contact",
-      "group": "principal"
+      "group": "principal",
+      "icon": "telefono"
      }
     },
     {
@@ -123,7 +136,8 @@
      "ajustes": {
       "text": "Nosotros",
       "url": "/pages/nosotros",
-      "group": "principal"
+      "group": "principal",
+      "icon": "personas"
      }
     },
     {
@@ -132,7 +146,8 @@
      "ajustes": {
       "text": "Blog",
       "url": "/blogs/blog",
-      "group": "principal"
+      "group": "principal",
+      "icon": "blog"
      }
     }
    ]
@@ -142,6 +157,7 @@
    "tipo": "e-entrada",
    "ajustes": {
     "heading": "Que el agua se quede afuera",
+    "text": "Se pone en unos 10 minutos y detiene hasta 50 cm de agua.",
     "video": "/media/videos/97ace9cb89da49c5be7042aaedb7e317.HD-720p-1.6Mbps-49405165.mp4",
     "video_poster": "/media/files/97ace9cb89da49c5be7042aaedb7e317.thumbnail.0000000000.jpg",
     "alt": "Prueba real con agua. La compuerta Diluvium detiene el agua y del otro lado el piso queda seco",
@@ -149,7 +165,7 @@
     "sound_hint": "Toque para oír",
     "rating_text": "+2000 ventas",
     "rating_link": "#resenas",
-    "shark_text": "Como lo viste en Shark Tank",
+    "shark_text": "Así como lo vio en Shark Tank México",
     "shark_logo": "/media/files/shark-tank-logo-recortado.png",
     "shark_video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
     "shark_popup_title": "Temporada 10 Shark Tank México",
@@ -321,7 +337,7 @@
    "ajustes": {
     "fondo": "gris",
     "heading": "En su casa, su cochera o su negocio",
-    "bridge": "¿Cuantos tienen su compuerta de Diluvium?"
+    "bridge": "¿Cuántos tienen su compuerta de Diluvium?"
    },
    "bloques": [
     {
@@ -374,7 +390,9 @@
     "prev_button": "Anterior",
     "next_button": "Siguiente",
     "close_text": "Cerrar",
-    "bridge": "¿Qué protección necesita para las lluvias fuertes?"
+    "bridge": "¿Y quién está detrás de Diluvium?",
+    "open_count": 3,
+    "first_button": "Ver las {n} reseñas"
    },
    "bloques": [
     {
@@ -436,71 +454,76 @@
    ]
   },
   {
-   "id": "e_familia",
-   "tipo": "e-familia",
+   "id": "e_premios_portada",
+   "tipo": "e-premios",
    "ajustes": {
     "fondo": "gris",
-    "heading": "Elija lo que necesita",
-    "from_text": "Desde",
-    "button_text": "Ver producto"
+    "heading": "🏆 Reconocimientos y premios",
+    "text": "Nuestro esfuerzo ha sido reconocido en varias ocasiones, lo que nos motiva a seguir creciendo."
    },
    "bloques": [
     {
-     "id": "product_compuerta",
-     "tipo": "product",
+     "id": "award_shark",
+     "tipo": "award",
      "ajustes": {
-      "producto": "compuerta-anti-inundaciones",
-      "featured": true,
-      "image": "/media/files/Frame697.jpg",
-      "alt": "Compuerta anti-inundaciones Diluvium puesta en una puerta",
-      "heading": "Compuerta anti-inundaciones",
-      "text": "Para entradas de {desde} a {hasta} cm. Detiene hasta 50 cm de agua.",
-      "button_text": "Ver la compuerta"
+      "image": "/media/files/Frame_864.jpg",
+      "focal": "50% 15%",
+      "alt": "Luis en el set de Shark Tank México",
+      "heading": "Temporada 10 Shark Tank México",
+      "video": "https://www.youtube.com/watch?v=BZDYqZTzlzo"
      }
     },
     {
-     "id": "product_medida",
-     "tipo": "product",
+     "id": "award_calidad",
+     "tipo": "award",
      "ajustes": {
-      "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
-      "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
-      "alt": "Compuerta XXL hecha a la medida en una puerta doble",
-      "heading": "Compuerta XXL a su medida",
-      "text": "Para entradas de hasta 2.5 m de ancho."
+      "image": "/media/files/efa26da4-9212-47bd-9505-e11b44a1a765_1.jpg",
+      "focal": "50% 20%",
+      "alt": "Luis con el premio a la calidad",
+      "heading": "Premio Oro y Plata a la Calidad",
+      "text": "Galardonados a nivel nacional en la Ciudad de México"
      }
     },
     {
-     "id": "product_mini",
-     "tipo": "product",
+     "id": "award_acelera",
+     "tipo": "award",
      "ajustes": {
-      "producto": "mini-compuerta",
-      "image": "/media/files/IMG1.jpg",
-      "alt": "Mini compuerta Diluvium de 30 cm de alto",
-      "heading": "Mini compuerta",
-      "text": "30 cm de alto, para filtraciones ligeras."
+      "image": "/media/files/480881100_1042952801187486_2810394445159684620_n_1.jpg",
+      "alt": "Premio Acelera y Envía 2023, primer lugar para Diluvium",
+      "heading": "Ganador del premio «Acelera y Envía»",
+      "text": "Elaborado por Wortev y Estafeta"
      }
     },
     {
-     "id": "product_tapon",
-     "tipo": "product",
+     "id": "award_innovacion",
+     "tipo": "award",
      "ajustes": {
-      "producto": "tapon-inflable-anti-inundaciones",
-      "image": "/media/products/Frame237.png",
-      "alt": "Tapón inflable para coladera",
-      "heading": "Tapón para coladera",
-      "text": "Para el agua que sale por la coladera."
+      "image": "/media/files/Frame_718.jpg",
+      "alt": "Luis presentando el proyecto Control de Inundaciones",
+      "heading": "Primer lugar en Innovación Estatal",
+      "text": "Instituto Sinaloense de la Juventud",
+      "focal": "50% 30%"
      }
     },
     {
-     "id": "product_repuestos",
-     "tipo": "product",
+     "id": "award_posible",
+     "tipo": "award",
      "ajustes": {
-      "link": "/collections/all-products",
-      "image": "/media/products/6.Funda1.1_451c30d4-4312-433a-9e38-636f215c6816.png",
-      "alt": "Funda de repuesto de la compuerta",
-      "heading": "Repuestos",
-      "text": "Funda, tira de hule y plastilina de secado rápido.",
-      "button_text": "Ver todos"
+      "image": "/media/files/IMG_3514_2.jpg",
+      "alt": "Cartel del campamento POSiBLE",
+      "heading": "Seleccionados campamento nacional POSiBLE",
+      "text": "Programa nacional de emprendimiento y networking"
+     }
+    },
+    {
+     "id": "award_municipal",
+     "tipo": "award",
+     "ajustes": {
+      "image": "/media/files/Frame_721.jpg",
+      "alt": "Entrega de un reconocimiento a Luis",
+      "heading": "Ganador en emprendimiento, premio municipal de la juventud",
+      "text": "Otorgado por el Instituto Municipal de la Juventud",
+      "focal": "50% 35%"
      }
     }
    ]

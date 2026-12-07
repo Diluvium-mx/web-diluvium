@@ -58,7 +58,12 @@ function fondoDe(s: Seccion): Fondo | null {
     case "landing-historia":
     case "landing-cita":
     case "landing-articulo":
+    // Ficha de B1: el video de cómo se pone (7-dic-2026).
+    case "landing-video":
       return "blanco";
+    // Ficha de B1: lo que trae la caja (7-dic-2026).
+    case "landing-caja":
+      return "cielo";
     case "landing-productos":
     case "landing-contacto":
     case "landing-premios":

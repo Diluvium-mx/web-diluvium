@@ -185,7 +185,6 @@
    "tipo": "d-especificaciones",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Ficha técnica",
     "heading": "Medidas y materiales"
    },
    "bloques": [
@@ -268,7 +267,6 @@
    "tipo": "d-dudas",
    "ajustes": {
     "fondo": "gris",
-    "subheading": "Antes de comprar",
     "heading": "Las {n} dudas más comunes",
     "other_question": "¿No está su duda?",
     "other_text": "Escríbanos y le contesta una persona del equipo.",
@@ -332,7 +330,6 @@
    "tipo": "d-otros",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "También le puede servir",
     "heading": "Otros productos",
     "from_text": "Desde",
     "button_text": "Ver producto"

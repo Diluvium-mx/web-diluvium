@@ -1,6 +1,9 @@
 // Sección «e-encabezado»: la barra delgada con la oferta («offer_text») y el encabezado de E (EncabezadoECliente).
-// Menú: piezas «link» (texto, dirección y grupo: «productos» va bajo «Productos»; los demás también salen arriba en la
-// computadora). Las demás páginas de E lo toman de la portada.
+// Menú: piezas «link» (texto, dirección y grupo). Desde el 5-dic-2026 (dueño eligió la propuesta D, «ayuda primero»):
+// «productos» van en cuadros con su foto («image»); «repuestos» es el renglón «Repuestos y accesorios» y lleva las fotos
+// chicas de los «repuesto»; los demás («principal») son las páginas con su ícono («icon») y también salen arriba en la
+// computadora. Arriba del menú, el empleado con «help_title» y el botón de WhatsApp («help_button», «help_image»).
+// Las demás páginas de E lo toman de la portada.
 
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
@@ -18,7 +21,8 @@ export function EncabezadoE({ seccion }: PropsSeccion) {
       oferta={textoVersion(a, "offer_text")}
       enlaces={seccion.bloques
         .filter((b) => b.tipo === "link" && texto(b.ajustes, "text") && texto(b.ajustes, "url"))
-        .map((b) => ({ id: b.id, texto: textoVersion(b.ajustes, "text"), url: texto(b.ajustes, "url"), grupo: texto(b.ajustes, "group") }))}
+        .map((b) => ({ id: b.id, texto: textoVersion(b.ajustes, "text"), url: texto(b.ajustes, "url"), grupo: texto(b.ajustes, "group"), foto: texto(b.ajustes, "image"), icono: texto(b.ajustes, "icon") }))}
+      ayuda={{ titulo: textoVersion(a, "help_title"), boton: tx(a, "help_button", "Le ayudamos por WhatsApp"), foto: texto(a, "help_image"), alt: texto(a, "help_alt") }}
       whatsapp={whatsapp ? conMensaje(whatsapp, tx(a, "whatsapp_message", "Hola, vi su página, ¿me pueden dar información sobre la compuerta anti-inundaciones?")) : ""}
       textos={{
         menu: tx(a, "menu_text", "Menú"),

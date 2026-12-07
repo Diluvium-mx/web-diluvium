@@ -5,6 +5,9 @@
 // la foto es la línea de los antebrazos y cae justo en el borde de arriba del recuadro, como un mostrador: el cuerpo
 // queda detrás y no se ve el corte recto (dueño, 1-dic-2026). La sombra de los brazos sobre el recuadro y la orilla con
 // algo de fondo hacen que la persona y el recuadro se sientan una sola pieza.
+// Desde el 7-dic-2026 (revisión de portada y ficha, C1-I6) en la portada es la historia de Los Mochis: el texto en
+// párrafos (un renglón en blanco los separa), el sello de Shark Tank («shark_video») y un renglón con las tiendas donde
+// también estamos («stores_text» con «meli_link» y «amazon_link»).
 
 import Image from "next/image";
 import type { PropsSeccion } from "../registro";
@@ -15,6 +18,7 @@ import { formato } from "../landing/formato";
 import { IconoWhatsapp } from "../landing/piezas";
 import { medidasImagen } from "../ImagenBanner";
 import { BOTON_C_SEC, BOTON_WHATSAPP_C, claseFondoC, Etiqueta, IconoTelefono, TITULO_C } from "./comun";
+import { SelloSharkC } from "./SelloSharkC";
 
 export function AyudaC({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -28,7 +32,33 @@ export function AyudaC({ seccion }: PropsSeccion) {
       <h2 id={`titulo-${seccion.id}`} className={`${TITULO_C} titulo-c`}>
         {formato(textoVersion(a, "heading"))}
       </h2>
-      {texto(a, "text") && <p className="m-0 mt-3 text-[19px] leading-[1.6]">{formato(textoVersion(a, "text"))}</p>}
+      {/* Un renglón en blanco en el texto separa los párrafos (la historia de Los Mochis). */}
+      {textoVersion(a, "text")
+        .split(/\n\s*\n/)
+        .filter((p) => p.trim())
+        .map((p, i) => (
+          <p key={i} className="m-0 mt-3 text-[19px] leading-[1.6]">
+            {formato(p.trim())}
+          </p>
+        ))}
+      <SelloSharkC a={a} className="mt-3" />
+      {texto(a, "stores_text") && (
+        <p className="m-0 mt-3 text-[18px] leading-[1.6]">
+          {textoVersion(a, "stores_text")}{" "}
+          {texto(a, "meli_link") && (
+            <a href={texto(a, "meli_link")} target="_blank" rel="noopener noreferrer" className="font-semibold text-(--c-tinta) underline decoration-boton decoration-2 underline-offset-4">
+              {tx(a, "meli_text", "Mercado Libre")}
+            </a>
+          )}
+          {texto(a, "meli_link") && texto(a, "amazon_link") && " y "}
+          {texto(a, "amazon_link") && (
+            <a href={texto(a, "amazon_link")} target="_blank" rel="noopener noreferrer" className="font-semibold text-(--c-tinta) underline decoration-boton decoration-2 underline-offset-4">
+              {tx(a, "amazon_text", "Amazon")}
+            </a>
+          )}
+          {tx(a, "stores_end", ".")}
+        </p>
+      )}
       <div className="mt-6 grid gap-3">
         {whatsapp && (
           <a href={conMensaje(whatsapp, tx(a, "whatsapp_message", "Hola, quiero hablar con alguien de Diluvium, ¿me pueden atender?"))} target="_blank" rel="noopener noreferrer" data-evento="toca_whatsapp" className={BOTON_WHATSAPP_C}>

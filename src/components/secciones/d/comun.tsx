@@ -37,22 +37,13 @@ export function claseFondoD(fondo: unknown): string {
   return fondo === "marino" ? "bg-[#0b2545] text-white" : fondo === "gris" ? "bg-[#f4f6f8] text-[#1f2a37]" : "bg-white text-[#1f2a37]";
 }
 
-/** Etiqueta pequeña arriba del título (en mayúsculas pequeñas, con su color). */
-export function EtiquetaD({ children, oscuro = false }: { children: React.ReactNode; oscuro?: boolean }) {
-  if (!children) return null;
-  return <p className={`m-0 font-titulo text-[15px] font-bold tracking-[0.06em] uppercase ${oscuro ? "text-[#ffc83d]" : "text-[#9a6700]"}`}>{children}</p>;
-}
-
-/** Título de cada parte de D con su rayita amarilla debajo. */
-export function TituloD({ id, children, oscuro = false, centrado = false, raya = true }: { id?: string; children: React.ReactNode; oscuro?: boolean; centrado?: boolean; raya?: boolean }) {
+/** Título de cada parte de D. Dueño, 7-dic-2026: sin la etiqueta café de arriba (no hay doble título) y sin la rayita
+ *  amarilla de abajo, en todas las partes de D. */
+export function TituloD({ id, children, oscuro = false, centrado = false }: { id?: string; children: React.ReactNode; oscuro?: boolean; centrado?: boolean }) {
   return (
-    <>
-      <h2 id={id} className={`titulo-version m-0 mt-1.5 text-[30px] leading-[1.15] md:text-[40px] ${oscuro ? "text-white" : "text-[#0b2545]"} ${centrado ? "text-center" : ""}`}>
-        {children}
-      </h2>
-      {/* Sin rayita con «title_line» = false (D1-I 81 y 95, dueño 3-dic-2026: menos espacio). */}
-      {raya && <span className={`mt-3 block h-1.5 w-16 rounded-full bg-[#ffc83d] ${centrado ? "mx-auto" : ""}`} aria-hidden="true" />}
-    </>
+    <h2 id={id} className={`titulo-version m-0 text-[30px] leading-[1.15] md:text-[40px] ${oscuro ? "text-white" : "text-[#0b2545]"} ${centrado ? "text-center" : ""}`}>
+      {children}
+    </h2>
   );
 }
 

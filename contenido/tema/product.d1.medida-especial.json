@@ -164,7 +164,6 @@
    "tipo": "d-especificaciones",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Ficha técnica",
     "heading": "Medidas y materiales",
     "note": "Para pedirla, mándenos por WhatsApp una foto de su entrada por dentro y por fuera y la medida exacta de ancho, de marco a marco."
    },
@@ -248,7 +247,6 @@
    "tipo": "d-resenas",
    "ajustes": {
     "fondo": "gris",
-    "subheading": "Reseñas de clientes",
     "heading": "Lo que dicen de la compuerta a la medida",
     "text": "",
     "product_filter": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
@@ -318,7 +316,6 @@
    "tipo": "d-dudas",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Antes de comprar",
     "heading": "Las {n} dudas más comunes",
     "other_question": "¿No está su duda?",
     "other_text": "Escríbanos y le contesta una persona del equipo.",
@@ -374,7 +371,6 @@
    "tipo": "d-otros",
    "ajustes": {
     "fondo": "gris",
-    "subheading": "También le puede servir",
     "heading": "Otros productos",
     "from_text": "Desde",
     "button_text": "Ver producto"
