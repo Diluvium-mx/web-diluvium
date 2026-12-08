@@ -1,0 +1,90 @@
+# CRO de la portada y la ficha (8-dic-2026)
+
+Prioridad del dueño (8-dic-2026): cada portada y cada ficha de producto deben tener todo lo que hace que la gente
+compre. Hoy a varias versiones les faltan partes. Esta es la lista con la que cada chat de diseño revisa su versión
+**antes de cualquier otro cambio**.
+
+Se basa en `docs/investigacion-portada-y-producto.md` (Hormozi, Baymard, NN/g, Oli Gardner, temas de Shopify) y en
+`docs/revision-portada-y-ficha.md` (la revisión del 7-dic). Si algo de aquí choca con una decisión del dueño, gana la
+decisión del dueño (abajo).
+
+## Cómo se usa
+
+1. El chat de diseño abre su portada y su ficha en celular (375 × 812) y en computadora (1280 × 800), con capturas
+   sin tocar el editor (Chrome sin ventana contra `localhost:3100`).
+2. Califica cada punto de las dos tablas: **Sí** · **A medias** (dice qué falta) · **No** · **No aplica** (dice por
+   qué). Cada punto con su código del Mapa (`?mapa`), por ejemplo «C1-I3» o «C1-P2».
+3. Le enseña al dueño la lista ordenada: primero lo de prioridad 1 que falta, luego 2 y 3. Para cada falta, qué
+   propone poner y con qué texto o foto.
+4. Con el OK del dueño lo aplica, corre `npm run textos -- <v>1`, `npm run typecheck` y el lint de sus archivos, y
+   anota en su hoja (`docs/versiones/<v>.md`) qué quedó en Sí.
+
+Prioridad 1 = sin esto se pierde la venta o la confianza. 2 = convence. 3 = pulido.
+
+## Decisiones del dueño que mandan sobre la lista
+
+- **Portada = la empresa, ficha = el producto** (7-dic-2026). La portada muestra quién es Diluvium, por qué confiar y
+  qué logra para la gente, y lleva a la ficha. El producto con precio, tamaños y caja va en la ficha. Antes de poner
+  algo se pregunta «¿esto es la empresa o el producto?». Si una parte de CRO de la portada parece de producto, se le
+  propone al dueño con esa pregunta y él decide.
+- **Precio** con los $5,999 tachados junto a los $5,500, siempre. Sin urgencia de precio ni contadores (no hay fecha
+  límite). Solo la urgencia real de la temporada de lluvias.
+- **Garantía** con el texto de la tienda de hoy (decisión del 3-dic-2026), igual en todas las versiones.
+  «Le queda o se la cambiamos» ya no va. La política de devoluciones no se toca.
+- **Bonos con nombre y valor** y **precio del paquete compuerta y tapón**: esperan la palabra del dueño. No se
+  inventan.
+- Textos de **usted**, sin «:» ni «·», sin «sin obras ni taladro». Botones de WhatsApp con mensaje completo que
+  termina en pregunta.
+- Cliente ideal de 40 a 60 años, casi todos en el celular: letra de 16 px o más, botones de 44 px o más de alto,
+  nada que dependa de pasar el ratón por encima.
+
+## Portada (trabajo: que confíe en Diluvium y toque «Ver la compuerta»)
+
+| # | Prioridad | Qué debe tener |
+|---|---|---|
+| I1 | 1 | Barra de arriba con logo, menú, WhatsApp y carrito. Sin «Comprar» en la barra. |
+| I2 | 1 | Barra delgada con la oferta real (envío gratis a todo México, hasta 6 meses sin intereses). |
+| I3 | 1 | Primera pantalla con la promesa en una frase, una línea de cómo se cumple, foto o video real de la compuerta deteniendo agua, estrellas con el número de reseñas, sello de Shark Tank (abre su video) y un botón principal «Ver la compuerta». En el celular se asoma la parte siguiente. |
+| I4 | 1 | Un solo botón principal por pantalla, siempre a la ficha. Los demás enlaces se ven secundarios. |
+| I5 | 1 | Prueba social cerca de arriba: 3 reseñas cortas con foto y «Ver las N reseñas» (abre más ahí mismo o lleva a la ficha). |
+| I6 | 1 | Contacto con una persona a la vista: WhatsApp y teléfono, con horario. |
+| I7 | 2 | Lo que está en juego: qué pierde una casa inundada, con foto real y un dato con fuente, sin asustar de más. |
+| I8 | 2 | El resultado: «adentro todo sigue seco», con demostración o antes y después real. |
+| I9 | 2 | Cómo trabaja Diluvium en 3 pasos (mida, llega en 3 a 5 días, se pone en minutos). |
+| I10 | 2 | Respuestas a las dudas grandes con «aunque» (aunque nunca haya instalado nada, aunque su entrada sea irregular). |
+| I11 | 2 | Quién está detrás: hecha en Los Mochis, el fundador, el taller, Shark Tank y premios. |
+| I12 | 2 | De 3 a 5 preguntas de «¿funciona?» y un cierre con la temporada de lluvias y el botón a la ficha. |
+| I13 | 3 | Dónde se usa (casa, cochera, negocio) con fotos que informen. |
+| I14 | 3 | Carga rápida en celular: la primera foto o video pesa poco y no salta nada al cargar. |
+| I15 | 3 | Cada botón lleva su `data-evento` para Clarity (ver `docs/administrador.md` › Medición). |
+
+## Ficha (trabajo: que elija su tamaño y compre hoy, o pregunte por WhatsApp)
+
+Mucha gente entra directo a la ficha desde Google o desde anuncios. La ficha tiene que convencer sola.
+
+| # | Prioridad | Qué debe tener |
+|---|---|---|
+| P1 | 1 | Galería que abre con la compuerta puesta en una puerta real. Incluye una foto con referencia de tamaño y un video. |
+| P2 | 1 | Título, estrellas con el número de reseñas (al tocarlas baja a las reseñas) y sello de Shark Tank. |
+| P3 | 1 | Precio grande pegado a la foto, con el de antes tachado, el porcentaje, los meses sin intereses con su cantidad y «Envío gratis, llega en 3 a 5 días hábiles». |
+| P4 | 1 | Tamaños con botones grandes y «¿Cómo medir?» al lado (abre la guía o el video con controles). |
+| P5 | 1 | Botón de comprar a todo lo ancho, del color más llamativo, y debajo «¿Dudas? Escríbanos por WhatsApp». |
+| P6 | 1 | Junto al botón, en una línea cada uno, la garantía, el pago seguro con Mercado Pago y las devoluciones. |
+| P7 | 1 | Barra fija de compra abajo que aparece cuando el botón principal sale de la pantalla. |
+| P8 | 1 | Todas las reseñas, con barras por estrellas y fotos de clientes. |
+| P9 | 2 | Lo que trae la caja, en una lista con foto. |
+| P10 | 2 | De 3 a 5 beneficios, cada uno con su imagen y su prueba. |
+| P11 | 2 | Video «Así se pone», con controles. |
+| P12 | 2 | Secciones que se abren con descripción, ficha técnica, qué incluye, envío y devoluciones, y garantía. |
+| P13 | 2 | Todas las preguntas, también las de compra (cómo pago, es seguro, factura, envío, cambios). |
+| P14 | 2 | Respaldo corto para quien llega directo, Shark Tank y hecha en México. |
+| P15 | 3 | Lo que va a necesitar después, el tapón de coladera (y el paquete cuando el dueño dé su precio). |
+| P16 | 3 | Cierre «Elija su tamaño hoy» con el botón que sube a los tamaños. |
+| P17 | 3 | Carga rápida y cada botón con su `data-evento` (`elige_tamano`, `agrega_carrito`, `toca_whatsapp`…). |
+
+## Lo que no se hace
+
+- Ventanas que saltan solas. Solo las que la persona abre (Shark Tank, «¿Cómo medir?», ficha técnica) y con un
+  «Cerrar» grande.
+- Contadores, «quedan 3», precios que cambian o reseñas inventadas.
+- Repetir la misma parte en portada y ficha haciendo el mismo trabajo.

@@ -11,6 +11,8 @@ Todo lo de este proyecto vive en esta carpeta (`~/Documents/web-diluvium`).
 ## Documentos (leer solo el del tema que se va a tocar)
 | Tema | Doc |
 |---|---|
+| **Chats de la página** (quién hace qué, reglas para trabajar juntos) · **hoja de cada versión** | `docs/sesiones.md` · `docs/versiones/<v>.md` |
+| **CRO** de portada y ficha (lista con la que cada versión se revisa primero) | `docs/cro.md` |
 | **Proceso de réplica exacta** (qué se replica, fuentes, método, criterios) | `docs/proceso-replica.md` |
 | Plan general, servicios, costos y fases | `docs/plan-maestro.md` |
 | **Costo mensual real** Shopify contra página propia, edición y pruebas A/B | `docs/costos-y-comparacion.md` |

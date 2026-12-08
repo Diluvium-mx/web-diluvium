@@ -1,0 +1,69 @@
+# Cómo se reparten los chats de la página (desde el 8-dic-2026)
+
+El dueño reordenó los chats el 8-dic-2026 para trabajar las 6 versiones al mismo tiempo sin que se pisen.
+
+## Los chats
+
+| Chat | Qué hace | Qué toca |
+|---|---|---|
+| **Web – Coordinación** | Guarda en git y sube a GitHub cuando el dueño lo pide, publica la copia de prueba, baja todo el administrador, pasa a todos los chats las reglas nuevas del dueño y abre o archiva chats. | Los archivos que se generan solos, `docs/sesiones.md`, `docs/cro.md` y las reglas. |
+| **Web B – Diseño** … **Web G – Diseño** | Una versión cada uno. Empieza por la revisión de CRO (`docs/cro.md`) de su portada y su ficha, luego las demás páginas. | Solo los archivos de su versión (abajo). |
+| **Web X – Fotos** | Lo abre su chat de diseño cuando hacen falta fotos, con `start_session`, debajo de él. Hace, retoca o elige fotos con la skill `fotos-arcads`. | Solo `docs/imagenes/` y las fotos nuevas en `public/media/arcads/aprobadas/`. Nunca la página. |
+| **Web – Fotos comunes** | Las fotos que usan varias versiones (el empleado de unos 40 años en Nosotros y Contacto, el kit de evacuación, el recorte del empleado). | Igual que un chat de fotos. |
+
+Cada chat tiene su hoja: `docs/versiones/<v>.md` (b, c, d, e, f, g y `comunes`). Ahí está su estado, sus pendientes
+y lo que el dueño ya decidió. Al empezar, el chat la lee. Al terminar cada ronda, la pone al día.
+
+Cuando un chat se hace muy largo, se abre otro con el mismo nombre y un número («Web C – Diseño 2») que empieza
+leyendo la hoja. El viejo se archiva.
+
+## Qué archivos son de cada versión
+
+- **B**: `contenido/tema/*.b1*.json` y `src/components/secciones/landing/`.
+- **C**: `contenido/tema/*.c1*.json` y `src/components/secciones/c/`.
+- **D**: `contenido/tema/*.d1*.json` y `src/components/secciones/d/`.
+- **E**: `contenido/tema/*.e1*.json` y `src/components/secciones/e/`.
+- **F**: `contenido/tema/*.f1*.json` y `src/components/secciones/f/`.
+- **G**: `src/components/g/` (código fijo, no está en el administrador ni en el editor).
+
+Piezas que usan varias versiones: `secciones/cd/` (C, D y E), `c/ListaResenasC.tsx` (C, D y E), `landing/` (B, y G
+toma el encabezado y el pie de B), `MarcoSitio`, `carrito/`, `pago/`. Si un chat necesita cambiar una pieza
+compartida, agrega una opción nueva que por omisión deja todo igual y revisa en las otras versiones que no cambió
+nada. Si no se puede, le avisa al dueño antes.
+
+## Reglas para trabajar juntos en la misma carpeta
+
+1. **Editor.** `localhost:3100` es del dueño. Si ya responde, no se toca. Si no responde, el chat lo enciende una
+   sola vez con `npm run dev` en una pestaña del panel Terminal (`run_in_terminal`), desde esta carpeta. Nunca se
+   apaga ni se usa `preview_start`. Las capturas se toman con Chrome sin ventana, solo leyendo.
+2. **Archivos que se generan solos** (`contenido/mapa-elementos.json`, `medidas-imagenes`, `payload-types.ts`,
+   `esquema-secciones.json`). Nunca se editan a mano. Si dos chats los cambian, se vuelven a generar con su comando.
+   En `herramientas/esquema-secciones.py` cada chat cambia solo las líneas de su versión.
+3. **Administrador.** Cada chat carga solo sus plantillas (`--reemplazar=index.c1,product.c1`) y baja solo su versión
+   (`npm run admin:exportar -- --version c1`). La bajada completa la hace solo Coordinación.
+   **Ojo:** el administrador tiene la ficha de D atrasada. Una bajada completa regresaría la D vieja hasta que el
+   chat de D recargue `product.d1` y sus partes nuevas.
+4. **Git.** Nada se guarda sin el OK del dueño. Cuando el dueño lo pide en un chat de diseño, ese chat guarda solo
+   sus archivos, nombrándolos uno por uno (`git add <archivo>`, nunca `git add -A` ni `git add .`). Lo que es de
+   todos lo guarda Coordinación. Subir a GitHub también solo con su OK. El repositorio es público: nunca llaves,
+   códigos de descuento, ventas ni datos de clientes.
+5. **Fotos.**
+   - El chat de diseño le pide las fotos a su chat de fotos con la lista: código, versión, página, número del Mapa,
+     la foto de hoy y para qué es.
+   - El chat de fotos le enseña esa lista al dueño con una captura marcada y espera su OK.
+   - Con el OK hace todas, las pasa por el revisor y las enseña juntas en una hoja (revisión en tanda).
+   - Antes de cada generación aparta una con `npm run arcads -- usar <versión> <código>`. Si dice ALTO, no genera
+     y avisa. Entre todos los chats el tope es de 90 al día.
+   - Cuando el dueño elige, el chat de fotos le pasa a su chat de diseño la ruta, el lugar en el Mapa y el texto
+     alternativo. El de diseño la pone en la página.
+   - El catálogo de cada versión está en `docs/imagenes/catalogos/<v>.md` (solo en esta Mac). El catálogo viejo
+     (`docs/imagenes/catalogo.md`) queda como historial.
+6. **Antes de entregar.** `npm run textos -- <v>1`, `npm run typecheck` y `npm run lint -- <sus archivos>`.
+7. **Notion.** Solo al final y solo cuando el dueño lo pide.
+8. **Reglas de siempre.** `CLAUDE.md` del proyecto y las memorias. Nunca se borra nada: lo que sobra se junta en una
+   carpeta con la lista de dónde venía y el dueño lo borra a mano. Comandos con `npm run`, nunca `npx`.
+
+## Notas de los chats viejos
+
+Lo que dejaron los chats anteriores a este orden está en `docs/versiones/notas/` (solo en esta Mac, fuera de git).
+Cada hoja dice cuál leer.
