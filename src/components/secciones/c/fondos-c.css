@@ -1,6 +1,6 @@
 /* Letras y fondos de la versión C (dueño, 8-dic-2026). Eligió los fondos de la propuesta «Nivel del agua» con las letras
    de «Acero» (letras.ts) y «inundaciones» en naranja en la primera pantalla. Ninguna parte queda en texto sobre blanco:
-   en cada una sube el agua por abajo, con su orilla en olas, sin palabras en el fondo (dueño, 8-dic). Algunas partes
+   en cada una sube el agua por abajo, con su orilla en olas, sin palabras en el fondo (dueño, 8-dic), y termina con dos olas. Algunas partes
    van en «agua honda» (azul marino, con la ola arriba del color del agua de la parte de antes), para que se alternen.
    En cada título una parte va en otro color (==así== en el texto): azul en lo claro, azul cielo en lo oscuro.
    Cada pieza de C va dentro de un .diseno-c (DisenoC.tsx). Nada de esto toca a las otras versiones. */
@@ -44,7 +44,7 @@
 }
 
 /* ───────────── Agua honda: azul marino de arriba abajo, con olas arriba del color del agua de la parte de antes ───────────── */
-.diseno-c > section:is([data-seccion="c-problema"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"]) {
+.diseno-c > section:is([data-seccion="c-problema"], [data-seccion="c-historias"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-testimonios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"]) {
   background: linear-gradient(180deg, #0d3466 0%, #06182f 100%);
   color: #dfe9f5;
   --c-titulo: #ffffff;
@@ -52,23 +52,63 @@
   --c-texto: #dfe9f5;
   --c-suave: #b9cbe0;
 }
-.diseno-c > section:is([data-seccion="c-problema"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"])::after {
+.diseno-c > section:is([data-seccion="c-problema"], [data-seccion="c-historias"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-testimonios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"])::after {
   inset: 0 0 auto 0;
   height: 40px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M0 18 C75 36 150 36 225 18 S375 0 450 18 S525 36 600 18 V0 H0Z' fill='%23bcdaf7'/%3E%3C/svg%3E") top left / 600px 40px repeat-x;
 }
-.diseno-c > section:is([data-seccion="c-problema"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"]) > div {
+.diseno-c > section:is([data-seccion="c-problema"], [data-seccion="c-historias"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-testimonios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"]) > div {
   padding-top: 24px;
 }
-.diseno-c > section:is([data-seccion="c-problema"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"]) .titulo-version .text-boton {
+.diseno-c > section:is([data-seccion="c-problema"], [data-seccion="c-historias"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-testimonios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"]) .titulo-version .text-boton {
   color: #9fd2fb;
 }
 /* Las tarjetas claras dentro del agua honda vuelven a sus colores. Sin peso (:where), así lo que cada pieza pide en su
    tarjeta sigue mandando y solo cambia lo que tomaba el color de la parte. */
-:where(.diseno-c > section:is([data-seccion="c-problema"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"])) :where(.bg-white, .bg-\(--c-fondo\)) {
+:where(.diseno-c > section:is([data-seccion="c-problema"], [data-seccion="c-historias"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-testimonios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"])) :where(.bg-white, .bg-\(--c-fondo\)) {
   --c-titulo: #123f77;
   --c-acento: #1663a8;
   --c-texto: #1f2d3d;
   --c-suave: #45566a;
   color: var(--c-texto);
 }
+
+/* ───────────── El final de cada parte: dos olas que bajan (dueño, 8-dic-2026: «también tiene que tener un final», como
+   las olas dobles de B). Atrás una ola del agua y adelante otra del color con que empieza la parte siguiente, así una
+   parte se funde con la otra en lugar de cortarse en línea recta. Solo cuando lo siguiente es una parte clara: antes de
+   una parte honda ya está su ola de arriba, y antes del pie no hace falta. ───────────── */
+.diseno-c > section[data-seccion]::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 56px;
+  z-index: -1;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 56' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C100 54 200 54 300 30 S500 6 600 30 V56 H0Z' fill='%23f6fafe'/%3E%3C/svg%3E") bottom left / 600px 56px repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 56' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C87 2 173 2 260 20 S433 38 520 20 V56 H0Z' fill='%23e8f2fc'/%3E%3C/svg%3E") bottom left / 520px 56px repeat-x;
+}
+.diseno-c > section:is([data-seccion="c-problema"], [data-seccion="c-historias"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-testimonios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"])::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 56' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C100 54 200 54 300 30 S500 6 600 30 V56 H0Z' fill='%23f6fafe'/%3E%3C/svg%3E") bottom left / 600px 56px repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 56' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C87 2 173 2 260 20 S433 38 520 20 V56 H0Z' fill='%236f9fd6'/%3E%3C/svg%3E") bottom left / 520px 56px repeat-x;
+}
+.diseno-c > section[data-seccion] > div:last-child {
+  margin-bottom: 24px;
+}
+.diseno-c:not(:has(+ .diseno-c > section[data-seccion]:not([data-seccion="c-problema"], [data-seccion="c-historias"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-testimonios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"]))) > section[data-seccion]::before {
+  display: none;
+}
+.diseno-c:not(:has(+ .diseno-c > section[data-seccion]:not([data-seccion="c-problema"], [data-seccion="c-historias"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-testimonios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"]))) > section[data-seccion] > div:last-child {
+  margin-bottom: 0;
+}
+
+/* Los logos de las empresas corren despacio de lado (dos vueltas iguales, la segunda escondida para el lector). Quieto
+   si la persona pidió menos movimiento en su teléfono. */
+.diseno-c .c-logos { animation: c-logos 45s linear infinite; }
+@keyframes c-logos { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .diseno-c .c-logos { animation: none; } }
+
+/* Propuesta 2 de los videos de clientes: corren solos de lado, más despacio que los logos, y se detienen con el dedo
+   o el ratón encima. La manita de «Deslice» (propuesta 1) se mueve de lado. */
+.diseno-c .c-videos { animation: c-logos 70s linear infinite; }
+.diseno-c .c-videos:is(:hover, :active, :focus-within) { animation-play-state: paused; }
+.diseno-c .c-mano { animation: c-mano 1.6s ease-in-out infinite; }
+@keyframes c-mano { 50% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .diseno-c :is(.c-videos, .c-mano) { animation: none; } }

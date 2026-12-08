@@ -6,13 +6,13 @@
    "tipo": "c-titulo",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Contacto",
+    "subheading": "",
     "heading": "¿Tiene dudas? Aquí las respuestas y formas de contacto",
     "text": "Llámenos, escríbanos por WhatsApp o déjenos un mensaje. Enviamos a todo México.",
     "button_text": "Escríbanos por WhatsApp",
     "button_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20quiero%20hablar%20con%20alguien%20de%20Diluvium%2C%20%C2%BFme%20pueden%20atender%3F",
-    "image": "/media/files/oficina.jpg",
-    "alt": "El equipo de Diluvium en su oficina",
+    "image": "/media/arcads/aprobadas/g22-contacto-empleado-lentes-telefono.webp",
+    "alt": "Empleado de Diluvium atendiendo a un cliente por teléfono en la oficina",
     "focal": "35% 100%",
     "zoom": 1.1
    },
@@ -24,7 +24,7 @@
    "ajustes": {
     "fondo": "claro",
     "heading": "Formas de contacto",
-    "text": "Toque la que prefiera.",
+    "text": "",
     "faq_link_text": "Ver las preguntas frecuentes",
     "form_heading": "Contáctenos",
     "form_text": "Llene el siguiente formato con sus datos y le atenderemos lo antes posible.",
@@ -84,10 +84,10 @@
    "tipo": "c-preguntas",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Preguntas frecuentes",
+    "subheading": "",
     "heading": "Preguntas frecuentes",
     "other_question": "¿Tiene otra pregunta?",
-    "other_text": "Le contesta una persona del equipo.",
+    "other_text": "",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
     "whatsapp_text": "Preguntar por WhatsApp"

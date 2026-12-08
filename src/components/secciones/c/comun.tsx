@@ -46,7 +46,7 @@ export function Etiqueta({ children, oscuro = false }: { children: React.ReactNo
 }
 
 /** Título de cada parte de C. */
-export const TITULO_C = "titulo-version m-0 mt-1.5 text-[30px] leading-[1.15] md:text-[42px]";
+export const TITULO_C = "titulo-version m-0 mt-1.5 text-[34px] leading-[1.1] md:text-[48px]";
 
 /** Fondo de una parte de C: «claro» (azul muy claro, por omisión), «blanco» o «noche» (azul marino). */
 export function claseFondoC(fondo: unknown): string {
@@ -90,7 +90,7 @@ export function DatosConIcono({ datos, className = "" }: { datos: { icono: "envi
   return (
     <ul className={`m-0 grid list-none gap-2 p-0 ${className}`}>
       {lista.map((d) => (
-        <li key={d.texto} className="flex items-center gap-2.5 text-[17px] font-semibold text-[#14632f]">
+        <li key={d.texto} className="flex items-center gap-2.5 text-[17px] font-bold text-[#14532d]">
           <svg viewBox="0 0 24 24" className="size-6 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
             <path d={TRAZOS[d.icono]} />
           </svg>

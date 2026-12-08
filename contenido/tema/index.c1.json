@@ -9,9 +9,143 @@
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20vi%20su%20p%C3%A1gina%2C%20%C2%BFme%20pueden%20dar%20informaci%C3%B3n%20sobre%20la%20compuerta%20anti-inundaciones%3F",
     "phone_link": "tel:+526682419579",
     "phone_text": "Llámenos al (668) 241 9579",
-    "menu_text": "Menú"
+    "menu_text": "Menú",
+    "offer_text": "Envío gratis a todo México y hasta 6 meses sin intereses",
+    "help_text": "Le contesta una persona del equipo",
+    "help_button": "Escríbanos por WhatsApp",
+    "help_image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png"
    },
-   "bloques": []
+   "bloques": [
+    {
+     "id": "c_link_producto_2",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Compuerta",
+      "url": "/products/compuerta-anti-inundaciones",
+      "group": "productos",
+      "image": "/media/files/Frame697.jpg"
+     }
+    },
+    {
+     "id": "c_link_producto_4",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Compuerta hecha a la medida",
+      "url": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
+      "group": "productos",
+      "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg"
+     }
+    },
+    {
+     "id": "c_link_producto_3",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Mini compuerta",
+      "url": "/products/mini-compuerta",
+      "group": "productos",
+      "image": "/media/files/IMG1.jpg"
+     }
+    },
+    {
+     "id": "c_link_producto_5",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Tapón para coladera",
+      "url": "/products/tapon-inflable-anti-inundaciones",
+      "group": "productos",
+      "image": "/media/products/Frame237.png"
+     }
+    },
+    {
+     "id": "c_link_producto_1",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Repuestos y accesorios",
+      "url": "/collections/all-products",
+      "group": "repuestos"
+     }
+    },
+    {
+     "id": "c_link_producto_6",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Funda de repuesto",
+      "url": "/products/funda-de-repuesto-compuerta-anti-inundaciones",
+      "group": "repuesto",
+      "image": "/media/products/6.Funda1.1_451c30d4-4312-433a-9e38-636f215c6816.png"
+     }
+    },
+    {
+     "id": "c_link_producto_7",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Tira de hule de repuesto",
+      "url": "/products/accesorio-tira-de-hule-de-repuesto",
+      "group": "repuesto",
+      "image": "/media/products/Tiradehule.png"
+     }
+    },
+    {
+     "id": "c_link_producto_8",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Plastilina de secado rápido",
+      "url": "/products/accesorio-plastilina-de-secado-rapido",
+      "group": "repuesto",
+      "image": "/media/products/Accesorio3.png"
+     }
+    },
+    {
+     "id": "c_link_pagina_1",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Inicio",
+      "url": "/",
+      "group": "principal",
+      "icon": "casa"
+     }
+    },
+    {
+     "id": "c_link_pagina_2",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Productos",
+      "url": "/collections/all-products",
+      "group": "principal",
+      "icon": "tienda"
+     }
+    },
+    {
+     "id": "c_link_pagina_3",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Contacto",
+      "url": "/pages/contact",
+      "group": "principal",
+      "icon": "telefono"
+     }
+    },
+    {
+     "id": "c_link_pagina_4",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Nosotros",
+      "url": "/pages/nosotros",
+      "group": "principal",
+      "icon": "personas"
+     }
+    },
+    {
+     "id": "c_link_pagina_5",
+     "tipo": "link",
+     "ajustes": {
+      "text": "Blog",
+      "url": "/blogs/blog",
+      "group": "principal",
+      "icon": "blog"
+     }
+    }
+   ]
   },
   {
    "id": "c_portada",
@@ -26,14 +160,14 @@
     "shark_image": "/media/files/Frame_864.jpg",
     "shark_alt": "Luis en el set de Shark Tank México",
     "shark_close": "Seguir viendo la página",
-    "text": "La pone en su puerta en minutos y se ajusta a presión, sin modificaciones costosas.",
+    "text": "La coloca en su puerta en minutos y se ajusta a presión, sin modificaciones costosas.",
     "image": "/media/files/IMG_2103.jpg",
     "alt": "La compuerta Diluvium deteniendo el agua en la entrada de una casa",
     "shipping_text": "Envío gratis a todo México",
     "months_text": "Hasta 6 meses sin intereses",
-    "button_text": "Ver la compuerta",
+    "button_text": "Proteja su entrada",
     "button_link": "/products/compuerta-anti-inundaciones",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_link": "",
     "whatsapp_message": "Hola, vi su página, ¿me pueden dar información sobre la compuerta anti-inundaciones?",
     "whatsapp_text": "Pregúntenos por WhatsApp",
     "gallery_label": "Fotos de la compuerta"
@@ -167,26 +301,35 @@
    "tipo": "c-problema",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Lo que está en juego",
+    "subheading": "",
     "heading": "Una sola lluvia fuerte puede costarle ==años de esfuerzo==",
     "image": "/media/arcads/aprobadas/g10-nosotros-despues-inundacion.webp",
     "alt": "Sala y comedor de una casa después de una inundación, con lodo en el piso y los muebles amontonados",
     "stat": "157 mil pesos",
-    "stat_text": "pagaron en promedio las aseguradoras por cada casa dañada en las lluvias de octubre de 2025.",
-    "stat_source": "Fuente AMIS (Asociación Mexicana de Instituciones de Seguros), informe de enero de 2026."
+    "stat_text": "Pagaron en promedio las aseguradoras por cada casa dañada en las lluvias de octubre de 2025.",
+    "stat_source": "AMIS (Asociación Mexicana de Instituciones de Seguros), informe de enero de 2026."
    },
-   "bloques": []
+   "bloques": [
+    {
+     "id": "foto_calle",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/g11-blog-calle-inundada.webp",
+      "alt": "Calle de casas con el agua de la inundación hasta las banquetas"
+     }
+    }
+   ]
   },
   {
    "id": "c_resultado_portada",
    "tipo": "c-resultado",
    "ajustes": {
     "fondo": "claro",
-    "subheading": "Con la compuerta puesta",
+    "subheading": "",
     "heading": "Llueve afuera. ==Adentro todo sigue seco.==",
     "image_before": "/media/arcads/aprobadas/g18a-d1-sin-compuerta.webp",
     "alt_before": "Sin compuerta, el agua del patio entra por la puerta e inunda toda la casa",
-    "label_before": "Sin compuerta",
+    "label_before": "Sin Diluvium",
     "image": "/media/arcads/aprobadas/g18b-d1-con-diluvium-real.webp",
     "alt": "Con la compuerta Diluvium, el agua se queda afuera y el piso de adentro sigue seco",
     "label_after": "Con Diluvium"
@@ -222,10 +365,10 @@
    "id": "c_historias_portada",
    "tipo": "c-historias",
    "ajustes": {
-    "fondo": "blanco",
-    "subheading": "Así funciona",
+    "fondo": "claro",
+    "subheading": "",
     "heading": "Proteja su casa en ==4 pasos sencillos==",
-    "text": "No necesita herramientas ni a un albañil."
+    "text": ""
    },
    "bloques": [
     {
@@ -234,7 +377,7 @@
      "ajustes": {
       "image": "/media/arcads/aprobadas/g02-c1-paso1-lleva-frente.webp",
       "alt": "Un hombre lleva la compuerta hacia la puerta de su casa",
-      "heading": "Avisan tormenta"
+      "heading": "Anuncian lluvia fuerte"
      }
     },
     {
@@ -267,44 +410,79 @@
    ]
   },
   {
-   "id": "c_objeciones_portada",
-   "tipo": "c-objeciones",
+   "id": "c_comparacion_portada",
+   "tipo": "c-comparacion",
    "ajustes": {
     "fondo": "claro",
-    "subheading": "Sin complicaciones",
-    "heading": "==Funciona== aunque nunca haya puesto algo así"
+    "heading": "¿Por qué ==una compuerta==?",
+    "logo": "/media/files/Logo_Diluvium_horizontal_sin_fondo.png",
+    "logo_alt": "Diluvium"
    },
    "bloques": [
     {
-     "id": "objection_1",
-     "tipo": "objection",
+     "id": "option_sacos",
+     "tipo": "option",
      "ajustes": {
-      "icon": "reloj",
-      "heading": "Se pone fácil, aunque nunca haya instalado nada"
+      "image": "/media/files/Sacos_arena_480x480.png",
+      "heading": "Sacos de arena"
      }
     },
     {
-     "id": "objection_2",
-     "tipo": "objection",
+     "id": "option_tablas",
+     "tipo": "option",
      "ajustes": {
-      "icon": "garantia",
-      "heading": "Queda firme, aunque no perfore su puerta"
+      "image": "/media/files/tabla_madera.png",
+      "heading": "Tablas de madera"
      }
     },
     {
-     "id": "objection_3",
-     "tipo": "objection",
+     "id": "row_reutilizable",
+     "tipo": "row",
      "ajustes": {
-      "icon": "agua",
-      "heading": "Aguanta unos 50 cm de agua, aunque llueva toda la noche"
+      "text": "Se usa muchas veces",
+      "diluvium": "si",
+      "op_1": "no",
+      "op_2": "no"
      }
     },
     {
-     "id": "objection_4",
-     "tipo": "objection",
+     "id": "row_rapida",
+     "tipo": "row",
      "ajustes": {
-      "icon": "medida",
-      "heading": "Le queda, aunque su entrada sea ancha"
+      "text": "Se pone rápido",
+      "diluvium": "si",
+      "op_1": "no",
+      "op_2": "no"
+     }
+    },
+    {
+     "id": "row_agua",
+     "tipo": "row",
+     "ajustes": {
+      "text": "No deja pasar el agua",
+      "diluvium": "si",
+      "op_1": "no",
+      "op_2": "no"
+     }
+    },
+    {
+     "id": "row_anos",
+     "tipo": "row",
+     "ajustes": {
+      "text": "Dura años",
+      "diluvium": "si",
+      "op_1": "no",
+      "op_2": "no"
+     }
+    },
+    {
+     "id": "row_marcas",
+     "tipo": "row",
+     "ajustes": {
+      "text": "No deja marcas en la entrada",
+      "diluvium": "si",
+      "op_1": "si",
+      "op_2": "no"
      }
     }
    ]
@@ -314,7 +492,7 @@
    "tipo": "c-usos",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Dónde se pone",
+    "subheading": "",
     "heading": "En su casa, su cochera o ==su negocio=="
    },
    "bloques": [
@@ -324,8 +502,8 @@
      "ajustes": {
       "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
       "alt": "Puerta roja con marco de cantera y la compuerta Diluvium puesta",
-      "heading": "En su casa",
-      "text": "En la puerta de la calle o la del patio, por donde se mete el agua.",
+      "heading": "",
+      "text": "La puerta de la calle o la del patio",
       "focal": "50% 50%"
      }
     },
@@ -335,8 +513,8 @@
      "ajustes": {
       "image": "/media/resenas/MXNiZTJkAA-card-small.jpeg",
       "alt": "Cochera de un cliente con la compuerta Diluvium puesta en toda la entrada",
-      "heading": "En su cochera",
-      "text": "Con la compuerta hecha a la medida, hasta 2.5 m de ancho.",
+      "heading": "",
+      "text": "Cocheras de hasta 2.5 m de ancho",
       "focal": "50% 60%"
      }
     },
@@ -346,8 +524,8 @@
      "ajustes": {
       "image": "/media/resenas/fGEWjtz7Cm-card-small.jpg",
       "alt": "Entrada de un negocio con la compuerta Diluvium puesta",
-      "heading": "En su negocio",
-      "text": "Para que el agua no le eche a perder la mercancía.",
+      "heading": "",
+      "text": "Su mercancía, a salvo del agua",
       "focal": "50% 60%"
      }
     }
@@ -368,7 +546,7 @@
     "prev_button": "Anterior",
     "next_button": "Siguiente",
     "close_text": "Cerrar",
-    "subheading": "Lo que dicen nuestros clientes"
+    "subheading": ""
    },
    "bloques": [
     {
@@ -422,76 +600,157 @@
    ]
   },
   {
-   "id": "c_premios_portada",
-   "tipo": "c-premios",
+   "id": "c_testimonios_portada",
+   "tipo": "c-testimonios",
    "ajustes": {
-    "fondo": "blanco",
-    "subheading": "También hemos tenido",
-    "heading": "🏆 Reconocimientos y ==premios==",
-    "text": "Nuestro esfuerzo ha sido reconocido en varias ocasiones, lo que nos motiva a seguir creciendo."
+    "fondo": "claro",
+    "heading": "No necesita confiar en nosotros. ==Confíe en ellos.==",
+    "logos_text": "Empresas que ya la usan",
+    "mano": "3"
    },
    "bloques": [
     {
-     "id": "award_shark",
-     "tipo": "award",
+     "id": "video_46333397",
+     "tipo": "video",
      "ajustes": {
-      "image": "/media/files/Frame_864.jpg",
-      "focal": "50% 15%",
-      "alt": "Luis en el set de Shark Tank México",
-      "heading": "Temporada 10 Shark Tank México"
+      "video": "/media/videos/0f6dc8a163ee49a7880a0d90cfe862be.HD-720p-1.6Mbps-46333397.mp4",
+      "poster": "/media/files/Test_1.jpg"
      }
     },
     {
-     "id": "award_calidad",
-     "tipo": "award",
+     "id": "video_46333407",
+     "tipo": "video",
      "ajustes": {
-      "image": "/media/files/efa26da4-9212-47bd-9505-e11b44a1a765_1.jpg",
-      "focal": "50% 20%",
-      "alt": "Luis con el premio a la calidad",
-      "heading": "Premio Oro y Plata a la Calidad",
-      "text": "Galardonados a nivel nacional en la Ciudad de México"
+      "video": "/media/videos/c011eef2f77343ed839a881cc647a8ca.HD-720p-1.6Mbps-46333407.mp4",
+      "poster": "/media/files/Test_2.jpg"
      }
     },
     {
-     "id": "award_acelera",
-     "tipo": "award",
+     "id": "video_46333409",
+     "tipo": "video",
      "ajustes": {
-      "image": "/media/files/480881100_1042952801187486_2810394445159684620_n_1.jpg",
-      "alt": "Premio Acelera y Envía 2023, primer lugar para Diluvium",
-      "heading": "Ganador del premio «Acelera y Envía»",
-      "text": "Elaborado por Wortev y Estafeta"
+      "video": "/media/videos/72c11467886c4b328a8807c9502702be.HD-720p-1.6Mbps-46333409.mp4",
+      "poster": "/media/files/Test_3.jpg"
      }
     },
     {
-     "id": "award_innovacion",
-     "tipo": "award",
+     "id": "video_46333749",
+     "tipo": "video",
      "ajustes": {
-      "image": "/media/files/Frame_718.jpg",
-      "alt": "Luis presentando el proyecto Control de Inundaciones",
-      "heading": "Primer lugar en Innovación Estatal",
-      "text": "Instituto Sinaloense de la Juventud",
-      "focal": "50% 30%"
+      "video": "/media/videos/e361640d2ee54fbdb28ca721aa765879.HD-720p-1.6Mbps-46333749.mp4",
+      "poster": "/media/files/Test_4.jpg"
      }
     },
     {
-     "id": "award_posible",
-     "tipo": "award",
+     "id": "logo_1",
+     "tipo": "logo",
      "ajustes": {
-      "image": "/media/files/IMG_3514_2.jpg",
-      "alt": "Cartel del campamento POSiBLE",
-      "heading": "Seleccionados campamento nacional POSiBLE",
-      "text": "Programa nacional de emprendimiento y networking"
+      "image": "/media/files/Frame_331_df691c71-9707-4263-95c4-e51b32840a0a.png",
+      "alt": "Logo de una empresa cliente"
      }
     },
     {
-     "id": "award_municipal",
-     "tipo": "award",
+     "id": "logo_2",
+     "tipo": "logo",
      "ajustes": {
-      "image": "/media/files/Frame_721.jpg",
-      "alt": "Entrega de un reconocimiento a Luis",
-      "heading": "Ganador en emprendimiento, premio municipal de la juventud",
-      "text": "Otorgado por el Instituto Municipal de la Juventud",
-      "focal": "50% 35%"
+      "image": "/media/files/Frame_334_e926924a-4554-4532-8fe8-64cd67e1d4a7.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_3",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Frame_335_3ec24775-eb5f-4d00-8a1e-a1484926c3a6.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_4",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Frame_336_ffa738e6-488f-483e-adb5-8e684164dcd8.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_5",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Frame_337_9324f69e-88b3-448f-bca7-3236fc133aad.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_6",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_1_9c399247-a8e3-4c7b-a64a-1423338ba43e.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_7",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_6_428476e0-1b07-47f7-a1c1-979214237f3b.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_8",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_2_e3d7fce4-40f2-45a7-b5c7-b1adf06c7324.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_9",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_3_0521982a-6674-4d01-a736-3ac1bdeaa435.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_10",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_4_3bd03a69-6112-44c4-8729-5e106e038718.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_11",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_5_b2f49cc8-be75-4cd8-bcc3-7c5afa48f7a9.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_12",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_7_6ab89a33-7ccc-48b1-9374-1b97cbcaa9b0.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_13",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_8_e0d43bfa-9242-42af-9819-878618d02c0f.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_14",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_9_528a354b-05f3-46c3-a715-ea4beeb42704.png",
+      "alt": "Logo de una empresa cliente"
      }
     }
    ]
@@ -501,25 +760,12 @@
    "tipo": "c-ayuda",
    "ajustes": {
     "fondo": "claro",
-    "image": "/media/arcads/aprobadas/c1-ayuda-empleado-celular-sin-fondo.png",
+    "image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png",
     "image_cutout": true,
-    "alt": "Empleado de Diluvium con su celular, listo para atenderle",
-    "subheading": "Quiénes somos",
+    "alt": "Empleado de Diluvium con polo azul atendiendo por WhatsApp desde su celular",
+    "subheading": "",
     "heading": "Diluvium es una ==empresa mexicana==",
-    "text": "Cada año veíamos a familias perder lo que les costó años. Encontramos soluciones en otros países, pero muy básicas para México. Así que hicimos la nuestra, más práctica y pensada para las casas de aquí.\n\nHoy protege a miles de familias en todo México. Si tiene una duda, le contesta una persona del equipo.",
-    "shark_text": "Así como lo vio en Shark Tank México",
-    "shark_logo": "/media/files/shark-tank-logo-recortado.png",
-    "shark_video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
-    "shark_popup_title": "Temporada 10 Shark Tank México",
-    "shark_image": "/media/files/Frame_864.jpg",
-    "shark_alt": "Luis en el set de Shark Tank México",
-    "shark_close": "Seguir viendo la página",
-    "stores_text": "También nos encuentra en",
-    "meli_text": "Mercado Libre",
-    "meli_link": "https://articulo.mercadolibre.com.mx/MLM-1966051269-compuerta-anti-inundaciones-defensa-proteccion-contra-agua-_JM",
-    "amazon_text": "Amazon",
-    "amazon_link": "https://a.co/d/02c3Uywk",
-    "stores_end": ".",
+    "text": "Cada año veíamos a familias perder lo que les costó años. Por eso hicimos una compuerta pensada para las casas de México, y hoy protege a miles de familias.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, quiero hablar con alguien de Diluvium, ¿me pueden atender?",
     "whatsapp_text": "Escríbanos por WhatsApp",
@@ -533,13 +779,13 @@
    "tipo": "c-preguntas",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Preguntas frecuentes",
+    "subheading": "",
     "heading": "Lo que más ==nos preguntan==",
     "other_question": "¿Tiene otra pregunta?",
-    "other_text": "Le contesta una persona del equipo.",
+    "other_text": "",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
-    "whatsapp_text": "Preguntar por WhatsApp"
+    "whatsapp_text": "Escríbanos por WhatsApp"
    },
    "bloques": [
     {
@@ -589,12 +835,12 @@
    "tipo": "c-cierre",
    "ajustes": {
     "heading": "Que la próxima lluvia ==no le tome por sorpresa==",
-    "text": "Envío gratis a todo México, pago seguro y 1 año de garantía.",
+    "text": "Envío gratis a todo México \ncon pago seguro.",
     "button_text": "Proteger mi casa",
     "button_link": "/products/compuerta-anti-inundaciones",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20duda%20antes%20de%20comprar%20la%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
+    "whatsapp_link": "",
     "whatsapp_text": "Pregúntenos por WhatsApp",
-    "seal_text": "1 AÑO DE GARANTÍA • ENVÍO GRATIS • PAGO SEGURO • "
+    "seal_title": "1 año de garantía"
    },
    "bloques": []
   },

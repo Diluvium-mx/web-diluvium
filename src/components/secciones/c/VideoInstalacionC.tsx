@@ -13,36 +13,41 @@ import { formato } from "../landing/formato";
 import { claseFondoC, Etiqueta, TITULO_C } from "./comun";
 import { VideoC } from "./VideoC";
 
-/** Los pasos en renglones, cada uno con su foto chica y el número encima. Va dos veces (celular y computadora). */
+/** Los pasos en renglones, cada uno con su foto chica. Va dos veces (celular y computadora). Los números ya no van
+ *  encima de la foto (dueño, 8-dic-2026: el círculo azul no se distinguía): van a la izquierda, en naranja, unidos por
+ *  una línea clara que baja del 1 al 2 y del 2 al 3. */
 function Pasos({ seccionId, pasos, className, marcar }: { seccionId: string; pasos: Bloque[]; className: string; marcar?: boolean }) {
   return (
-    <ol className={`m-0 mt-5 list-none gap-3 p-0 ${className}`}>
+    <ol className={`m-0 mt-5 list-none gap-4 p-0 ${className}`}>
       {pasos.map((b, i) => {
         const foto = texto(b.ajustes, "image");
-        const numero = (
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-(--c-tinta) font-titulo text-[18px] text-white" aria-hidden="true">
-            {i + 1}
-          </span>
-        );
+        const ultimo = i === pasos.length - 1;
         return (
-          <li key={b.id} data-pieza={marcar ? b.id : undefined} className="flex items-center gap-4 text-[19px] leading-snug font-semibold text-(--c-tinta)">
-            {foto ? (
-              <span className="relative block aspect-[4/3] w-[120px] shrink-0 overflow-hidden rounded-xl bg-(--c-linea) md:w-[136px]">
+          <li
+            key={b.id}
+            data-pieza={marcar ? b.id : undefined}
+            className={`relative flex items-center gap-3.5 text-[19px] leading-snug font-semibold text-(--c-tinta) ${ultimo ? "" : "after:absolute after:top-1/2 after:left-[18.5px] after:h-[calc(100%+1rem)] after:w-[3px] after:rounded-full after:bg-[#f8a01d]"}`}
+          >
+            <span className="relative z-[1] flex size-10 shrink-0 items-center justify-center rounded-full bg-[#f8a01d] font-titulo text-[20px] font-bold text-[#06182f]" aria-hidden="true">
+              {i + 1}
+            </span>
+            {foto && (
+              <span className="relative block aspect-[4/3] w-[104px] shrink-0 overflow-hidden rounded-xl bg-(--c-linea) md:w-[128px]">
                 <Image
                   src={foto}
                   alt={texto(b.ajustes, "alt")}
                   fill
-                  sizes="136px"
+                  sizes="128px"
                   className="object-cover"
                   style={estiloFoto(b.ajustes)}
                   {...(marcar ? marcaEditar(seccionId, b.id, "image") : {})}
                 />
-                <span className="absolute top-1.5 left-1.5">{numero}</span>
               </span>
-            ) : (
-              numero
             )}
-            <span>{formato(textoVersion(b.ajustes, "heading"))}</span>
+            <span>
+              <span className="sr-only">Paso {i + 1}. </span>
+              {formato(textoVersion(b.ajustes, "heading"))}
+            </span>
           </li>
         );
       })}

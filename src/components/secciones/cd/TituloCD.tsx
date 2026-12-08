@@ -1,6 +1,8 @@
 // «c-titulo» y «d-titulo»: el arranque de las páginas secundarias de C y D (Productos, Contacto, Nosotros, Blog).
 // C: banda azul muy clara con la etiqueta azul, el título grande, el texto y, si trae, la foto y un botón.
 // D: blanco, migas de pan («Inicio › Contacto»), la raya amarilla, el título y lo mismo.
+// Solo C, con piezas «image» (dueño, 8-dic-2026, Nosotros): la foto y las demás se deslizan una por una con flechas (FotosDeslizablesC),
+// el mismo de «Lo que está en juego» de la portada. D no lleva esas piezas y no cambia.
 
 import Image from "next/image";
 import type { PropsSeccion } from "../registro";
@@ -9,6 +11,7 @@ import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { conMensaje, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { esWhatsapp } from "../landing/piezas";
+import { FotosDeslizablesC } from "../c/FotosDeslizablesC";
 import { Arriba, Raya, claseFondo, ESTILOS, Flecha, type Estilo } from "./estilo";
 
 export function TituloCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo }) {
@@ -18,6 +21,15 @@ export function TituloCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo })
   const boton = textoVersion(a, "button_text");
   const enlace = texto(a, "button_link");
   const titulo = textoVersion(a, "heading");
+  const fotos =
+    estilo === "c" && foto
+      ? [
+          { src: foto, alt: texto(a, "alt"), estilo: estiloFoto(a), marca: marcaEditar(seccion.id, "", "image") },
+          ...seccion.bloques
+            .filter((b) => b.tipo === "image" && texto(b.ajustes, "image"))
+            .map((b) => ({ src: texto(b.ajustes, "image"), alt: texto(b.ajustes, "alt"), estilo: estiloFoto(b.ajustes), marca: marcaEditar(seccion.id, b.id, "image") })),
+        ]
+      : [];
   return (
     <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondo(estilo, texto(a, "fondo"))} ${estilo === "c" ? "pt-6 pb-8 md:pt-10 md:pb-12" : "pt-8 pb-10 md:pt-12 md:pb-16"}`}>
       <div className={`marco-version ${foto ? "grid items-center gap-7 md:grid-cols-2 md:gap-12" : ""}`}>
@@ -55,7 +67,11 @@ export function TituloCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo })
             </a>
           )}
         </div>
-        {foto && (
+        {fotos.length > 1 ? (
+          <div className="-mx-(--margen-version) md:mx-0">
+            <FotosDeslizablesC fotos={fotos} etiqueta={tx(a, "gallery_label", "Fotos de casas después de una inundación")} />
+          </div>
+        ) : foto && (
           <div className={`relative aspect-[4/3] overflow-hidden ${e.foto} bg-(--c-fondo) ${estilo === "d" ? "border border-[#d9e2ec]" : "shadow-[0_20px_50px_-28px_rgba(6,24,47,0.55)]"}`}>
             <Image
               src={foto}

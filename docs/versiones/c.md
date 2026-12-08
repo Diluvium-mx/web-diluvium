@@ -40,6 +40,18 @@ P6 reseñas · P7 medidas y materiales · P8 preguntas · P9 tapón · P10 cierr
 Capturas marcadas para el dueño en la carpeta de notas de los chats (`web-c-cro-2026-12-08/`). Espera su OK.
 
 ## Pendientes
+- Propuestas de la portada en `/editor/propuestas-c-portada` (8-dic), esperan la elección del dueño:
+  - las fotos de antes y después más grandes (3);
+  - los videos de clientes (3).
+  - Cada pieza elige con «diseno» (ResultadoC con ComparadorC, TestimoniosVideosC).
+  - Al elegir: poner el valor y los datos en `index.c1` («duration» de cada video), quitar las opciones que no ganaron
+    y VideoClienteC si ya no se usa, y mover la carpeta de propuestas a `_para-borrar`.
+  - Los 7 videos nuevos de clientes reales están en `public/media/admin/resenas-c/` (fuera de git, origen en
+    `origen.txt`). Antes de pasarlos a una carpeta que entre al repositorio público, el dueño confirma que pueden ser
+    públicos.
+- 4 fotos nuevas del problema (portada C1-I3 #414 y Nosotros C1-N1 #4), horizontales 16 por 9, pedidas a «Web – Fotos comunes» el 8-dic.
+  Mientras llegan se ven g10 y g11. Cuando el dueño las apruebe entran como bloques «image» en
+  `c_problema_portada` (`index.c1`) y `c_titulo_nosotros_c1` (`page.nosotros.c1`).
 - La portada todavía tiene partes que parecen del producto: «Antes y después», «Dudas resueltas» y «Dónde se pone».
   Preguntarle al dueño con la lista de CRO, parte por parte («¿esto es la empresa o el producto?»).
 - El recorte del empleado joven (`c1-ayuda-empleado-celular-sin-fondo.png`, en `index.c1` y 6 fichas `product.c1.*`)
@@ -61,11 +73,54 @@ Capturas marcadas para el dueño en la carpeta de notas de los chats (`web-c-cro
   las piezas «c-…»; D y E no cambian). Las otras dos opciones y la página de propuestas se movieron a
   `_para-borrar/2026-12-08/`.
 
+- Encabezado y menú (8-dic): barra blanca con las tres rayas solas a la izquierda (sin recuadro ni «Menú» escrito),
+  logo al centro, WhatsApp solo con su ícono verde (sin círculo) y carrito; arriba la oferta en azul. El menú lleva el
+  orden de la opción 3 (páginas con ícono, productos con foto, repuestos, el empleado con WhatsApp y el teléfono) con
+  los colores de la opción 1 (blanco, renglones azul claro, barra azul marino arriba). `c/EncabezadoCNuevo.tsx`, con
+  las piezas «link» copiadas de E en `index.c1` y `product.c1`.
+
 ## Leer
 `docs/administrador.md` › Versión C1 · `docs/estudio-andafacil.md` · `docs/revision-portada-y-ficha.md` › C ·
 `docs/version-c/` · nota vieja `docs/versiones/notas/version-c-f-portada-ficha-2026-12-07.md`.
 
 ## Bitácora (la más nueva arriba)
+- 8-dic-2026, tercera vuelta del dueño.
+  - El paso 1 (29) dice «Anuncian lluvia fuerte».
+  - La mano que enseña a deslizar los videos de clientes ganó la opción 3 (a la derecha, encima de los videos). Las otras dos se quitaron y `/editor/propuestas-c-portada-2` se movió a `_para-borrar/2026-12-08/`.
+  - El empleado de 40 años es el mismo señor de lentes en toda la versión. G24 (`g24-empleado-40-b-lentes-sin-fondo.png`) va en la portada, el menú y las 7 fichas. G22 va en Contacto y G21 en Nosotros (fotos que no van a git).
+  - «Medidas y materiales» de la ficha: el dueño eligió la propuesta 2. Es la foto de la compuerta con 4 puntos que explican cada parte, los datos en números grandes y las 3 promesas (`c/PartesC.tsx`; datos, promesas y foto se editan en `c_detalles_producto`). Los 4 apartados viejos, las otras 2 propuestas y su página se movieron a `_para-borrar/2026-12-08/`.
+- 8-dic-2026, segunda vuelta del dueño.
+  - Portada:
+    - Las fotos del problema (414) ya no giran: se ven una por una, completas y de orilla a orilla, con flechas 600 y 601 o deslizando (FotosDeslizablesC). Nosotros usa lo mismo.
+    - «157 mil pesos» (415) va en rojo.
+    - Antes y después (420, 422) más grandes, en el mismo lugar y sin recortar los lados.
+  - Ficha:
+    - 411 en el mismo verde que la fecha de 413.
+    - Sale «Pregúntenos por WhatsApp» (24) de todas las fichas C.
+    - Garantía y pago seguro al centro.
+    - La caja ahora dice «¿Qué trae su compuerta anti-inundaciones?» (437).
+    - Los pasos (538, 541, 544) van con números naranjas unidos por una línea.
+    - La ventana de Shark Tank (567) solo tiene el video, grande, y empieza sola al abrirse (VentanaSharkTank con «reproducir»; las otras versiones siguen igual).
+- 8-dic-2026. Encargo del dueño (portada, ficha y demás páginas).
+  - La foto del problema (I3 #414) y la de Nosotros pasan a un carrusel con flechas, igual al de arriba (CarruselGiratorioC con `flechas`).
+  - La comparación (I8) queda antes de I6.
+  - En la ficha:
+    - la manita (276) se desvanece;
+    - Shark Tank sale de la ficha (405) y queda en su propia sección `c_shark_producto`;
+    - salen los textos de confianza (30, 36), «Lo que recibe» (436), los textos de cada pieza de la caja (441, 444, 447…) y «Le contesta una persona» (132);
+    - la foto del cierre (280) se desvanece hacia el recuadro azul.
+  - En todas las páginas C salen los textos chicos de arriba de los títulos y los de ayuda.
+  - En Nosotros sale el texto 1.
+- 8-dic-2026. Encabezado y menú nuevos en la portada y la ficha, como eligió el dueño (ver Decisiones). El encabezado
+  viejo y las otras dos opciones se movieron a `_para-borrar/2026-12-08/encabezado-c/`. La página de propuestas ya
+  solo tiene fotos y videos.
+- 8-dic-2026. Portada simplificada por el dueño. Ya no hay textos chicos arriba de los títulos y los títulos son más
+  grandes. Sale el WhatsApp de la primera pantalla (ya está en la barra de abajo) y salen «Dudas resueltas» (I6),
+  Shark Tank, Mercado Libre y Amazon de «Quiénes somos». Entran la tabla «¿Por qué una compuerta?» (contra sacos de
+  arena y tablas de madera) y «Confíe en ellos» (4 videos de clientes y logos de empresas que corren solos), las dos
+  donde estaban los premios. Los premios van después en Nosotros o Contacto. Las tarjetas de «Dónde se pone» llevan
+  el texto sobre la foto. El sello del cierre es un escudo con palomita en vez del emoji. Cada parte termina con dos
+  olas. Se revisó en el celular.
 - 8-dic-2026. Quitadas las palabras grandes del fondo (el dueño no las quiere en ninguna parte).
 - 8-dic-2026. El dueño eligió fondos «Nivel del agua» con letras «Acero» y «inundaciones» en naranja. Puesto en
   todas las partes de C (portada, ficha y páginas de adentro), títulos con su parte de color, plantillas de portada y

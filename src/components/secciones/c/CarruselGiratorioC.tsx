@@ -16,6 +16,9 @@
 //     filtro de brillo, que obligaba a repintar las 15 fotos en cada cuadro;
 //   - en la ventana se ve al instante la misma foto chica que ya está cargada y la grande aparece encima, suave, en
 //     cuanto termina de cargar; la ventana entra con un desvanecido corto.
+//
+// Con flechas (dueño, 8-dic-2026, fotos de «Lo que está en juego» en C1-I3): dos flechas grandes debajo giran a la foto
+// de al lado, suave. Si hay pocas fotos se repiten para llenar el círculo.
 
 import Image from "next/image";
 import { memo, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type PointerEvent, type Ref } from "react";
@@ -46,10 +49,24 @@ function lugar(f: number, w: number, n: number): Lugar {
   return { x: w * 2.65 * Math.sin(f), y: (cos - 1) * w * 0.26 - frente * w * 0.05, z, luz: Math.min(1, luz + frente * 0.05), escala: 1 + frente * 0.16 };
 }
 
-export function CarruselGiratorioC({ fotos, etiqueta }: { fotos: FotoGiratoria[]; etiqueta: string }) {
+/** Menos de estas fotos no llenan el círculo: se repiten. */
+const MINIMO = 6;
+
+function Flecha({ izquierda }: { izquierda?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d={izquierda ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
+    </svg>
+  );
+}
+
+export function CarruselGiratorioC({ fotos: originales, etiqueta, flechas }: { fotos: FotoGiratoria[]; etiqueta: string; flechas?: boolean }) {
+  const fotos = originales.length > 1 && originales.length < MINIMO ? Array.from({ length: Math.ceil(MINIMO / originales.length) }, () => originales).flat() : originales;
   const caja = useRef<HTMLDivElement>(null);
   const piezas = useRef<(HTMLButtonElement | null)[]>([]);
   const angulo = useRef(0);
+  /** A dónde va el círculo después de tocar una flecha (null: gira solo). */
+  const objetivo = useRef<number | null>(null);
   const arrastre = useRef<{ x: number; angulo: number; movio: boolean } | null>(null);
   const ventana = useRef<VentanaFotoC>(null);
   const n = fotos.length;
@@ -79,7 +96,13 @@ export function CarruselGiratorioC({ fotos, etiqueta }: { fotos: FotoGiratoria[]
     const vuelta = (ahora: number) => {
       const dt = Math.min(0.05, (ahora - antes) / 1000);
       antes = ahora;
-      if (!quieto && visible && !document.hidden && !arrastre.current) angulo.current += VELOCIDAD * dt;
+      if (objetivo.current !== null) {
+        const falta = objetivo.current - angulo.current;
+        if (Math.abs(falta) < 0.2) {
+          angulo.current = objetivo.current;
+          objetivo.current = null;
+        } else angulo.current += falta * Math.min(1, dt * 7);
+      } else if (!quieto && visible && !document.hidden && !arrastre.current) angulo.current += VELOCIDAD * dt;
       pintar();
       cuadro = requestAnimationFrame(vuelta);
     };
@@ -103,7 +126,14 @@ export function CarruselGiratorioC({ fotos, etiqueta }: { fotos: FotoGiratoria[]
     };
   }, [n]);
 
+  /** Gira a la foto de al lado: «1» la que sigue (entra por la derecha), «-1» la de antes. */
+  const girar = (lado: 1 | -1) => {
+    const paso = 360 / n;
+    const desde = objetivo.current ?? angulo.current;
+    objetivo.current = Math.round(desde / paso) * paso - lado * paso;
+  };
   const bajar = (e: PointerEvent<HTMLDivElement>) => {
+    objetivo.current = null;
     arrastre.current = { x: e.clientX, angulo: angulo.current, movio: false };
   };
   const mover = (e: PointerEvent<HTMLDivElement>) => {
@@ -165,6 +195,16 @@ export function CarruselGiratorioC({ fotos, etiqueta }: { fotos: FotoGiratoria[]
           </button>
         ))}
       </div>
+      {flechas && (
+        <div className="mt-3 flex items-center justify-center gap-4">
+          <button type="button" onClick={() => girar(-1)} aria-label="Ver la foto anterior" className="flex size-14 cursor-pointer items-center justify-center rounded-full bg-white text-(--c-tinta) shadow-[0_8px_20px_-12px_rgba(6,24,47,0.6)] ring-1 ring-(--c-linea) hover:bg-(--c-fondo)">
+            <Flecha izquierda />
+          </button>
+          <button type="button" onClick={() => girar(1)} aria-label="Ver la foto siguiente" className="flex size-14 cursor-pointer items-center justify-center rounded-full bg-white text-(--c-tinta) shadow-[0_8px_20px_-12px_rgba(6,24,47,0.6)] ring-1 ring-(--c-linea) hover:bg-(--c-fondo)">
+            <Flecha />
+          </button>
+        </div>
+      )}
       <VentanaFoto ref={ventana} />
     </>
   );

@@ -40,7 +40,7 @@ export function GaleriaProductoC({ fotos }: { fotos: FotoProducto[] }) {
   const tocada = useRef(false);
   // La mano está haciendo el gesto de deslizar (al mismo tiempo que la columna se mueve sola).
   const [desliza, setDesliza] = useState(false);
-  // La mano (276) solo se ve al abrir la página: se va unos segundos después de su animación (dueño, 3-dic-2026).
+  // La mano (276) solo se ve al abrir la página: al terminar su animación se desvanece (dueño, 3 y 8-dic-2026).
   const [conMano, setConMano] = useState(true);
   const varias = fotos.length > 1;
 
@@ -91,8 +91,10 @@ export function GaleriaProductoC({ fotos }: { fotos: FotoProducto[] }) {
         t2 = setTimeout(() => {
           if (!tocada.current) el.scrollTo({ top: 0, behavior: "smooth" });
         }, 1750);
-        t3 = setTimeout(() => setDesliza(false), 2600);
-        t5 = setTimeout(() => setConMano(false), 5000);
+        // Al terminar el gesto, la mano se desvanece despacio (dueño, 8-dic-2026: que no se quite de golpe) y solo
+        // después se quita la animación, para que no brinque.
+        t5 = setTimeout(() => setConMano(false), 2700);
+        t3 = setTimeout(() => setDesliza(false), 4200);
       },
       { threshold: 0.6 },
     );
@@ -150,7 +152,7 @@ export function GaleriaProductoC({ fotos }: { fotos: FotoProducto[] }) {
             aria-hidden="true"
             className={`pointer-events-none absolute -inset-x-1 -bottom-px flex h-24 items-end justify-center bg-gradient-to-t from-white from-25% via-white/85 via-55% to-transparent pb-1 transition-opacity duration-300 ${masAbajo || desliza ? "opacity-100" : "opacity-0"}`}
           >
-            <span className={`drop-shadow-[0_3px_6px_rgba(6,24,47,0.45)] transition-opacity duration-500 ${desliza ? "mano-c-desliza" : ""} ${conMano ? "opacity-100" : "opacity-0"}`}>
+            <span className={`inline-block drop-shadow-[0_3px_6px_rgba(6,24,47,0.45)] transition-opacity duration-[1200ms] ease-out ${desliza ? "mano-c-desliza" : ""} ${conMano ? "opacity-100" : "opacity-0"}`}>
               <Mano className="size-10" />
             </span>
           </div>

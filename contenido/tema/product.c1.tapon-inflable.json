@@ -105,7 +105,7 @@
      "ajustes": {
       "icon": "envio",
       "text": "Envío gratis",
-      "subtext": "En pedidos desde $499"
+      "subtext": ""
      }
     },
     {
@@ -114,7 +114,7 @@
      "ajustes": {
       "icon": "garantia",
       "text": "3 meses de garantía",
-      "subtext": "Por defecto de fábrica"
+      "subtext": ""
      }
     },
     {
@@ -123,7 +123,7 @@
      "ajustes": {
       "icon": "pago",
       "text": "Pago seguro",
-      "subtext": "Tarjeta con Mercado Pago o PayPal"
+      "subtext": ""
      }
     },
     {
@@ -154,10 +154,10 @@
    "tipo": "c-ayuda",
    "ajustes": {
     "fondo": "blanco",
-    "image": "/media/arcads/aprobadas/c1-ayuda-empleado-celular-sin-fondo.png",
+    "image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png",
     "image_cutout": true,
-    "alt": "Empleado de Diluvium con su celular, listo para atenderle",
-    "subheading": "Estamos para ayudarle",
+    "alt": "Empleado de Diluvium con polo azul atendiendo por WhatsApp desde su celular",
+    "subheading": "",
     "heading": "Y atender su problema de inundaciones",
     "text": "Somos el equipo de Diluvium. Escríbanos o llámenos y le ayudamos a medir su entrada, elegir su tamaño y hacer su pedido.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
@@ -173,7 +173,7 @@
    "tipo": "c-pagos",
    "ajustes": {
     "fondo": "claro",
-    "subheading": "Formas de pago",
+    "subheading": "",
     "heading": "Pague como prefiera",
     "invoice_text": "¿Necesita factura? Mándenos su constancia de situación fiscal y se la enviamos."
    },
@@ -206,10 +206,10 @@
    "tipo": "c-preguntas",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Preguntas frecuentes",
+    "subheading": "",
     "heading": "Lo que más nos preguntan",
     "other_question": "¿Tiene otra pregunta?",
-    "other_text": "Le contesta una persona del equipo.",
+    "other_text": "",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
     "whatsapp_text": "Preguntar por WhatsApp"

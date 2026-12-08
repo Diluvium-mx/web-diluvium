@@ -20,9 +20,8 @@ import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { calificacionTienda } from "@/components/resenas/calificaciones";
 import { calificacion, conMensaje, datosVenta, PRODUCTO_PRINCIPAL, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
-import { IconoWhatsapp } from "../landing/piezas";
 import { TEXTOS_COMO_MEDIR } from "../landing/textos";
-import { BOTON_WHATSAPP_C, CalificacionC, DatosConIcono, PalomitaC, IconoC } from "./comun";
+import { CalificacionC, DatosConIcono, PalomitaC, IconoC } from "./comun";
 import { GaleriaProductoC } from "./GaleriasProductoC";
 import { EntregaC } from "./EntregaC";
 import { CompraC } from "./CompraC";
@@ -82,16 +81,12 @@ export function FichaC({ seccion, producto }: PropsSeccion) {
           <div className="descripcion-version descripcion-grande" dangerouslySetInnerHTML={{ __html: limpiarHtml(producto?.descripcionHtml ?? "") }} />
         </div>
       )}
-      {whatsapp && (
-        <a href={mensajeWhatsapp} target="_blank" rel="noopener noreferrer" data-evento="toca_whatsapp" className={`${BOTON_WHATSAPP_C} mt-3 sm:w-full`}>
-          <IconoWhatsapp className="size-6" />
-          {tx(a, "whatsapp_text", "Pregúntenos por WhatsApp")}
-        </a>
-      )}
+      {/* Sin «Pregúntenos por WhatsApp» debajo del botón (C1-P2 24, dueño 8-dic-2026): ya está en la barra de abajo. */}
       {confianza.length > 0 && (
-        <ul className="m-0 mt-5 grid list-none gap-3.5 border-t border-(--c-linea) p-0 pt-5">
+        // Garantía y pago seguro al centro, uno junto al otro, con su ícono al lado (C1-P2 28-29 y 34-35, dueño 8-dic-2026).
+        <ul className="m-0 mt-5 flex list-none flex-wrap justify-center gap-x-6 gap-y-3 border-t border-(--c-linea) p-0 pt-5">
           {confianza.map((b) => (
-            <li key={b.id} data-pieza={b.id} className="flex items-start gap-3.5">
+            <li key={b.id} data-pieza={b.id} className="flex items-center gap-2 whitespace-nowrap">
               {texto(b.ajustes, "icon") ? <IconoC nombre={texto(b.ajustes, "icon")} /> : <PalomitaC />}
               <span>
                 <span className="block text-[18px] font-bold text-(--c-tinta)">{textoVersion(b.ajustes, "text")}</span>

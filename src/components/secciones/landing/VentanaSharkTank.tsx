@@ -20,6 +20,7 @@ export function VentanaSharkTank({
   cerrar = "Seguir viendo la página",
   etiqueta,
   marca,
+  reproducir = false,
 }: {
   /** Lo que se ve en el botón (el logo, la etiqueta…). */
   children: ReactNode;
@@ -33,6 +34,9 @@ export function VentanaSharkTank({
   etiqueta: string;
   /** data-pieza / data-el del mapa (el botón conserva su número). */
   marca?: Record<string, string>;
+  /** Solo el video, grande, y empieza en cuanto se abre la ventana (C, ficha; dueño 8-dic-2026: como «¿Cómo medir?» de
+   *  B). Sin esto, como siempre: foto, video con su play y botón para cerrar. */
+  reproducir?: boolean;
 }) {
   const ventana = useRef<HTMLDialogElement>(null);
   const [abierta, setAbierta] = useState(false);
@@ -51,7 +55,7 @@ export function VentanaSharkTank({
         aria-label={titulo}
         onClose={() => setAbierta(false)}
         onClick={(e) => e.target === e.currentTarget && salir()}
-        className="version m-auto max-h-[94dvh] w-[min(94vw,560px)] max-w-none overflow-y-auto rounded-2xl bg-white p-0 text-marino backdrop:bg-tinta/70"
+        className={`version m-auto max-h-[94dvh] ${reproducir ? "w-[min(96vw,960px)]" : "w-[min(94vw,560px)]"} max-w-none overflow-y-auto rounded-2xl bg-white p-0 text-marino backdrop:bg-tinta/70`}
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-linea bg-white py-2.5 pr-2 pl-5">
           <h2 className="titulo-version m-0 text-[20px]">{titulo}</h2>
@@ -61,12 +65,12 @@ export function VentanaSharkTank({
         </div>
         {abierta && (
           <div className="grid gap-4 p-4">
-            {foto && (
+            {foto && !reproducir && (
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-niebla">
                 <Image src={foto} alt={alt ?? ""} fill sizes="(min-width: 640px) 528px, 90vw" className="object-cover object-[50%_15%]" />
               </div>
             )}
-            {video && <VideoYoutubeC enlace={video} titulo={titulo} />}
+            {video && <VideoYoutubeC enlace={video} titulo={titulo} inicio={reproducir} />}
             <button type="button" onClick={salir} className="flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl border-2 border-marino font-titulo text-[16px] font-medium text-marino hover:bg-niebla">
               {cerrar}
             </button>

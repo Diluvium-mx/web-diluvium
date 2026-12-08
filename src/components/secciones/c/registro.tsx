@@ -14,6 +14,8 @@ import { ObjecionesC } from "./ObjecionesC";
 import { UsosC } from "./UsosC";
 import { ResenasCortasC } from "./ResenasCortasC";
 import { FamiliaC } from "./FamiliaC";
+import { ComparacionC } from "./ComparacionC";
+import { TestimoniosC } from "./TestimoniosC";
 
 export const PIEZAS_C: Record<string, ComponentType<PropsSeccion>> = {
   "c-caja": CajaC,
@@ -27,4 +29,6 @@ export const PIEZAS_C: Record<string, ComponentType<PropsSeccion>> = {
   "c-usos": UsosC,
   "c-resenas-cortas": ResenasCortasC,
   "c-familia": FamiliaC,
+  "c-comparacion": ComparacionC,
+  "c-testimonios": TestimoniosC,
 };

@@ -49,8 +49,8 @@ export function idYoutube(enlace: string): string | null {
   return enlace.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)?.[1] ?? null;
 }
 
-export function VideoYoutubeC({ enlace, titulo }: { enlace: string; titulo: string }) {
-  const [activo, setActivo] = useState(false);
+export function VideoYoutubeC({ enlace, titulo, inicio = false }: { enlace: string; titulo: string; /** Empieza solo, sin tocar el play (ya se tocó un botón para abrirlo). */ inicio?: boolean }) {
+  const [activo, setActivo] = useState(inicio);
   const id = idYoutube(enlace);
   if (!id) return null;
   return (
@@ -68,6 +68,27 @@ export function VideoYoutubeC({ enlace, titulo }: { enlace: string; titulo: stri
           {/* eslint-disable-next-line @next/next/no-img-element -- portada que da YouTube para el video */}
           <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" className="absolute inset-0 size-full object-cover" loading="lazy" />
           <span className="absolute inset-0 bg-black/20" />
+          <span className="relative">
+            <BotonPlay />
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** Video de un cliente (dueño, 8-dic-2026: «No necesita confiar en nosotros»): de pie (2:3), con su portada y un botón
+ *  de play grande; al tocarlo empieza con sonido en el reproductor con controles de B. */
+export function VideoClienteC({ src, poster, etiqueta }: { src: string; poster: string; etiqueta: string }) {
+  const [activo, setActivo] = useState(false);
+  return (
+    <div className="relative aspect-[2/3] overflow-hidden rounded-3xl bg-black shadow-[0_20px_40px_-24px_rgba(0,0,0,0.6)]">
+      {activo ? (
+        <VideoControles src={src} poster={poster} alt={etiqueta} activo />
+      ) : (
+        <button type="button" onClick={() => setActivo(true)} data-evento="video_cliente" aria-label={etiqueta} className="group absolute inset-0 flex cursor-pointer items-center justify-center">
+          {/* eslint-disable-next-line @next/next/no-img-element -- portada del video, se carga junto con él */}
+          <img src={poster} alt="" className="absolute inset-0 size-full object-cover" loading="lazy" />
           <span className="relative">
             <BotonPlay />
           </span>

@@ -60,7 +60,7 @@
      "ajustes": {
       "icon": "envio",
       "text": "Envío gratis",
-      "subtext": "En pedidos desde $499"
+      "subtext": ""
      }
     },
     {
@@ -69,7 +69,7 @@
      "ajustes": {
       "icon": "pago",
       "text": "Pago seguro",
-      "subtext": "Tarjeta con Mercado Pago o PayPal"
+      "subtext": ""
      }
     }
    ]
@@ -79,10 +79,10 @@
    "tipo": "c-ayuda",
    "ajustes": {
     "fondo": "blanco",
-    "image": "/media/arcads/aprobadas/c1-ayuda-empleado-celular-sin-fondo.png",
+    "image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png",
     "image_cutout": true,
-    "alt": "Empleado de Diluvium con su celular, listo para atenderle",
-    "subheading": "Estamos para ayudarle",
+    "alt": "Empleado de Diluvium con polo azul atendiendo por WhatsApp desde su celular",
+    "subheading": "",
     "heading": "Y atender su problema de inundaciones",
     "text": "Somos el equipo de Diluvium. Escríbanos o llámenos y le ayudamos a medir su entrada, elegir su tamaño y hacer su pedido.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",

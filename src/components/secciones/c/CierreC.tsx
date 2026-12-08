@@ -1,5 +1,5 @@
-// Sección «c-cierre»: el último empujón. Una tarjeta azul marino (letra blanca: contraste alto) con un sello («1 año de garantía, envío gratis»,
-// dibujado con texto en círculo), el título, el botón de comprar y el WhatsApp.
+// Sección «c-cierre»: el último empujón. Una tarjeta azul marino (letra blanca: contraste alto) con un escudo grande de
+// garantía («seal_title», 8-dic-2026), el título, el botón de comprar y, si trae enlace, el WhatsApp.
 // Si la sección trae foto («image», dueño 27-nov-2026: en el Producto de C, C1-P-134, una foto nueva de la compuerta ante
 // una lluvia fuerte), la foto va en lugar del sello: arriba de la tarjeta en el celular y a la derecha en la computadora,
 // fundida con el azul de la tarjeta.
@@ -16,32 +16,31 @@ import { BOTON_C } from "./comun";
 
 export function CierreC({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
-  const sello = tx(a, "seal_text", "1 AÑO DE GARANTÍA • ENVÍO GRATIS • PAGO SEGURO • ");
+  const sello = tx(a, "seal_title", "1 año de garantía");
   const whatsapp = texto(a, "whatsapp_link");
   const foto = texto(a, "image");
   return (
     <section data-seccion="c-cierre" aria-labelledby={`titulo-${seccion.id}`} className="bg-(--c-fondo) px-4 py-8 md:py-14">
-      <div className={`relative mx-auto max-w-[1100px] overflow-hidden rounded-[32px] bg-[radial-gradient(circle_at_80%_0%,var(--c-acento-hondo),var(--c-tinta)_60%)] px-6 pb-10 text-center text-white md:px-16 md:pt-16 md:pb-14 md:text-left ${foto ? "pt-0" : "pt-36"}`}>
+      <div className={`relative mx-auto max-w-[1100px] overflow-hidden rounded-[32px] bg-[radial-gradient(circle_at_80%_0%,var(--c-acento-hondo),var(--c-tinta)_60%)] px-6 pb-10 text-center text-white md:px-16 md:pt-16 md:pb-14 md:text-left ${foto ? "pt-0" : "pt-48"}`}>
         {foto ? (
-          <div className="relative -mx-6 mb-7 aspect-[4/3] md:absolute md:inset-y-0 md:right-0 md:mx-0 md:mb-0 md:aspect-auto md:w-[40%]">
-            <Image src={foto} alt={texto(a, "alt")} fill sizes="(min-width: 768px) 440px, 100vw" className="object-cover" style={estiloFoto(a)} {...marcaEditar(seccion.id, "", "image")} />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-(--c-tinta) via-transparent via-45% to-transparent md:bg-gradient-to-r md:via-30%" />
+          // La foto se desvanece hacia el azul de la tarjeta (dueño, 8-dic-2026: sin que se vea el corte entre la foto y el
+          // recuadro): abajo en el celular y a la izquierda en la computadora.
+          <div className="relative -mx-6 -mb-6 aspect-[4/3] [mask-image:linear-gradient(to_bottom,#000_50%,transparent_100%)] md:absolute md:inset-y-0 md:right-0 md:mx-0 md:mb-0 md:aspect-auto md:w-[46%] md:[mask-image:linear-gradient(to_left,#000_45%,transparent_100%)]">
+            <Image src={foto} alt={texto(a, "alt")} fill sizes="(min-width: 768px) 500px, 100vw" className="object-cover" style={estiloFoto(a)} {...marcaEditar(seccion.id, "", "image")} />
           </div>
         ) : (
-        <svg viewBox="0 0 200 200" className="absolute top-4 left-1/2 size-28 -translate-x-1/2 md:top-1/2 md:right-12 md:left-auto md:size-40 md:-translate-y-1/2 md:translate-x-0" aria-hidden="true">
-          <defs>
-            <path id={`circulo-${seccion.id}`} d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-          </defs>
-          <circle cx="100" cy="100" r="98" fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth="2" />
-          <text fontSize="15" fontWeight="700" letterSpacing="3" fill="var(--c-luz)">
-            <textPath href={`#circulo-${seccion.id}`}>{sello}</textPath>
-          </text>
-          <text x="100" y="112" textAnchor="middle" fontSize="40" fill="#fff">
-            🛡️
-          </text>
-        </svg>
+        // Ícono grande de escudo con palomita y «1 año de garantía» abajo, derecho (dueño, 8-dic-2026: nada de emoji ni
+        // de texto dando vuelta en círculo, que no se entiende).
+        <div className="absolute top-6 left-1/2 flex -translate-x-1/2 flex-col items-center md:top-1/2 md:right-14 md:left-auto md:-translate-y-1/2 md:translate-x-0">
+          <svg viewBox="0 0 64 72" className="h-24 w-auto md:h-36" aria-hidden="true">
+            <path d="M32 3 L59 13 V35 C59 52 47 63 32 69 C17 63 5 52 5 35 V13 Z" fill="#f8a01d" />
+            <path d="M32 9 L53 17 V35 C53 48.5 44 57.5 32 62.5 C20 57.5 11 48.5 11 35 V17 Z" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="2" />
+            <path d="M21 36 L29 44 L44 27" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span className="mt-2 font-titulo text-[20px] leading-none font-bold text-white md:text-[24px]">{sello}</span>
+        </div>
         )}
-        <div className="md:max-w-[34rem]">
+        <div className="relative md:max-w-[34rem]">
           <h2 id={`titulo-${seccion.id}`} className="titulo-version m-0 text-[32px] md:text-[46px]">
             {formato(textoVersion(a, "heading"))}
           </h2>

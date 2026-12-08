@@ -6,7 +6,7 @@
    "tipo": "c-titulo",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Nuestra historia",
+    "subheading": "",
     "heading": "Protegiendo hogares, ==un desafío a la vez==",
     "text": "El problema era evidente. Cada año, miles de hogares y negocios sufrían por inundaciones. Viviendo en México, es imposible ignorar el daño que causan las lluvias intensas.",
     "image": "/media/arcads/aprobadas/g10-nosotros-despues-inundacion.webp",
@@ -14,7 +14,16 @@
     "focal": "50% 50%",
     "zoom": 1
    },
-   "bloques": []
+   "bloques": [
+    {
+     "id": "foto_calle",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/g11-blog-calle-inundada.webp",
+      "alt": "Calle de casas con el agua de la inundación hasta las banquetas"
+     }
+    }
+   ]
   },
   {
    "id": "c_historia_nosotros_c1",
@@ -109,9 +118,9 @@
    "tipo": "c-premios",
    "ajustes": {
     "fondo": "claro",
-    "subheading": "También hemos tenido",
-    "heading": "🏆 Reconocimientos y premios",
-    "text": "Nuestro esfuerzo ha sido reconocido en varias ocasiones, lo que nos motiva a seguir creciendo."
+    "subheading": "",
+    "heading": "Reconocimientos y premios",
+    "text": ""
    },
    "bloques": [
     {
@@ -208,8 +217,8 @@
    "tipo": "c-cita",
    "ajustes": {
     "fondo": "claro",
-    "image": "/media/arcads/aprobadas/g21-nosotros-empleado-escritorio.webp",
-    "alt": "Un asesor de Diluvium en su escritorio de la oficina",
+    "image": "/media/arcads/aprobadas/g21-nosotros-empleado-lentes-escritorio.webp",
+    "alt": "Empleado de Diluvium sentado en su escritorio de la oficina",
     "text": "Sabemos que esto es solo el comienzo. Queremos seguir mejorando y expandiendo nuestro alcance para ayudar a más personas en México y en otros países afectados por las inundaciones.",
     "heading": "Porque al final, no se trata solo de vender un producto. ==Se trata de proteger hogares, negocios y sueños.==",
     "signature": "Con cariño,\nEquipo Diluvium"
