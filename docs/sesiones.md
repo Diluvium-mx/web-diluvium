@@ -39,15 +39,20 @@ nada. Si no se puede, le avisa al dueño antes.
 2. **Archivos que se generan solos** (`contenido/mapa-elementos.json`, `medidas-imagenes`, `payload-types.ts`,
    `esquema-secciones.json`). Nunca se editan a mano. Si dos chats los cambian, se vuelven a generar con su comando.
    En `herramientas/esquema-secciones.py` cada chat cambia solo las líneas de su versión.
-3. **Administrador.** Cada chat carga solo sus plantillas (`--reemplazar=index.c1,product.c1`) y baja solo su versión
+3. **Letras.** Cada versión carga sus letras solo dentro de su carpeta (por ejemplo `secciones/c/letras.ts` con
+   `next/font/google`) y las pone en su propio contenedor con las variables `--font-titulo` y `--font-texto`. Nunca en
+   `src/app/(versiones)/layout.tsx` ni en `globals.css`, que son de todas. Solo letras gratis para uso comercial
+   (Google Fonts). Así las piezas compartidas de `cd/` toman las letras de cada versión.
+4. **Administrador.** Cada chat carga solo sus plantillas (`--reemplazar=index.c1,product.c1`) y baja solo su versión
    (`npm run admin:exportar -- --version c1`). La bajada completa la hace solo Coordinación.
    **Ojo:** el administrador tiene la ficha de D atrasada. Una bajada completa regresaría la D vieja hasta que el
    chat de D recargue `product.d1` y sus partes nuevas.
-4. **Git.** Nada se guarda sin el OK del dueño. Cuando el dueño lo pide en un chat de diseño, ese chat guarda solo
+5. **Git.** Nada se guarda sin el OK del dueño. Cuando el dueño lo pide en un chat de diseño, ese chat guarda solo
    sus archivos, nombrándolos uno por uno (`git add <archivo>`, nunca `git add -A` ni `git add .`). Lo que es de
-   todos lo guarda Coordinación. Subir a GitHub también solo con su OK. El repositorio es público: nunca llaves,
+   todos lo guarda Coordinación. Cuando Coordinación junta una ronda de cambios generales, cada chat le manda con
+   `SendMessage` la lista de archivos que cambió. Subir a GitHub también solo con su OK. El repositorio es público: nunca llaves,
    códigos de descuento, ventas ni datos de clientes.
-5. **Fotos.**
+6. **Fotos.**
    - El chat de diseño le pide las fotos a su chat de fotos con la lista: código, versión, página, número del Mapa,
      la foto de hoy y para qué es.
    - El chat de fotos le enseña esa lista al dueño con una captura marcada y espera su OK.
@@ -58,9 +63,9 @@ nada. Si no se puede, le avisa al dueño antes.
      alternativo. El de diseño la pone en la página.
    - El catálogo de cada versión está en `docs/imagenes/catalogos/<v>.md` (solo en esta Mac). El catálogo viejo
      (`docs/imagenes/catalogo.md`) queda como historial.
-6. **Antes de entregar.** `npm run textos -- <v>1`, `npm run typecheck` y `npm run lint -- <sus archivos>`.
-7. **Notion.** Solo al final y solo cuando el dueño lo pide.
-8. **Reglas de siempre.** `CLAUDE.md` del proyecto y las memorias. Nunca se borra nada: lo que sobra se junta en una
+7. **Antes de entregar.** `npm run textos -- <v>1`, `npm run typecheck` y `npm run lint -- <sus archivos>`.
+8. **Notion.** Solo al final y solo cuando el dueño lo pide.
+9. **Reglas de siempre.** `CLAUDE.md` del proyecto y las memorias. Nunca se borra nada: lo que sobra se junta en una
    carpeta con la lista de dónde venía y el dueño lo borra a mano. Comandos con `npm run`, nunca `npx`.
 
 ## Notas de los chats viejos

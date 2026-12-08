@@ -33,8 +33,15 @@ Prioridad 1 = sin esto se pierde la venta o la confianza. 2 = convence. 3 = puli
   «Le queda o se la cambiamos» ya no va. La política de devoluciones no se toca.
 - **Bonos con nombre y valor** y **precio del paquete compuerta y tapón**: esperan la palabra del dueño. No se
   inventan.
-- Textos de **usted**, sin «:» ni «·», sin «sin obras ni taladro». Botones de WhatsApp con mensaje completo que
-  termina en pregunta.
+- Textos de **usted**, sin «:» ni «·». Botones de WhatsApp con mensaje completo que termina en pregunta.
+- **Frases descartadas** (8-dic-2026, todas las versiones, también B): «sin obra» o «sin obras ni taladro»,
+  «hecha en Los Mochis» y «vista en…». Los Mochis se menciona lo menos posible. Para Shark Tank, la frase aprobada
+  en E es «Así como lo vio en Shark Tank México». `npm run textos` lo marca.
+- **Fondos con diseño** (8-dic-2026). Ninguna parte es solo texto sobre blanco. Cada una lleva un fondo pensado
+  (color, degradado, texto grande difuminado atrás, formas), como en F, que es el ejemplo. C, D y E cambian además sus
+  letras por unas profesionales y que vayan con el producto. B conserva sus letras y recibe propuestas de fondo.
+  Primero se proponen 2 o 3 opciones en una página `/editor/propuestas-<v>-<tema>` y se aplica la que elija el dueño.
+  Orden del dueño (8-dic-2026): primero B, C, D y E. El diseño de F y G queda en pausa hasta que él lo pida.
 - Cliente ideal de 40 a 60 años, casi todos en el celular: letra de 16 px o más, botones de 44 px o más de alto,
   nada que dependa de pasar el ratón por encima.
 
@@ -52,11 +59,12 @@ Prioridad 1 = sin esto se pierde la venta o la confianza. 2 = convence. 3 = puli
 | I8 | 2 | El resultado: «adentro todo sigue seco», con demostración o antes y después real. |
 | I9 | 2 | Cómo trabaja Diluvium en 3 pasos (mida, llega en 3 a 5 días, se pone en minutos). |
 | I10 | 2 | Respuestas a las dudas grandes con «aunque» (aunque nunca haya instalado nada, aunque su entrada sea irregular). |
-| I11 | 2 | Quién está detrás: hecha en Los Mochis, el fundador, el taller, Shark Tank y premios. |
+| I11 | 2 | Quién está detrás: el fundador, el taller, Shark Tank y premios (Los Mochis, lo menos posible). |
 | I12 | 2 | De 3 a 5 preguntas de «¿funciona?» y un cierre con la temporada de lluvias y el botón a la ficha. |
 | I13 | 3 | Dónde se usa (casa, cochera, negocio) con fotos que informen. |
 | I14 | 3 | Carga rápida en celular: la primera foto o video pesa poco y no salta nada al cargar. |
 | I15 | 3 | Cada botón lleva su `data-evento` para Clarity (ver `docs/administrador.md` › Medición). |
+| I16 | 2 | Cada parte con fondo diseñado y letras que se vean profesionales, nunca solo texto sobre blanco. |
 
 ## Ficha (trabajo: que elija su tamaño y compre hoy, o pregunte por WhatsApp)
 
@@ -81,6 +89,7 @@ Mucha gente entra directo a la ficha desde Google o desde anuncios. La ficha tie
 | P15 | 3 | Lo que va a necesitar después, el tapón de coladera (y el paquete cuando el dueño dé su precio). |
 | P16 | 3 | Cierre «Elija su tamaño hoy» con el botón que sube a los tamaños. |
 | P17 | 3 | Carga rápida y cada botón con su `data-evento` (`elige_tamano`, `agrega_carrito`, `toca_whatsapp`…). |
+| P18 | 2 | Cada parte con fondo diseñado y letras que se vean profesionales, nunca solo texto sobre blanco. |
 
 ## Lo que no se hace
 
@@ -88,3 +97,5 @@ Mucha gente entra directo a la ficha desde Google o desde anuncios. La ficha tie
   «Cerrar» grande.
 - Contadores, «quedan 3», precios que cambian o reseñas inventadas.
 - Repetir la misma parte en portada y ficha haciendo el mismo trabajo.
+- Notas largas en la pantalla (fuentes de un dato, aclaraciones). Van detrás de un botón redondo con una «i» que abre
+  la nota en una ventana chica (pedido del dueño en C, 8-dic-2026).
