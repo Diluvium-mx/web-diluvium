@@ -19,7 +19,7 @@
    "ajustes": {
     "heading": "La solución definitiva contra inundaciones en México",
     "rating_text": "más de 200 reseñas",
-    "shark_text": "Salió en Shark Tank México",
+    "shark_text": "Así como lo vio en Shark Tank México",
     "shark_logo": "/media/files/shark-tank-logo-recortado.png",
     "shark_video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
     "shark_popup_title": "Temporada 10 Shark Tank México",
@@ -355,35 +355,68 @@
   },
   {
    "id": "c_resenas_portada",
-   "tipo": "c-resenas-cortas",
+   "tipo": "c-resenas",
    "ajustes": {
     "fondo": "claro",
-    "subheading": "Lo que dicen nuestros clientes",
     "heading": "Familias que ya duermen tranquilas",
-    "rating_text": "{total} reseñas",
-    "button_text": "Ver las {total} reseñas",
-    "button_link": "/products/compuerta-anti-inundaciones#resenas"
+    "rating_text": "{total} reseñas publicadas",
+    "topics_text": "Lo que más dicen",
+    "all_text": "Todas",
+    "more_button": "Ver 10 reseñas más de {n}",
+    "read_more_text": "Ver más",
+    "viewer_title": "Reseña {n} de {total}",
+    "prev_button": "Anterior",
+    "next_button": "Siguiente",
+    "close_text": "Cerrar",
+    "subheading": "Lo que dicen nuestros clientes"
    },
    "bloques": [
     {
-     "id": "review_1",
-     "tipo": "review",
+     "id": "tema_1",
+     "tipo": "topic",
      "ajustes": {
-      "photo": "/media/resenas/ddacd39a-42e3-4a40-931a-2773db43a6b0-card-small.jpg"
+      "text": "Fácil de poner",
+      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
      }
     },
     {
-     "id": "review_2",
-     "tipo": "review",
+     "id": "tema_2",
+     "tipo": "topic",
      "ajustes": {
-      "photo": "/media/resenas/8bd4b952-58ea-4ffd-b582-b2765607241a-card-small.jpg"
+      "text": "Buena calidad",
+      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
      }
     },
     {
-     "id": "review_3",
-     "tipo": "review",
+     "id": "tema_3",
+     "tipo": "topic",
      "ajustes": {
-      "photo": "/media/resenas/d4d2f01b-38fd-4073-b89c-6b1642caadab-card-small.jpg"
+      "text": "Llegó rápido",
+      "words": "llego, envio, entrega, rapido"
+     }
+    },
+    {
+     "id": "tema_4",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Tranquilidad",
+      "words": "tranquil, paz, duerm, dormir, preocup"
+     }
+    },
+    {
+     "id": "tema_5",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "No pasa el agua",
+      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
+     }
+    },
+    {
+     "id": "tema_6",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buen servicio",
+      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
      }
     }
    ]

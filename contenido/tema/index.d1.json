@@ -296,7 +296,7 @@
      "ajustes": {
       "icon": "medida",
       "heading": "Mida su puerta",
-      "text": "Mida el ancho de su entrada de un lado al otro. Con esa medida elige su tamaño."
+      "text": "Mida el ancho de su entrada de un lado al otro. Con esa medida elija su tamaño."
      }
     },
     {
@@ -412,29 +412,62 @@
     "heading": "Lo que dicen quienes ya la tienen",
     "text": "",
     "total_text": "{n} reseñas publicadas",
-    "all_button": "Ver las {n} reseñas",
-    "all_link": "/products/compuerta-anti-inundaciones#resenas"
+    "topics_text": "Lo que más dicen",
+    "all_text": "Todas",
+    "more_button": "Ver 10 reseñas más de {n}",
+    "read_more_text": "Ver más",
+    "viewer_title": "Reseña {n} de {total}",
+    "prev_button": "Anterior",
+    "next_button": "Siguiente",
+    "close_text": "Cerrar"
    },
    "bloques": [
     {
-     "id": "featured_1",
-     "tipo": "featured",
+     "id": "tema_1",
+     "tipo": "topic",
      "ajustes": {
-      "photo": "/media/resenas/00c7de20-ae8a-4a94-96e7-691dedc457be-card-small.jpg"
+      "text": "Fácil de poner",
+      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
      }
     },
     {
-     "id": "featured_2",
-     "tipo": "featured",
+     "id": "tema_2",
+     "tipo": "topic",
      "ajustes": {
-      "photo": "/media/resenas/hRFy2ybCEn-card-small.jpg"
+      "text": "Buena calidad",
+      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
      }
     },
     {
-     "id": "featured_3",
-     "tipo": "featured",
+     "id": "tema_3",
+     "tipo": "topic",
      "ajustes": {
-      "photo": "/media/resenas/TNE24anmk3-card-small.jpeg"
+      "text": "Llegó rápido",
+      "words": "llego, envio, entrega, rapido"
+     }
+    },
+    {
+     "id": "tema_4",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Tranquilidad",
+      "words": "tranquil, paz, duerm, dormir, preocup"
+     }
+    },
+    {
+     "id": "tema_5",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "No pasa el agua",
+      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
+     }
+    },
+    {
+     "id": "tema_6",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buen servicio",
+      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
      }
     }
    ]

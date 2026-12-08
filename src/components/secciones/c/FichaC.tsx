@@ -89,9 +89,9 @@ export function FichaC({ seccion, producto }: PropsSeccion) {
         </a>
       )}
       {confianza.length > 0 && (
-        <ul className="m-0 mt-5 grid list-none gap-3 p-0">
+        <ul className="m-0 mt-5 grid list-none gap-3.5 border-t border-(--c-linea) p-0 pt-5">
           {confianza.map((b) => (
-            <li key={b.id} data-pieza={b.id} className="flex items-start gap-3.5 rounded-2xl border-2 border-(--c-linea) px-4 py-3">
+            <li key={b.id} data-pieza={b.id} className="flex items-start gap-3.5">
               {texto(b.ajustes, "icon") ? <IconoC nombre={texto(b.ajustes, "icon")} /> : <PalomitaC />}
               <span>
                 <span className="block text-[18px] font-bold text-(--c-tinta)">{textoVersion(b.ajustes, "text")}</span>

@@ -1,4 +1,4 @@
-// Sello de Shark Tank de C (dueño, 7-dic-2026: revisión de portada y ficha). El logo y «Salió en Shark Tank México»
+// Sello de Shark Tank de C (dueño, 7-dic-2026: revisión de portada y ficha). El logo y «Así como lo vio en Shark Tank México»
 // subrayado; al tocarlo abre la ventana con el video del programa y la persona sigue donde iba. Lo usan la portada
 // (junto a las estrellas), la ficha y la historia de Los Mochis. Lee de los ajustes de su sección: «shark_video» (sin
 // él no sale), «shark_text», «shark_logo», «shark_popup_title», «shark_image», «shark_alt» y «shark_close».
@@ -12,7 +12,7 @@ export function SelloSharkC({ a, cerrar = "Seguir viendo la página", className 
   const video = texto(a, "shark_video");
   if (!video) return null;
   const logo = texto(a, "shark_logo");
-  const etiqueta = tx(a, "shark_text", "Salió en Shark Tank México");
+  const etiqueta = tx(a, "shark_text", "Así como lo vio en Shark Tank México");
   return (
     <VentanaSharkTank
       className={`inline-flex min-h-11 cursor-pointer items-center gap-2 text-left text-[16px] leading-tight font-bold text-(--c-tinta) ${className}`}

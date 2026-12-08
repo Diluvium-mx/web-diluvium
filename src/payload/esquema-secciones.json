@@ -7605,12 +7605,6 @@
      "diseno": false
     },
     {
-     "clave": "subheading",
-     "tipo": "texto",
-     "etiqueta": "Subtítulo",
-     "diseno": false
-    },
-    {
      "clave": "heading",
      "tipo": "texto",
      "etiqueta": "Título",
@@ -7668,6 +7662,12 @@
      "clave": "close_text",
      "tipo": "texto",
      "etiqueta": "Galería: botón «Cerrar»",
+     "diseno": false
+    },
+    {
+     "clave": "subheading",
+     "tipo": "texto",
+     "etiqueta": "Subtítulo",
      "diseno": false
     },
     {
@@ -10453,18 +10453,6 @@
      "diseno": false
     },
     {
-     "clave": "all_button",
-     "tipo": "texto",
-     "etiqueta": "Botón para ver todas las reseñas ({n} = cuántas son)",
-     "diseno": false
-    },
-    {
-     "clave": "all_link",
-     "tipo": "texto",
-     "etiqueta": "Botón de todas las reseñas: a dónde lleva",
-     "diseno": false
-    },
-    {
      "clave": "topics_text",
      "tipo": "texto",
      "etiqueta": "Reseñas: texto antes de los temas",
@@ -10548,20 +10536,6 @@
        "clave": "words",
        "tipo": "textoLargo",
        "etiqueta": "Palabras que cuentan para el tema (separadas por comas)",
-       "diseno": false
-      }
-     ]
-    },
-    {
-     "tipo": "featured",
-     "slug": "s98-b01",
-     "dbName": "s98b01",
-     "etiqueta": "Reseña escogida (se elige por su foto)",
-     "campos": [
-      {
-       "clave": "photo",
-       "tipo": "imagen",
-       "etiqueta": "Reseña (se elige por su foto)",
        "diseno": false
       }
      ]
@@ -10821,7 +10795,7 @@
       },
       {
        "clave": "alt",
-       "tipo": "texto",
+       "tipo": "textoLargo",
        "etiqueta": "Texto alternativo (para quien no ve la foto)",
        "diseno": false
       },
@@ -12641,12 +12615,6 @@
        "clave": "text",
        "tipo": "texto",
        "etiqueta": "Texto",
-       "diseno": false
-      },
-      {
-       "clave": "icon",
-       "tipo": "texto",
-       "etiqueta": "Ícono",
        "diseno": false
       }
      ]
@@ -15223,12 +15191,6 @@
      "diseno": false
     },
     {
-     "clave": "subheading",
-     "tipo": "texto",
-     "etiqueta": "Subtítulo",
-     "diseno": false
-    },
-    {
      "clave": "heading",
      "tipo": "texto",
      "etiqueta": "Título",
@@ -15261,12 +15223,6 @@
        "diseno": false
       },
       {
-       "clave": "text",
-       "tipo": "textoLargo",
-       "etiqueta": "Texto",
-       "diseno": false
-      },
-      {
        "clave": "focal",
        "tipo": "texto",
        "etiqueta": "Encuadre de la foto (x% y%)",
@@ -15276,6 +15232,12 @@
        "clave": "zoom",
        "tipo": "numero",
        "etiqueta": "Zoom",
+       "diseno": false
+      },
+      {
+       "clave": "text",
+       "tipo": "textoLargo",
+       "etiqueta": "Texto",
        "diseno": false
       },
       {
@@ -15382,12 +15344,6 @@
      "clave": "fondo",
      "tipo": "texto",
      "etiqueta": "Fondo (claro, blanco o noche)",
-     "diseno": false
-    },
-    {
-     "clave": "subheading",
-     "tipo": "texto",
-     "etiqueta": "Subtítulo",
      "diseno": false
     },
     {
@@ -15552,66 +15508,6 @@
    "bloques": []
   },
   {
-   "tipo": "c-resenas-cortas",
-   "slug": "c-resenas-cortas",
-   "dbName": "s153",
-   "etiqueta": "C: tres reseñas con foto",
-   "campos": [
-    {
-     "clave": "fondo",
-     "tipo": "texto",
-     "etiqueta": "Fondo (claro, blanco o noche)",
-     "diseno": false
-    },
-    {
-     "clave": "subheading",
-     "tipo": "texto",
-     "etiqueta": "Subtítulo",
-     "diseno": false
-    },
-    {
-     "clave": "heading",
-     "tipo": "texto",
-     "etiqueta": "Título",
-     "diseno": false
-    },
-    {
-     "clave": "rating_text",
-     "tipo": "texto",
-     "etiqueta": "Calificación ({calificacion} = 4.9)",
-     "diseno": false
-    },
-    {
-     "clave": "button_text",
-     "tipo": "texto",
-     "etiqueta": "Texto del botón",
-     "diseno": false
-    },
-    {
-     "clave": "button_link",
-     "tipo": "texto",
-     "etiqueta": "Enlace del botón",
-     "diseno": false
-    }
-   ],
-   "bloques": [
-    {
-     "tipo": "review",
-     "slug": "s153-b00",
-     "dbName": "s153b00",
-     "etiqueta": "Reseña",
-     "campos": [
-      {
-       "clave": "photo",
-       "tipo": "imagen",
-       "etiqueta": "Reseña (se elige por su foto)",
-       "diseno": false
-      }
-     ]
-    }
-   ]
-  },
-  {
    "tipo": "c-resultado",
    "slug": "c-resultado",
    "dbName": "s154",
@@ -15705,12 +15601,6 @@
      "clave": "fondo",
      "tipo": "texto",
      "etiqueta": "Fondo (claro, blanco o noche)",
-     "diseno": false
-    },
-    {
-     "clave": "subheading",
-     "tipo": "texto",
-     "etiqueta": "Subtítulo",
      "diseno": false
     },
     {
@@ -15843,12 +15733,6 @@
      "diseno": false
     },
     {
-     "clave": "subheading",
-     "tipo": "texto",
-     "etiqueta": "Subtítulo",
-     "diseno": false
-    },
-    {
      "clave": "heading",
      "tipo": "texto",
      "etiqueta": "Título",
@@ -15896,6 +15780,18 @@
        "clave": "heading",
        "tipo": "texto",
        "etiqueta": "Título",
+       "diseno": false
+      },
+      {
+       "clave": "image",
+       "tipo": "imagen",
+       "etiqueta": "Imagen",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
        "diseno": false
       }
      ]

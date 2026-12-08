@@ -21,7 +21,7 @@
     "heading": "",
     "rating_text": "{total} reseñas",
     "rating_link": "#resenas",
-    "shark_text": "Salió en Shark Tank México",
+    "shark_text": "Así como lo vio en Shark Tank México",
     "shark_logo": "/media/files/shark-tank-logo-recortado.png",
     "shark_video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
     "shark_popup_title": "Temporada 10 Shark Tank México",
@@ -45,8 +45,6 @@
     "bar_whatsapp": "Escríbanos por WhatsApp",
     "sold_out": "Agotado",
     "wider_text": "¿Más de 120cm? Cuéntenos más sobre el ancho de su acceso por WhatsApp.",
-    "narrower_text": "¿Su entrada mide menos de {desde} cm?",
-    "narrower_link_text": "Escríbanos por WhatsApp",
     "narrower_message": "Hola, mi entrada mide menos de 69 cm, ¿qué compuerta me recomiendan?",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, estoy viendo la {producto} en su página, ¿me ayudan con una duda antes de comprar?",
@@ -259,6 +257,8 @@
      "id": "item_llave",
      "tipo": "item",
      "ajustes": {
+      "image": "/media/versiones/d-llave-centrada.jpg",
+      "alt": "Llave para girar los tornillos de la compuerta",
       "heading": "Llave para los tornillos",
       "text": "Para girar los tornillos al colocarla."
      }
@@ -270,7 +270,6 @@
    "tipo": "c-beneficios",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Por qué funciona",
     "heading": "Hecha para que el agua se quede afuera"
    },
    "bloques": [
@@ -281,7 +280,6 @@
       "image": "/media/arcads/aprobadas/g04-c1-paso3-agua-afuera-real.webp",
       "alt": "La compuerta puesta en la puerta, afuera el patio inundado y adentro el piso seco",
       "heading": "Detiene hasta 50 cm de agua",
-      "text": "Funda de neopreno impermeable y tira de hule en todo el contorno. El agua se queda afuera.",
       "focal": "50% 50%"
      }
     },
@@ -292,7 +290,6 @@
       "image": "/media/arcads/aprobadas/g03-c1-paso2-la-pone-afuera.webp",
       "alt": "Unas manos colocan la compuerta en el marco de cantera de la puerta",
       "heading": "Se pone en minutos",
-      "text": "Se ajusta a presión con su gato mecánico, aunque nunca haya instalado nada. Su entrada se queda tal como está.",
       "focal": "51% 18%",
       "zoom": 1.05
      }
@@ -304,7 +301,6 @@
       "image": "/media/arcads/aprobadas/b1-portada92-partes.jpg",
       "alt": "Partes de la compuerta, funda de neopreno, gato mecánico, tornillos y marco de acero",
       "heading": "Dura de 5 a 7 años",
-      "text": "Marco de acero de alta resistencia. Al pasar la lluvia se quita, se guarda y la vuelve a usar la siguiente temporada.",
       "focal": "50% 50%"
      }
     },
@@ -330,7 +326,6 @@
    "tipo": "c-video",
    "ajustes": {
     "fondo": "claro",
-    "subheading": "Así se pone",
     "heading": "Mire cómo se pone en minutos",
     "text": "Del empaque a la puerta, y al final la prueba con agua.",
     "video": "/media/videos/e0b1071e2bbb46cd99b06fd9e2389483.HD-720p-1.6Mbps-46437998.mp4",
@@ -343,21 +338,27 @@
      "id": "step_1",
      "tipo": "step",
      "ajustes": {
-      "heading": "Selle las esquinas con la plastilina"
+      "heading": "Selle las esquinas con la plastilina",
+      "image": "/media/versiones/c-paso-1-plastilina.webp",
+      "alt": "Manos amasando la plastilina para sellar las esquinas"
      }
     },
     {
      "id": "step_2",
      "tipo": "step",
      "ajustes": {
-      "heading": "Ponga la compuerta en el marco"
+      "heading": "Ponga la compuerta en el marco",
+      "image": "/media/versiones/c-paso-2-compuerta.webp",
+      "alt": "Compuerta Diluvium ya puesta en el marco de la puerta"
      }
     },
     {
      "id": "step_3",
      "tipo": "step",
      "ajustes": {
-      "heading": "Gire el gato hasta que quede firme"
+      "heading": "Gire el gato hasta que quede firme",
+      "image": "/media/versiones/c-paso-3-gato.webp",
+      "alt": "Mano girando el gato de la compuerta para dejarla firme"
      }
     }
    ]
@@ -367,7 +368,6 @@
    "tipo": "c-resenas",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Reseñas de clientes",
     "heading": "Lo que dicen quienes ya la usan",
     "rating_text": "{total} reseñas publicadas",
     "topics_text": "Lo que más dicen",
@@ -436,7 +436,6 @@
    "tipo": "c-detalles",
    "ajustes": {
     "fondo": "claro",
-    "subheading": "Antes de comprar",
     "heading": "Medidas y materiales"
    },
    "bloques": [
@@ -552,7 +551,6 @@
    "tipo": "c-preguntas",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Preguntas frecuentes",
     "heading": "Preguntas antes de comprar",
     "other_question": "¿Tiene otra pregunta?",
     "other_text": "Le contesta una persona del equipo.",
@@ -640,7 +638,6 @@
    "tipo": "c-tapon",
    "ajustes": {
     "fondo": "claro",
-    "subheading": "Para la coladera",
     "heading": "El agua también puede salir por la coladera",
     "text": "Cuando el drenaje se satura, el agua sale por las coladeras del patio o del baño. El tapón se mete en la tubería y, al inflarlo, la cierra.",
     "producto": "tapon-inflable-anti-inundaciones",

@@ -126,7 +126,7 @@ export function FichaG({ producto, selector }: { producto: Producto; selector: S
               </a>
               <VentanaSharkTank {...SHARK} etiqueta="Ver a Diluvium en Shark Tank México" className="flex cursor-pointer items-center gap-2 py-1">
                 <Image src="/media/files/SHARK_TANK_LOGO.png" alt="" width={74} height={32} className="h-7 w-auto" />
-                <span className="text-[15px] font-semibold text-marino underline underline-offset-4">Salió en Shark Tank</span>
+                <span className="text-[15px] font-semibold text-marino underline underline-offset-4">Así como lo vio en Shark Tank</span>
               </VentanaSharkTank>
             </div>
 

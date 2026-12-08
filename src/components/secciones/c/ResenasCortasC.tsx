@@ -1,5 +1,5 @@
 // Sección «c-resenas-cortas»: tres reseñas con foto en la portada de C (dueño, 7-dic-2026: revisión de portada y ficha;
-// todas las reseñas viven en la ficha). La calificación con cuántas reseñas hay, tres clientes reales con la foto de su
+// todas las reseñas viven en la ficha; desde el 8-dic-2026 la portada de C usa «c-resenas» con todas y esta pieza ya no la usa nadie). La calificación con cuántas reseñas hay, tres clientes reales con la foto de su
 // compuerta puesta y el botón «Ver las {total} reseñas», que lleva a las reseñas de la ficha. Piezas «review»: «photo»
 // es la foto de la reseña publicada (así se elige cuál sale); el nombre, las estrellas y el texto salen de la reseña tal
 // como está publicada.

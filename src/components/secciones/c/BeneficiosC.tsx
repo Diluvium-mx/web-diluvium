@@ -36,7 +36,7 @@ export function BeneficiosC({ seccion }: PropsSeccion) {
                     <Image src={foto} alt={texto(ba, "alt")} fill sizes="(min-width: 768px) 560px, calc(100vw - 32px)" className="object-cover" style={estiloFoto(ba)} {...marcaEditar(seccion.id, b.id, "image")} />
                   </div>
                 )}
-                <div className="p-5 md:p-6">
+                <div className={texto(ba, "text") || video ? "p-5 md:p-6" : "px-5 py-4 md:px-6"}>
                   <p className="m-0 font-titulo text-[23px] leading-snug font-medium text-(--c-tinta)">{formato(textoVersion(ba, "heading"))}</p>
                   {texto(ba, "text") && <p className="m-0 mt-2 text-[18px] leading-[1.6]">{formato(textoVersion(ba, "text"))}</p>}
                   {video && (

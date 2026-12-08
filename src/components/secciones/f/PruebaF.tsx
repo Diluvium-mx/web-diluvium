@@ -24,7 +24,7 @@ export function PruebaF({ seccion, producto }: PropsSeccion) {
   const alt = esPropio ? texto(a, "alt") : (producto?.imagenes[0]?.alt || venta?.nombre || "");
   const sharkVideo = texto(a, "shark_video");
   const sharkLogo = texto(a, "shark_logo");
-  const sharkTexto = tx(a, "shark_text", "Salió en Shark Tank México");
+  const sharkTexto = tx(a, "shark_text", "Así como lo vio en Shark Tank México");
   return (
     <section data-seccion={seccion.tipo} aria-label={tx(a, "label", "Fotos y reseñas")} className="bg-[#f7faff]">
       <div className="mx-auto w-full max-w-[640px] px-4 pt-5 md:flex md:items-center md:gap-6">

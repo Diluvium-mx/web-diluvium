@@ -201,7 +201,8 @@
      "id": "item_llave",
      "tipo": "item",
      "ajustes": {
-      "icon": "herramienta",
+      "image": "/media/versiones/d-llave-centrada.jpg",
+      "alt": "Llave para girar los tornillos de la compuerta",
       "heading": "Llave para los tornillos",
       "text": "Para girar todos los tornillos al colocarla."
      }

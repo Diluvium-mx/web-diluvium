@@ -4,7 +4,9 @@ import { conMensaje } from "@/components/secciones/landing/datos";
 import { CLASE_BOTON, CLASE_ENLACE, Estrellas, IconoWhatsapp } from "@/components/secciones/landing/piezas";
 import { VentanaSharkTank } from "@/components/secciones/landing/VentanaSharkTank";
 import { FICHA_G, WHATSAPP, type Entrada } from "./config";
-import { notaTienda, resenasConFoto } from "./datosG";
+import { notaTienda } from "./datosG";
+import { producto as buscarProducto } from "@/components/producto/catalogo";
+import { ResenasProducto } from "@/components/resenas/ResenasProducto";
 import { NivelAgua } from "./NivelAgua";
 
 // Portada de la versión G. El trabajo de la portada (investigación del 1-dic-2026) es contestar «¿esto me sirve a mí?»
@@ -72,7 +74,7 @@ function Confianza() {
         </p>
         <VentanaSharkTank {...SHARK} etiqueta="Ver a Diluvium en Shark Tank México" className="flex cursor-pointer items-center gap-3 rounded-xl py-1 text-left">
           <Image src="/media/files/SHARK_TANK_LOGO.png" alt="" width={92} height={40} className="h-9 w-auto" />
-          <span className="text-[16px] leading-tight font-semibold text-marino underline decoration-2 underline-offset-4">Salió en Shark Tank México</span>
+          <span className="text-[16px] leading-tight font-semibold text-marino underline decoration-2 underline-offset-4">Así como lo vio en Shark Tank México</span>
         </VentanaSharkTank>
       </div>
     </div>
@@ -161,49 +163,19 @@ function Pasos() {
   );
 }
 
+// Reseñas (dueño, 8-dic-2026: «todas las reseñas viven en portada»): todas las de la compuerta aquí mismo, con el
+// mismo resumen, barras y «Ver más reseñas» de la ficha; ya no hay enlace que lleve a la ficha.
 function Resenas() {
-  const lista = resenasConFoto(3);
-  const nota = notaTienda();
-  if (!lista.length) return null;
-  const [primera, ...resto] = lista;
+  const compuerta = buscarProducto("compuerta-anti-inundaciones");
+  if (!compuerta) return null;
   return (
-    <section aria-labelledby="g-resenas" className="py-14 lg:py-24">
+    <section id="resenas" aria-labelledby="g-resenas" className="scroll-mt-20 py-14 lg:py-24">
       <div className="marco-version">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <Titulo id="g-resenas" className="max-w-[18ch]">
-            Lo dicen quienes ya la pusieron
-          </Titulo>
-          <Link href={`${FICHA_G}#resenas`} className={`${CLASE_ENLACE} text-marino`}>
-            Ver las {nota.total} reseñas
-          </Link>
-        </div>
-        <div className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-6">
-          <figure className="m-0 grid overflow-hidden rounded-2xl bg-niebla sm:grid-cols-2">
-            <div className="relative aspect-square sm:aspect-auto sm:min-h-[340px]">
-              <Image src={primera.fotos[0]} alt={`Foto de ${primera.nombre}`} fill sizes="(min-width: 1024px) 360px, 100vw" className="object-cover" />
-            </div>
-            <div className="flex flex-col justify-center p-6 lg:p-8">
-              <Estrellas className="size-5" />
-              <blockquote className="m-0 mt-3 font-titulo text-[21px] leading-snug font-semibold text-tinta lg:text-[23px]">
-                «{primera.texto.trim()}»
-              </blockquote>
-              <figcaption className="mt-4 text-[16px] font-semibold text-texto-suave">{primera.nombre}</figcaption>
-            </div>
-          </figure>
-          <div className="grid gap-4 lg:gap-6">
-            {resto.map((r) => (
-              <figure key={r.nombre + r.texto.slice(0, 12)} className="m-0 grid grid-cols-[96px_minmax(0,1fr)] gap-4 rounded-2xl border border-linea p-4 sm:grid-cols-[120px_minmax(0,1fr)]">
-                <div className="relative aspect-square overflow-hidden rounded-xl">
-                  <Image src={r.fotos[0]} alt={`Foto de ${r.nombre}`} fill sizes="120px" className="object-cover" />
-                </div>
-                <div>
-                  <Estrellas className="size-4" />
-                  <blockquote className="m-0 mt-1.5 text-[16px] leading-6 text-tinta">«{r.texto.trim()}»</blockquote>
-                  <figcaption className="mt-2 text-[15px] font-semibold text-texto-suave">{r.nombre}</figcaption>
-                </div>
-              </figure>
-            ))}
-          </div>
+        <Titulo id="g-resenas" className="max-w-[18ch]">
+          Lo dicen quienes ya la pusieron
+        </Titulo>
+        <div className="mt-8 lg:mt-10">
+          <ResenasProducto producto={compuerta} />
         </div>
       </div>
     </section>

@@ -4275,7 +4275,6 @@ export interface Plantilla {
               | boolean
               | null;
             fondo?: string | null;
-            subheading?: string | null;
             heading?: string | null;
             rating_text?: string | null;
             topics_text?: string | null;
@@ -4286,6 +4285,7 @@ export interface Plantilla {
             prev_button?: string | null;
             next_button?: string | null;
             close_text?: string | null;
+            subheading?: string | null;
             show_bars?: boolean | null;
             product_filter?: string | null;
             bloques?:
@@ -5604,8 +5604,6 @@ export interface Plantilla {
             heading?: string | null;
             text?: string | null;
             total_text?: string | null;
-            all_button?: string | null;
-            all_link?: string | null;
             topics_text?: string | null;
             all_text?: string | null;
             more_button?: string | null;
@@ -5618,41 +5616,23 @@ export interface Plantilla {
             bars_label?: string | null;
             product_filter?: string | null;
             bloques?:
-              | (
-                  | {
-                      idTema?: string | null;
-                      claves?:
-                        | {
-                            [k: string]: unknown;
-                          }
-                        | unknown[]
-                        | string
-                        | number
-                        | boolean
-                        | null;
-                      text?: string | null;
-                      words?: string | null;
-                      id?: string | null;
-                      blockName?: string | null;
-                      blockType: 's98-b00';
-                    }
-                  | {
-                      idTema?: string | null;
-                      claves?:
-                        | {
-                            [k: string]: unknown;
-                          }
-                        | unknown[]
-                        | string
-                        | number
-                        | boolean
-                        | null;
-                      photo?: (number | null) | Medio;
-                      id?: string | null;
-                      blockName?: string | null;
-                      blockType: 's98-b01';
-                    }
-                )[]
+              | {
+                  idTema?: string | null;
+                  claves?:
+                    | {
+                        [k: string]: unknown;
+                      }
+                    | unknown[]
+                    | string
+                    | number
+                    | boolean
+                    | null;
+                  text?: string | null;
+                  words?: string | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 's98-b00';
+                }[]
               | null;
             id?: string | null;
             blockName?: string | null;
@@ -6517,7 +6497,6 @@ export interface Plantilla {
                   alt?: string | null;
                   heading?: string | null;
                   text?: string | null;
-                  icon?: string | null;
                   id?: string | null;
                   blockName?: string | null;
                   blockType: 's118-b00';
@@ -7740,7 +7719,6 @@ export interface Plantilla {
               | boolean
               | null;
             fondo?: string | null;
-            subheading?: string | null;
             heading?: string | null;
             bloques?:
               | {
@@ -7757,9 +7735,9 @@ export interface Plantilla {
                   image?: (number | null) | Medio;
                   alt?: string | null;
                   heading?: string | null;
-                  text?: string | null;
                   focal?: string | null;
                   zoom?: number | null;
+                  text?: string | null;
                   video?: string | null;
                   video_text?: string | null;
                   popup_title?: string | null;
@@ -7825,7 +7803,6 @@ export interface Plantilla {
               | boolean
               | null;
             fondo?: string | null;
-            subheading?: string | null;
             heading?: string | null;
             bloques?:
               | (
@@ -7947,45 +7924,6 @@ export interface Plantilla {
             fondo?: string | null;
             subheading?: string | null;
             heading?: string | null;
-            rating_text?: string | null;
-            button_text?: string | null;
-            button_link?: string | null;
-            bloques?:
-              | {
-                  idTema?: string | null;
-                  claves?:
-                    | {
-                        [k: string]: unknown;
-                      }
-                    | unknown[]
-                    | string
-                    | number
-                    | boolean
-                    | null;
-                  photo?: (number | null) | Medio;
-                  id?: string | null;
-                  blockName?: string | null;
-                  blockType: 's153-b00';
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'c-resenas-cortas';
-          }
-        | {
-            idTema?: string | null;
-            claves?:
-              | {
-                  [k: string]: unknown;
-                }
-              | unknown[]
-              | string
-              | number
-              | boolean
-              | null;
-            fondo?: string | null;
-            subheading?: string | null;
-            heading?: string | null;
             image_before?: (number | null) | Medio;
             alt_before?: string | null;
             label_before?: string | null;
@@ -8027,7 +7965,6 @@ export interface Plantilla {
               | boolean
               | null;
             fondo?: string | null;
-            subheading?: string | null;
             heading?: string | null;
             text?: string | null;
             producto?: string | null;
@@ -8092,7 +8029,6 @@ export interface Plantilla {
               | boolean
               | null;
             fondo?: string | null;
-            subheading?: string | null;
             heading?: string | null;
             text?: string | null;
             video?: (number | null) | Medio;
@@ -8112,6 +8048,8 @@ export interface Plantilla {
                     | boolean
                     | null;
                   heading?: string | null;
+                  image?: (number | null) | Medio;
+                  alt?: string | null;
                   id?: string | null;
                   blockName?: string | null;
                   blockType: 's157-b00';
@@ -11632,7 +11570,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               idTema?: T;
               claves?: T;
               fondo?: T;
-              subheading?: T;
               heading?: T;
               rating_text?: T;
               topics_text?: T;
@@ -11643,6 +11580,7 @@ export interface PlantillasSelect<T extends boolean = true> {
               prev_button?: T;
               next_button?: T;
               close_text?: T;
+              subheading?: T;
               show_bars?: T;
               product_filter?: T;
               bloques?:
@@ -12587,8 +12525,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               heading?: T;
               text?: T;
               total_text?: T;
-              all_button?: T;
-              all_link?: T;
               topics_text?: T;
               all_text?: T;
               more_button?: T;
@@ -12610,15 +12546,6 @@ export interface PlantillasSelect<T extends boolean = true> {
                           claves?: T;
                           text?: T;
                           words?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                    's98-b01'?:
-                      | T
-                      | {
-                          idTema?: T;
-                          claves?: T;
-                          photo?: T;
                           id?: T;
                           blockName?: T;
                         };
@@ -13256,7 +13183,6 @@ export interface PlantillasSelect<T extends boolean = true> {
                           alt?: T;
                           heading?: T;
                           text?: T;
-                          icon?: T;
                           id?: T;
                           blockName?: T;
                         };
@@ -14118,7 +14044,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               idTema?: T;
               claves?: T;
               fondo?: T;
-              subheading?: T;
               heading?: T;
               bloques?:
                 | T
@@ -14131,9 +14056,9 @@ export interface PlantillasSelect<T extends boolean = true> {
                           image?: T;
                           alt?: T;
                           heading?: T;
-                          text?: T;
                           focal?: T;
                           zoom?: T;
+                          text?: T;
                           video?: T;
                           video_text?: T;
                           popup_title?: T;
@@ -14179,7 +14104,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               idTema?: T;
               claves?: T;
               fondo?: T;
-              subheading?: T;
               heading?: T;
               bloques?:
                 | T
@@ -14250,33 +14174,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        'c-resenas-cortas'?:
-          | T
-          | {
-              idTema?: T;
-              claves?: T;
-              fondo?: T;
-              subheading?: T;
-              heading?: T;
-              rating_text?: T;
-              button_text?: T;
-              button_link?: T;
-              bloques?:
-                | T
-                | {
-                    's153-b00'?:
-                      | T
-                      | {
-                          idTema?: T;
-                          claves?: T;
-                          photo?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                  };
-              id?: T;
-              blockName?: T;
-            };
         'c-resultado'?:
           | T
           | {
@@ -14314,7 +14211,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               idTema?: T;
               claves?: T;
               fondo?: T;
-              subheading?: T;
               heading?: T;
               text?: T;
               producto?: T;
@@ -14360,7 +14256,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               idTema?: T;
               claves?: T;
               fondo?: T;
-              subheading?: T;
               heading?: T;
               text?: T;
               video?: T;
@@ -14376,6 +14271,8 @@ export interface PlantillasSelect<T extends boolean = true> {
                           idTema?: T;
                           claves?: T;
                           heading?: T;
+                          image?: T;
+                          alt?: T;
                           id?: T;
                           blockName?: T;
                         };
