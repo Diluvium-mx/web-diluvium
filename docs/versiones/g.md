@@ -14,12 +14,12 @@ Revisar contra `docs/cro.md`. En la revisión del 7-dic la portada salió «Regu
 (`docs/revision-portada-y-ficha.md` › G). Como no hay Mapa, cada punto se nombra con la parte y el archivo.
 
 ## Pendientes
-- **Fondos con diseño** (dueño, 8-dic-2026, ronda de cambios generales). G conserva sus letras. Ninguna parte de la
+- **Fondos con diseño. EN PAUSA** por decisión del dueño (8-dic-2026, ahora importan B, C, D y E; ver bitácora). G conserva sus letras. Ninguna parte de la
   portada ni de la ficha se queda en texto sobre blanco (ejemplo F: colores, negritas, un texto grande difuminado atrás
   y degradado). Propuestas en `/editor/propuestas-g-fondos` (F1 «Azul y naranja», F2 «Cielo suave», F3 «La línea
   del agua»); también con `?fondo=f1`, `f2` o `f3` en las dos direcciones de G (`src/components/g/fondosG.tsx`). Por
   ahora solo cambian la entrada, la franja de calificación, «La misma entrada…», reseñas e historia en la portada, y
-  la parte de arriba, «Por qué se queda seca su casa» y «Los detalles» en la ficha. Esperando cuál elige. Con su
+  la parte de arriba, «Por qué se queda seca su casa» y «Los detalles» en la ficha. Cuando se retome, el dueño elige. Con su
   elección se aplica a todas las partes, se quita lo de las otras dos y la página de propuestas va a
   `_para-borrar/<fecha>/` con su línea en `LISTA.md`. Imagen de las opciones en `docs/version-g/fondos/`.
 - Preguntarle al dueño si se quita el título chico «Reseñas».
@@ -78,6 +78,8 @@ Celular 375 × 812 y computadora 1280 × 800, con `?entrada=sencilla` y `?select
 El revisor de textos (`npm run textos`) no cubre G: los textos de G se revisan a mano.
 
 ## Bitácora (la más nueva arriba)
+- 8-dic-2026. Regla nueva de todas las versiones (no «para poner»). En la ficha, «…ni llamar a nadie para ponerla»
+  pasó a «…para colocarla». Solo ese texto, nada de diseño.
 - 8-dic-2026 (Coordinación). El dueño deja el diseño de G en pausa (ahora importan B, C, D y E) y detuvo este chat
   a mitad del trabajo. Los fondos quedan como propuesta sin aplicar: `src/components/g/fondosG.tsx`, la opción
   `fondo` de `config.ts` y `/editor/propuestas-g-fondos`. Sin `?fondo=` en la dirección, G se ve igual que antes.

@@ -36,7 +36,8 @@ Prioridad 1 = sin esto se pierde la venta o la confianza. 2 = convence. 3 = puli
 - Textos de **usted**, sin «:» ni «·». Botones de WhatsApp con mensaje completo que termina en pregunta.
 - **Frases descartadas** (8-dic-2026, todas las versiones, también B): «sin obra» o «sin obras ni taladro»,
   «hecha en Los Mochis» y «vista en…». Los Mochis se menciona lo menos posible. Para Shark Tank, la frase aprobada
-  en E es «Así como lo vio en Shark Tank México». `npm run textos` lo marca.
+  en E es «Así como lo vio en Shark Tank México». Tampoco «para poner» ni «para ponerla»: mejor «para colocar»
+  (dueño, 8-dic-2026, en E; p. ej. «Llega a casa lista para colocar»). `npm run textos` lo marca.
 - **Fondos con diseño** (8-dic-2026). Ninguna parte es solo texto sobre blanco. Cada una lleva un fondo pensado
   (color, degradado, formas, olas, luces), como en F, que es el ejemplo de colores y negritas. **Nunca textos ni
   palabras en el fondo** (dueño, 8-dic-2026, en C, D y E: «descarta el colocar textos o palabras en el fondo»). C, D y E cambian además sus

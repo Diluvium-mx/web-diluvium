@@ -184,7 +184,7 @@ export function FichaG({ producto, selector, fondo = "hoy" }: { producto: Produc
             <h2 id="g-recibe" className="m-0 max-w-[16ch] font-titulo text-[28px] leading-[1.12] font-extrabold sm:text-[36px]">
               Todo lo que le llega en la caja
             </h2>
-            <p className="m-0 mt-3 max-w-[40ch] text-[18px] leading-7 text-white/80">No necesita comprar nada más ni llamar a nadie para ponerla.</p>
+            <p className="m-0 mt-3 max-w-[40ch] text-[18px] leading-7 text-white/80">No necesita comprar nada más ni llamar a nadie para colocarla.</p>
           </div>
           <ol className="m-0 list-none divide-y divide-white/15 p-0">
             {(incluye?.respuesta.split("\n").slice(1) ?? []).map((r) => (

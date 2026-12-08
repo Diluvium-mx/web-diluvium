@@ -58,6 +58,8 @@ const RE_OBRAS = /sin\s+obras?\b|taladr\w*|ni\s+obras?\b/i;
 const RE_MOCHIS_HECHA = /hech[oa]s?\s+en\s+los\s+mochis/i;
 const RE_VISTA_EN = /(?<![\p{L}])vist[oa]s?\s+en(?![\p{L}])/iu;
 const RE_MOCHIS = /los\s+mochis/gi;
+// «para poner», «para ponerla»… El dueño (8-dic-2026, todas las versiones) prefiere «para colocar».
+const RE_PARA_PONER = /(?<![\p{L}])para\s+poner(?:l[oa]s?|se)?(?![\p{L}])/iu;
 const menciones = {};
 
 const hallazgos = [];
@@ -100,6 +102,7 @@ function frasesDescartadas(texto) {
   if (RE_OBRAS.test(texto)) p.push('usa «sin obra» o «sin obras ni taladro»');
   if (RE_MOCHIS_HECHA.test(texto)) p.push('dice «hecha en Los Mochis»');
   if (RE_VISTA_EN.test(texto)) p.push('usa «vista en…»');
+  if (RE_PARA_PONER.test(texto)) p.push('dice «para poner» (mejor «para colocar»)');
   return p;
 }
 
