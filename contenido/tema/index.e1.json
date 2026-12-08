@@ -188,8 +188,7 @@
     "focal": "50% 50%",
     "stat": "157 mil pesos",
     "stat_text": "pagaron en promedio las aseguradoras por cada casa dañada en las lluvias de octubre de 2025.",
-    "stat_source": "Fuente AMIS (Asociación Mexicana de Instituciones de Seguros), informe de enero de 2026.",
-    "bridge": "¿Y si el agua simplemente no entrara?"
+    "stat_source": "Fuente AMIS (Asociación Mexicana de Instituciones de Seguros), informe de enero de 2026."
    },
    "bloques": []
   },
@@ -205,8 +204,7 @@
     "image": "/media/arcads/aprobadas/g18b-d1-con-diluvium-real.webp",
     "alt": "Con la compuerta Diluvium, el agua se queda afuera y el piso de adentro sigue seco",
     "label_after": "Con Diluvium",
-    "focal": "50% 50%",
-    "bridge": "¿Y cómo se pone?"
+    "focal": "50% 50%"
    },
    "bloques": [
     {
@@ -249,8 +247,7 @@
     "alt": "Video de cómo se pone la compuerta en una puerta y de la prueba con agua",
     "focal_video": "50% 50%",
     "caption": "Video de instalación de Compuerta Estándar ",
-    "sound_hint": "Toque para oír",
-    "bridge": "¿Y si nunca ha instalado nada?"
+    "sound_hint": "Toque para oír"
    },
    "bloques": [
     {
@@ -293,8 +290,7 @@
    "tipo": "e-objeciones",
    "ajustes": {
     "fondo": "blanco",
-    "heading": "Funciona aunque nunca haya puesto algo así",
-    "bridge": "¿Y en dónde se puede poner?"
+    "heading": "Funciona aunque nunca haya puesto algo así"
    },
    "bloques": [
     {
@@ -336,8 +332,7 @@
    "tipo": "e-usos",
    "ajustes": {
     "fondo": "gris",
-    "heading": "En su casa, su cochera o su negocio",
-    "bridge": "¿Cuántos tienen su compuerta de Diluvium?"
+    "heading": "En su casa, su cochera o su negocio"
    },
    "bloques": [
     {
@@ -390,7 +385,6 @@
     "prev_button": "Anterior",
     "next_button": "Siguiente",
     "close_text": "Cerrar",
-    "bridge": "¿Y quién está detrás de Diluvium?",
     "open_count": 3,
     "first_button": "Ver las {n} reseñas"
    },
@@ -653,7 +647,7 @@
    "tipo": "e-pie",
    "ajustes": {
     "logo": "/media/files/Logo_HD_bueno_2aa64086-2790-4e59-a134-df7f5be55eaa.png",
-    "text": "Compuertas contra inundaciones hechas en Los Mochis, Sinaloa. Envíos a todo México.",
+    "text": "Compuertas contra inundaciones para casas y negocios. Envíos a todo México.",
     "products_heading": "Productos",
     "pages_heading": "Diluvium"
    },

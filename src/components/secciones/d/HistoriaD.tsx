@@ -11,7 +11,8 @@ import { tieneSonido } from "@/lib/videos";
 import { textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { VideoAutomatico } from "../landing/VideoAutomatico";
-import { BOTON_D, ChipsD, claseFondoD, IconoD, TARJETA_D, TituloD } from "./comun";
+import { BOTON_D, ChipsD, IconoD, TARJETA_D, TituloD } from "./comun";
+import { AdornoD, fondoD } from "./fondos";
 
 /** Encabezado de cada parte: la etiqueta, el título con su rayita y el texto. */
 function Encabezado({ seccion, centrado = false }: { seccion: PropsSeccion["seccion"]; centrado?: boolean }) {
@@ -44,7 +45,8 @@ export function ProblemaD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
   const foto = texto(a, "image");
   return (
-    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "gris")} py-8 md:py-12`}>
+    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "gris")} py-8 md:py-12`}>
+      <AdornoD a={a} base="gris" />
       <div className="marco-version grid gap-8 md:grid-cols-2 md:items-center md:gap-14">
         {foto && (
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#dde2e8]">
@@ -74,7 +76,8 @@ export function ResultadoD({ seccion }: PropsSeccion) {
   const video = texto(a, "video");
   const chips = seccion.bloques.filter((b) => b.tipo === "chip" && texto(b.ajustes, "text")).map((b) => ({ id: b.id, icono: texto(b.ajustes, "icon"), texto: textoVersion(b.ajustes, "text") }));
   return (
-    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "blanco")} py-8 md:py-12`}>
+    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "blanco")} py-8 md:py-12`}>
+      <AdornoD a={a} />
       {/* En el celular: el título, luego el video y al final los datos con el botón. En la computadora, el video a la
           izquierda y todo lo demás a la derecha. */}
       <div className="marco-version grid gap-6 md:grid-cols-2 md:gap-x-14 md:gap-y-0">
@@ -109,7 +112,8 @@ export function PasosD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
   const pasos = seccion.bloques.filter((b) => b.tipo === "step" && texto(b.ajustes, "heading"));
   return (
-    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "gris")} py-8 md:py-12`}>
+    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "gris")} py-8 md:py-12`}>
+      <AdornoD a={a} base="gris" />
       <div className="marco-version">
         <Encabezado seccion={seccion} centrado />
         <ol className="m-0 mt-6 grid list-none gap-4 p-0 md:grid-cols-3 md:gap-6">
@@ -137,7 +141,8 @@ export function ObjecionesD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
   const dudas = seccion.bloques.filter((b) => b.tipo === "objection" && texto(b.ajustes, "heading"));
   return (
-    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "blanco")} py-8 md:py-12`}>
+    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "blanco")} py-8 md:py-12`}>
+      <AdornoD a={a} />
       <div className="marco-version">
         <Encabezado seccion={seccion} />
         <ul className="m-0 mt-6 grid list-none gap-3 p-0 md:grid-cols-2 md:gap-4">
@@ -160,7 +165,8 @@ export function UsosD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
   const usos = seccion.bloques.filter((b) => b.tipo === "use" && texto(b.ajustes, "heading"));
   return (
-    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "gris")} py-8 md:py-12`}>
+    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "gris")} py-8 md:py-12`}>
+      <AdornoD a={a} base="gris" />
       <div className="marco-version">
         <Encabezado seccion={seccion} />
         <ul className="m-0 mt-6 grid list-none gap-4 p-0 md:grid-cols-3 md:gap-6">

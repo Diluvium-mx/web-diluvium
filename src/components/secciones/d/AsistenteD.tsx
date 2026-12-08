@@ -10,10 +10,11 @@ import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { conMensaje, datosVenta, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { IconoWhatsapp } from "../landing/piezas";
-import { claseFondoD, TARJETA_D, TituloD } from "./comun";
+import { TARJETA_D, TituloD } from "./comun";
 import { VideoMedirC } from "../c/VideosC";
 import { producto as productoCatalogo } from "@/components/producto/catalogo";
 import { AsistenteDCliente, type OpcionAsistente, type TextosAsistente } from "./AsistenteDCliente";
+import { AdornoD, fondoD } from "./fondos";
 
 /** Los textos del asistente y de los botones de tamaño (también los usa la ficha de D). */
 export function textosAsistente(a: Record<string, unknown>): TextosAsistente {
@@ -63,7 +64,8 @@ export function AsistenteD({ seccion }: PropsSeccion) {
   const whatsapp = texto(a, "whatsapp_link");
   const video = texto(a, "video");
   return (
-    <section data-seccion="d-asistente" id="asistente" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "gris")} scroll-mt-24 py-8 md:py-12`}>
+    <section data-seccion="d-asistente" id="asistente" aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "gris")} scroll-mt-24 py-8 md:py-12`}>
+      <AdornoD a={a} base="gris" />
       <div className="marco-version grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-14">
         <div>
           <TituloD id={`titulo-${seccion.id}`}>{formato(textoVersion(a, "heading"))}</TituloD>

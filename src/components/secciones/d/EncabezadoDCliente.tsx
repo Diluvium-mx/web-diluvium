@@ -17,6 +17,7 @@ import { IconoBolsa } from "@/components/comunes/Iconos";
 import { AvisoAgregadoD, PanelCarritoD } from "./CarritoD";
 import { IconoTache, IconoWhatsapp } from "../landing/piezas";
 import { IconoD } from "./comun";
+import { LETRAS_D } from "./letras";
 
 type Enlace = { id: string; texto: string; url: string; grupo: string; foto?: string; icono?: string };
 
@@ -154,23 +155,27 @@ export function EncabezadoDCliente({
           </div>
           <nav className="px-4 pt-4 pb-10">
             {whatsapp && (
+              // Dueño, 8-dic-2026: el empleado más grande y el botón verde con aire. El empleado sale del fondo del
+              // recuadro, sin círculo, y la franja verde de abajo hace de mostrador: a todo lo ancho, con el ícono
+              // alineado al texto y en un renglón en el celular.
               <a
                 href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-evento="toca_whatsapp"
-                className="relative flex min-h-[132px] items-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_22%_100%,#2c5a8f_0%,#13345e_42%,#0b2545_78%)] py-4 pr-3 pl-[146px] text-white"
+                className="group block overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_22%_100%,#2c5a8f_0%,#13345e_42%,#0b2545_78%)] text-white"
               >
-                {ayuda.foto && (
-                  // El empleado sale del fondo del recuadro, sin círculo, como si estuviera detrás de un mostrador.
-                  <Image src={ayuda.foto} loading="eager" alt={ayuda.alt} width={912} height={735} sizes="160px" className="absolute bottom-0 -left-2 h-[120px] w-auto [filter:drop-shadow(0_6px_10px_rgba(0,0,0,0.35))]" />
-                )}
-                <span className="min-w-0">
-                  {ayuda.titulo && <span className="block font-titulo text-[19px] leading-tight font-bold">{ayuda.titulo}</span>}
-                  <span className="mt-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#15803d] px-3 text-[15px] font-semibold">
-                    <IconoWhatsapp className="size-5" />
-                    {ayuda.boton}
-                  </span>
+                <span className="flex items-end">
+                  {ayuda.foto && (
+                    <Image src={ayuda.foto} loading="eager" alt={ayuda.alt} width={912} height={735} sizes="210px" className="-ml-1 h-auto w-[54%] max-w-[210px] shrink-0 [filter:drop-shadow(0_6px_10px_rgba(0,0,0,0.35))]" />
+                  )}
+                  {ayuda.titulo && (
+                    <span className={`min-w-0 flex-1 self-center py-5 pr-4 font-titulo text-[21px] leading-tight font-bold text-balance ${ayuda.foto ? "pl-2" : "pl-5"}`}>{ayuda.titulo}</span>
+                  )}
+                </span>
+                <span className="flex min-h-[54px] items-center justify-center gap-2 bg-[#15803d] px-3 py-3 text-[16px] leading-snug font-semibold text-balance transition-colors group-hover:bg-[#116932] min-[360px]:gap-2.5 min-[360px]:px-5 min-[360px]:text-[17px]">
+                  <IconoWhatsapp className="size-6 shrink-0" />
+                  <span>{ayuda.boton}</span>
                 </span>
               </a>
             )}
@@ -180,9 +185,9 @@ export function EncabezadoDCliente({
                 <ul className="m-0 mt-2 grid list-none grid-cols-2 gap-2 p-0">
                   {productos.map((e) => (
                     <li key={e.id}>
-                      <a href={e.url} onClick={cerrar} className="flex h-full min-h-16 items-center gap-2.5 rounded-xl border border-[#dde2e8] p-2 text-[16px] leading-tight font-semibold hover:border-[#0b2545]">
+                      <a href={e.url} onClick={cerrar} className="flex h-full min-h-16 items-center gap-2.5 rounded-xl border border-[#dde2e8] p-2 text-[16px] leading-tight font-semibold hover:border-[#0b2545] max-[359px]:gap-1.5 max-[359px]:p-1.5">
                         {e.foto && (
-                          <span className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-white">
+                          <span className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-white max-[359px]:size-9">
                             <Image src={e.foto} alt="" loading="eager" fill sizes="48px" className="object-cover" />
                           </span>
                         )}
@@ -228,7 +233,12 @@ export function EncabezadoDCliente({
           </nav>
         </dialog>
         {/* En <body> y no dentro del encabezado: así queda encima de la barra de compra y de todo lo fijo de la página. */}
-        {carrito && createPortal(carrito.anadido ? <AvisoAgregadoD cerrar={cerrarCarrito} verCarrito={() => setCarrito({ anadido: false })} /> : <PanelCarritoD cerrar={cerrarCarrito} />, document.body)}
+        {/* Con las letras de D: al salir a <body> ya no queda dentro de su contenedor (DisenoD.tsx). */}
+        {carrito &&
+          createPortal(
+            <div className={`contents ${LETRAS_D}`}>{carrito.anadido ? <AvisoAgregadoD cerrar={cerrarCarrito} verCarrito={() => setCarrito({ anadido: false })} /> : <PanelCarritoD cerrar={cerrarCarrito} />}</div>,
+            document.body,
+          )}
       </header>
     </>
   );

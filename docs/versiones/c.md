@@ -13,19 +13,60 @@ los usan D y E.
 Revisar contra `docs/cro.md`. En la revisión del 7-dic la portada y la ficha salieron «Mal»
 (`docs/revision-portada-y-ficha.md` › C). El mismo día se quitaron los productos de la portada y entraron los premios.
 
+### Revisión del 8-dic-2026 (celular 375 × 812 y compu 1280 × 800, solo mirando)
+Mapa de la portada: I1 encabezado · I2 primera pantalla · I3 lo que está en juego · I4 antes y después · I5 así
+funciona · I6 dudas resueltas · I7 dónde se pone · I8 reseñas · I9 premios · I10 quiénes somos · I11 preguntas ·
+I12 cierre · I13 pie · I14 barra del celular. Ficha: P1 encabezado · P2 ficha · P3 caja · P4 beneficios · P5 video ·
+P6 reseñas · P7 medidas y materiales · P8 preguntas · P9 tapón · P10 cierre · P11 pie.
+
+| CRO | Calificación | Mapa | Qué falta |
+|---|---|---|---|
+| I1 | A medias | C1-I1 | WhatsApp no está en la barra de arriba (solo dentro del menú; en celular, en la barra de abajo) |
+| I2 | No | C1-I1 | Barra delgada de la oferta |
+| I3 | A medias | C1-I2 | «más de 200 reseñas» en vez del total; pocas fotos con agua; en celular no se asoma la parte siguiente y el botón de WhatsApp queda bajo la barra |
+| I4 | A medias | C1-I2 | El botón verde de WhatsApp pesa igual que el naranja |
+| I5 | A medias | C1-I8 | Pantalla 8 de 15 en celular; abre con 5 |
+| I6 | A medias | C1-I10, C1-I14 | Falta el horario |
+| I7, I8, I10, I12, I13, I14 | Sí | C1-I3, I4, I6, I11-I12, I7 | I6 repite las 4 primeras preguntas de I11 |
+| I9 | A medias | C1-I5 | 4 pasos de uso, no los 3 de cómo trabaja Diluvium |
+| I11 | A medias | C1-I9, C1-I10 | Falta el fundador y el taller |
+| I15 | A medias | varias | Sin `data-evento` en Mercado Libre, Amazon y el pie |
+| P1 | A medias | C1-P2 | Falta un video en la galería |
+| P2-P9, P11, P14-P17 | Sí | C1-P2-P6, P9, P10 | P8: arriba 238 y la lista 237 |
+| P10 | A medias | C1-P4 | 3 de 4 beneficios sin prueba |
+| P12 | A medias | C1-P7 | Falta «Descripción»; «Garantía» sin el texto aprobado completo |
+| P13 | A medias | C1-P8 | Falta «¿Es seguro pagar aquí?»; «¿Qué garantía tiene?» con otro texto (también C1-I11) |
+
+Capturas marcadas para el dueño en la carpeta de notas de los chats (`web-c-cro-2026-12-08/`). Espera su OK.
+
 ## Pendientes
 - La portada todavía tiene partes que parecen del producto: «Antes y después», «Dudas resueltas» y «Dónde se pone».
   Preguntarle al dueño con la lista de CRO, parte por parte («¿esto es la empresa o el producto?»).
-- El recorte del empleado joven (`c1-ayuda-empleado-celular-sin-fondo.png`) sale en `index.c1` y en 6 fichas
-  `product.c1.*`. Se cambia cuando «Web – Fotos comunes» tenga aprobado al empleado de unos 40 años.
-- Falta la migración de la base del administrador para las secciones nuevas de C (nota del 7-dic).
+- **Letras y fondos (8-dic).** Tres propuestas en `localhost:3100/editor/propuestas-c-fondos`, cada una con su
+  pareja de letras y su fondo: 1 «Acero» (Barlow Semi Condensed y Barlow), 2 «Cielo» (Lexend y Figtree), 3 «Nivel del
+  agua» (Bitter y Open Sans). Láminas en `docs/version-c/fondos/`. Espera la elección del dueño. Al elegir: la pareja
+  va a `src/components/secciones/c/letras.ts` en un contenedor solo de C, el fondo a todas las piezas de la portada y
+  la ficha, revisar que D y E no cambien y mover la carpeta de propuestas a `_para-borrar/<fecha>/` con su línea.
+- El recorte del empleado joven (`c1-ayuda-empleado-celular-sin-fondo.png`, en `index.c1` y 6 fichas `product.c1.*`)
+  ya se ve más grande (8-dic). La foto se cambia cuando «Web – Fotos comunes» pase la ruta del empleado de unos 40 años
+  que apruebe el dueño.
 
 ## Decisiones del dueño que no se regresan
 - Portada = empresa (7-dic). C1-I9 es «Reconocimientos y premios», sin el video de Shark Tank.
+- Nunca «sin obra», «hecha en Los Mochis» ni «vista en…» (8-dic). Shark Tank va como «Así como lo vio en Shark Tank
+  México». Los Mochis solo queda en Contacto (la dirección y recoger en la oficina).
+- Las notas de fuente no se leen en la pantalla: van detrás de un botón redondo «i» que abre una ventana chica con
+  «Cerrar» (8-dic). Hoy solo hay una, la de AMIS en C1-I3 (`NotaFuenteC`).
+- C cambia sus letras y ninguna parte se queda en texto sobre blanco liso (8-dic, ejemplo F).
 
 ## Leer
 `docs/administrador.md` › Versión C1 · `docs/estudio-andafacil.md` · `docs/revision-portada-y-ficha.md` › C ·
 `docs/version-c/` · nota vieja `docs/versiones/notas/version-c-f-portada-ficha-2026-12-07.md`.
 
 ## Bitácora (la más nueva arriba)
+- 8-dic-2026. Cambios generales del dueño: la fuente de AMIS pasó detrás de la «i»; el recorte del empleado, más
+  grande; fuera las frases descartadas y Los Mochis de 18 a 2. Plantillas de C recargadas en el administrador (antes se
+  comparó todo: el administrador ya tenía las secciones nuevas de C, así que no hacía falta otra migración) y bajada solo
+  C. Página de propuestas de letras y fondos lista; espera la elección del dueño.
+- 8-dic-2026. Revisión de CRO de portada y ficha (arriba). Propuestas enseñadas al dueño; nada cambiado.
 - 8-dic-2026. Hoja creada al reordenar los chats.

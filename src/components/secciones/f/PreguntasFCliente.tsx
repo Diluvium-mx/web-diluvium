@@ -36,12 +36,15 @@ export function PreguntasFCliente({
   visibles,
   whatsapp,
   textos,
+  oscuro = false,
 }: {
   preguntas: Pregunta[];
   temas: string[];
   visibles: number;
   whatsapp: string;
   textos: { buscarTitulo: string; buscarEjemplo: string; verTodas: string; verMenos: string; sinResultados: string; whatsapp: string; mensaje: string; encontradas: string };
+  /** Sobre fondo oscuro: las letras que van fuera de las tarjetas, en blanco. */
+  oscuro?: boolean;
 }) {
   const id = useId();
   const [q, setQ] = useState("");
@@ -55,7 +58,7 @@ export function PreguntasFCliente({
     <>
       <div className="mt-8 grid gap-3">
         {encontradas && (
-          <p className="m-0 text-[16px] font-semibold text-[#3b4a5e]" aria-live="polite">
+          <p className={`m-0 text-[16px] font-semibold ${oscuro ? "text-[#d3e2f7]" : "text-[#3b4a5e]"}`} aria-live="polite">
             {textos.encontradas.replace("{n}", String(encontradas.length)).replace("{q}", q.trim())}
           </p>
         )}
@@ -63,8 +66,8 @@ export function PreguntasFCliente({
           <Plegable key={p.id} p={p} />
         ))}
         {encontradas && encontradas.length === 0 && (
-          <div className="rounded-[18px] border border-dashed border-[#cfe0fa] p-5 text-center">
-            <p className="m-0 text-[17px] text-[#3b4a5e]">{textos.sinResultados}</p>
+          <div className={`rounded-[18px] border border-dashed p-5 text-center ${oscuro ? "border-white/35" : "border-[#cfe0fa]"}`}>
+            <p className={`m-0 text-[17px] ${oscuro ? "text-[#d3e2f7]" : "text-[#3b4a5e]"}`}>{textos.sinResultados}</p>
             <a href={conMensaje(whatsapp, textos.mensaje)} target="_blank" rel="noopener" data-evento="toca_whatsapp" className="mt-3 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#25d366] px-5 font-titulo text-[17px] font-bold text-white no-underline">
               <IconoWhatsapp className="size-5" />
               {textos.whatsapp}

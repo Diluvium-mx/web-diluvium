@@ -7,11 +7,11 @@
    "ajustes": {
     "fondo": "blanco",
     "heading": "¿Tiene dudas? Aquí las respuestas y formas de contacto",
-    "text": "Llámenos, escríbanos por WhatsApp o déjenos un mensaje. Estamos en Los Mochis, Sinaloa, y enviamos a todo México.",
+    "text": "Llámenos, escríbanos por WhatsApp o déjenos un mensaje. Enviamos a todo México.",
     "button_text": "Escríbanos por WhatsApp",
     "button_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20quiero%20hablar%20con%20alguien%20de%20Diluvium%2C%20%C2%BFme%20pueden%20atender%3F",
     "image": "/media/files/oficina.jpg",
-    "alt": "El equipo de Diluvium en su oficina de Los Mochis",
+    "alt": "El equipo de Diluvium en su oficina",
     "focal": "35% 100%",
     "zoom": 1.1,
     "breadcrumb_text": "Contacto"
@@ -151,7 +151,7 @@
      "ajustes": {
       "heading": "¿Tienen tienda física o solo venta en línea?",
       "description": "<p>Vendemos en línea y enviamos gratis a todo México. Si está en Los Mochis, puede recoger su compuerta en nuestra oficina de lunes a viernes de 9 a 6 y sábado de 9 a 1. Escríbanos para tenerla lista.</p>",
-      "whatsapp_message": "Hola, estoy en Los Mochis, ¿puedo recoger mi compuerta en su oficina?"
+      "whatsapp_message": "Hola, quiero pasar a recoger mi compuerta a su oficina, ¿me la pueden tener lista?"
      }
     }
    ]

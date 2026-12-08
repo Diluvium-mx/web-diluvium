@@ -79,7 +79,7 @@
     "focal": "50% 72%",
     "rating_text": "{calificacion} de 5 en {resenas} reseñas",
     "rating_link": "#resenas",
-    "shark_text": "Salimos en Shark Tank México",
+    "shark_text": "Así como lo vio en Shark Tank México",
     "shark_logo": "/media/files/shark-tank-logo-recortado.png",
     "shark_video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
     "shark_popup_title": "Temporada 10 Shark Tank México",
@@ -427,7 +427,7 @@
    "tipo": "f-pie",
    "ajustes": {
     "logo": "/media/files/Logo_Diluvium_horizontal_sin_fondo.png",
-    "text": "Compuertas contra inundaciones hechas en Los Mochis, Sinaloa, y presentadas en Shark Tank México. Envíos a todo México.",
+    "text": "Compuertas contra inundaciones hechas en México, con envíos a todo el país. Así como lo vio en Shark Tank México.",
     "products_heading": "Productos",
     "pages_heading": "Ayuda",
     "contact_heading": "Contáctenos",

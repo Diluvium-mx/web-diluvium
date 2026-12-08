@@ -1,6 +1,6 @@
 // Sección «d-portada»: primera pantalla de D, como la de una tienda grande. Una etiqueta amarilla (con «badge_link»
 // es un enlace, p. ej. a Shark Tank en Nosotros, y con «badge_logo» lleva ese logo a un lado), el título grande,
-// la calificación (el número primero), el texto, la comparación «Sin compuerta» y «Con Diluvium» (con «image_before»;
+// la calificación (el número primero), el texto, la comparación «Sin Diluvium» y «Con Diluvium» (con «image_before»;
 // si no, la foto sola), el precio enorme con el de antes
 // tachado y el descuento, los datos con su ícono (piezas «chip»), dos botones grandes: «Comprar ahora» y «Ayúdame a
 // elegir mi tamaño» (lleva al asistente), y la franja de 3 datos grandes (piezas «fact»).
@@ -14,6 +14,7 @@ import { formato } from "../landing/formato";
 import { BOTON_D, BOTON_D_MARINO, CalificacionD, ChipsD, DatosGrandesD } from "./comun";
 import { PrecioD } from "./ElegirTamanoD";
 import { VentanaSharkTank } from "../landing/VentanaSharkTank";
+import { AdornoD, fondoD } from "./fondos";
 
 export function PortadaD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -23,13 +24,13 @@ export function PortadaD({ seccion }: PropsSeccion) {
   const chips = seccion.bloques.filter((b) => b.tipo === "chip").map((b) => ({ id: b.id, icono: texto(b.ajustes, "icon"), texto: textoVersion(b.ajustes, "text") }));
   const datos = seccion.bloques.filter((b) => b.tipo === "fact").map((b) => ({ id: b.id, valor: textoVersion(b.ajustes, "value"), texto: textoVersion(b.ajustes, "text") }));
   return (
-    <section data-seccion="d-portada" aria-labelledby="titulo-portada-d" className="bg-white text-[#1f2a37]">
+    <section data-seccion="d-portada" aria-labelledby="titulo-portada-d" className={fondoD(texto(a, "fondo") || "blanco")}>
+      <AdornoD a={a} />
       {/* Sin la franja de datos (dueño, 30-nov-2026: se quitó el recuadro 41-46), menos aire abajo. Sin el texto de abajo
           del título (27) y con menos aire entre las estrellas y las fotos (dueño, 3-dic-2026). */}
       <div className={`marco-version grid gap-4 pt-6 lg:grid-cols-2 lg:items-center lg:gap-14 lg:pt-12 ${datos.length ? "pb-10 lg:pb-14" : "pb-6 lg:pb-10"}`}>
         <div>
-          {texto(a, "badge") && <Etiqueta a={a} />}
-          <h1 id="titulo-portada-d" className="titulo-version m-0 mt-3 text-[36px] leading-[1.08] text-[#0b2545] md:text-[56px]">
+          <h1 id="titulo-portada-d" className="titulo-version m-0 text-[36px] leading-[1.08] text-[#0b2545] md:text-[56px]">
             {formato(textoVersion(a, "heading"))}
           </h1>
           {texto(a, "rating_text") && (
@@ -40,19 +41,20 @@ export function PortadaD({ seccion }: PropsSeccion) {
           {texto(a, "text") && <p className="m-0 mt-3 text-[19px] leading-[1.55]">{formato(textoVersion(a, "text"))}</p>}
         </div>
         {foto && antes ? (
-          // A6 (dueño, 28-nov-2026): la comparación propia de D, lado a lado y con la foto alta. A la izquierda «Sin
-          // compuerta» (rojo) y a la derecha «Con Diluvium» (verde), cada una con su franja arriba.
-          <div className="grid grid-cols-2 gap-2 lg:row-span-2">
+          // A6 (dueño, 28-nov-2026), unida el 8-dic-2026: las dos fotos pegadas, sin hueco, de orilla a orilla en el
+          // celular y más altas. A la izquierda «Sin Diluvium» (rojo) y a la derecha «Con Diluvium» (verde), con una
+          // raya blanca en medio.
+          <div className="mx-[calc(-1*var(--margen-version))] grid grid-cols-2 overflow-hidden bg-white shadow-[0_10px_30px_rgba(11,37,69,0.18)] lg:row-span-2 lg:mx-0 lg:rounded-2xl">
             {[
-              { src: antes, alt: texto(a, "alt_before"), etiqueta: tx(a, "label_before", "Sin compuerta"), color: "#b42318", campo: "image_before" },
+              { src: antes, alt: texto(a, "alt_before"), etiqueta: tx(a, "label_before", "Sin Diluvium"), color: "#b42318", campo: "image_before" },
               { src: foto, alt: texto(a, "alt"), etiqueta: tx(a, "label_after", "Con Diluvium"), color: "#15803d", campo: "image" },
-            ].map((f) => (
-              <figure key={f.campo} className="m-0 overflow-hidden rounded-xl">
-                <figcaption className="py-1.5 text-center text-[14px] font-bold tracking-wide text-white uppercase md:text-[16px]" style={{ background: f.color }}>
+            ].map((f, i) => (
+              <figure key={f.campo} className={`m-0 ${i ? "border-l-2 border-white" : ""}`}>
+                <figcaption className="py-2 text-center text-[15px] font-bold tracking-wide text-white uppercase md:text-[17px]" style={{ background: f.color }}>
                   {f.etiqueta}
                 </figcaption>
-                <div className="relative aspect-square bg-[#f4f6f8] lg:aspect-[3/4]">
-                  <Image src={f.src} alt={f.alt} fill priority sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" style={estiloFoto(a, f.campo)} {...marcaEditar(seccion.id, "", f.campo)} />
+                <div className="relative aspect-[2/3] bg-[#f4f6f8] sm:aspect-[3/4] lg:aspect-[3/4]">
+                  <Image src={f.src} alt={f.alt} fill priority sizes="(min-width: 1024px) 320px, 50vw" className="object-cover" style={estiloFoto(a, f.campo)} {...marcaEditar(seccion.id, "", f.campo)} />
                 </div>
               </figure>
             ))}
@@ -85,6 +87,12 @@ export function PortadaD({ seccion }: PropsSeccion) {
             )}
           </div>
           <ChipsD className="mt-5" datos={chips} />
+          {/* Shark Tank va abajo de «1 año de garantía» (dueño, 8-dic-2026): arriba le quitaba lugar a las fotos. */}
+          {texto(a, "badge") && (
+            <div className="mt-5">
+              <Etiqueta a={a} />
+            </div>
+          )}
         </div>
       </div>
       {datos.length > 0 && (

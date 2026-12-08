@@ -6,7 +6,7 @@
 import type { PropsSeccion } from "../registro";
 import { numero, texto } from "@/lib/contenido";
 import { calificacion, tx } from "../landing/datos";
-import { claseFondoF, RESENAS, rellenarF, TituloF } from "./comun";
+import { AdornoF, claseFondoF, oscuroF, RESENAS, rellenarF, TituloF } from "./comun";
 import { ResenasFCliente } from "./ResenasFCliente";
 
 export function ResenasF({ seccion }: PropsSeccion) {
@@ -16,10 +16,12 @@ export function ResenasF({ seccion }: PropsSeccion) {
   const resenas = RESENAS.filter((r) => Number(r.calificacion) >= minimo && r.texto.trim().length >= 40)
     .slice(0, cuantas)
     .map((r, i) => ({ id: `r${i}`, nombre: r.nombre.trim(), estrellas: Number(r.calificacion), texto: r.texto.trim() }));
+  const fondo = texto(a, "fondo");
   return (
-    <section data-seccion={seccion.tipo} id={seccion.id} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoF(texto(a, "fondo"))} scroll-mt-28 py-14 md:py-20`}>
+    <section data-seccion={seccion.tipo} id={seccion.id} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoF(fondo)} scroll-mt-28 py-14 md:py-20`}>
+      <AdornoF fondo={fondo} palabra={tx(a, "watermark", "4.9")} lado="izquierda" />
       <div className="marco-version">
-        <TituloF id={`titulo-${seccion.id}`} centrado>
+        <TituloF id={`titulo-${seccion.id}`} centrado oscuro={oscuroF(fondo)}>
           {rellenarF(texto(a, "heading"))}
         </TituloF>
         {texto(a, "rating_text") && (

@@ -142,21 +142,28 @@ export function EncabezadoECliente({
           </div>
           <nav className="px-4 pt-4 pb-10">
             {whatsapp && (
+              // Dueño, 8-dic-2026: el empleado más grande y el botón verde con aire. Arriba, el empleado (58 % del ancho)
+              // y la pregunta; abajo, el botón verde a todo lo ancho, en un solo renglón, como el mostrador donde se
+              // recarga. Así el texto nunca queda pegado a las orillas, ni en 320 px.
               <a
                 href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-evento="toca_whatsapp"
-                className="relative flex min-h-[132px] items-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_22%_100%,#2c5a8f_0%,#13345e_42%,#0b2545_78%)] py-4 pr-3 pl-[146px] text-white"
+                className="group block overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_22%_100%,#2c5a8f_0%,#13345e_42%,#0b2545_78%)] text-white"
               >
-                {ayuda.foto && (
-                  // El empleado sale del fondo del recuadro, sin círculo, como si estuviera detrás de un mostrador.
-                  <Image src={ayuda.foto} loading="eager" alt={ayuda.alt} width={912} height={735} sizes="160px" className="absolute bottom-0 -left-2 h-[120px] w-auto [filter:drop-shadow(0_6px_10px_rgba(0,0,0,0.35))]" />
-                )}
-                <span className="min-w-0">
-                  {ayuda.titulo && <span className="block font-titulo text-[19px] leading-tight font-bold">{ayuda.titulo}</span>}
-                  <span className="mt-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#15803d] px-3 text-[15px] font-semibold">
-                    <IconoWhatsapp className="size-5" />
+                <span className={`grid items-end ${ayuda.foto ? "grid-cols-[58%_minmax(0,1fr)]" : ""}`}>
+                  {ayuda.foto && (
+                    // El empleado sale del fondo del recuadro, sin círculo, con los brazos sobre el botón.
+                    <Image src={ayuda.foto} loading="eager" alt={ayuda.alt} width={912} height={735} sizes="(min-width: 1024px) 260px, 58vw" className="mt-3 block h-auto w-full [filter:drop-shadow(0_6px_10px_rgba(0,0,0,0.35))]" />
+                  )}
+                  {ayuda.titulo && <span className="self-center py-4 pr-4 pl-3 font-titulo text-[20px] leading-[1.15] font-bold text-balance min-[360px]:text-[22px]">{ayuda.titulo}</span>}
+                </span>
+                {/* El ícono va dentro del renglón: si el texto no cabe en uno, se parte en dos renglones parejos y centrados
+                    con el ícono pegado a la primera palabra. */}
+                <span className="mx-3 mb-3 flex min-h-14 items-center justify-center rounded-xl bg-[#15803d] px-4 py-3 text-[16px] leading-[1.3] font-semibold group-hover:bg-[#116932] min-[360px]:text-[17px]">
+                  <span className="text-center text-balance">
+                    <IconoWhatsapp className="mr-2 inline-block size-6 align-[-6px]" />
                     {ayuda.boton}
                   </span>
                 </span>
@@ -165,7 +172,8 @@ export function EncabezadoECliente({
             {productos.length > 0 && (
               <>
                 <p className={`${etiqueta} mt-6`}>{textos.productos}</p>
-                <ul className="m-0 mt-2 grid list-none grid-cols-2 gap-2 p-0">
+                {/* En pantallas de menos de 360 px los nombres no caben junto a la foto: un producto por renglón. */}
+                <ul className="m-0 mt-2 grid list-none grid-cols-1 gap-2 p-0 min-[360px]:grid-cols-2">
                   {productos.map((e) => (
                     <li key={e.id}>
                       <a href={e.url} onClick={cerrar} className="flex h-full min-h-16 items-center gap-2.5 rounded-xl border border-[#dde2e8] p-2 text-[16px] leading-tight font-semibold hover:border-[#0b2545]">

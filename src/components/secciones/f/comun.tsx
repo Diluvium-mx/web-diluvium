@@ -39,9 +39,60 @@ export function soloOtroProducto(ajustes: Record<string, unknown>, producto?: { 
   return !!propio && !!producto && producto.nombre !== propio;
 }
 
-/** Fondo de cada parte: blanco o cielo (azul muy claro). */
+/**
+ * Fondo de cada parte: blanco o cielo (azul muy claro). Propuestas de fondos con diseño (8-dic-2026, para las partes
+ * que eran texto sobre blanco; /editor/propuestas-f-fondos): «degradado» (blanco a cielo con la palabra enorme y
+ * transparente detrás, como la entrada), «marino» (azul marino a azul, letras blancas) y «brillo» (blanco con luces
+ * azules y una ola arriba). Las tres llevan su adorno con AdornoF.
+ */
 export function claseFondoF(fondo: unknown): string {
-  return fondo === "cielo" ? "bg-[#eef5ff]" : "bg-white";
+  switch (fondo) {
+    case "cielo":
+      return "bg-[#eef5ff]";
+    case "degradado":
+      return "relative isolate overflow-hidden bg-gradient-to-b from-white to-[#e4efff]";
+    case "marino":
+      return "relative isolate overflow-hidden bg-gradient-to-br from-[#0b2545] via-[#0e3367] to-[#1546b0]";
+    case "brillo":
+      return "relative isolate overflow-hidden bg-white bg-[radial-gradient(circle_at_4%_18%,rgba(43,140,230,0.3),transparent_42%),radial-gradient(circle_at_97%_82%,rgba(21,94,235,0.26),transparent_46%)]";
+    default:
+      return "bg-white";
+  }
+}
+
+/** ¿El fondo es oscuro? (las letras van en blanco). */
+export function oscuroF(fondo: unknown): boolean {
+  return fondo === "marino";
+}
+
+/**
+ * Adorno del fondo con diseño: la palabra enorme y transparente («degradado» y «marino») o la ola de arriba con puntos
+ * («brillo», del color de la parte de antes). Va detrás de todo (la parte lleva «isolate»).
+ */
+export function AdornoF({ fondo, palabra, lado = "derecha", ola = F.cielo }: { fondo: unknown; palabra?: string; lado?: "derecha" | "izquierda"; ola?: string | false }) {
+  if ((fondo === "degradado" || fondo === "marino") && palabra) {
+    return (
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute top-3 -z-10 font-titulo text-[clamp(84px,17vw,250px)] leading-none font-black tracking-[-0.04em] whitespace-nowrap select-none ${lado === "derecha" ? "right-[-3%]" : "left-[-3%]"} ${fondo === "marino" ? "text-white/[0.08]" : "text-[#155eeb]/[0.1]"}`}
+      >
+        {palabra}
+      </span>
+    );
+  }
+  if (fondo === "brillo") {
+    return (
+      <>
+        {ola && (
+          <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-7 w-full md:h-12" aria-hidden="true" focusable="false">
+            <path d="M0 0h1440v26c-120 20-240 30-360 22S840 14 720 20 480 50 360 50 120 34 0 26z" fill={ola} />
+          </svg>
+        )}
+        <span aria-hidden="true" className={`pointer-events-none absolute bottom-6 -z-10 h-28 w-36 bg-[radial-gradient(#8db8f2_1.6px,transparent_1.7px)] bg-[size:16px_16px] opacity-70 md:bottom-8 md:h-40 md:w-56 md:bg-[size:18px_18px] ${lado === "derecha" ? "right-3 md:right-6" : "left-3 md:left-6"}`} />
+      </>
+    );
+  }
+  return null;
 }
 
 /** Título de cada parte: azul marino muy grueso; la palabra entre ==…== va en azul claro. */

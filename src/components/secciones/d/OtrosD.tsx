@@ -8,7 +8,8 @@ import { texto } from "@/lib/contenido";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { datosVenta, pesos, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
-import { claseFondoD, TARJETA_D, TituloD } from "./comun";
+import { TARJETA_D, TituloD } from "./comun";
+import { AdornoD, fondoD } from "./fondos";
 
 export function OtrosD({ seccion, producto }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -18,7 +19,8 @@ export function OtrosD({ seccion, producto }: PropsSeccion) {
     .filter((x) => x.venta);
   if (!tarjetas.length) return null;
   return (
-    <section data-seccion="d-otros" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "gris")} py-8 md:py-12`}>
+    <section data-seccion="d-otros" aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "gris")} py-8 md:py-12`}>
+      <AdornoD a={a} base="gris" />
       <div className="marco-version">
         <TituloD id={`titulo-${seccion.id}`}>{formato(textoVersion(a, "heading"))}</TituloD>
         <ul className="m-0 mt-7 grid list-none grid-cols-2 gap-3 p-0 md:gap-5 lg:grid-cols-4">

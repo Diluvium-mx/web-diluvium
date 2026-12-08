@@ -1,0 +1,149 @@
+/* Propuestas de fondos de C (dueño, 8-dic-2026: «ninguna parte se queda en texto sobre blanco», con F de ejemplo:
+   colores que juegan, letra en negritas, un texto grande difuminado atrás y degradados). Solo para
+   /editor/propuestas-c-fondos: todo va dentro de [data-fondos-c="1|2|3"], así no toca la página de verdad. Al elegir,
+   la opción elegida se pasa a las piezas de C y este archivo se mueve a _para-borrar. */
+
+.fondos-c {
+  font-family: var(--font-texto);
+}
+
+/* Cada parte guarda su texto grande de fondo («--marca»), que no se lee en voz alta ni se puede tocar. */
+.fondos-c section[data-seccion] {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.fondos-c section[data-seccion]::before {
+  content: var(--marca) / "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  line-height: 1;
+}
+.fondos-c [data-seccion="c-portada"] { --marca: "DILUVIUM"; }
+.fondos-c [data-seccion="c-problema"] { --marca: "LLUVIA"; }
+.fondos-c [data-seccion="c-resultado"] { --marca: "SECO"; }
+.fondos-c [data-seccion="c-resenas"] { --marca: "4.9"; }
+.fondos-c [data-seccion="c-ficha"] { --marca: "ACERO"; }
+.fondos-c [data-seccion="c-beneficios"] { --marca: "AFUERA"; }
+.fondos-c [data-seccion="c-detalles"] { --marca: "MEDIDAS"; }
+.fondos-c [data-seccion="c-preguntas"] { --marca: "DUDAS"; }
+
+/* ───────────── Opción 1 «Acero»: azul marino con rayas de placa de acero, letra angosta y muy gruesa ───────────── */
+[data-fondos-c="1"] .titulo-version { font-weight: 800; letter-spacing: -0.005em; line-height: 1.05; }
+[data-fondos-c="1"] .titulo-c .text-boton { color: #1663a8; }
+[data-fondos-c="1"] section[data-seccion]::before {
+  top: -0.08em;
+  right: -0.05em;
+  font: 800 clamp(110px, 30vw, 320px) / 1 var(--font-titulo);
+  color: rgba(18, 63, 119, 0.075);
+  filter: blur(1.5px);
+}
+/* Partes claras: placa de acero (rayas finas en diagonal) que se aclara hacia abajo. */
+[data-fondos-c="1"] section:is([data-seccion="c-problema"], [data-seccion="c-resenas"], [data-seccion="c-ficha"], [data-seccion="c-preguntas"]) {
+  background:
+    repeating-linear-gradient(135deg, rgba(18, 63, 119, 0.04) 0 2px, transparent 2px 14px),
+    linear-gradient(180deg, #e6eef7 0%, #ffffff 75%);
+}
+[data-fondos-c="1"] [data-seccion="c-resultado"] {
+  background:
+    repeating-linear-gradient(135deg, rgba(18, 63, 119, 0.04) 0 2px, transparent 2px 14px),
+    linear-gradient(180deg, #ffffff 0%, #dde8f4 100%);
+}
+/* Medidas: cuadrícula de plano. */
+[data-fondos-c="1"] [data-seccion="c-detalles"] {
+  background:
+    linear-gradient(rgba(22, 99, 168, 0.08) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(22, 99, 168, 0.08) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(180deg, #eaf2fb 0%, #ffffff 100%);
+}
+/* Partes oscuras: azul marino con brillo arriba a la derecha. */
+[data-fondos-c="1"] section:is([data-seccion="c-portada"], [data-seccion="c-beneficios"]) {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 16px),
+    radial-gradient(110% 70% at 95% 0%, #1f5fa6 0%, transparent 60%),
+    linear-gradient(165deg, #06182f 0%, #0b2f5c 70%, #123f77 100%);
+  color: #dfe9f5;
+  --c-titulo: #ffffff;
+  --c-acento: #9fd2fb;
+}
+[data-fondos-c="1"] section:is([data-seccion="c-portada"], [data-seccion="c-beneficios"])::before { color: rgba(255, 255, 255, 0.06); }
+[data-fondos-c="1"] section:is([data-seccion="c-portada"], [data-seccion="c-beneficios"]) .titulo-c .text-boton { color: #f8a01d; }
+[data-fondos-c="1"] [data-seccion="c-portada"] { --c-tinta: #ffffff; --c-texto: #dfe9f5; }
+[data-fondos-c="1"] [data-seccion="c-portada"] .text-\[\#14632f\] { color: #86efac; }
+[data-fondos-c="1"] [data-seccion="c-beneficios"] li { background: #ffffff; color: var(--c-texto); --c-acento: #1663a8; }
+
+/* ───────────── Opción 2 «Cielo»: azul cielo con manchas de luz y la palabra de fondo solo en contorno ───────────── */
+[data-fondos-c="2"] .titulo-version { font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; }
+[data-fondos-c="2"] .titulo-c .text-boton { color: #1a73c9; }
+[data-fondos-c="2"] section[data-seccion]::before {
+  top: 0.04em;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 800 clamp(100px, 27vw, 300px) / 1 var(--font-titulo);
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(22, 99, 168, 0.13);
+}
+[data-fondos-c="2"] section[data-seccion] {
+  background:
+    radial-gradient(520px 380px at 92% 6%, rgba(26, 115, 201, 0.17), transparent 70%),
+    radial-gradient(460px 340px at 0% 100%, rgba(248, 160, 29, 0.13), transparent 70%),
+    linear-gradient(180deg, #eef6fe 0%, #ffffff 100%);
+}
+[data-fondos-c="2"] section:is([data-seccion="c-problema"], [data-seccion="c-beneficios"], [data-seccion="c-preguntas"]) {
+  background:
+    radial-gradient(520px 380px at 4% 10%, rgba(26, 115, 201, 0.15), transparent 70%),
+    radial-gradient(420px 320px at 100% 95%, rgba(159, 210, 251, 0.45), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #eaf4fd 100%);
+}
+[data-fondos-c="2"] section:is([data-seccion="c-portada"], [data-seccion="c-resenas"], [data-seccion="c-ficha"]) {
+  background:
+    radial-gradient(640px 460px at 100% 0%, rgba(26, 115, 201, 0.24), transparent 70%),
+    radial-gradient(520px 380px at 0% 100%, rgba(248, 160, 29, 0.14), transparent 70%),
+    linear-gradient(170deg, #d9ebfc 0%, #f3f8fd 55%, #ffffff 100%);
+}
+/* Tarjetas con sombra suave, como flotando sobre el cielo. */
+[data-fondos-c="2"] :is(details, [data-seccion="c-beneficios"] li) { box-shadow: 0 14px 34px -22px rgba(6, 24, 47, 0.45); }
+
+/* ───────────── Opción 3 «Nivel del agua»: el agua sube por abajo de cada parte, con olas; letra con remates ───────────── */
+[data-fondos-c="3"] .titulo-version { font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+[data-fondos-c="3"] .titulo-c .text-boton { color: #1663a8; }
+[data-fondos-c="3"] section[data-seccion] { background: linear-gradient(180deg, #f6fafe 0%, #ffffff 60%); }
+[data-fondos-c="3"] section[data-seccion]::before {
+  bottom: 0.18em;
+  left: -0.03em;
+  font: 800 clamp(100px, 27vw, 300px) / 1 var(--font-titulo);
+  color: rgba(18, 63, 119, 0.07);
+  filter: blur(1px);
+}
+/* El agua: abajo de la parte, con su orilla en olas. */
+[data-fondos-c="3"] section[data-seccion]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: min(34%, 340px);
+  z-index: -2;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 C75 4 150 4 225 22 S375 40 450 22 S525 4 600 22 V40 H0Z' fill='%23d6eafc'/%3E%3C/svg%3E") top left / 600px 40px repeat-x,
+    linear-gradient(180deg, transparent 39px, #d6eafc 39px, #bcdaf7 100%);
+}
+/* Agua honda: azul marino de arriba abajo, con olas arriba del color del agua de la parte de antes. */
+[data-fondos-c="3"] section:is([data-seccion="c-problema"], [data-seccion="c-beneficios"]) {
+  background: linear-gradient(180deg, #0d3466 0%, #06182f 100%);
+  color: #dfe9f5;
+  --c-titulo: #ffffff;
+  --c-acento: #9fd2fb;
+}
+[data-fondos-c="3"] section:is([data-seccion="c-problema"], [data-seccion="c-beneficios"])::before { color: rgba(255, 255, 255, 0.06); }
+[data-fondos-c="3"] section:is([data-seccion="c-problema"], [data-seccion="c-beneficios"])::after {
+  inset: 0 0 auto 0;
+  height: 40px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M0 18 C75 36 150 36 225 18 S375 0 450 18 S525 36 600 18 V0 H0Z' fill='%23bcdaf7'/%3E%3C/svg%3E") top left / 600px 40px repeat-x;
+}
+[data-fondos-c="3"] section:is([data-seccion="c-problema"], [data-seccion="c-beneficios"]) .titulo-c .text-boton { color: #9fd2fb; }
+[data-fondos-c="3"] [data-seccion="c-problema"] .ring-1 { --c-acento: #1663a8; }
+[data-fondos-c="3"] [data-seccion="c-beneficios"] li { background: #ffffff; color: var(--c-texto); --c-acento: #1663a8; }
+[data-fondos-c="3"] section:is([data-seccion="c-problema"], [data-seccion="c-beneficios"]) > div { padding-top: 24px; }

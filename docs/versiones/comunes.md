@@ -12,8 +12,16 @@ alternativo, y cada uno la pone en su versión. Catálogo: `docs/imagenes/catalo
    - **G21 Nosotros (16:9)**. Está puesta (`public/media/arcads/aprobadas/g21-nosotros-empleado-escritorio.webp`)
      en `page.nosotros.{b1,c1,d1,e1}.json` › `/secciones[5]/ajustes/image`, pero sale el joven. Preguntarle al dueño
      si se rehace.
-   - **El recorte del empleado** (`c1-ayuda-empleado-celular-sin-fondo.png`, «te atiende una persona») sale en 10
-     archivos: `index.c1`, `index.d1`, `index.e1`, `product.d1` y 6 fichas `product.c1.*`.
+   - **Pregunta abierta (del chat viejo «Web 6», la pasó Coordinación el 8-dic):** mientras llega la foto nueva, ¿qué va
+     en Nosotros? Dejar la G21 de hoy (profesional, pero sale el joven) o regresar la foto vieja de la oficina (el dueño
+     la había pedido quitar porque no se veía profesional). **Decidido (dueño, 8-dic): se queda la G21 de hoy** hasta
+     que haya foto nueva aprobada. Avisado a Coordinación.
+   - **G24, el recorte del empleado** (`c1-ayuda-empleado-celular-sin-fondo.png`, «te atiende una persona») sale en 10
+     archivos: `index.c1`, `index.d1`, `index.e1`, `product.d1` y 6 fichas `product.c1.*`. **Encargo del dueño (8-dic,
+     por Coordinación):** 2 o 3 propuestas de cómo se vería a sus 40 años, persona nueva, mismo papel (atiende por
+     WhatsApp), polo y colores de la marca. Se va a ver más grande (C, D y E ya lo agrandan): buena resolución y recorte
+     limpio. Va primero; el elegido se usa en G22 y G21. Al elegir: ruta y texto alternativo a C
+     (`local_08360faa-…`), D (`local_dcbdd5a1-…`) y E (`local_95a44ec4-…`), y aviso a Coordinación con los archivos.
    - La foto de la oficina de G (`src/components/g/PortadaG.tsx:288`), revisar si sale el joven.
    - Lo que sirvió: la oficina de G21 como fondo; borrar el logo del polo que dibuja Arcads y pegar el logo real
      (`public/media/files/Logo_HD_bueno_…png`). Las fotos de referencia con la cara nunca van a git.
@@ -29,4 +37,12 @@ alternativo, y cada uno la pone en su versión. Catálogo: `docs/imagenes/catalo
 `imagenes-arcads.md`).
 
 ## Bitácora (la más nueva arriba)
+- 8-dic-2026. Encargo nuevo (por Coordinación): propuestas de G24 a los 40 años. Captura nueva del recorte (más
+  grande en el celular) en `docs/imagenes/hojas/comunes-2026-12-08/lista-g24-recorte.jpg`. Plan enseñado al dueño:
+  tanda 1 G24 (3 señores) y G25 (2); tanda 2 G22 y G21 con el señor elegido. El recorte se hará en la Mac (Vision de
+  macOS), sin herramientas de Arcads que cobren. Espera su OK. En Nosotros se queda la G21 de hoy (dueño, 8-dic).
+- 8-dic-2026. Lista enseñada al dueño con capturas marcadas (`docs/imagenes/hojas/comunes-2026-12-08/`): G22
+  Contacto, G21 Nosotros, G24 recorte del empleado, G25 portada del kit, X1, F-nueva1 y la reserva. Espera su OK.
+  La foto de la oficina de G (`PortadaG.tsx`) es la foto real del equipo: no sale el muchacho de Arcads, se queda.
+  Plan propuesto: primero G22 con 3 señores distintos de unos 45; el que elija el dueño se usa en G21 y G24.
 - 8-dic-2026. Hoja creada al reordenar los chats.

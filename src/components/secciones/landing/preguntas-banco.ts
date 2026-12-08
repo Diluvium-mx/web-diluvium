@@ -415,7 +415,7 @@ export const BANCO_EXTRA: EntradaBanco[] = [
   },
   {
     pregunta: "¿Ustedes la fabrican?",
-    respuesta: "Sí. Somos Diluvium y fabricamos las compuertas en Los Mochis, Sinaloa. De ahí las enviamos a todo México.",
+    respuesta: "Sí. Somos Diluvium y fabricamos las compuertas en nuestro propio taller en Sinaloa. De ahí las enviamos a todo México.",
     frases: ["Quiénes son", "Son fabricantes", "Es importada", "Es hecha en México", "De dónde viene la compuerta", "Hace cuánto existen"],
   },
   {
@@ -453,7 +453,7 @@ export const BANCO_EXTRA: EntradaBanco[] = [
   },
   {
     pregunta: "¿Dónde están?",
-    respuesta: "Estamos en Los Mochis, Sinaloa, donde se fabrican, y de aquí enviamos gratis a todo México.",
+    respuesta: "Estamos en Los Mochis, Sinaloa, y de aquí enviamos gratis a todo México.",
     frases: ["Dónde se ubican", "De dónde son", "Dónde los encuentro", "Dónde queda su local", "Tienen sucursal en mi ciudad", "Tienen tiendas", "Hay sucursales"],
   },
   {
@@ -466,7 +466,7 @@ export const BANCO_EXTRA: EntradaBanco[] = [
     pregunta: "¿Puedo recogerla en su oficina?",
     respuesta: "Sí, las compuertas estándar las puede recoger en nuestra oficina de Los Mochis, de lunes a viernes de 9 a 6 y sábado de 9 a 1. Escríbanos para tenerla lista.",
     frases: ["Puedo pasar por ella", "Entrega en oficina", "Recoger en tienda", "Voy por ella"],
-    whatsapp: "Hola, quiero recoger mi compuerta en su oficina de Los Mochis, ¿cuándo puedo pasar?",
+    whatsapp: "Hola, quiero recoger mi compuerta en su oficina, ¿cuándo puedo pasar?",
   },
   {
     pregunta: "¿Qué horario tienen?",

@@ -9,6 +9,7 @@ import { conMensaje, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { IconoWhatsapp } from "../landing/piezas";
 import { BOTON_D, BOTON_D_WHATSAPP, ChipsD, TituloD } from "./comun";
+import { AdornoD, fondoD } from "./fondos";
 
 export function CierreD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -16,7 +17,8 @@ export function CierreD({ seccion }: PropsSeccion) {
   const whatsapp = texto(a, "whatsapp_link");
   const chips = seccion.bloques.filter((b) => b.tipo === "chip").map((b) => ({ id: b.id, icono: texto(b.ajustes, "icon"), texto: textoVersion(b.ajustes, "text") }));
   return (
-    <section data-seccion="d-cierre" aria-labelledby={`titulo-${seccion.id}`} className="bg-[#0b2545] text-white">
+    <section data-seccion="d-cierre" aria-labelledby={`titulo-${seccion.id}`} className={fondoD(texto(a, "fondo") || "marino")}>
+      <AdornoD a={a} lado="izquierda" base="marino" />
       <div className={`marco-version grid gap-8 py-8 md:py-12 ${foto ? "lg:grid-cols-2 lg:items-center lg:gap-14" : ""}`}>
         {foto && (
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl lg:order-2">

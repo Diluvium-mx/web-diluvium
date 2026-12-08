@@ -42,7 +42,7 @@
      "tipo": "article_card",
      "ajustes": {
       "image": "/media/arcads/aprobadas/g11-blog-calle-inundada.webp",
-      "alt": "Calle inundada en una colonia de Los Mochis"
+      "alt": "Calle inundada en una colonia"
      }
     }
    ]
@@ -72,7 +72,7 @@
      "id": "point_2",
      "tipo": "point",
      "ajustes": {
-      "text": "Lista en 10 minutos, sin obras"
+      "text": "Lista en 10 minutos, sin modificaciones costosas"
      }
     },
     {

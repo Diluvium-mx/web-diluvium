@@ -6,9 +6,9 @@ import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { datosVenta, textoVersion } from "../landing/datos";
 import { formato } from "../landing/formato";
-import { claseFondoD } from "./comun";
 import { VentanaFichaD } from "./VentanaFichaD";
 import { tx } from "../landing/datos";
+import { AdornoD, fondoD } from "./fondos";
 
 export function EspecificacionesD({ seccion, producto }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -16,7 +16,8 @@ export function EspecificacionesD({ seccion, producto }: PropsSeccion) {
   const datos = seccion.bloques.filter((b) => b.tipo === "spec" && texto(b.ajustes, "label"));
   if (!datos.length) return null;
   return (
-    <section data-seccion="d-especificaciones" aria-label={textoVersion(a, "heading", venta) || "Ficha técnica"} className={`${claseFondoD(texto(a, "fondo") || "blanco")} py-6 md:py-10`}>
+    <section data-seccion="d-especificaciones" aria-label={textoVersion(a, "heading", venta) || "Ficha técnica"} className={`${fondoD(texto(a, "fondo") || "blanco")} py-6 md:py-10`}>
+      <AdornoD a={a} />
       <div className="marco-version max-w-[900px]">
         <VentanaFichaD
           titulo={textoVersion(a, "heading", venta)}

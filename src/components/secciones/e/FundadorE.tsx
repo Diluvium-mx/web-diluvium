@@ -1,4 +1,4 @@
-// Sección «e-fundador»: hecha en Los Mochis (investigación, portada › 10; Cialdini, unidad y autoridad). La historia corta
+// Sección «e-fundador»: quién está detrás de Diluvium (investigación, portada › 10; Cialdini, unidad y autoridad). La historia corta
 // como nota del equipo, con la foto del taller u oficina («image»), su firma («signature»), el sello de Shark Tank que
 // abre su ventana (VentanaSharkTank; «shark_video», «shark_image») y el enlace a toda la historia en Nosotros. Toma la
 // historia y las fotos que ya están en Nosotros (decisión del dueño, 1-dic-2026). Con «image_cutout» (dueño, 4-dic-2026,
@@ -66,10 +66,11 @@ export function FundadorE({ seccion }: PropsSeccion) {
       <section data-seccion={seccion.tipo} id={seccion.id} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoE(texto(a, "fondo") || "blanco")} pt-8 pb-12 md:pt-12 md:pb-20`}>
         <div className="marco-version">
           <div className="mx-auto max-w-[680px]">
-            <div className="mx-auto w-[88%] max-w-[440px]">
+            {/* Dueño, 8-dic-2026: el empleado más grande (antes 88 % y 440 px como máximo). */}
+            <div className="mx-auto w-full max-w-[560px]">
               <div className="relative z-10">
                 {/* La sombra sigue la forma de los brazos y cae sobre el recuadro, como si se recargara en él. */}
-                <Image src={foto} alt={texto(a, "alt")} width={m.ancho} height={m.alto} sizes="(min-width: 640px) 440px, 80vw" className="block h-auto w-full [filter:drop-shadow(0_5px_4px_rgba(15,39,71,0.22))_drop-shadow(0_12px_14px_rgba(15,39,71,0.07))]" {...marcaEditar(seccion.id, "", "image")} />
+                <Image src={foto} alt={texto(a, "alt")} width={m.ancho} height={m.alto} sizes="(min-width: 640px) 560px, 100vw" className="block h-auto w-full [filter:drop-shadow(0_5px_4px_rgba(15,39,71,0.22))_drop-shadow(0_12px_14px_rgba(15,39,71,0.07))]" {...marcaEditar(seccion.id, "", "image")} />
               </div>
             </div>
             <div className="relative overflow-hidden rounded-3xl bg-[#f4f6f8] px-5 pt-9 pb-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_22px_44px_-26px_rgba(15,39,71,0.38)] ring-1 ring-[#dde2e8] md:px-10 md:pt-11 md:pb-10">

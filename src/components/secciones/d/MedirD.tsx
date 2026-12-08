@@ -7,7 +7,8 @@ import { texto } from "@/lib/contenido";
 import { datosVenta, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { VideoMedirC } from "../c/VideosC";
-import { claseFondoD, TituloD } from "./comun";
+import { TituloD } from "./comun";
+import { AdornoD, fondoD } from "./fondos";
 
 export function MedirD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -15,7 +16,8 @@ export function MedirD({ seccion }: PropsSeccion) {
   const tamanos = (venta?.tamanos ?? []).filter((t) => t.medidas);
   const video = texto(a, "video");
   return (
-    <section data-seccion="d-medir" id="elegir-tamano" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(a.fondo)} scroll-mt-20 py-10 lg:py-14`}>
+    <section data-seccion="d-medir" id="elegir-tamano" aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(a.fondo)} scroll-mt-20 py-10 lg:py-14`}>
+      <AdornoD a={a} />
       <div className="marco-version max-w-[640px]">
         <TituloD id={`titulo-${seccion.id}`}>
           {formato(textoVersion(a, "heading"))}

@@ -91,7 +91,7 @@
     "focal": "50% 60%",
     "image_cutout": "/media/arcads/aprobadas/recorte-compuerta.png",
     "alt_cutout": "La compuerta Diluvium con su funda de neopreno",
-    "badge": "Hecha en Los Mochis\nVista en Shark Tank",
+    "badge": "Así como lo vio\nen Shark Tank México",
     "watermark": "diluvium"
    },
    "bloques": [
@@ -120,7 +120,7 @@
    "tipo": "f-respaldo",
    "ajustes": {
     "fondo": "blanco",
-    "text": "Compuerta Diluvium **hecha en Los Mochis, Sinaloa**, y presentada en la **temporada 10 de Shark Tank México**. Más de 2,000 familias en México ya la tienen."
+    "text": "Compuerta Diluvium **hecha en México** y presentada en la **temporada 10 de Shark Tank México**. Más de 2,000 familias ya la tienen."
    },
    "bloques": [
     {
@@ -567,7 +567,7 @@
    "tipo": "f-pie",
    "ajustes": {
     "logo": "/media/files/Logo_Diluvium_horizontal_sin_fondo.png",
-    "text": "Compuertas contra inundaciones hechas en Los Mochis, Sinaloa, y presentadas en Shark Tank México. Envíos a todo México.",
+    "text": "Compuertas contra inundaciones hechas en México, con envíos a todo el país. Así como lo vio en Shark Tank México.",
     "products_heading": "Productos",
     "pages_heading": "Ayuda",
     "contact_heading": "Contáctenos",

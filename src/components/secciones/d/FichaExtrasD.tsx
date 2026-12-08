@@ -13,8 +13,9 @@ import { datosVenta, pesos, rellenar, textoVersion, tx } from "../landing/datos"
 import { formato } from "../landing/formato";
 import { VideoAutomatico } from "../landing/VideoAutomatico";
 import { VentanaSharkTank } from "../landing/VentanaSharkTank";
-import { BOTON_D, BOTON_D_CONTORNO, BOTON_D_MARINO, claseFondoD, EstrellaD, IconoD, TARJETA_D, TituloD } from "./comun";
+import { BOTON_D, BOTON_D_CONTORNO, BOTON_D_MARINO, EstrellaD, IconoD, TARJETA_D, TituloD } from "./comun";
 import { ReproductorD } from "./ReproductorD";
+import { AdornoD, fondoD } from "./fondos";
 
 type Ajustes = PropsSeccion["seccion"]["ajustes"];
 
@@ -58,7 +59,8 @@ export function PilaD({ seccion }: PropsSeccion) {
   const extras = seccion.bloques.filter((b) => b.tipo === "extra" && texto(b.ajustes, "text"));
   if (!cosas.length) return null;
   return (
-    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "gris")} py-8 md:py-12`}>
+    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "gris")} py-8 md:py-12`}>
+      <AdornoD a={a} base="gris" />
       <div className="marco-version max-w-[900px]">
         <Encabezado seccion={seccion} />
         <div className={`${TARJETA_D} mt-6 overflow-hidden`}>
@@ -109,7 +111,8 @@ export function BeneficiosD({ seccion }: PropsSeccion) {
   const beneficios = seccion.bloques.filter((b) => b.tipo === "benefit" && texto(b.ajustes, "heading"));
   if (!beneficios.length) return null;
   return (
-    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "blanco")} py-8 md:py-12`}>
+    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "blanco")} py-8 md:py-12`}>
+      <AdornoD a={a} />
       <div className="marco-version">
         <Encabezado seccion={seccion} />
         <ul className="m-0 mt-6 grid list-none gap-10 p-0 md:mt-8 md:gap-12">
@@ -174,7 +177,8 @@ export function VideoD({ seccion }: PropsSeccion) {
   const pasos = seccion.bloques.filter((b) => b.tipo === "step" && texto(b.ajustes, "heading"));
   if (!video) return null;
   return (
-    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "gris")} py-8 md:py-12`}>
+    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "gris")} py-8 md:py-12`}>
+      <AdornoD a={a} base="gris" />
       <div className="marco-version grid gap-7 lg:grid-cols-2 lg:items-center lg:gap-14">
         <div>
           <Encabezado seccion={seccion} />
@@ -208,7 +212,8 @@ export function DespuesD({ seccion, producto }: PropsSeccion) {
   const video = texto(a, "video");
   const varios = new Set(venta.tamanos.map((x) => x.precio)).size > 1;
   return (
-    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "gris")} py-8 md:py-12`}>
+    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "gris")} py-8 md:py-12`}>
+      <AdornoD a={a} base="gris" />
       <div className="marco-version">
         <Encabezado seccion={seccion} />
         <div className="mt-6 grid gap-6 md:grid-cols-2 md:items-center md:gap-14">

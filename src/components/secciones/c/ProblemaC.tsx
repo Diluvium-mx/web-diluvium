@@ -9,6 +9,7 @@ import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { textoVersion } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { claseFondoC, Etiqueta, TITULO_C } from "./comun";
+import { NotaFuenteC } from "./NotaFuenteC";
 
 export function ProblemaC({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -34,8 +35,12 @@ export function ProblemaC({ seccion }: PropsSeccion) {
         {texto(a, "stat") && (
           <div className={`rounded-3xl ${fondo === "blanco" ? "bg-(--c-fondo)" : "bg-white"} p-5 ring-1 ring-(--c-linea) md:p-6 lg:mt-5 lg:self-start`}>
             <p className="m-0 font-titulo text-[40px] leading-none font-semibold text-(--c-tinta) md:text-[48px]">{formato(textoVersion(a, "stat"))}</p>
-            {texto(a, "stat_text") && <p className="m-0 mt-2 text-[19px] leading-[1.5] text-(--c-tinta)">{formato(textoVersion(a, "stat_text"))}</p>}
-            {texto(a, "stat_source") && <p className="m-0 mt-3 text-[15px] leading-snug text-(--c-suave)">{formato(textoVersion(a, "stat_source"))}</p>}
+            {/* La fuente ya no se lee en la pantalla (dueño, 8-dic-2026): va detrás de la «i», a un lado del texto del
+                dato (junto al número lo partía en dos renglones en el celular). */}
+            <div className="mt-2 flex items-start gap-3">
+              {texto(a, "stat_text") && <p className="m-0 flex-1 text-[19px] leading-[1.5] text-(--c-tinta)">{formato(textoVersion(a, "stat_text"))}</p>}
+              {texto(a, "stat_source") && <NotaFuenteC>{formato(textoVersion(a, "stat_source"))}</NotaFuenteC>}
+            </div>
           </div>
         )}
       </div>

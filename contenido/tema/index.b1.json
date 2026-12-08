@@ -86,7 +86,7 @@
      "id": "logo_shark",
      "tipo": "logo",
      "ajustes": {
-      "text": "Visto en",
+      "text": "Así como lo vio en",
       "image": "/media/files/SHARK_TANK_LOGO.png",
       "alt": "Shark Tank México",
       "name": "",
@@ -381,9 +381,9 @@
      "id": "chapter_quienes",
      "tipo": "chapter",
      "ajustes": {
-      "subheading": "Hecha en Los Mochis",
+      "subheading": "Hecha en México",
       "heading": "Nacimos para que su familia duerma tranquila cuando llueve",
-      "text": "Vimos a muchas familias perder cada año lo que tanto les costó. Las soluciones de otros países eran muy caras, así que **creamos nuestra propia compuerta, pensada para México.**\n\nLa fabricamos en nuestro taller en Los Mochis, Sinaloa, y nos presentamos en la temporada 10 de Shark Tank México.",
+      "text": "Vimos a muchas familias perder cada año lo que tanto les costó. Las soluciones de otros países eran muy caras, así que **creamos nuestra propia compuerta, pensada para México.**\n\nLa fabricamos en nuestro propio taller en Sinaloa y nos presentamos en la temporada 10 de Shark Tank México.",
       "image": "/media/files/7453CB00-0FC6-43F1-967E-293CC2D0D04F.jpg",
       "alt": "Fabricando una compuerta en el taller de Diluvium",
       "focal": "50% 40%",
@@ -472,7 +472,7 @@
      "id": "point_2",
      "tipo": "point",
      "ajustes": {
-      "text": "Lista en 10 minutos, sin obras"
+      "text": "Lista en 10 minutos, sin modificaciones costosas"
      }
     },
     {
@@ -489,7 +489,7 @@
    "tipo": "landing-pie",
    "ajustes": {
     "logo": "/media/files/Logo_HD_bueno_2aa64086-2790-4e59-a134-df7f5be55eaa.png",
-    "text": "Compuertas contra inundaciones hechas en Los Mochis, Sinaloa. Envíos a todo México.",
+    "text": "Compuertas contra inundaciones hechas en México, con envíos a todo el país.",
     "contact_heading": "Contacto",
     "store_heading": "Tienda"
    },

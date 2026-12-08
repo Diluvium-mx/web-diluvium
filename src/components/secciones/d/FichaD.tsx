@@ -25,6 +25,7 @@ import { BOTON_D_WHATSAPP, CalificacionD, ChipsD, DatosGrandesD, IconoD } from "
 import { EtiquetaSharkD } from "./PortadaD";
 import { GaleriaD } from "./GaleriaD";
 import { ElegirTamanoD, PrecioD } from "./ElegirTamanoD";
+import { AdornoD, fondoD } from "./fondos";
 
 export function FichaD({ seccion, producto }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -55,7 +56,8 @@ export function FichaD({ seccion, producto }: PropsSeccion) {
   const cadaMes = venta ? "$" + Math.ceil(venta.precio / 6).toLocaleString("en-US") : "";
   const mensual = venta && texto(a, "months_text") ? textoVersion(a, "months_text", venta).replace("{mensual}", cadaMes) : "";
   return (
-    <section data-seccion="d-ficha" id="comprar" aria-labelledby="titulo-ficha-d" className="bg-white pb-12 text-[#1f2a37] lg:pt-10 lg:pb-16">
+    <section data-seccion="d-ficha" id="comprar" aria-labelledby="titulo-ficha-d" className={`${fondoD(texto(a, "fondo") || "blanco")} pb-12 lg:pt-10 lg:pb-16`}>
+      <AdornoD a={a} />
       <div className="marco-version px-0 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start lg:gap-14 lg:px-[var(--margen-version)]">
         <div className="lg:sticky lg:top-28">
           <GaleriaD fotos={fotos} textos={{ contador: tx(a, "photo_text", "Foto {n} de {total}"), ampliar: tx(a, "zoom_text", "Ampliar"), cerrar: tx(a, "close_text", "Cerrar") }} />

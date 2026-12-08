@@ -412,8 +412,8 @@
       "image": "/media/files/Frame_864.jpg",
       "alt": "Luis en el set de Shark Tank México",
       "focal": "50% 15%",
-      "heading": "Hecha en México, vista en Shark Tank",
-      "text": "La fabricamos en Los Mochis, Sinaloa, y la presentamos en la temporada 10 de Shark Tank México.",
+      "heading": "Así como lo vio en Shark Tank México",
+      "text": "La fabricamos en México y la presentamos en la temporada 10 del programa.",
       "proof_text": "Más de 2,000 familias en México ya la tienen.",
       "video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
       "video_text": "Ver el video de Shark Tank",
@@ -559,7 +559,7 @@
      "tipo": "spec",
      "ajustes": {
       "label": "Hecha en",
-      "value": "Los Mochis, Sinaloa, México"
+      "value": "México"
      }
     }
    ]
@@ -851,7 +851,7 @@
    "tipo": "d-pie",
    "ajustes": {
     "logo": "/media/files/Logo_HD_bueno_2aa64086-2790-4e59-a134-df7f5be55eaa.png",
-    "text": "Compuertas contra inundaciones hechas en Los Mochis, Sinaloa. Envíos a todo México.",
+    "text": "Compuertas contra inundaciones hechas en México. Envíos a todo el país.",
     "products_heading": "Productos",
     "pages_heading": "Diluvium"
    },

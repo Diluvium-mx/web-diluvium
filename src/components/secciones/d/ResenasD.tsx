@@ -20,7 +20,8 @@ import { formato } from "../landing/formato";
 import type { CSSProperties } from "react";
 import { ListaResenasC } from "../c/ListaResenasC";
 import Image from "next/image";
-import { BOTON_D_MARINO, claseFondoD, EstrellaD, TARJETA_D, TituloD } from "./comun";
+import { BOTON_D_MARINO, EstrellaD, TARJETA_D, TituloD } from "./comun";
+import { AdornoD, fondoD } from "./fondos";
 
 type Resena = { nombre: string; calificacion: number | string; texto: string; fotos: string[]; producto?: { url?: string } | null };
 
@@ -70,7 +71,8 @@ export function ResenasD({ seccion }: PropsSeccion) {
   const barras = a.show_bars === true && publicadas.length ? [5, 4, 3, 2, 1].map((e) => ({ e, pct: Math.round((publicadas.filter((r) => Number(r.calificacion) === e).length / publicadas.length) * 100) })) : [];
   const numero = filtro ? (Math.round((lista.reduce((s, r) => s + r.estrellas, 0) / lista.length) * 10) / 10).toFixed(1) : calificacion();
   return (
-    <section data-seccion="d-resenas" id="resenas" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "blanco")} py-8 md:py-12`}>
+    <section data-seccion="d-resenas" id="resenas" aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "blanco")} py-8 md:py-12`}>
+      <AdornoD a={a} />
       <div className="marco-version max-w-[1040px]">
         <TituloD id={`titulo-${seccion.id}`}>{formato(textoVersion(a, "heading"))}</TituloD>
         {texto(a, "text") && <p className="m-0 mt-4 text-[18px] leading-[1.6]">{formato(textoVersion(a, "text"))}</p>}

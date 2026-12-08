@@ -185,8 +185,8 @@
     "rating_text": "más de 2,000 compuertas vendidas",
     "text": "",
     "image_before": "/media/arcads/aprobadas/g18a-d1-sin-compuerta.webp",
-    "alt_before": "Sin compuerta, el agua del patio entra por la puerta e inunda toda la casa",
-    "label_before": "Sin compuerta",
+    "alt_before": "Sin Diluvium, el agua del patio entra por la puerta e inunda toda la casa",
+    "label_before": "Sin Diluvium",
     "image": "/media/arcads/aprobadas/g18b-d1-con-diluvium-real.webp",
     "alt": "Con la compuerta Diluvium, el agua se queda afuera y el piso de adentro sigue seco",
     "label_after": "Con Diluvium",
@@ -552,7 +552,7 @@
    "ajustes": {
     "fondo": "gris",
     "heading": "Hecha en México",
-    "text": "Somos una empresa mexicana. Fabricamos cada compuerta desde Los Mochis y enviamos a cualquier domicilio dentro de México. Ya son más de 2,000 familias que han protegido sus entradas con nuestra solución. ",
+    "text": "Somos una empresa mexicana. Fabricamos cada compuerta en México y la enviamos a cualquier domicilio del país. Ya son más de 2,000 familias que han protegido sus entradas con nuestra solución.",
     "image_shark": "/media/files/Frame_719.jpg",
     "alt_shark": "Luis, fundador de Diluvium, con una compuerta en la oficina",
     "focal_shark": "70% 40%",
@@ -681,7 +681,7 @@
    "tipo": "d-pie",
    "ajustes": {
     "logo": "/media/files/Logo_HD_bueno_2aa64086-2790-4e59-a134-df7f5be55eaa.png",
-    "text": "Compuertas contra inundaciones hechas en Los Mochis, Sinaloa. Envíos a todo México.",
+    "text": "Compuertas contra inundaciones hechas en México. Envíos a todo el país.",
     "products_heading": "Productos",
     "pages_heading": "Diluvium"
    },

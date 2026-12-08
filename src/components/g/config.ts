@@ -21,6 +21,14 @@ export function selectorDe(valor: string | string[] | undefined): Selector {
   return valor === "botones" || valor === "cinta" ? valor : SELECTOR;
 }
 
+/** Propuestas de fondos (dueño, 8-dic-2026; fondosG.tsx y /editor/propuestas-g-fondos). Sin «fondo» en la dirección,
+ *  G se ve como hoy. Se quita cuando el dueño elija. */
+export type Fondo = "hoy" | "f1" | "f2" | "f3";
+
+export function fondoDe(valor: string | string[] | undefined): Fondo {
+  return valor === "f1" || valor === "f2" || valor === "f3" ? valor : "hoy";
+}
+
 /** Dirección de la versión G. */
 export const BASE_G = "/v/g1";
 export const FICHA_G = `${BASE_G}/products/compuerta-anti-inundaciones`;

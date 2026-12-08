@@ -20,8 +20,10 @@ import { PieD } from "./PieD";
 import { BarraD } from "./BarraD";
 import { ObjecionesD, PasosD, ProblemaD, ResultadoD, UsosD } from "./HistoriaD";
 import { BeneficiosD, DespuesD, PilaD, VideoD } from "./FichaExtrasD";
+import { PIEZAS_CD } from "../cd/registro";
+import { conDisenoD } from "./DisenoD";
 
-export const PIEZAS_D: Record<string, ComponentType<PropsSeccion>> = {
+const PROPIAS: Record<string, ComponentType<PropsSeccion>> = {
   "d-encabezado": EncabezadoD,
   "d-portada": PortadaD,
   "d-asistente": AsistenteD,
@@ -45,4 +47,12 @@ export const PIEZAS_D: Record<string, ComponentType<PropsSeccion>> = {
   "d-beneficios": BeneficiosD,
   "d-video": VideoD,
   "d-despues": DespuesD,
+};
+
+// Letras y fondos de D (dueño, 8-dic-2026): cada pieza propia va con las letras de D, y las compartidas de cd/ que usa D
+// (d-titulo, d-premios…) también, con su fondo con diseño puesto desde afuera (DisenoD.tsx). Van después de PIEZAS_CD en
+// el registro general, así que estas ganan.
+export const PIEZAS_D: Record<string, ComponentType<PropsSeccion>> = {
+  ...Object.fromEntries(Object.entries(PIEZAS_CD).filter(([tipo]) => tipo.startsWith("d-")).map(([tipo, Pieza]) => [tipo, conDisenoD(Pieza, true)])),
+  ...Object.fromEntries(Object.entries(PROPIAS).map(([tipo, Pieza]) => [tipo, conDisenoD(Pieza)])),
 };

@@ -6,17 +6,20 @@ import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { tx } from "../landing/datos";
 import { formato } from "../landing/formato";
-import { BOTON_F, claseFondoF, rellenarF, TituloF } from "./comun";
+import { AdornoF, BOTON_F, claseFondoF, oscuroF, rellenarF, TituloF } from "./comun";
 import { VentanaVideoF } from "./VentanaVideoF";
 
 export function PasosF({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
   const t = (clave: string) => rellenarF(texto(a, clave));
   const pasos = seccion.bloques.filter((b) => b.tipo === "step" && texto(b.ajustes, "heading"));
+  const fondo = texto(a, "fondo");
+  const oscuro = oscuroF(fondo);
   return (
-    <section data-seccion={seccion.tipo} id={seccion.id} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoF(texto(a, "fondo"))} scroll-mt-28 py-14 md:py-20`}>
+    <section data-seccion={seccion.tipo} id={seccion.id} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoF(fondo)} scroll-mt-28 py-14 md:py-20`}>
+      <AdornoF fondo={fondo} palabra={tx(a, "watermark", "fácil")} />
       <div className="marco-version">
-        <TituloF id={`titulo-${seccion.id}`} centrado>
+        <TituloF id={`titulo-${seccion.id}`} centrado oscuro={oscuro}>
           {t("heading")}
         </TituloF>
         <div className="relative mt-10">
@@ -32,16 +35,16 @@ export function PasosF({ seccion }: PropsSeccion) {
           <ol className="relative m-0 grid list-none gap-8 p-0 md:grid-cols-3 md:gap-6">
             {pasos.map((b, i) => (
               <li key={b.id} data-pieza={b.id} className="relative grid grid-cols-[52px_minmax(0,1fr)] gap-4 md:block md:text-center">
-                {i < pasos.length - 1 && <span aria-hidden="true" className="absolute top-14 bottom-[-28px] left-[25px] w-[3px] rounded-full bg-[#cfe0fa] md:hidden" />}
+                {i < pasos.length - 1 && <span aria-hidden="true" className={`absolute top-14 bottom-[-28px] left-[25px] w-[3px] rounded-full md:hidden ${oscuro ? "bg-white/25" : "bg-[#cfe0fa]"}`} />}
                 <span className={`relative z-[1] flex size-[52px] items-center justify-center rounded-full border-[5px] border-white bg-[#155eeb] font-titulo text-[20px] font-black text-white shadow-[0_6px_16px_-6px_rgba(21,94,235,0.8)] md:mx-auto ${i === 1 ? "md:mt-[22px]" : i === 2 ? "md:-mt-1" : "md:mt-[18px]"}`}>
                   {i + 1}
                 </span>
                 <div className="md:mt-4">
-                  <h3 className="m-0 font-titulo text-[21px] leading-tight font-black text-[#0b2545]">{rellenarF(texto(b.ajustes, "heading"))}</h3>
-                  {texto(b.ajustes, "text") && <p className="m-0 mt-1.5 text-[17px] leading-[1.5] text-[#3b4a5e] md:mx-auto md:max-w-[300px]">{formato(rellenarF(texto(b.ajustes, "text")))}</p>}
+                  <h3 className={`m-0 font-titulo text-[21px] leading-tight font-black ${oscuro ? "text-white" : "text-[#0b2545]"}`}>{rellenarF(texto(b.ajustes, "heading"))}</h3>
+                  {texto(b.ajustes, "text") && <p className={`m-0 mt-1.5 text-[17px] leading-[1.5] md:mx-auto md:max-w-[300px] ${oscuro ? "text-[#d3e2f7]" : "text-[#3b4a5e]"}`}>{formato(rellenarF(texto(b.ajustes, "text")))}</p>}
                   {b.ajustes.video_link === true || b.ajustes.video_link === "true" ? (
                     <div className="mt-2 md:flex md:justify-center">
-                      <VentanaVideoF video={texto(a, "video")} poster={texto(a, "video_poster")} texto={t("video_text")} cerrar={tx(a, "close_text", "Cerrar")} />
+                      <VentanaVideoF video={texto(a, "video")} poster={texto(a, "video_poster")} texto={t("video_text")} cerrar={tx(a, "close_text", "Cerrar")} className={oscuro ? "text-white! [&_.underline]:decoration-[#9fd0ff]" : ""} />
                     </div>
                   ) : null}
                 </div>
@@ -51,7 +54,7 @@ export function PasosF({ seccion }: PropsSeccion) {
         </div>
         {texto(a, "button_text") && (
           <div className="mt-10 flex justify-center">
-            <a href={tx(a, "button_link", "/products/compuerta-anti-inundaciones")} data-evento="boton_portada" className={`${BOTON_F} w-full sm:w-auto`}>
+            <a href={tx(a, "button_link", "/products/compuerta-anti-inundaciones")} data-evento="boton_portada" className={`${BOTON_F} w-full sm:w-auto ${oscuro ? "bg-white! text-[#0b2545]! hover:bg-[#eef5ff]!" : ""}`}>
               {t("button_text")}
             </a>
           </div>

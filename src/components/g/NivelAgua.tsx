@@ -9,10 +9,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { conMensaje } from "@/components/secciones/landing/datos";
 import { CLASE_BOTON, CLASE_ENLACE, IconoWhatsapp } from "@/components/secciones/landing/piezas";
-import { ALTO_COMPUERTA, ALTO_MINI, FICHA_G, WHATSAPP } from "./config";
+import { ALTO_COMPUERTA, ALTO_MINI, FICHA_G, WHATSAPP, type Fondo } from "./config";
+import { Adornos, claseSeccion, disenoDe } from "./fondosG";
 
 /** Medidas de la foto (g20b, 1024 × 768), en fracción del alto: el piso de la entrada y la orilla de arriba de la
  *  compuerta, que mide 60 cm de alto (aguanta 50 cm de agua). */
@@ -82,7 +83,8 @@ function Resultado({ cm }: { cm: number }) {
   );
 }
 
-export function NivelAgua({ titulo, bajada }: { titulo: string; bajada: string }) {
+export function NivelAgua({ titulo, bajada, fondo = "hoy" }: { titulo: ReactNode; bajada: string; fondo?: Fondo }) {
+  const { oscuro } = disenoDe(fondo, "entrada");
   const [cm, setCm] = useState(0);
   const tocado = useRef(false);
   const regla = useRef<HTMLDivElement>(null);
@@ -139,13 +141,14 @@ export function NivelAgua({ titulo, bajada }: { titulo: string; bajada: string }
   const marcas = Array.from({ length: MAXIMO / 5 + 1 }, (_, i) => i * 5);
 
   return (
-    <section aria-labelledby="g-entrada-titulo" className="bg-niebla pt-6 pb-10 lg:pt-14 lg:pb-16">
+    <section aria-labelledby="g-entrada-titulo" className={`${claseSeccion(fondo, "entrada")} pt-6 pb-10 lg:pt-14 lg:pb-16`}>
+      <Adornos fondo={fondo} parte="entrada" />
       <div className="marco-version grid items-center gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
-          <h1 id="g-entrada-titulo" className="m-0 font-titulo text-[34px] leading-[1.08] font-extrabold tracking-[-0.01em] text-marino-hondo sm:text-[44px] lg:text-[54px]">
+          <h1 id="g-entrada-titulo" className={`m-0 font-titulo text-[34px] leading-[1.08] font-extrabold tracking-[-0.01em] sm:text-[44px] lg:text-[54px] ${oscuro ? "text-white" : "text-marino-hondo"}`}>
             {titulo}
           </h1>
-          <p className="m-0 mt-3 max-w-[34ch] text-[18px] leading-7 text-texto-suave lg:text-[20px] lg:leading-8">{bajada}</p>
+          <p className={`m-0 mt-3 max-w-[34ch] text-[18px] leading-7 lg:text-[20px] lg:leading-8 ${oscuro ? "text-white/85" : "text-texto-suave"}`}>{bajada}</p>
         </div>
 
         {/* Foto y regla. Van en la columna derecha en computadora y ocupan las dos filas. */}
@@ -233,7 +236,7 @@ export function NivelAgua({ titulo, bajada }: { titulo: string; bajada: string }
         </div>
 
         <div className="lg:col-start-1 lg:row-start-2 lg:self-start" aria-live="polite">
-          <div className="rounded-2xl border-l-[6px] border-marino bg-white p-5 sm:p-6">
+          <div className={`rounded-2xl border-l-[6px] bg-white p-5 sm:p-6 ${oscuro ? "border-boton" : "border-marino"}`}>
             <Resultado cm={cm} />
           </div>
         </div>

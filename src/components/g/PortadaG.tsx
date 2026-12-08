@@ -3,7 +3,8 @@ import Link from "next/link";
 import { conMensaje } from "@/components/secciones/landing/datos";
 import { CLASE_BOTON, CLASE_ENLACE, Estrellas, IconoWhatsapp } from "@/components/secciones/landing/piezas";
 import { VentanaSharkTank } from "@/components/secciones/landing/VentanaSharkTank";
-import { FICHA_G, WHATSAPP, type Entrada } from "./config";
+import { FICHA_G, WHATSAPP, type Entrada, type Fondo } from "./config";
+import { Adornos, claseSeccion, disenoDe, Resalta } from "./fondosG";
 import { notaTienda } from "./datosG";
 import { producto as buscarProducto } from "@/components/producto/catalogo";
 import { ResenasProducto } from "@/components/resenas/ResenasProducto";
@@ -20,24 +21,26 @@ const SHARK = {
   video: "https://www.youtube.com/watch?v=BZDYqZTzlzo",
 };
 
-function Titulo({ id, children, className = "" }: { id: string; children: React.ReactNode; className?: string }) {
+function Titulo({ id, children, className = "", oscuro = false }: { id: string; children: React.ReactNode; className?: string; oscuro?: boolean }) {
   return (
-    <h2 id={id} className={`m-0 font-titulo text-[28px] leading-[1.12] font-extrabold tracking-[-0.01em] text-marino-hondo sm:text-[36px] lg:text-[42px] ${className}`}>
+    <h2 id={id} className={`m-0 font-titulo text-[28px] leading-[1.12] font-extrabold tracking-[-0.01em] sm:text-[36px] lg:text-[42px] ${oscuro ? "text-white" : "text-marino-hondo"} ${className}`}>
       {children}
     </h2>
   );
 }
 
 /** Opción sencilla de la entrada (sin el nivel del agua): foto, promesa y botón. */
-function EntradaSencilla() {
+function EntradaSencilla({ fondo }: { fondo: Fondo }) {
+  const { oscuro } = disenoDe(fondo, "entrada");
   return (
-    <section aria-labelledby="g-entrada-titulo" className="bg-niebla pt-6 pb-10 lg:pt-14 lg:pb-16">
+    <section aria-labelledby="g-entrada-titulo" className={`${claseSeccion(fondo, "entrada")} pt-6 pb-10 lg:pt-14 lg:pb-16`}>
+      <Adornos fondo={fondo} parte="entrada" />
       <div className="marco-version grid items-center gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div>
-          <h1 id="g-entrada-titulo" className="m-0 font-titulo text-[34px] leading-[1.08] font-extrabold tracking-[-0.01em] text-marino-hondo sm:text-[44px] lg:text-[54px]">
-            Que el agua se quede afuera de su casa
+          <h1 id="g-entrada-titulo" className={`m-0 font-titulo text-[34px] leading-[1.08] font-extrabold tracking-[-0.01em] sm:text-[44px] lg:text-[54px] ${oscuro ? "text-white" : "text-marino-hondo"}`}>
+            Que el agua se quede <Resalta fondo={fondo} oscuro={oscuro}>afuera</Resalta> de su casa
           </h1>
-          <p className="m-0 mt-3 max-w-[34ch] text-[18px] leading-7 text-texto-suave lg:text-[20px] lg:leading-8">
+          <p className={`m-0 mt-3 max-w-[34ch] text-[18px] leading-7 lg:text-[20px] lg:leading-8 ${oscuro ? "text-white/85" : "text-texto-suave"}`}>
             La compuerta aguanta hasta 50 cm de agua y se pone en 10 minutos, sin perforar.
           </p>
           <Link href={FICHA_G} className={`${CLASE_BOTON} mt-6 w-full sm:w-auto`}>
@@ -60,10 +63,10 @@ function EntradaSencilla() {
 }
 
 /** Calificación y Shark Tank, justo debajo de la entrada. */
-function Confianza() {
+function Confianza({ fondo }: { fondo: Fondo }) {
   const nota = notaTienda();
   return (
-    <div className="border-y border-linea bg-white">
+    <div className={claseSeccion(fondo, "confianza")}>
       <div className="marco-version flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4">
         <p className="m-0 flex flex-wrap items-center gap-x-2 text-[16px] font-semibold text-tinta">
           <strong className="text-[20px] font-extrabold">{nota.numero}</strong>
@@ -82,12 +85,16 @@ function Confianza() {
 }
 
 /** La misma entrada sin compuerta y con ella (fotos reales). */
-function ConYSin() {
+function ConYSin({ fondo }: { fondo: Fondo }) {
+  const { oscuro } = disenoDe(fondo, "conysin");
+  const fuerte = oscuro ? "text-white" : "text-tinta";
+  const suave = oscuro ? "text-white/80" : "text-texto-suave";
   return (
-    <section aria-labelledby="g-con-sin" className="py-14 lg:py-24">
+    <section aria-labelledby="g-con-sin" className={`${claseSeccion(fondo, "conysin")} py-14 lg:py-24`}>
+      <Adornos fondo={fondo} parte="conysin" />
       <div className="marco-version">
-        <Titulo id="g-con-sin" className="max-w-[18ch]">
-          La misma entrada, el mismo aguacero
+        <Titulo id="g-con-sin" className="max-w-[18ch]" oscuro={oscuro}>
+          La misma entrada, el mismo <Resalta fondo={fondo} oscuro={oscuro}>aguacero</Resalta>
         </Titulo>
         <div className="mt-8 grid max-w-[920px] grid-cols-2 gap-3 sm:gap-6 lg:mt-10">
           <figure className="m-0">
@@ -95,8 +102,8 @@ function ConYSin() {
               <Image src="/media/arcads/aprobadas/g18a-d1-sin-compuerta.webp" alt="Agua de la calle metiéndose por la entrada de una casa" fill sizes="(min-width: 1240px) 600px, 50vw" className="object-cover" />
             </div>
             <figcaption className="mt-3 text-[16px] leading-6 sm:text-[19px] sm:leading-7">
-              <strong className="block font-titulo text-[19px] font-extrabold text-tinta sm:text-[24px]">Sin compuerta</strong>
-              <span className="text-texto-suave">El agua entra hasta la cochera.</span>
+              <strong className={`block font-titulo text-[19px] font-extrabold sm:text-[24px] ${fuerte}`}>Sin compuerta</strong>
+              <span className={suave}>El agua entra hasta la cochera.</span>
             </figcaption>
           </figure>
           <figure className="m-0 sm:mt-16">
@@ -104,8 +111,8 @@ function ConYSin() {
               <Image src="/media/arcads/aprobadas/g18b-d1-con-diluvium-real.webp" alt="La misma entrada con la compuerta puesta y el piso seco" fill sizes="(min-width: 1240px) 600px, 50vw" className="object-cover" />
             </div>
             <figcaption className="mt-3 text-[16px] leading-6 sm:text-[19px] sm:leading-7">
-              <strong className="block font-titulo text-[19px] font-extrabold text-tinta sm:text-[24px]">Con la compuerta</strong>
-              <span className="text-texto-suave">Afuera llueve. Adentro el piso sigue seco.</span>
+              <strong className={`block font-titulo text-[19px] font-extrabold sm:text-[24px] ${fuerte}`}>Con la compuerta</strong>
+              <span className={suave}>Afuera llueve. Adentro el piso sigue seco.</span>
             </figcaption>
           </figure>
         </div>
@@ -165,16 +172,17 @@ function Pasos() {
 
 // Reseñas (dueño, 8-dic-2026: «todas las reseñas viven en portada»): todas las de la compuerta aquí mismo, con el
 // mismo resumen, barras y «Ver más reseñas» de la ficha; ya no hay enlace que lleve a la ficha.
-function Resenas() {
+function Resenas({ fondo }: { fondo: Fondo }) {
   const compuerta = buscarProducto("compuerta-anti-inundaciones");
   if (!compuerta) return null;
   return (
-    <section id="resenas" aria-labelledby="g-resenas" className="scroll-mt-20 py-14 lg:py-24">
+    <section id="resenas" aria-labelledby="g-resenas" className={`${claseSeccion(fondo, "resenas")} scroll-mt-20 py-14 lg:py-24`}>
+      <Adornos fondo={fondo} parte="resenas" />
       <div className="marco-version">
         <Titulo id="g-resenas" className="max-w-[18ch]">
-          Lo dicen quienes ya la pusieron
+          Lo dicen quienes <Resalta fondo={fondo}>ya la pusieron</Resalta>
         </Titulo>
-        <div className="mt-8 lg:mt-10">
+        <div className={`mt-8 lg:mt-10 ${fondo === "hoy" ? "" : "overflow-hidden rounded-2xl shadow-[0_24px_60px_-34px_rgba(8,62,114,0.55)]"}`}>
           <ResenasProducto producto={compuerta} />
         </div>
       </div>
@@ -183,7 +191,7 @@ function Resenas() {
 }
 
 // Reconocimientos (dueño, 7-dic-2026): la portada solo enseña la empresa; la familia de productos con precios ya no va
-// aquí (va en las fichas). G ya tiene su historia («Hecha en Los Mochis»), así que aquí van los premios, los mismos de
+// aquí (va en las fichas). G ya tiene su historia (`Historia`), así que aquí van los premios, los mismos de
 // Nosotros. Shark Tank abre su ventana con el video.
 const PREMIOS = [
   { foto: "/media/files/efa26da4-9212-47bd-9505-e11b44a1a765_1.jpg", focal: "50% 20%", alt: "Luis con el premio a la calidad", titulo: "Premio Oro y Plata a la Calidad", texto: "Galardonados a nivel nacional en la Ciudad de México" },
@@ -228,25 +236,28 @@ function Reconocimientos() {
   );
 }
 
-function Historia() {
+function Historia({ fondo }: { fondo: Fondo }) {
+  const { oscuro } = disenoDe(fondo, "historia");
+  const texto = oscuro ? "text-white/90" : "text-tinta";
   return (
-    <section aria-labelledby="g-historia" className="py-14 lg:py-24">
+    <section aria-labelledby="g-historia" className={`${claseSeccion(fondo, "historia")} py-14 lg:py-24`}>
+      <Adornos fondo={fondo} parte="historia" />
       <div className="marco-version grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
         <div className="relative aspect-[1551/820] overflow-hidden rounded-2xl">
-          <Image src="/media/files/oficina.jpg" alt="El equipo de Diluvium en su oficina de Los Mochis" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
+          <Image src="/media/files/oficina.jpg" alt="El equipo de Diluvium en su oficina" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
         </div>
         <div>
-          <Titulo id="g-historia" className="max-w-[16ch]">
-            Hecha en Los Mochis, Sinaloa
+          <Titulo id="g-historia" className="max-w-[16ch]" oscuro={oscuro}>
+            Hecha en México, para <Resalta fondo={fondo} oscuro={oscuro}>las casas de aquí</Resalta>
           </Titulo>
-          <p className="m-0 mt-4 max-w-[52ch] text-[18px] leading-8 text-tinta">
+          <p className={`m-0 mt-4 max-w-[52ch] text-[18px] leading-8 ${texto}`}>
             Cada año veíamos a familias perder lo que les costó años. Las soluciones de otros países eran muy caras para México.
-            Así que hicimos la nuestra, pensada para las casas de aquí.
+            Así que hicimos la nuestra.
           </p>
-          <p className="m-0 mt-3 max-w-[52ch] text-[18px] leading-8 text-tinta">
+          <p className={`m-0 mt-3 max-w-[52ch] text-[18px] leading-8 ${texto}`}>
             Hoy protege a más de 2,000 familias y le atiende una persona del equipo, no un robot.
           </p>
-          <VentanaSharkTank {...SHARK} etiqueta="Ver a Diluvium en Shark Tank México" className={`${CLASE_ENLACE} mt-4 text-marino`}>
+          <VentanaSharkTank {...SHARK} etiqueta="Ver a Diluvium en Shark Tank México" className={`${CLASE_ENLACE} mt-4 ${oscuro ? "text-white" : "text-marino"}`}>
             Vernos en Shark Tank México
           </VentanaSharkTank>
         </div>
@@ -285,19 +296,28 @@ function Cierre() {
   );
 }
 
-export function PortadaG({ entrada }: { entrada: Entrada }) {
+export function PortadaG({ entrada, fondo = "hoy" }: { entrada: Entrada; fondo?: Fondo }) {
+  const { oscuro } = disenoDe(fondo, "entrada");
   return (
     <>
       {entrada === "nivel" ? (
-        <NivelAgua titulo="¿Hasta dónde llega el agua en su calle?" bajada="Suba la regla a la altura del agua y vea si la compuerta la detiene." />
+        <NivelAgua
+          fondo={fondo}
+          titulo={
+            <>
+              ¿Hasta dónde llega <Resalta fondo={fondo} oscuro={oscuro}>el agua</Resalta> en su calle?
+            </>
+          }
+          bajada="Suba la regla a la altura del agua y vea si la compuerta la detiene."
+        />
       ) : (
-        <EntradaSencilla />
+        <EntradaSencilla fondo={fondo} />
       )}
-      <Confianza />
-      <ConYSin />
+      <Confianza fondo={fondo} />
+      <ConYSin fondo={fondo} />
       <Pasos />
-      <Resenas />
-      <Historia />
+      <Resenas fondo={fondo} />
+      <Historia fondo={fondo} />
       <Reconocimientos />
       <Cierre />
     </>

@@ -8,7 +8,8 @@ import { TextoRico } from "@/components/comunes/Texto";
 import { conMensaje, rellenar, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { IconoWhatsapp } from "../landing/piezas";
-import { BOTON_D_WHATSAPP, claseFondoD, TituloD } from "./comun";
+import { BOTON_D_WHATSAPP, TituloD } from "./comun";
+import { AdornoD, fondoD } from "./fondos";
 
 export function DudasD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -16,7 +17,8 @@ export function DudasD({ seccion }: PropsSeccion) {
   const whatsapp = texto(a, "whatsapp_link");
   const lista = `dudas-${seccion.id}`;
   return (
-    <section data-seccion="d-dudas" id="preguntas" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "gris")} py-8 md:py-12`}>
+    <section data-seccion="d-dudas" id="preguntas" aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "gris")} py-8 md:py-12`}>
+      <AdornoD a={a} base="gris" />
       <div className="marco-version max-w-[900px]">
         <TituloD id={`titulo-${seccion.id}`}>{formato(textoVersion(a, "heading").replace("{n}", String(preguntas.length)))}</TituloD>
         {texto(a, "text") && <p className="m-0 mt-6 text-[18px] leading-[1.5]">{formato(textoVersion(a, "text"))}</p>}

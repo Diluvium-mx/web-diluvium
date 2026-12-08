@@ -81,10 +81,12 @@ export function AyudaC({ seccion }: PropsSeccion) {
       <section data-seccion="c-ayuda" id="ayuda" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoC(fondo)} pt-6 pb-8 md:pt-10 md:pb-14`}>
         <div className="marco-version">
           <div className="mx-auto max-w-[680px]">
-            <div className="mx-auto w-[88%] max-w-[440px]">
+            {/* Más grande desde el 8-dic-2026 (dueño): casi todo el ancho del recuadro en el celular y 580 px en la
+                computadora (antes 88 % y 440 px); los brazos quedan dentro de las esquinas redondas. */}
+            <div className="mx-auto w-[96%] max-w-[580px]">
               <div className="relative z-10">
                 {/* La sombra sigue la forma de los brazos y cae sobre el recuadro, como si se recargara en él. */}
-                <Image src={foto} alt={texto(a, "alt")} width={m.ancho} height={m.alto} sizes="(min-width: 640px) 440px, 80vw" className="block h-auto w-full [filter:drop-shadow(0_5px_4px_rgba(15,39,71,0.22))_drop-shadow(0_12px_14px_rgba(15,39,71,0.07))]" {...marcaEditar(seccion.id, "", "image")} />
+                <Image src={foto} alt={texto(a, "alt")} width={m.ancho} height={m.alto} sizes="(min-width: 640px) 580px, 92vw" className="block h-auto w-full [filter:drop-shadow(0_5px_4px_rgba(15,39,71,0.22))_drop-shadow(0_12px_14px_rgba(15,39,71,0.07))]" {...marcaEditar(seccion.id, "", "image")} />
               </div>
             </div>
             <div className={`relative overflow-hidden rounded-3xl ${fondo === "blanco" ? "bg-(--c-fondo)" : "bg-white"} px-5 pt-9 pb-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_22px_44px_-26px_rgba(15,39,71,0.38)] ring-1 ring-(--c-linea) md:px-10 md:pt-11 md:pb-10`}>

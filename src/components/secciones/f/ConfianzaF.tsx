@@ -9,7 +9,7 @@ import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { PRODUCTO_PRINCIPAL, tx } from "../landing/datos";
 import { resenaPorFoto } from "../e/comun";
-import { EstrellasF, InsigniaF, RESENAS, TARJETA_F, TituloF, type ResenaPublicada } from "./comun";
+import { AdornoF, claseFondoF, EstrellasF, InsigniaF, oscuroF, RESENAS, TARJETA_F, TituloF, type ResenaPublicada } from "./comun";
 
 const CUANTAS = 3;
 
@@ -27,10 +27,12 @@ export function ConfianzaF({ seccion, producto }: PropsSeccion) {
   const lista = nombre === (texto(a, "producto") || PRODUCTO_PRINCIPAL) ? elegidas : [...delProducto, ...elegidas];
   const tres = lista.filter((x, i) => lista.findIndex((y) => y.foto === x.foto) === i).slice(0, CUANTAS);
   const garantia = texto(a, "guarantee_heading");
+  const fondo = texto(a, "fondo");
   return (
-    <section data-seccion={seccion.tipo} id="resenas" aria-labelledby={`titulo-${seccion.id}`} className="scroll-mt-28 bg-white py-10 md:py-14">
+    <section data-seccion={seccion.tipo} id="resenas" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoF(fondo)} scroll-mt-28 py-10 md:py-14`}>
+      <AdornoF fondo={fondo} palabra={tx(a, "watermark", "garantía")} lado="izquierda" />
       <div className="mx-auto w-full max-w-[1040px] px-4">
-        <TituloF id={`titulo-${seccion.id}`} centrado>
+        <TituloF id={`titulo-${seccion.id}`} centrado oscuro={oscuroF(fondo)}>
           {tx(a, "heading", "Lo que dicen quienes ==ya la tienen==.")}
         </TituloF>
         {tres.length > 0 && (

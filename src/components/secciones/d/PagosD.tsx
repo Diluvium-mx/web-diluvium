@@ -8,14 +8,16 @@ import { LogoMastercard, LogoMercadoPago, LogoPaypal, LogoVisa } from "@/compone
 import { conMensaje, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { IconoWhatsapp } from "../landing/piezas";
-import { claseFondoD, IconoD, TituloD } from "./comun";
+import { IconoD, TituloD } from "./comun";
+import { AdornoD, fondoD } from "./fondos";
 
 export function PagosD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
   const formas = seccion.bloques.filter((b) => b.tipo === "method" && texto(b.ajustes, "heading"));
   const whatsapp = texto(a, "whatsapp_link");
   return (
-    <section data-seccion="d-pagos" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoD(texto(a, "fondo") || "blanco")} py-8 md:py-12`}>
+    <section data-seccion="d-pagos" aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "blanco")} py-8 md:py-12`}>
+      <AdornoD a={a} />
       <div className="marco-version">
         <TituloD id={`titulo-${seccion.id}`}>{formato(textoVersion(a, "heading"))}</TituloD>
         {/* P3 (dueño, 28-nov-2026): un solo recuadro azul marino con «Aceptamos», los logos sobre blanco y cada forma con

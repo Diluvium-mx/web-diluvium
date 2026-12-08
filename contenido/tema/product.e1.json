@@ -258,8 +258,8 @@
       "video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
       "image": "/media/files/Frame_864.jpg",
       "alt": "Luis en el set de Shark Tank México",
-      "heading": "Hecha en México, vista en Shark Tank",
-      "text": "La fabricamos en Los Mochis, Sinaloa, y la presentamos en la temporada 10 de Shark Tank México.",
+      "heading": "Así como lo vio en Shark Tank México",
+      "text": "La fabricamos en México y la presentamos en la temporada 10 del programa.",
       "proof_text": "Más de 2,000 familias en México ya la tienen.",
       "focal": "50% 15%"
      }
@@ -505,7 +505,7 @@
      "tipo": "spec",
      "ajustes": {
       "label": "Hecha en",
-      "value": "Los Mochis, Sinaloa, México"
+      "value": "México"
      }
     }
    ]
