@@ -42,11 +42,6 @@ Capturas marcadas para el dueño en la carpeta de notas de los chats (`web-c-cro
 ## Pendientes
 - La portada todavía tiene partes que parecen del producto: «Antes y después», «Dudas resueltas» y «Dónde se pone».
   Preguntarle al dueño con la lista de CRO, parte por parte («¿esto es la empresa o el producto?»).
-- **Letras y fondos (8-dic).** Tres propuestas en `localhost:3100/editor/propuestas-c-fondos`, cada una con su
-  pareja de letras y su fondo: 1 «Acero» (Barlow Semi Condensed y Barlow), 2 «Cielo» (Lexend y Figtree), 3 «Nivel del
-  agua» (Bitter y Open Sans). Láminas en `docs/version-c/fondos/`. Espera la elección del dueño. Al elegir: la pareja
-  va a `src/components/secciones/c/letras.ts` en un contenedor solo de C, el fondo a todas las piezas de la portada y
-  la ficha, revisar que D y E no cambien y mover la carpeta de propuestas a `_para-borrar/<fecha>/` con su línea.
 - El recorte del empleado joven (`c1-ayuda-empleado-celular-sin-fondo.png`, en `index.c1` y 6 fichas `product.c1.*`)
   ya se ve más grande (8-dic). La foto se cambia cuando «Web – Fotos comunes» pase la ruta del empleado de unos 40 años
   que apruebe el dueño.
@@ -58,12 +53,22 @@ Capturas marcadas para el dueño en la carpeta de notas de los chats (`web-c-cro
 - Las notas de fuente no se leen en la pantalla: van detrás de un botón redondo «i» que abre una ventana chica con
   «Cerrar» (8-dic). Hoy solo hay una, la de AMIS en C1-I3 (`NotaFuenteC`).
 - C cambia sus letras y ninguna parte se queda en texto sobre blanco liso (8-dic, ejemplo F).
+- Letras y fondos elegidos (8-dic): fondos de «Nivel del agua» (el agua sube por abajo de cada parte con olas,
+  palabra grande muy clarita atrás, 6 partes en azul hondo para alternar: I3, I6, I9, P4, P7, P9) con las letras de
+  «Acero» (Barlow Semi Condensed en títulos, Barlow en textos). En cada título una parte va en otro color (`==así==`),
+  azul en lo claro y azul cielo en lo oscuro; «inundaciones» de I2 en naranja (#d97706, un poco más hondo que el del
+  botón para que se lea sobre lo claro). Todo en `c/letras.ts`, `c/fondos-c.css` y `c/DisenoC.tsx` (contenedor solo de
+  las piezas «c-…»; D y E no cambian). Las otras dos opciones y la página de propuestas se movieron a
+  `_para-borrar/2026-12-08/`.
 
 ## Leer
 `docs/administrador.md` › Versión C1 · `docs/estudio-andafacil.md` · `docs/revision-portada-y-ficha.md` › C ·
 `docs/version-c/` · nota vieja `docs/versiones/notas/version-c-f-portada-ficha-2026-12-07.md`.
 
 ## Bitácora (la más nueva arriba)
+- 8-dic-2026. El dueño eligió fondos «Nivel del agua» con letras «Acero» y «inundaciones» en naranja. Puesto en
+  todas las partes de C (portada, ficha y páginas de adentro), títulos con su parte de color, plantillas de portada y
+  ficha recargadas en el administrador y bajada solo C. Revisado en celular y compu; D, E, B y F sin cambios.
 - 8-dic-2026. Cambios generales del dueño: la fuente de AMIS pasó detrás de la «i»; el recorte del empleado, más
   grande; fuera las frases descartadas y Los Mochis de 18 a 2. Plantillas de C recargadas en el administrador (antes se
   comparó todo: el administrador ya tenía las secciones nuevas de C, así que no hacía falta otra migración) y bajada solo

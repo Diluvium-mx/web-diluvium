@@ -17,7 +17,7 @@
    "id": "c_portada",
    "tipo": "c-portada",
    "ajustes": {
-    "heading": "La solución definitiva contra inundaciones en México",
+    "heading": "La solución definitiva contra ==inundaciones== en México",
     "rating_text": "más de 200 reseñas",
     "shark_text": "Así como lo vio en Shark Tank México",
     "shark_logo": "/media/files/shark-tank-logo-recortado.png",
@@ -168,7 +168,7 @@
    "ajustes": {
     "fondo": "blanco",
     "subheading": "Lo que está en juego",
-    "heading": "Una sola lluvia fuerte puede costarle años de esfuerzo",
+    "heading": "Una sola lluvia fuerte puede costarle ==años de esfuerzo==",
     "image": "/media/arcads/aprobadas/g10-nosotros-despues-inundacion.webp",
     "alt": "Sala y comedor de una casa después de una inundación, con lodo en el piso y los muebles amontonados",
     "stat": "157 mil pesos",
@@ -183,7 +183,7 @@
    "ajustes": {
     "fondo": "claro",
     "subheading": "Con la compuerta puesta",
-    "heading": "Llueve afuera. Adentro todo sigue seco.",
+    "heading": "Llueve afuera. ==Adentro todo sigue seco.==",
     "image_before": "/media/arcads/aprobadas/g18a-d1-sin-compuerta.webp",
     "alt_before": "Sin compuerta, el agua del patio entra por la puerta e inunda toda la casa",
     "label_before": "Sin compuerta",
@@ -224,7 +224,7 @@
    "ajustes": {
     "fondo": "blanco",
     "subheading": "Así funciona",
-    "heading": "Proteja su casa en 4 pasos sencillos",
+    "heading": "Proteja su casa en ==4 pasos sencillos==",
     "text": "No necesita herramientas ni a un albañil."
    },
    "bloques": [
@@ -272,7 +272,7 @@
    "ajustes": {
     "fondo": "claro",
     "subheading": "Sin complicaciones",
-    "heading": "Funciona aunque nunca haya puesto algo así"
+    "heading": "==Funciona== aunque nunca haya puesto algo así"
    },
    "bloques": [
     {
@@ -315,7 +315,7 @@
    "ajustes": {
     "fondo": "blanco",
     "subheading": "Dónde se pone",
-    "heading": "En su casa, su cochera o su negocio"
+    "heading": "En su casa, su cochera o ==su negocio=="
    },
    "bloques": [
     {
@@ -358,7 +358,7 @@
    "tipo": "c-resenas",
    "ajustes": {
     "fondo": "claro",
-    "heading": "Familias que ya duermen tranquilas",
+    "heading": "Familias que ya ==duermen tranquilas==",
     "rating_text": "{total} reseñas publicadas",
     "topics_text": "Lo que más dicen",
     "all_text": "Todas",
@@ -427,7 +427,7 @@
    "ajustes": {
     "fondo": "blanco",
     "subheading": "También hemos tenido",
-    "heading": "🏆 Reconocimientos y premios",
+    "heading": "🏆 Reconocimientos y ==premios==",
     "text": "Nuestro esfuerzo ha sido reconocido en varias ocasiones, lo que nos motiva a seguir creciendo."
    },
    "bloques": [
@@ -505,7 +505,7 @@
     "image_cutout": true,
     "alt": "Empleado de Diluvium con su celular, listo para atenderle",
     "subheading": "Quiénes somos",
-    "heading": "Diluvium es una empresa mexicana",
+    "heading": "Diluvium es una ==empresa mexicana==",
     "text": "Cada año veíamos a familias perder lo que les costó años. Encontramos soluciones en otros países, pero muy básicas para México. Así que hicimos la nuestra, más práctica y pensada para las casas de aquí.\n\nHoy protege a miles de familias en todo México. Si tiene una duda, le contesta una persona del equipo.",
     "shark_text": "Así como lo vio en Shark Tank México",
     "shark_logo": "/media/files/shark-tank-logo-recortado.png",
@@ -534,7 +534,7 @@
    "ajustes": {
     "fondo": "blanco",
     "subheading": "Preguntas frecuentes",
-    "heading": "Lo que más nos preguntan",
+    "heading": "Lo que más ==nos preguntan==",
     "other_question": "¿Tiene otra pregunta?",
     "other_text": "Le contesta una persona del equipo.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
@@ -588,7 +588,7 @@
    "id": "c_cierre_portada",
    "tipo": "c-cierre",
    "ajustes": {
-    "heading": "Que la próxima lluvia no le tome por sorpresa",
+    "heading": "Que la próxima lluvia ==no le tome por sorpresa==",
     "text": "Envío gratis a todo México, pago seguro y 1 año de garantía.",
     "button_text": "Proteger mi casa",
     "button_link": "/products/compuerta-anti-inundaciones",

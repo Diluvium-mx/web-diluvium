@@ -23675,7 +23675,7 @@
   }
  },
  "product.e1": {
-  "siguiente": 336,
+  "siguiente": 337,
   "elementos": {
    "e_ficha|foto_1|foto:foto_1|image": {
     "n": 1,
@@ -24003,7 +24003,7 @@
    },
    "e_pila|item_compuerta|Ícono@svg1": {
     "n": 58,
-    "nombre": "Ícono «junto a \"Compuerta de acero expandible Con su gat\"»",
+    "nombre": "Ícono «junto a \"Compuerta de acero expandibleCon su gato\"»",
     "parte": "E1-P2 · E: lo que recibe (la pila)",
     "visto": "2026-12-08"
    },
@@ -25473,7 +25473,7 @@
    },
    "e_pila|item_funda|Ícono@svg1": {
     "n": 305,
-    "nombre": "Ícono «junto a \"Funda de neopreno hecha a la medida Impe\"»",
+    "nombre": "Ícono «junto a \"Funda de neopreno hecha a la medidaImper\"»",
     "parte": "E1-P2 · E: lo que recibe (la pila)",
     "visto": "2026-12-08"
    },
@@ -25497,7 +25497,7 @@
    },
    "e_pila|item_tira|Ícono@svg1": {
     "n": 309,
-    "nombre": "Ícono «junto a \"Tira de hule para el contorno Sella todo\"»",
+    "nombre": "Ícono «junto a \"Tira de hule para el contornoSella todo \"»",
     "parte": "E1-P2 · E: lo que recibe (la pila)",
     "visto": "2026-12-08"
    },
@@ -25521,7 +25521,7 @@
    },
    "e_pila|item_plastilina|Ícono@svg1": {
     "n": 313,
-    "nombre": "Ícono «junto a \"Plastilina de secado rápido Para sellar \"»",
+    "nombre": "Ícono «junto a \"Plastilina de secado rápidoPara sellar l\"»",
     "parte": "E1-P2 · E: lo que recibe (la pila)",
     "visto": "2026-12-08"
    },
@@ -25545,7 +25545,7 @@
    },
    "e_pila|item_llave|Ícono@svg1": {
     "n": 317,
-    "nombre": "Ícono «junto a \"Llave para los tornillos Para girar todo\"»",
+    "nombre": "Ícono «junto a \"Llave para los tornillosPara girar todos\"»",
     "parte": "E1-P2 · E: lo que recibe (la pila)",
     "visto": "2026-12-08"
    },
@@ -25684,6 +25684,12 @@
    "e_pila|item_llave|foto:item_llave|image": {
     "n": 335,
     "nombre": "Foto «d-llave-centrada.jpg · Llave para girar los tornillos de la compuerta»",
+    "parte": "E1-P2 · E: lo que recibe (la pila)",
+    "visto": "2026-12-08"
+   },
+   "e_pila||Botón@div1>div1>details1>summary1": {
+    "n": 336,
+    "nombre": "Botón «¿Qué trae la compuerta anti-inundaciones?»",
     "parte": "E1-P2 · E: lo que recibe (la pila)",
     "visto": "2026-12-08"
    }

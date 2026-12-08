@@ -6,6 +6,7 @@ import { PIEZAS_D } from "./d/registro";
 import { PIEZAS_E } from "./e/registro";
 import { PIEZAS_F } from "./f/registro";
 import { PIEZAS_C } from "./c/registro";
+import { conDisenoC } from "./c/DisenoC";
 import type { Seccion } from "@/lib/contenido";
 import type { Producto } from "@/components/producto/catalogo";
 import { Espaciador } from "./Espaciador";
@@ -133,7 +134,9 @@ const PIEZAS: Record<string, PiezaSeccion> = {
   "landing-articulo": ArticuloVersion,
   "landing-caja": CajaVersion,
   "landing-video": VideoPaginaVersion,
-  // Versión C (24-nov-2026): partes completamente nuevas (src/components/secciones/c).
+  // Versión C (24-nov-2026): partes completamente nuevas (src/components/secciones/c). Desde el 8-dic-2026 cada pieza
+  // «c-…» va dentro del contenedor de letras y fondos de C (c/DisenoC.tsx); las demás versiones no cambian.
+  ...conDisenoC({
   "c-encabezado": EncabezadoC,
   "c-portada": PortadaC,
   "c-historias": HistoriasC,
@@ -150,6 +153,7 @@ const PIEZAS: Record<string, PiezaSeccion> = {
   "c-barra": BarraAyudaC,
   ...PIEZAS_C,
   ...PIEZAS_CD,
+  }),
   ...PIEZAS_D,
   // Versión E (1-dic-2026): src/components/secciones/e.
   ...PIEZAS_E,
