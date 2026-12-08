@@ -317,3 +317,48 @@ html, body { overflow-x: clip; }
 /* Versión F (4-dic-2026): la foto de cada etapa del recorrido entra suave; el configurador cambia de pantalla igual. */
 @keyframes aparecer { from { opacity: 0; transform: scale(1.04); } }
 @keyframes f-entra { from { opacity: 0; transform: translateY(12px); } }
+
+/* Fondos «Cielo» de la versión B (dueño, 8-dic-2026, propuesta 1): ninguna parte se queda en texto sobre blanco. Cada
+   fondo de B (blanco, niebla, cielo) pasa a un celeste con luces suaves azul y naranja; la portada y la ficha llevan su
+   degradado propio y el cierre, azul con brillo. Nunca palabras ni textos en el fondo (dueño, 8-dic-2026). Solo dentro
+   de MarcoVersionB (clase «fondos-cielo»): G usa el mismo encabezado y pie, pero con su propio marco, y no cambia. Fuera
+   de capa: le gana a las clases de Tailwind de cada pieza. */
+.fondos-cielo [data-seccion].bg-white {
+  background: radial-gradient(50% 45% at 100% 10%, rgba(43, 140, 230, 0.14), transparent 70%), #f4f8fd;
+}
+.fondos-cielo [data-seccion].bg-niebla {
+  background: radial-gradient(50% 45% at 0% 15%, rgba(248, 160, 29, 0.1), transparent 70%),
+    radial-gradient(45% 40% at 100% 90%, rgba(43, 140, 230, 0.14), transparent 70%), #e9f1fa;
+}
+.fondos-cielo [data-seccion][class*="bg-[#e6f0fb]"] {
+  background: radial-gradient(55% 45% at 100% 0%, rgba(255, 255, 255, 0.85), transparent 70%),
+    radial-gradient(45% 40% at 0% 100%, rgba(43, 140, 230, 0.18), transparent 70%), #dcebfa;
+}
+.version.fondos-cielo [data-seccion="landing-portada"] {
+  background: radial-gradient(60% 50% at 95% 5%, rgba(43, 140, 230, 0.22), transparent 70%),
+    radial-gradient(50% 40% at 0% 95%, rgba(248, 160, 29, 0.12), transparent 70%),
+    linear-gradient(180deg, #dcebfb 0%, #f4f8fd 100%);
+}
+.version.fondos-cielo [data-seccion="landing-ficha"] {
+  background: radial-gradient(55% 35% at 100% 0%, rgba(43, 140, 230, 0.2), transparent 70%),
+    radial-gradient(45% 30% at 0% 70%, rgba(248, 160, 29, 0.1), transparent 70%),
+    linear-gradient(180deg, #e2eefb 0%, #f4f8fd 60%);
+}
+.version.fondos-cielo [data-seccion^="landing-cierre"],
+.version.fondos-cielo [data-seccion].fondo-oscuro:not([data-seccion^="landing-pie"]) {
+  background: radial-gradient(60% 60% at 85% 10%, rgba(120, 190, 255, 0.45), transparent 70%),
+    radial-gradient(40% 50% at 5% 100%, rgba(248, 160, 29, 0.22), transparent 70%),
+    linear-gradient(160deg, #0a559a 0%, #083e72 100%);
+}
+/* Títulos en negritas, con su palabra resaltada (==así== en la plantilla) en azul. */
+.fondos-cielo .titulo-version { font-weight: 800; letter-spacing: -0.015em; line-height: 1.1; color: #083e72; }
+.fondos-cielo .fondo-oscuro .titulo-version { color: #ffffff; }
+.fondos-cielo .titulo-version .text-boton { color: #1f86e0; }
+.fondos-cielo .fondo-oscuro .titulo-version .text-boton { color: #8fd0ff; }
+/* Las olas toman los mismos colores para que sigan uniendo las partes. */
+.fondos-cielo [data-ola][style*="#ffffff"] { background: #f4f8fd !important; }
+.fondos-cielo [data-ola][style*="--color-niebla"] { background: #e9f1fa !important; }
+.fondos-cielo [data-ola][style*="#e6f0fb"] { background: #dcebfa !important; }
+.fondos-cielo [data-ola] path[fill="#ffffff"] { fill: #f4f8fd; }
+.fondos-cielo [data-ola] path[fill="var(--color-niebla)"] { fill: #e9f1fa; }
+.fondos-cielo [data-ola] path[fill="#e6f0fb"] { fill: #dcebfa; }

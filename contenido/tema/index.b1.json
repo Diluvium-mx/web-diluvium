@@ -55,7 +55,7 @@
    "ajustes": {
     "color_scheme": "claro",
     "rating_text": "más de 200 reseñas",
-    "heading": "La solución definitiva contra inundaciones en México",
+    "heading": "La solución definitiva contra ==inundaciones== en México",
     "subheading": "Evite costosas reparaciones y proteja lo que más valora en temporadas de lluvias",
     "producto": "compuerta-anti-inundaciones",
     "price_note": "Cualquier tamaño de {desde} a {hasta} cm",
@@ -195,7 +195,7 @@
    "ajustes": {
     "fondo": "cielo",
     "ola": "capas",
-    "heading": "Adiós a los costales de arena",
+    "heading": "Adiós a los ==costales de arena==",
     "heading_before": "Lo de siempre",
     "image_before": "/media/arcads/aprobadas/g20a-b1-portada73-antes-costales.webp",
     "alt_before": "Entrada tapada con costales de arena",
@@ -272,7 +272,7 @@
    "ajustes": {
     "fondo": "blanco",
     "ola": "corta",
-    "heading": "Tranquilidad cada temporada de lluvias"
+    "heading": "Tranquilidad cada ==temporada de lluvias=="
    },
    "bloques": [
     {
@@ -319,7 +319,7 @@
     "fondo": "cielo",
     "ola": "capas",
     "ola_espejo": true,
-    "heading": "3 pasos clave",
+    "heading": "==3 pasos== clave",
     "button_text": "¿Cómo puedo medir mi entrada?",
     "layout": "tarjetas",
     "table_heading": "Tabla de tamaños",
@@ -382,7 +382,7 @@
      "tipo": "chapter",
      "ajustes": {
       "subheading": "Hecha en México",
-      "heading": "Nacimos para que su familia duerma tranquila cuando llueve",
+      "heading": "Nacimos para que su familia ==duerma tranquila== cuando llueve",
       "text": "Vimos a muchas familias perder cada año lo que tanto les costó. Las soluciones de otros países eran muy caras, así que **creamos nuestra propia compuerta, pensada para México.**\n\nLa fabricamos en nuestro propio taller en Sinaloa y nos presentamos en la temporada 10 de Shark Tank México.",
       "image": "/media/files/7453CB00-0FC6-43F1-967E-293CC2D0D04F.jpg",
       "alt": "Fabricando una compuerta en el taller de Diluvium",
@@ -399,7 +399,7 @@
    "ajustes": {
     "fondo": "blanco",
     "ola": "larga",
-    "heading": "Antes de comprar, \nresuelva sus dudas 👇🏻",
+    "heading": "Antes de comprar, \n==resuelva sus dudas== 👇🏻",
     "text": "",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20pregunta%20antes%20de%20comprar%20mi%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
     "cards": true
@@ -451,7 +451,7 @@
    "id": "landing_cierre_b1",
    "tipo": "landing-cierre",
    "ajustes": {
-    "heading": "La temporada de lluvias no espera",
+    "heading": "La temporada de lluvias ==no espera==",
     "text": "Proteja su entrada antes de la próxima tormenta.",
     "rating_text": "más de 200 reseñas",
     "button_text": "Proteger mi casa",

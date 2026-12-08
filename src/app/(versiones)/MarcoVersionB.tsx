@@ -57,7 +57,7 @@ export function MarcoVersionB({
   const cuerpo = secciones.filter((s) => s.tipo !== "landing-encabezado" && s.tipo !== "landing-pie");
 
   return (
-    <div className="version bg-white text-marino">
+    <div className="version fondos-cielo bg-white text-marino">
       <a
         href="#contenido"
         className="sr-only z-50 rounded-lg bg-white px-4 py-3 font-semibold text-marino focus:not-sr-only focus:fixed focus:top-2 focus:left-2"

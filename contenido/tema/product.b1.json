@@ -249,7 +249,7 @@
    "ajustes": {
     "fondo": "niebla",
     "ola": "corta",
-    "heading": "Hecha para que el agua no pase"
+    "heading": "Hecha para que ==el agua no pase=="
    },
    "bloques": [
     {
@@ -296,7 +296,7 @@
    "ajustes": {
     "fondo": "blanco",
     "ola": "larga",
-    "heading": "Mire cómo se pone en minutos",
+    "heading": "Mire cómo se pone ==en minutos==",
     "text": "Del empaque a la puerta, y al final la prueba con agua.",
     "video": "/media/videos/e0b1071e2bbb46cd99b06fd9e2389483.HD-720p-1.6Mbps-46437998.mp4",
     "poster": "/media/videos/asi-se-pone-inicio.jpg",
@@ -311,7 +311,7 @@
    "ajustes": {
     "fondo": "cielo",
     "ola": "capas",
-    "heading": "Esto trae la caja",
+    "heading": "Esto trae ==la caja==",
     "text": "Llega a su casa lista para poner."
    },
    "bloques": [
@@ -460,7 +460,7 @@
    "ajustes": {
     "fondo": "cielo",
     "ola": "capas",
-    "heading": "Preguntas frecuentes 👇🏻",
+    "heading": "Preguntas ==frecuentes== 👇🏻",
     "text": "",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20pregunta%20antes%20de%20comprar%20mi%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
     "cards": true
@@ -548,7 +548,7 @@
    "ajustes": {
     "fondo": "blanco",
     "ola": "corta",
-    "heading": "Complete su protección",
+    "heading": "Complete ==su protección==",
     "text": "El agua también puede salir por las coladeras. El tapón la detiene desde adentro.",
     "button_text": "Ver producto",
     "from_text": "Desde",
@@ -585,7 +585,7 @@
    "id": "landing_cierre_producto_b1",
    "tipo": "landing-cierre",
    "ajustes": {
-    "heading": "Elija su tamaño y proteja su casa hoy",
+    "heading": "Elija su tamaño y proteja ==su casa== hoy",
     "text": "Llega en 3 a 5 días hábiles a cualquier parte de México.",
     "rating_text": "más de 200 reseñas",
     "button_text": "Elegir mi tamaño",
