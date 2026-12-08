@@ -1,10 +1,11 @@
-/* Letras y fondos de la versión E (dueño, 8-dic-2026). Eligió las letras de «Agua clara» con los colores de «Acero» y
-   sin palabras grandes atrás (eso es solo de F). Ninguna parte queda en texto sobre blanco: cada una lleva un degradado
-   azul acero y los títulos van en negritas con una palabra en azul (==así== en el texto). Las partes que hoy son blancas
-   toman el fondo 1, las grises el fondo 2 y las azul marino el fondo oscuro, así se siguen alternando como antes.
-   Todo va dentro de .diseno-e (DisenoE.tsx), así nada de esto toca a las otras versiones.
-   Tres estilos con un adorno distinto cada uno (1, 2 y 3) en /editor/propuestas-e-fondos; al elegir el dueño, se queda
-   solo el suyo. */
+/* Letras y fondos de la versión E (dueño, 8-dic-2026). Eligió las letras de «Agua clara» con los colores de «Acero», sin
+   palabras grandes atrás (eso es solo de F), y el estilo «Corte diagonal»: cada parte entra con un corte en diagonal,
+   como la orilla de una placa, una vez hacia un lado y la siguiente hacia el otro. Ninguna parte queda en texto sobre
+   blanco: cada una lleva un degradado azul acero y los títulos van en negritas con una palabra en azul y una raya gruesa
+   abajo (==así== en el texto). Las partes que eran blancas toman el fondo 1, las grises el fondo 2 y las azul marino el
+   fondo oscuro, así se siguen alternando como antes.
+   Cada pieza de E va dentro de un .diseno-e (DisenoE.tsx); todas menos el encabezado y el pie llevan además
+   .diseno-e-fondo. Nada de esto toca a las otras versiones. */
 
 .diseno-e {
   --font-titulo: var(--font-e-jakarta), ui-sans-serif, system-ui, sans-serif;
@@ -14,100 +15,55 @@
   --e-fondo-oscuro: radial-gradient(90% 70% at 12% 0%, #1f5a96 0%, rgba(31, 90, 150, 0) 62%), linear-gradient(180deg, #0b2545 0%, #06172d 100%);
   --e-acento: #1d6fbf;
   --e-acento-oscuro: #8ec5ff;
+  --e-corte: clamp(18px, 4vw, 52px);
   font-family: var(--font-texto);
 }
 
-/* Títulos en negritas, con la palabra marcada en azul. */
+/* Títulos en negritas, con la palabra marcada en azul y una raya gruesa abajo. */
 .diseno-e .titulo-version {
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 .diseno-e .titulo-version .text-boton {
   color: var(--e-acento);
+  text-decoration: underline;
+  text-decoration-color: var(--e-acento);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.14em;
 }
 .diseno-e section[data-seccion][class*="bg-[#0b2545]"] .titulo-version .text-boton {
   color: var(--e-acento-oscuro);
+  text-decoration-color: var(--e-acento-oscuro);
 }
 
 /* Fondos. «clip» y no «hidden»: así lo fijo de adentro (la galería de la ficha) sigue fijo al bajar. */
-.diseno-e section[data-seccion] {
+.diseno-e-fondo section[data-seccion] {
   position: relative;
   isolation: isolate;
   overflow: clip;
 }
-.diseno-e section[data-seccion].bg-white {
+.diseno-e-fondo section[data-seccion].bg-white {
   background: var(--e-fondo-1);
 }
-.diseno-e section[data-seccion][class*="bg-[#f4f6f8]"] {
+.diseno-e-fondo section[data-seccion][class*="bg-[#f4f6f8]"] {
   background: var(--e-fondo-2);
 }
-.diseno-e section[data-seccion][class*="bg-[#0b2545]"] {
+.diseno-e-fondo section[data-seccion][class*="bg-[#0b2545]"] {
   background: var(--e-fondo-oscuro);
 }
 
-/* Estilo 1, «Nivel del agua»: líneas de agua al pie de cada parte y una raya azul arriba de cada título. */
-.diseno-e-1 section[data-seccion]::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: auto 0 0 0;
-  height: 120px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='120' viewBox='0 0 600 120'%3E%3Cg fill='none' stroke='%231d6fbf' stroke-opacity='.18' stroke-width='2'%3E%3Cpath d='M0 40 Q75 14 150 40 T300 40 T450 40 T600 40'/%3E%3Cpath d='M0 72 Q75 46 150 72 T300 72 T450 72 T600 72'/%3E%3Cpath d='M0 104 Q75 78 150 104 T300 104 T450 104 T600 104'/%3E%3C/g%3E%3C/svg%3E") left bottom / 600px 120px repeat-x;
-  pointer-events: none;
-}
-.diseno-e-1 section[data-seccion][class*="bg-[#0b2545]"]::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='120' viewBox='0 0 600 120'%3E%3Cg fill='none' stroke='%238ec5ff' stroke-opacity='.2' stroke-width='2'%3E%3Cpath d='M0 40 Q75 14 150 40 T300 40 T450 40 T600 40'/%3E%3Cpath d='M0 72 Q75 46 150 72 T300 72 T450 72 T600 72'/%3E%3Cpath d='M0 104 Q75 78 150 104 T300 104 T450 104 T600 104'/%3E%3C/g%3E%3C/svg%3E");
-}
-.diseno-e-1 .titulo-version::before {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 6px;
-  margin-bottom: 16px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #1d6fbf, #8ec5ff);
-}
-.diseno-e-1 [class*="text-center"] > .titulo-version::before,
-.diseno-e-1 .titulo-version[class*="text-center"]::before {
-  margin-inline: auto;
-}
-
-/* Estilo 2, «Placa de acero»: una retícula de puntos que se desvanece, tarjetas con sombra y borde de acero y la palabra
-   del título subrayada con un marcador azul. */
-.diseno-e-2 section[data-seccion]::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: radial-gradient(rgba(11, 37, 69, 0.14) 1.2px, transparent 1.8px) 0 0 / 22px 22px;
-  -webkit-mask-image: linear-gradient(200deg, #000 0%, rgba(0, 0, 0, 0) 55%);
-  mask-image: linear-gradient(200deg, #000 0%, rgba(0, 0, 0, 0) 55%);
-  pointer-events: none;
-}
-.diseno-e-2 section[data-seccion][class*="bg-[#0b2545]"]::before {
-  background-image: radial-gradient(rgba(142, 197, 255, 0.2) 1.2px, transparent 1.8px);
-}
-.diseno-e-2 section[data-seccion] .bg-white[class*="rounded"] {
-  border-color: #b9cbe0;
-  box-shadow: 0 18px 36px -18px rgba(11, 37, 69, 0.45), 0 2px 6px rgba(11, 37, 69, 0.06);
-}
-.diseno-e-2 .titulo-version .text-boton {
-  background: linear-gradient(transparent 64%, rgba(29, 111, 191, 0.2) 64%, rgba(29, 111, 191, 0.2) 92%, transparent 92%);
-}
-.diseno-e-2 section[data-seccion][class*="bg-[#0b2545]"] .titulo-version .text-boton {
-  background: linear-gradient(transparent 64%, rgba(142, 197, 255, 0.22) 64%, rgba(142, 197, 255, 0.22) 92%, transparent 92%);
-}
-
-/* Estilo 3, «Corte diagonal»: cada parte entra con un corte en diagonal, como la orilla de una placa, una franja azul
-   arriba de las partes oscuras y la palabra del título con una raya azul gruesa abajo. */
-.diseno-e-3 {
-  --e-corte: clamp(18px, 4vw, 52px);
-}
-.diseno-e-3 section[data-seccion]:not([data-seccion="e-entrada"], [data-seccion="e-ficha"]) {
+/* El corte en diagonal. La primera pantalla de la portada y de la ficha entran rectas; la ficha técnica también, porque
+   su botón fijo de «Ir a lo que sigue» se cortaría. Una parte baja de izquierda a derecha y la siguiente al revés. */
+.diseno-e-fondo section[data-seccion]:not([data-seccion="e-entrada"], [data-seccion="e-ficha"], [data-seccion="e-plegables"]) {
   margin-top: calc(-1 * var(--e-corte));
   clip-path: polygon(0 var(--e-corte), 100% 0, 100% 100%, 0 100%);
 }
-.diseno-e-3 section[data-seccion][class*="bg-[#0b2545]"]::before {
+.diseno-e-fondo:nth-child(even) section[data-seccion]:not([data-seccion="e-entrada"], [data-seccion="e-ficha"], [data-seccion="e-plegables"]) {
+  clip-path: polygon(0 0, 100% var(--e-corte), 100% 100%, 0 100%);
+}
+
+/* Franja azul arriba de las partes oscuras, siguiendo el corte. */
+.diseno-e-fondo section[data-seccion][class*="bg-[#0b2545]"]::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
@@ -116,12 +72,7 @@
   clip-path: polygon(0 var(--e-corte), 100% 0, 100% 6px, 0 calc(var(--e-corte) + 6px));
   pointer-events: none;
 }
-.diseno-e-3 .titulo-version .text-boton {
-  text-decoration: underline;
-  text-decoration-color: var(--e-acento);
-  text-decoration-thickness: 0.12em;
-  text-underline-offset: 0.14em;
-}
-.diseno-e-3 section[data-seccion][class*="bg-[#0b2545]"] .titulo-version .text-boton {
-  text-decoration-color: var(--e-acento-oscuro);
+.diseno-e-fondo:nth-child(even) section[data-seccion][class*="bg-[#0b2545]"]::before {
+  background: linear-gradient(270deg, #1d6fbf, #8ec5ff);
+  clip-path: polygon(0 0, 100% var(--e-corte), 100% calc(var(--e-corte) + 6px), 0 6px);
 }

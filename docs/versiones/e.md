@@ -19,15 +19,16 @@ Revisar contra `docs/cro.md`. En la revisión del 7-dic la portada y la ficha sa
 - Garantía y bonos: espera la palabra del dueño (hoy 1 año, sin bonos).
 - El recorte del empleado joven sale en `index.e1` (menú y FundadorE, ya más grande). La foto de Contacto es Mapa E1 7.
   Esperan al empleado de unos 40 años («Web – Fotos comunes» pasa la dirección).
-- Estilo (8-dic): tres estilos en `/editor/propuestas-e-fondos` (1 Nivel del agua, 2 Placa de acero, 3 Corte
-  diagonal). Espera que el dueño elija; luego se aplica a todas las partes de portada y ficha y la carpeta va a
-  `_para-borrar/`.
 - La propuesta 7 de la revisión de CRO (poner Los Mochis en el texto del fundador) se retira: el dueño pide mencionarlo lo
   menos posible.
 
 ## Decisiones del dueño que no se regresan
-- Letras (8-dic): Plus Jakarta Sans en títulos y Public Sans en texto, con los colores azul marino y acero. Fondos con
-  degradado y nunca palabras grandes atrás (eso es solo de F).
+- Letras y estilo (8-dic): Plus Jakarta Sans en títulos y Public Sans en texto, colores azul marino y acero, degradado
+  en cada parte y nunca palabras grandes atrás (eso es solo de F). Estilo «Corte diagonal»: cada parte entra con un corte,
+  una hacia un lado y la siguiente al revés; cada título lleva una palabra en azul subrayada (==así==).
+  (`e/letras.ts`, `e/DisenoE.tsx`, `e/fondos-e.css`; envuelve cada pieza desde `e/registro.tsx`.)
+- Ficha (8-dic): lo que trae la caja va cerrado bajo la pregunta «¿Qué trae la compuerta anti-inundaciones?» y se abre
+  ahí mismo.
 - `shark_text` «Así como lo vio en Shark Tank México» en `index.e1` y `product.e1`.
 - La reseña de 1 estrella no se muestra (pieza `hidden_review`); las barras y el total siguen contando las publicadas.
 - Reseñas de la portada: abre con 3 y «Ver las {n} reseñas» sigue ahí mismo de 10 en 10.
@@ -41,6 +42,10 @@ Revisar contra `docs/cro.md`. En la revisión del 7-dic la portada y la ficha sa
 `docs/versiones/notas/version-e-entrega-2026-12-01.md`.
 
 ## Bitácora (la más nueva arriba)
+- 8-dic-2026. El dueño eligió el estilo 3 «Corte diagonal», con cortes alternados. Puesto en todas las partes de E
+  (también las páginas secundarias, menos encabezado y pie), una palabra en azul en cada título de portada y ficha, y la
+  caja de la ficha desplegable con la pregunta. Propuestas movidas a `_para-borrar/2026-12-08/`. C y D sin cambios.
+  Capturas `capturas-e-8dic/30-*` a `34-*`.
 - 8-dic-2026. El dueño eligió las letras de «Agua clara» con los colores de «Acero» y sin palabras al fondo. Se quitaron
   las otras letras y se hicieron tres estilos nuevos con esa base. Capturas `capturas-e-8dic/20-*` y `21-*`.
 - 8-dic-2026. Cambios generales del dueño. Fuera las 6 flechas de paso de la portada (Mapa 197 a 202); la ficha no

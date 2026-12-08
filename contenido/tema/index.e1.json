@@ -156,7 +156,7 @@
    "id": "e_entrada",
    "tipo": "e-entrada",
    "ajustes": {
-    "heading": "Que el agua se quede afuera",
+    "heading": "Que el agua se quede ==afuera==",
     "text": "Se pone en unos 10 minutos y detiene hasta 50 cm de agua.",
     "video": "/media/videos/97ace9cb89da49c5be7042aaedb7e317.HD-720p-1.6Mbps-49405165.mp4",
     "video_poster": "/media/files/97ace9cb89da49c5be7042aaedb7e317.thumbnail.0000000000.jpg",
@@ -182,7 +182,7 @@
    "tipo": "e-problema",
    "ajustes": {
     "fondo": "gris",
-    "heading": "Una sola lluvia fuerte puede costarle años de esfuerzo",
+    "heading": "Una sola lluvia fuerte puede costarle ==años de esfuerzo==",
     "image": "/media/arcads/aprobadas/g10-nosotros-despues-inundacion.webp",
     "alt": "Sala y comedor de una casa después de una inundación, con lodo en el piso y los muebles amontonados",
     "focal": "50% 50%",
@@ -197,7 +197,7 @@
    "tipo": "e-resultado",
    "ajustes": {
     "fondo": "blanco",
-    "heading": "Mientras llueve afuera. Adentro todo sigue seco.",
+    "heading": "Mientras llueve afuera. Adentro ==todo sigue seco==.",
     "image_before": "/media/arcads/aprobadas/g18a-d1-sin-compuerta.webp",
     "alt_before": "Sin compuerta, el agua del patio entra por la puerta e inunda toda la casa",
     "label_before": "Sin compuerta",
@@ -238,7 +238,7 @@
    "tipo": "e-pasos",
    "ajustes": {
     "fondo": "gris",
-    "heading": "Lista en 3 simples pasos",
+    "heading": "Lista en ==3 simples pasos==",
     "table_size": "Tamaño",
     "table_width": "Ancho de entrada",
     "table_links": true,
@@ -290,7 +290,7 @@
    "tipo": "e-objeciones",
    "ajustes": {
     "fondo": "blanco",
-    "heading": "Funciona aunque nunca haya puesto algo así"
+    "heading": "Funciona aunque ==nunca haya puesto== algo así"
    },
    "bloques": [
     {
@@ -332,7 +332,7 @@
    "tipo": "e-usos",
    "ajustes": {
     "fondo": "gris",
-    "heading": "En su casa, su cochera o su negocio"
+    "heading": "En su casa, su cochera o ==su negocio=="
    },
    "bloques": [
     {
@@ -375,7 +375,7 @@
    "tipo": "e-resenas",
    "ajustes": {
     "fondo": "blanco",
-    "heading": "Más de 2000 compuertas han protegido estos hogares en todo México 👇🏻",
+    "heading": "==Más de 2000 compuertas== han protegido estos hogares en todo México 👇🏻",
     "summary_text": "+2,000 compuertas vendidas",
     "min_stars": 1,
     "all_text": "Todas",
@@ -452,7 +452,7 @@
    "tipo": "e-premios",
    "ajustes": {
     "fondo": "gris",
-    "heading": "🏆 Reconocimientos y premios",
+    "heading": "🏆 Reconocimientos y ==premios==",
     "text": "Nuestro esfuerzo ha sido reconocido en varias ocasiones, lo que nos motiva a seguir creciendo."
    },
    "bloques": [
@@ -527,7 +527,7 @@
    "tipo": "e-fundador",
    "ajustes": {
     "fondo": "blanco",
-    "heading": "No solo vendemos compuertas. Protegemos hogares.",
+    "heading": "No solo vendemos compuertas. ==Protegemos hogares==.",
     "text": "Cada año veíamos a familias perder lo que les costó años. Encontramos soluciones en otros países, pero muy básicas para México. Así que hicimos la nuestra, más práctica y pensada para las casas de aquí.\n\nDespués de meses de prueba y error llegó la compuerta que hoy protege a miles de familias en todo México. ",
     "signature": "-Equipo de Diluvium",
     "image": "/media/arcads/aprobadas/c1-ayuda-empleado-celular-sin-fondo.png",
@@ -550,7 +550,7 @@
    "tipo": "e-dudas",
    "ajustes": {
     "fondo": "gris",
-    "heading": "Lo que más nos preguntan",
+    "heading": "Lo que ==más nos preguntan==",
     "other_question": "¿No está su duda?",
     "other_text": "Escríbanos y le contesta una persona del equipo.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
@@ -604,7 +604,7 @@
    "id": "e_cierre_portada",
    "tipo": "e-cierre",
    "ajustes": {
-    "heading": "Las lluvias regresan cada año",
+    "heading": "Las lluvias regresan ==cada año==",
     "text": "Póngala antes de la próxima tormenta. Llega en 3 a 5 días hábiles, con envío gratis a todo México.",
     "image": "/media/arcads/aprobadas/g14-c1-cierre-tormenta-puerta-ovalo.webp",
     "alt": "Puerta de madera con ventana ovalada, la compuerta Diluvium puesta y el agua afuera durante una tormenta",

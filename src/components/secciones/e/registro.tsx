@@ -32,6 +32,7 @@ import { ResenasE } from "./ResenasE";
 import { PlegablesE } from "./PlegablesE";
 import { DespuesE } from "./DespuesE";
 import { OtrosE } from "./OtrosE";
+import { conDisenoE } from "./DisenoE";
 
 type PiezaCD = ComponentType<PropsSeccion & { estilo: Estilo }>;
 
@@ -49,7 +50,7 @@ function estiloE(Pieza: PiezaCD): ComponentType<PropsSeccion> {
   return PiezaE;
 }
 
-export const PIEZAS_E: Record<string, ComponentType<PropsSeccion>> = {
+const PIEZAS: Record<string, ComponentType<PropsSeccion>> = {
   // Portada.
   "e-encabezado": EncabezadoE,
   "e-entrada": EntradaE,
@@ -83,3 +84,10 @@ export const PIEZAS_E: Record<string, ComponentType<PropsSeccion>> = {
   "e-blog": estiloE(BlogCD),
   "e-articulo": estiloE(ArticuloCD),
 };
+
+/** Cada pieza de E con sus letras y, menos el encabezado y el pie, con su degradado y su corte en
+ *  diagonal (DisenoE.tsx y fondos-e.css, dueño 8-dic-2026). */
+const SIN_FONDO = new Set(["e-encabezado", "e-pie"]);
+export const PIEZAS_E: Record<string, ComponentType<PropsSeccion>> = Object.fromEntries(
+  Object.entries(PIEZAS).map(([tipo, Pieza]) => [tipo, conDisenoE(Pieza, !SIN_FONDO.has(tipo))]),
+);
