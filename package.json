@@ -16,6 +16,7 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run textos && npm run lint && npm run typecheck && npm run build",
     "textos": "node herramientas/revisar-textos.mjs",
+    "arcads": "node herramientas/cuenta-arcads.mjs",
     "contenido": "python3 -I herramientas/contenido-tema.py",
     "medios": "node herramientas/descargar-medios.mjs",
     "capturar:referencia": "node herramientas/capturar-sitio.mjs docs/sitio-actual/capturas/2026-10-31",

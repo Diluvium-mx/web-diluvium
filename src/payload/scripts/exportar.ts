@@ -1,8 +1,12 @@
 // Escribe lo que hay en el administrador en contenido/*.json, que es lo que la página lee al construirse. Al publicar,
 // corre antes de cada construcción (y cada cambio guardado en el administrador lanza una construcción nueva).
 //
-// Uso: npm run admin:exportar                     (escribe en contenido/)
-//      npm run admin:exportar -- --en <carpeta>   (escribe en otra carpeta, p. ej. para comparar)
+// Uso: npm run admin:exportar                       (escribe en contenido/)
+//      npm run admin:exportar -- --en <carpeta>     (escribe en otra carpeta, p. ej. para comparar)
+//      npm run admin:exportar -- --version c1       (solo las plantillas de esa versión: index.c1, product.c1.*, …;
+//                                                    no toca productos, reseñas, blog, menús ni las otras versiones)
+// Si una plantilla falla (p. ej. trae un bloque que ya no existe), se deja su archivo como estaba, se siguen las demás y
+// al final se dice cuáles fallaron (sale con error). Así una versión rota no frena a las otras.
 
 import path from "node:path";
 import { getPayload, type Payload } from "payload";
@@ -15,6 +19,17 @@ type Doc = Dic & { id: number | string };
 
 const argEn = process.argv.indexOf("--en");
 const SALIDA = argEn > 0 ? path.resolve(RAIZ, process.argv[argEn + 1]) : CONTENIDO;
+const argVersion = process.argv.indexOf("--version");
+const VERSION = argVersion > 0 ? (process.argv[argVersion + 1] ?? "").toLowerCase() : null;
+if (VERSION != null && !/^[a-z]\d$/.test(VERSION)) {
+  console.error(`Versión no válida: «${VERSION}». Ejemplo: --version c1`);
+  process.exit(2);
+}
+/** Lo que es de todas las versiones (productos, reseñas, blog, menús…) solo se escribe en la bajada completa. */
+const escribirComun = (archivo: string, datos: unknown) => {
+  if (VERSION == null) escribir(SALIDA, archivo, datos);
+};
+const esDeLaVersion = (archivo: string) => VERSION == null || archivo.split(".").includes(VERSION);
 
 const payload: Payload = await getPayload({ config });
 const todos = async (collection: Parameters<Payload["find"]>[0]["collection"]) =>
@@ -55,7 +70,7 @@ const docsProductos = await todos("productos");
 const nombreProducto = new Map(docsProductos.map((p) => [p.id, p.nombre as string]));
 const tituloProducto = new Map(docsProductos.map((p) => [p.id, p.titulo as string]));
 let siguienteVariante = Math.max(0, ...docsProductos.flatMap((p) => ((p.variantes as Dic[]) ?? []).map((v) => Number(v.idVariante) || 0)));
-escribir(SALIDA, "productos.json", {
+escribirComun("productos.json", {
   _fuente: fuentes["productos.json"],
   productos: docsProductos.map((p) => ({
     id: num(p.idProducto) ?? Number(p.id),
@@ -103,7 +118,7 @@ const resena = (r: Doc, fotos: (string | null)[]) => ({
 const carrusel = await global("carrusel-resenas");
 const fila = (lista: unknown) =>
   ((lista as Dic[]) ?? []).filter((f) => resenaPorId.has(f.resena as number)).map((f) => resena(resenaPorId.get(f.resena as number)!, [ruta(f.foto)]));
-escribir(SALIDA, "resenas.json", {
+escribirComun("resenas.json", {
   fuente: fuentes["resenas.json"],
   carrusel: { resumen: carrusel.resumen, filas: [fila(carrusel.fila1), fila(carrusel.fila2)] },
   pagina: docsResenas.map((r) => ({
@@ -114,7 +129,7 @@ escribir(SALIDA, "resenas.json", {
 });
 
 // --- Blog, páginas y políticas ---------------------------------------------------------------------------------------
-escribir(SALIDA, "blog.json", {
+escribirComun("blog.json", {
   fuente: fuentes["blog.json"],
   articulos: (await todos("articulos")).map((a) => {
     const img = (a.imagen ?? {}) as Dic;
@@ -138,7 +153,7 @@ escribir(SALIDA, "blog.json", {
   }),
 });
 for (const [archivo, coleccion, prefijo] of [["paginas.json", "paginas", "/pages/"], ["politicas.json", "politicas", "/policies/"]] as const) {
-  escribir(SALIDA, archivo, {
+  escribirComun(archivo, {
     fuente: fuentes[archivo],
     [coleccion]: (await todos(coleccion)).map((p) => ({
       ruta: `${prefijo}${p.nombre as string}`,
@@ -152,7 +167,7 @@ for (const [archivo, coleccion, prefijo] of [["paginas.json", "paginas", "/pages
 
 // --- Colecciones -----------------------------------------------------------------------------------------------------
 const docsColecciones = await todos("colecciones");
-escribir(SALIDA, "colecciones.json", {
+escribirComun("colecciones.json", {
   fuente: fuentes["colecciones.json"],
   lista: docsColecciones.filter((c) => c.enLista != null).sort((a, b) => Number(a.enLista) - Number(b.enLista)).map((c) => c.nombre),
   colecciones: docsColecciones.map((c) => {
@@ -192,7 +207,7 @@ for (const f of await todos("fichas-seo")) {
     twitter: { tarjeta: tw.tarjeta ?? null, titulo: tw.titulo ?? null, descripcion: tw.descripcion ?? null },
   };
 }
-escribir(SALIDA, "seo.json", { paginas: fichas, articulos: datosGoogle.articulos, organizacion: datosGoogle.organizacion, sitioWeb: datosGoogle.sitioWeb });
+escribirComun("seo.json", { paginas: fichas, articulos: datosGoogle.articulos, organizacion: datosGoogle.organizacion, sitioWeb: datosGoogle.sitioWeb });
 
 // --- Menús y ajustes del tema ----------------------------------------------------------------------------------------
 const menus = await global("menus");
@@ -200,33 +215,50 @@ const menu = (m: unknown) => {
   const d = (m ?? {}) as Dic;
   return { titulo: txt(d.titulo), enlaces: ((d.enlaces as Dic[]) ?? []).map((e) => ({ texto: txt(e.texto), url: txt(e.url) })) };
 };
-escribir(SALIDA, "menus.json", {
+escribirComun("menus.json", {
   _fuente: fuentes["menus.json"],
   principal: menu(menus.principal),
   pie: menu(menus.pie),
   redes: ((menus.redes as Dic[]) ?? []).map((r) => ({ red: txt(r.red), url: txt(r.url) })),
 });
-escribir(SALIDA, "tema/ajustes.json", ajustes(await global("ajustes-tema"), ESQUEMA.ajustesTema));
+escribirComun("tema/ajustes.json", ajustes(await global("ajustes-tema"), ESQUEMA.ajustesTema));
 
 // --- Plantillas ----------------------------------------------------------------------------------------------------------
 const aleatorio = () => Math.random().toString(36).slice(2, 8);
-for (const p of await todos("plantillas")) {
-  const archivo = p.archivo as string;
-  if (!(archivo in PLANTILLAS)) continue;
-  const secciones = ((p.secciones as Dic[]) ?? []).map((s) => {
+/** Secciones de una plantilla del administrador, como las lee la página. Falla si trae un bloque que ya no existe. */
+const armarSecciones = (p: Doc) =>
+  ((p.secciones as Dic[]) ?? []).map((s) => {
     const esquema = seccionPorSlug(s.blockType as string);
     return {
       id: (s.idTema as string) || `${esquema.tipo.replace(/-/g, "_")}_${aleatorio()}`,
       tipo: esquema.tipo,
       ajustes: ajustes(s, esquema.campos),
       bloques: ((s.bloques as Dic[]) ?? []).map((b) => {
-        const eb = esquema.bloques.find((x) => x.slug === b.blockType)!;
+        const eb = esquema.bloques.find((x) => x.slug === b.blockType);
+        if (!eb) throw new Error(`Bloque desconocido: ${String(b.blockType)} (en ${esquema.tipo})`);
         return { id: (b.idTema as string) || `${eb.tipo}_${aleatorio()}`, tipo: eb.tipo, ajustes: ajustes(b, eb.campos) };
       }),
     };
   });
+const fallidas: string[] = [];
+for (const p of await todos("plantillas")) {
+  const archivo = p.archivo as string;
+  if (!(archivo in PLANTILLAS) || !esDeLaVersion(archivo)) continue;
+  let secciones: ReturnType<typeof armarSecciones>;
+  try {
+    secciones = armarSecciones(p);
+  } catch (e) {
+    fallidas.push(`${archivo}: ${(e as Error).message}`);
+    continue;
+  }
   escribir(SALIDA, `tema/${archivo}.json`, { fuente: fuentes[`tema/${archivo}.json`], secciones });
 }
 
-console.log(`Contenido exportado en ${path.relative(RAIZ, SALIDA) || "."}`);
+const donde = path.relative(RAIZ, SALIDA) || ".";
+if (fallidas.length) {
+  console.error(`Exportado en ${donde}, pero ${fallidas.length} plantilla(s) fallaron y se dejaron como estaban:`);
+  for (const f of fallidas) console.error(`  - ${f}`);
+  process.exit(1);
+}
+console.log(`Contenido exportado en ${donde}${VERSION ? ` (solo la versión ${VERSION})` : ""}`);
 process.exit(0);
