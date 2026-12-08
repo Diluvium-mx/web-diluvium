@@ -3942,6 +3942,7 @@ export interface Plantilla {
             whatsapp_link?: string | null;
             whatsapp_text?: string | null;
             seal_text?: string | null;
+            seal_title?: string | null;
             image?: (number | null) | Medio;
             alt?: string | null;
             id?: string | null;
@@ -3964,6 +3965,32 @@ export interface Plantilla {
             phone_link?: string | null;
             phone_text?: string | null;
             menu_text?: string | null;
+            offer_text?: string | null;
+            help_text?: string | null;
+            help_button?: string | null;
+            help_image?: (number | null) | Medio;
+            bloques?:
+              | {
+                  idTema?: string | null;
+                  claves?:
+                    | {
+                        [k: string]: unknown;
+                      }
+                    | unknown[]
+                    | string
+                    | number
+                    | boolean
+                    | null;
+                  text?: string | null;
+                  url?: string | null;
+                  group?: string | null;
+                  image?: (number | null) | Medio;
+                  icon?: string | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 's59-b00';
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'c-encabezado';
@@ -4001,13 +4028,6 @@ export interface Plantilla {
             show_description?: boolean | null;
             description_heading?: string | null;
             rating_link?: string | null;
-            shark_text?: string | null;
-            shark_logo?: (number | null) | Medio;
-            shark_video?: string | null;
-            shark_popup_title?: string | null;
-            shark_image?: (number | null) | Medio;
-            shark_alt?: string | null;
-            shark_close?: string | null;
             from_text?: string | null;
             measure_text?: string | null;
             video_heading?: string | null;
@@ -4329,19 +4349,6 @@ export interface Plantilla {
             subheading?: string | null;
             heading?: string | null;
             text?: string | null;
-            shark_text?: string | null;
-            shark_logo?: (number | null) | Medio;
-            shark_video?: string | null;
-            shark_popup_title?: string | null;
-            shark_image?: (number | null) | Medio;
-            shark_alt?: string | null;
-            shark_close?: string | null;
-            stores_text?: string | null;
-            meli_text?: string | null;
-            meli_link?: string | null;
-            amazon_text?: string | null;
-            amazon_link?: string | null;
-            stores_end?: string | null;
             whatsapp_link?: string | null;
             whatsapp_message?: string | null;
             whatsapp_text?: string | null;
@@ -4717,6 +4724,25 @@ export interface Plantilla {
             alt?: string | null;
             focal?: string | null;
             zoom?: number | null;
+            bloques?:
+              | {
+                  idTema?: string | null;
+                  claves?:
+                    | {
+                        [k: string]: unknown;
+                      }
+                    | unknown[]
+                    | string
+                    | number
+                    | boolean
+                    | null;
+                  image?: (number | null) | Medio;
+                  alt?: string | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 's78-b00';
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'c-titulo';
@@ -4851,6 +4877,9 @@ export interface Plantilla {
             whatsapp_link?: string | null;
             whatsapp_message?: string | null;
             whatsapp_text?: string | null;
+            months?: string | null;
+            calendar_heading?: string | null;
+            calendar_text?: string | null;
             focal?: string | null;
             bloques?:
               | {
@@ -4895,56 +4924,6 @@ export interface Plantilla {
             id?: string | null;
             blockName?: string | null;
             blockType: 'd-cita';
-          }
-        | {
-            idTema?: string | null;
-            claves?:
-              | {
-                  [k: string]: unknown;
-                }
-              | unknown[]
-              | string
-              | number
-              | boolean
-              | null;
-            fondo?: string | null;
-            heading?: string | null;
-            text?: string | null;
-            image_shark?: (number | null) | Medio;
-            alt_shark?: string | null;
-            focal_shark?: string | null;
-            shark_logo?: (number | null) | Medio;
-            shark_heading?: string | null;
-            shark_text?: string | null;
-            shark_link?: string | null;
-            shark_link_text?: string | null;
-            stores_heading?: string | null;
-            guarantee_heading?: string | null;
-            guarantee_text?: string | null;
-            bloques?:
-              | {
-                  idTema?: string | null;
-                  claves?:
-                    | {
-                        [k: string]: unknown;
-                      }
-                    | unknown[]
-                    | string
-                    | number
-                    | boolean
-                    | null;
-                  name?: string | null;
-                  image?: (number | null) | Medio;
-                  text?: string | null;
-                  link?: string | null;
-                  id?: string | null;
-                  blockName?: string | null;
-                  blockType: 's85-b00';
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'd-confianza';
           }
         | {
             idTema?: string | null;
@@ -5366,46 +5345,6 @@ export interface Plantilla {
               | number
               | boolean
               | null;
-            fondo?: string | null;
-            heading?: string | null;
-            whatsapp_link?: string | null;
-            whatsapp_message?: string | null;
-            whatsapp_text?: string | null;
-            invoice_text?: string | null;
-            bloques?:
-              | {
-                  idTema?: string | null;
-                  claves?:
-                    | {
-                        [k: string]: unknown;
-                      }
-                    | unknown[]
-                    | string
-                    | number
-                    | boolean
-                    | null;
-                  icon?: string | null;
-                  heading?: string | null;
-                  id?: string | null;
-                  blockName?: string | null;
-                  blockType: 's93-b00';
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'd-pagos';
-          }
-        | {
-            idTema?: string | null;
-            claves?:
-              | {
-                  [k: string]: unknown;
-                }
-              | unknown[]
-              | string
-              | number
-              | boolean
-              | null;
             logo?: (number | null) | Medio;
             text?: string | null;
             products_heading?: string | null;
@@ -5536,8 +5475,8 @@ export interface Plantilla {
                   focal?: string | null;
                   alt?: string | null;
                   heading?: string | null;
-                  text?: string | null;
                   video?: string | null;
+                  text?: string | null;
                   id?: string | null;
                   blockName?: string | null;
                   blockType: 's96-b00';
@@ -5602,16 +5541,19 @@ export interface Plantilla {
               | null;
             fondo?: string | null;
             heading?: string | null;
-            text?: string | null;
+            compact?: boolean | null;
             total_text?: string | null;
+            more_button?: string | null;
+            next_button?: string | null;
+            viewing_text?: string | null;
+            close_text?: string | null;
+            read_more_text?: string | null;
+            read_less_text?: string | null;
+            text?: string | null;
             topics_text?: string | null;
             all_text?: string | null;
-            more_button?: string | null;
-            read_more_text?: string | null;
             viewer_title?: string | null;
             prev_button?: string | null;
-            next_button?: string | null;
-            close_text?: string | null;
             show_bars?: boolean | null;
             bars_label?: string | null;
             product_filter?: string | null;
@@ -6291,7 +6233,6 @@ export interface Plantilla {
               | null;
             fondo?: string | null;
             heading?: string | null;
-            bridge?: string | null;
             bloques?:
               | {
                   idTema?: string | null;
@@ -6375,7 +6316,6 @@ export interface Plantilla {
             focal_video?: string | null;
             caption?: string | null;
             sound_hint?: string | null;
-            bridge?: string | null;
             table_size?: string | null;
             table_width?: string | null;
             bloques?:
@@ -6627,7 +6567,6 @@ export interface Plantilla {
             stat?: string | null;
             stat_text?: string | null;
             stat_source?: string | null;
-            bridge?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'e-problema';
@@ -6696,7 +6635,6 @@ export interface Plantilla {
             prev_button?: string | null;
             next_button?: string | null;
             close_text?: string | null;
-            bridge?: string | null;
             open_count?: number | null;
             first_button?: string | null;
             text?: string | null;
@@ -6763,7 +6701,6 @@ export interface Plantilla {
             alt?: string | null;
             label_after?: string | null;
             focal?: string | null;
-            bridge?: string | null;
             bloques?:
               | {
                   idTema?: string | null;
@@ -6825,7 +6762,6 @@ export interface Plantilla {
               | null;
             fondo?: string | null;
             heading?: string | null;
-            bridge?: string | null;
             bloques?:
               | {
                   idTema?: string | null;
@@ -7737,7 +7673,6 @@ export interface Plantilla {
                   heading?: string | null;
                   focal?: string | null;
                   zoom?: number | null;
-                  text?: string | null;
                   video?: string | null;
                   video_text?: string | null;
                   popup_title?: string | null;
@@ -7804,88 +7739,21 @@ export interface Plantilla {
               | null;
             fondo?: string | null;
             heading?: string | null;
-            bloques?:
-              | (
-                  | {
-                      idTema?: string | null;
-                      claves?:
-                        | {
-                            [k: string]: unknown;
-                          }
-                        | unknown[]
-                        | string
-                        | number
-                        | boolean
-                        | null;
-                      heading?: string | null;
-                      content?: string | null;
-                      /**
-                       * Texto con formato (HTML): <p>párrafo</p>, <strong>negritas</strong>, <a href="…">enlace</a>.
-                       */
-                      description?: string | null;
-                      id?: string | null;
-                      blockName?: string | null;
-                      blockType: 's149-b00';
-                    }
-                  | {
-                      idTema?: string | null;
-                      claves?:
-                        | {
-                            [k: string]: unknown;
-                          }
-                        | unknown[]
-                        | string
-                        | number
-                        | boolean
-                        | null;
-                      label?: string | null;
-                      value?: string | null;
-                      id?: string | null;
-                      blockName?: string | null;
-                      blockType: 's149-b01';
-                    }
-                )[]
-              | null;
+            parts_image?: (number | null) | Medio;
+            data_1_label?: string | null;
+            data_1?: string | null;
+            data_2_label?: string | null;
+            data_2?: string | null;
+            data_3_label?: string | null;
+            data_3?: string | null;
+            data_4_label?: string | null;
+            data_4?: string | null;
+            promise_1?: string | null;
+            promise_2?: string | null;
+            promise_3?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'c-detalles';
-          }
-        | {
-            idTema?: string | null;
-            claves?:
-              | {
-                  [k: string]: unknown;
-                }
-              | unknown[]
-              | string
-              | number
-              | boolean
-              | null;
-            fondo?: string | null;
-            subheading?: string | null;
-            heading?: string | null;
-            bloques?:
-              | {
-                  idTema?: string | null;
-                  claves?:
-                    | {
-                        [k: string]: unknown;
-                      }
-                    | unknown[]
-                    | string
-                    | number
-                    | boolean
-                    | null;
-                  icon?: string | null;
-                  heading?: string | null;
-                  id?: string | null;
-                  blockName?: string | null;
-                  blockType: 's151-b00';
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'c-objeciones';
           }
         | {
             idTema?: string | null;
@@ -7906,6 +7774,25 @@ export interface Plantilla {
             stat?: string | null;
             stat_text?: string | null;
             stat_source?: string | null;
+            bloques?:
+              | {
+                  idTema?: string | null;
+                  claves?:
+                    | {
+                        [k: string]: unknown;
+                      }
+                    | unknown[]
+                    | string
+                    | number
+                    | boolean
+                    | null;
+                  image?: (number | null) | Medio;
+                  alt?: string | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 's152-b00';
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'c-problema';
@@ -8072,51 +7959,6 @@ export interface Plantilla {
               | null;
             fondo?: string | null;
             heading?: string | null;
-            bloques?:
-              | {
-                  idTema?: string | null;
-                  claves?:
-                    | {
-                        [k: string]: unknown;
-                      }
-                    | unknown[]
-                    | string
-                    | number
-                    | boolean
-                    | null;
-                  image?: (number | null) | Medio;
-                  alt?: string | null;
-                  focal?: string | null;
-                  heading?: string | null;
-                  text?: string | null;
-                  quote?: string | null;
-                  quote_name?: string | null;
-                  proof_text?: string | null;
-                  video?: string | null;
-                  video_text?: string | null;
-                  popup_title?: string | null;
-                  id?: string | null;
-                  blockName?: string | null;
-                  blockType: 's158-b00';
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'd-beneficios';
-          }
-        | {
-            idTema?: string | null;
-            claves?:
-              | {
-                  [k: string]: unknown;
-                }
-              | unknown[]
-              | string
-              | number
-              | boolean
-              | null;
-            fondo?: string | null;
-            heading?: string | null;
             text?: string | null;
             video?: (number | null) | Medio;
             video_poster?: (number | null) | Medio;
@@ -8168,208 +8010,6 @@ export interface Plantilla {
             id?: string | null;
             blockName?: string | null;
             blockType: 'd-objeciones';
-          }
-        | {
-            idTema?: string | null;
-            claves?:
-              | {
-                  [k: string]: unknown;
-                }
-              | unknown[]
-              | string
-              | number
-              | boolean
-              | null;
-            fondo?: string | null;
-            heading?: string | null;
-            bloques?:
-              | {
-                  idTema?: string | null;
-                  claves?:
-                    | {
-                        [k: string]: unknown;
-                      }
-                    | unknown[]
-                    | string
-                    | number
-                    | boolean
-                    | null;
-                  icon?: string | null;
-                  heading?: string | null;
-                  text?: string | null;
-                  id?: string | null;
-                  blockName?: string | null;
-                  blockType: 's161-b00';
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'd-pasos';
-          }
-        | {
-            idTema?: string | null;
-            claves?:
-              | {
-                  [k: string]: unknown;
-                }
-              | unknown[]
-              | string
-              | number
-              | boolean
-              | null;
-            fondo?: string | null;
-            heading?: string | null;
-            button_text?: string | null;
-            button_link?: string | null;
-            bloques?:
-              | (
-                  | {
-                      idTema?: string | null;
-                      claves?:
-                        | {
-                            [k: string]: unknown;
-                          }
-                        | unknown[]
-                        | string
-                        | number
-                        | boolean
-                        | null;
-                      icon?: string | null;
-                      text?: string | null;
-                      id?: string | null;
-                      blockName?: string | null;
-                      blockType: 's162-b00';
-                    }
-                  | {
-                      idTema?: string | null;
-                      claves?:
-                        | {
-                            [k: string]: unknown;
-                          }
-                        | unknown[]
-                        | string
-                        | number
-                        | boolean
-                        | null;
-                      image?: (number | null) | Medio;
-                      alt?: string | null;
-                      heading?: string | null;
-                      text?: string | null;
-                      icon?: string | null;
-                      id?: string | null;
-                      blockName?: string | null;
-                      blockType: 's162-b01';
-                    }
-                )[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'd-pila';
-          }
-        | {
-            idTema?: string | null;
-            claves?:
-              | {
-                  [k: string]: unknown;
-                }
-              | unknown[]
-              | string
-              | number
-              | boolean
-              | null;
-            fondo?: string | null;
-            heading?: string | null;
-            image?: (number | null) | Medio;
-            alt?: string | null;
-            focal?: string | null;
-            stat?: string | null;
-            stat_text?: string | null;
-            stat_source?: string | null;
-            bridge?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'd-problema';
-          }
-        | {
-            idTema?: string | null;
-            claves?:
-              | {
-                  [k: string]: unknown;
-                }
-              | unknown[]
-              | string
-              | number
-              | boolean
-              | null;
-            fondo?: string | null;
-            heading?: string | null;
-            text?: string | null;
-            video?: (number | null) | Medio;
-            video_poster?: (number | null) | Medio;
-            video_alt?: string | null;
-            button_text?: string | null;
-            button_link?: string | null;
-            bloques?:
-              | {
-                  idTema?: string | null;
-                  claves?:
-                    | {
-                        [k: string]: unknown;
-                      }
-                    | unknown[]
-                    | string
-                    | number
-                    | boolean
-                    | null;
-                  icon?: string | null;
-                  text?: string | null;
-                  id?: string | null;
-                  blockName?: string | null;
-                  blockType: 's164-b00';
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'd-resultado';
-          }
-        | {
-            idTema?: string | null;
-            claves?:
-              | {
-                  [k: string]: unknown;
-                }
-              | unknown[]
-              | string
-              | number
-              | boolean
-              | null;
-            fondo?: string | null;
-            heading?: string | null;
-            bloques?:
-              | {
-                  idTema?: string | null;
-                  claves?:
-                    | {
-                        [k: string]: unknown;
-                      }
-                    | unknown[]
-                    | string
-                    | number
-                    | boolean
-                    | null;
-                  image?: (number | null) | Medio;
-                  alt?: string | null;
-                  focal?: string | null;
-                  heading?: string | null;
-                  text?: string | null;
-                  id?: string | null;
-                  blockName?: string | null;
-                  blockType: 's165-b00';
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'd-usos';
           }
         | {
             idTema?: string | null;
@@ -8528,6 +8168,554 @@ export interface Plantilla {
             id?: string | null;
             blockName?: string | null;
             blockType: 'f-empresa';
+          }
+        | {
+            idTema?: string | null;
+            claves?:
+              | {
+                  [k: string]: unknown;
+                }
+              | unknown[]
+              | string
+              | number
+              | boolean
+              | null;
+            fondo?: string | null;
+            heading?: string | null;
+            logo?: (number | null) | Medio;
+            logo_alt?: string | null;
+            bloques?:
+              | (
+                  | {
+                      idTema?: string | null;
+                      claves?:
+                        | {
+                            [k: string]: unknown;
+                          }
+                        | unknown[]
+                        | string
+                        | number
+                        | boolean
+                        | null;
+                      image?: (number | null) | Medio;
+                      heading?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 's170-b00';
+                    }
+                  | {
+                      idTema?: string | null;
+                      claves?:
+                        | {
+                            [k: string]: unknown;
+                          }
+                        | unknown[]
+                        | string
+                        | number
+                        | boolean
+                        | null;
+                      text?: string | null;
+                      diluvium?: string | null;
+                      op_1?: string | null;
+                      op_2?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 's170-b01';
+                    }
+                )[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'c-comparacion';
+          }
+        | {
+            idTema?: string | null;
+            claves?:
+              | {
+                  [k: string]: unknown;
+                }
+              | unknown[]
+              | string
+              | number
+              | boolean
+              | null;
+            fondo?: string | null;
+            heading?: string | null;
+            logos_text?: string | null;
+            mano?: string | null;
+            bloques?:
+              | (
+                  | {
+                      idTema?: string | null;
+                      claves?:
+                        | {
+                            [k: string]: unknown;
+                          }
+                        | unknown[]
+                        | string
+                        | number
+                        | boolean
+                        | null;
+                      image?: (number | null) | Medio;
+                      alt?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 's171-b00';
+                    }
+                  | {
+                      idTema?: string | null;
+                      claves?:
+                        | {
+                            [k: string]: unknown;
+                          }
+                        | unknown[]
+                        | string
+                        | number
+                        | boolean
+                        | null;
+                      video?: (number | null) | Medio;
+                      poster?: (number | null) | Medio;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 's171-b01';
+                    }
+                )[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'c-testimonios';
+          }
+        | {
+            idTema?: string | null;
+            claves?:
+              | {
+                  [k: string]: unknown;
+                }
+              | unknown[]
+              | string
+              | number
+              | boolean
+              | null;
+            fondo?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            image?: (number | null) | Medio;
+            alt?: string | null;
+            focal?: string | null;
+            caption?: string | null;
+            bloques?:
+              | {
+                  idTema?: string | null;
+                  claves?:
+                    | {
+                        [k: string]: unknown;
+                      }
+                    | unknown[]
+                    | string
+                    | number
+                    | boolean
+                    | null;
+                  when?: string | null;
+                  icon?: string | null;
+                  heading?: string | null;
+                  text?: string | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 's172-b00';
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'd-acompana';
+          }
+        | {
+            idTema?: string | null;
+            claves?:
+              | {
+                  [k: string]: unknown;
+                }
+              | unknown[]
+              | string
+              | number
+              | boolean
+              | null;
+            fondo?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            image?: (number | null) | Medio;
+            alt?: string | null;
+            focal?: string | null;
+            whatsapp_link?: string | null;
+            whatsapp_message?: string | null;
+            whatsapp_text?: string | null;
+            phone_link?: string | null;
+            phone_text?: string | null;
+            hours_heading?: string | null;
+            hours?: string | null;
+            bloques?:
+              | {
+                  idTema?: string | null;
+                  claves?:
+                    | {
+                        [k: string]: unknown;
+                      }
+                    | unknown[]
+                    | string
+                    | number
+                    | boolean
+                    | null;
+                  icon?: string | null;
+                  text?: string | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 's173-b00';
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'd-asesor';
+          }
+        | {
+            idTema?: string | null;
+            claves?:
+              | {
+                  [k: string]: unknown;
+                }
+              | unknown[]
+              | string
+              | number
+              | boolean
+              | null;
+            fondo?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            bloques?:
+              | {
+                  idTema?: string | null;
+                  claves?:
+                    | {
+                        [k: string]: unknown;
+                      }
+                    | unknown[]
+                    | string
+                    | number
+                    | boolean
+                    | null;
+                  image?: (number | null) | Medio;
+                  alt?: string | null;
+                  heading?: string | null;
+                  text?: string | null;
+                  icon?: string | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 's174-b00';
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'd-caja';
+          }
+        | {
+            idTema?: string | null;
+            claves?:
+              | {
+                  [k: string]: unknown;
+                }
+              | unknown[]
+              | string
+              | number
+              | boolean
+              | null;
+            fondo?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            stores_heading?: string | null;
+            awards_button?: string | null;
+            bloques?:
+              | (
+                  | {
+                      idTema?: string | null;
+                      claves?:
+                        | {
+                            [k: string]: unknown;
+                          }
+                        | unknown[]
+                        | string
+                        | number
+                        | boolean
+                        | null;
+                      image?: (number | null) | Medio;
+                      focal?: string | null;
+                      alt?: string | null;
+                      heading?: string | null;
+                      text?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 's175-b00';
+                    }
+                  | {
+                      idTema?: string | null;
+                      claves?:
+                        | {
+                            [k: string]: unknown;
+                          }
+                        | unknown[]
+                        | string
+                        | number
+                        | boolean
+                        | null;
+                      name?: string | null;
+                      image?: (number | null) | Medio;
+                      text?: string | null;
+                      link?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 's175-b01';
+                    }
+                  | {
+                      idTema?: string | null;
+                      claves?:
+                        | {
+                            [k: string]: unknown;
+                          }
+                        | unknown[]
+                        | string
+                        | number
+                        | boolean
+                        | null;
+                      value?: string | null;
+                      text?: string | null;
+                      icon?: string | null;
+                      image?: (number | null) | Medio;
+                      alt?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 's175-b02';
+                    }
+                )[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'd-confiar';
+          }
+        | {
+            idTema?: string | null;
+            claves?:
+              | {
+                  [k: string]: unknown;
+                }
+              | unknown[]
+              | string
+              | number
+              | boolean
+              | null;
+            fondo?: string | null;
+            heading?: string | null;
+            specs_button?: string | null;
+            bloques?:
+              | (
+                  | {
+                      idTema?: string | null;
+                      claves?:
+                        | {
+                            [k: string]: unknown;
+                          }
+                        | unknown[]
+                        | string
+                        | number
+                        | boolean
+                        | null;
+                      icon?: string | null;
+                      value?: string | null;
+                      unit?: string | null;
+                      text?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 's176-b00';
+                    }
+                  | {
+                      idTema?: string | null;
+                      claves?:
+                        | {
+                            [k: string]: unknown;
+                          }
+                        | unknown[]
+                        | string
+                        | number
+                        | boolean
+                        | null;
+                      label?: string | null;
+                      value?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 's176-b01';
+                    }
+                )[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'd-fuerte';
+          }
+        | {
+            idTema?: string | null;
+            claves?:
+              | {
+                  [k: string]: unknown;
+                }
+              | unknown[]
+              | string
+              | number
+              | boolean
+              | null;
+            fondo?: string | null;
+            heading?: string | null;
+            bloques?:
+              | {
+                  idTema?: string | null;
+                  claves?:
+                    | {
+                        [k: string]: unknown;
+                      }
+                    | unknown[]
+                    | string
+                    | number
+                    | boolean
+                    | null;
+                  icon?: string | null;
+                  heading?: string | null;
+                  text?: string | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 's177-b00';
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'd-promesas';
+          }
+        | {
+            idTema?: string | null;
+            claves?:
+              | {
+                  [k: string]: unknown;
+                }
+              | unknown[]
+              | string
+              | number
+              | boolean
+              | null;
+            fondo?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            image?: (number | null) | Medio;
+            alt?: string | null;
+            focal?: string | null;
+            receipt_heading?: string | null;
+            total_label?: string | null;
+            total?: string | null;
+            total_text?: string | null;
+            source?: string | null;
+            source_label?: string | null;
+            bridge?: string | null;
+            button_text?: string | null;
+            button_link?: string | null;
+            bloques?:
+              | {
+                  idTema?: string | null;
+                  claves?:
+                    | {
+                        [k: string]: unknown;
+                      }
+                    | unknown[]
+                    | string
+                    | number
+                    | boolean
+                    | null;
+                  icon?: string | null;
+                  text?: string | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 's178-b00';
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'd-recibo';
+          }
+        | {
+            idTema?: string | null;
+            claves?:
+              | {
+                  [k: string]: unknown;
+                }
+              | unknown[]
+              | string
+              | number
+              | boolean
+              | null;
+            fondo?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            image?: (number | null) | Medio;
+            alt?: string | null;
+            focal?: string | null;
+            video?: (number | null) | Medio;
+            video_poster?: (number | null) | Medio;
+            video_text?: string | null;
+            wider_link?: string | null;
+            whatsapp_link?: string | null;
+            whatsapp_message?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'd-tamano';
+          }
+        | {
+            idTema?: string | null;
+            claves?:
+              | {
+                  [k: string]: unknown;
+                }
+              | unknown[]
+              | string
+              | number
+              | boolean
+              | null;
+            fondo?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            total_label?: string | null;
+            from_text?: string | null;
+            cash_heading?: string | null;
+            cash_text?: string | null;
+            months_heading?: string | null;
+            months_unit?: string | null;
+            months_text?: string | null;
+            accept_text?: string | null;
+            sizes_note?: string | null;
+            bloques?:
+              | {
+                  idTema?: string | null;
+                  claves?:
+                    | {
+                        [k: string]: unknown;
+                      }
+                    | unknown[]
+                    | string
+                    | number
+                    | boolean
+                    | null;
+                  icon?: string | null;
+                  text?: string | null;
+                  value?: string | null;
+                  highlight?: string | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 's180-b00';
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'd-total';
           }
       )[]
     | null;
@@ -11330,6 +11518,7 @@ export interface PlantillasSelect<T extends boolean = true> {
               whatsapp_link?: T;
               whatsapp_text?: T;
               seal_text?: T;
+              seal_title?: T;
               image?: T;
               alt?: T;
               id?: T;
@@ -11345,6 +11534,27 @@ export interface PlantillasSelect<T extends boolean = true> {
               phone_link?: T;
               phone_text?: T;
               menu_text?: T;
+              offer_text?: T;
+              help_text?: T;
+              help_button?: T;
+              help_image?: T;
+              bloques?:
+                | T
+                | {
+                    's59-b00'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          text?: T;
+                          url?: T;
+                          group?: T;
+                          image?: T;
+                          icon?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                  };
               id?: T;
               blockName?: T;
             };
@@ -11375,13 +11585,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               show_description?: T;
               description_heading?: T;
               rating_link?: T;
-              shark_text?: T;
-              shark_logo?: T;
-              shark_video?: T;
-              shark_popup_title?: T;
-              shark_image?: T;
-              shark_alt?: T;
-              shark_close?: T;
               from_text?: T;
               measure_text?: T;
               video_heading?: T;
@@ -11612,19 +11815,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               subheading?: T;
               heading?: T;
               text?: T;
-              shark_text?: T;
-              shark_logo?: T;
-              shark_video?: T;
-              shark_popup_title?: T;
-              shark_image?: T;
-              shark_alt?: T;
-              shark_close?: T;
-              stores_text?: T;
-              meli_text?: T;
-              meli_link?: T;
-              amazon_text?: T;
-              amazon_link?: T;
-              stores_end?: T;
               whatsapp_link?: T;
               whatsapp_message?: T;
               whatsapp_text?: T;
@@ -11895,6 +12085,20 @@ export interface PlantillasSelect<T extends boolean = true> {
               alt?: T;
               focal?: T;
               zoom?: T;
+              bloques?:
+                | T
+                | {
+                    's78-b00'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          image?: T;
+                          alt?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                  };
               id?: T;
               blockName?: T;
             };
@@ -11991,6 +12195,9 @@ export interface PlantillasSelect<T extends boolean = true> {
               whatsapp_link?: T;
               whatsapp_message?: T;
               whatsapp_text?: T;
+              months?: T;
+              calendar_heading?: T;
+              calendar_text?: T;
               focal?: T;
               bloques?:
                 | T
@@ -12020,44 +12227,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               text?: T;
               heading?: T;
               signature?: T;
-              id?: T;
-              blockName?: T;
-            };
-        'd-confianza'?:
-          | T
-          | {
-              idTema?: T;
-              claves?: T;
-              fondo?: T;
-              heading?: T;
-              text?: T;
-              image_shark?: T;
-              alt_shark?: T;
-              focal_shark?: T;
-              shark_logo?: T;
-              shark_heading?: T;
-              shark_text?: T;
-              shark_link?: T;
-              shark_link_text?: T;
-              stores_heading?: T;
-              guarantee_heading?: T;
-              guarantee_text?: T;
-              bloques?:
-                | T
-                | {
-                    's85-b00'?:
-                      | T
-                      | {
-                          idTema?: T;
-                          claves?: T;
-                          name?: T;
-                          image?: T;
-                          text?: T;
-                          link?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                  };
               id?: T;
               blockName?: T;
             };
@@ -12351,34 +12520,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        'd-pagos'?:
-          | T
-          | {
-              idTema?: T;
-              claves?: T;
-              fondo?: T;
-              heading?: T;
-              whatsapp_link?: T;
-              whatsapp_message?: T;
-              whatsapp_text?: T;
-              invoice_text?: T;
-              bloques?:
-                | T
-                | {
-                    's93-b00'?:
-                      | T
-                      | {
-                          idTema?: T;
-                          claves?: T;
-                          icon?: T;
-                          heading?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                  };
-              id?: T;
-              blockName?: T;
-            };
         'd-pie'?:
           | T
           | {
@@ -12477,8 +12618,8 @@ export interface PlantillasSelect<T extends boolean = true> {
                           focal?: T;
                           alt?: T;
                           heading?: T;
-                          text?: T;
                           video?: T;
+                          text?: T;
                           id?: T;
                           blockName?: T;
                         };
@@ -12523,16 +12664,19 @@ export interface PlantillasSelect<T extends boolean = true> {
               claves?: T;
               fondo?: T;
               heading?: T;
-              text?: T;
+              compact?: T;
               total_text?: T;
+              more_button?: T;
+              next_button?: T;
+              viewing_text?: T;
+              close_text?: T;
+              read_more_text?: T;
+              read_less_text?: T;
+              text?: T;
               topics_text?: T;
               all_text?: T;
-              more_button?: T;
-              read_more_text?: T;
               viewer_title?: T;
               prev_button?: T;
-              next_button?: T;
-              close_text?: T;
               show_bars?: T;
               bars_label?: T;
               product_filter?: T;
@@ -13038,7 +13182,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               claves?: T;
               fondo?: T;
               heading?: T;
-              bridge?: T;
               bloques?:
                 | T
                 | {
@@ -13098,7 +13241,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               focal_video?: T;
               caption?: T;
               sound_hint?: T;
-              bridge?: T;
               table_size?: T;
               table_width?: T;
               bloques?:
@@ -13269,7 +13411,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               stat?: T;
               stat_text?: T;
               stat_source?: T;
-              bridge?: T;
               id?: T;
               blockName?: T;
             };
@@ -13319,7 +13460,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               prev_button?: T;
               next_button?: T;
               close_text?: T;
-              bridge?: T;
               open_count?: T;
               first_button?: T;
               text?: T;
@@ -13365,7 +13505,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               alt?: T;
               label_after?: T;
               focal?: T;
-              bridge?: T;
               bloques?:
                 | T
                 | {
@@ -13408,7 +13547,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               claves?: T;
               fondo?: T;
               heading?: T;
-              bridge?: T;
               bloques?:
                 | T
                 | {
@@ -14058,7 +14196,6 @@ export interface PlantillasSelect<T extends boolean = true> {
                           heading?: T;
                           focal?: T;
                           zoom?: T;
-                          text?: T;
                           video?: T;
                           video_text?: T;
                           popup_title?: T;
@@ -14105,56 +14242,18 @@ export interface PlantillasSelect<T extends boolean = true> {
               claves?: T;
               fondo?: T;
               heading?: T;
-              bloques?:
-                | T
-                | {
-                    's149-b00'?:
-                      | T
-                      | {
-                          idTema?: T;
-                          claves?: T;
-                          heading?: T;
-                          content?: T;
-                          description?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                    's149-b01'?:
-                      | T
-                      | {
-                          idTema?: T;
-                          claves?: T;
-                          label?: T;
-                          value?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        'c-objeciones'?:
-          | T
-          | {
-              idTema?: T;
-              claves?: T;
-              fondo?: T;
-              subheading?: T;
-              heading?: T;
-              bloques?:
-                | T
-                | {
-                    's151-b00'?:
-                      | T
-                      | {
-                          idTema?: T;
-                          claves?: T;
-                          icon?: T;
-                          heading?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                  };
+              parts_image?: T;
+              data_1_label?: T;
+              data_1?: T;
+              data_2_label?: T;
+              data_2?: T;
+              data_3_label?: T;
+              data_3?: T;
+              data_4_label?: T;
+              data_4?: T;
+              promise_1?: T;
+              promise_2?: T;
+              promise_3?: T;
               id?: T;
               blockName?: T;
             };
@@ -14171,6 +14270,20 @@ export interface PlantillasSelect<T extends boolean = true> {
               stat?: T;
               stat_text?: T;
               stat_source?: T;
+              bloques?:
+                | T
+                | {
+                    's152-b00'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          image?: T;
+                          alt?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                  };
               id?: T;
               blockName?: T;
             };
@@ -14280,39 +14393,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        'd-beneficios'?:
-          | T
-          | {
-              idTema?: T;
-              claves?: T;
-              fondo?: T;
-              heading?: T;
-              bloques?:
-                | T
-                | {
-                    's158-b00'?:
-                      | T
-                      | {
-                          idTema?: T;
-                          claves?: T;
-                          image?: T;
-                          alt?: T;
-                          focal?: T;
-                          heading?: T;
-                          text?: T;
-                          quote?: T;
-                          quote_name?: T;
-                          proof_text?: T;
-                          video?: T;
-                          video_text?: T;
-                          popup_title?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                  };
-              id?: T;
-              blockName?: T;
-            };
         'd-despues'?:
           | T
           | {
@@ -14352,144 +14432,6 @@ export interface PlantillasSelect<T extends boolean = true> {
                           claves?: T;
                           icon?: T;
                           heading?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        'd-pasos'?:
-          | T
-          | {
-              idTema?: T;
-              claves?: T;
-              fondo?: T;
-              heading?: T;
-              bloques?:
-                | T
-                | {
-                    's161-b00'?:
-                      | T
-                      | {
-                          idTema?: T;
-                          claves?: T;
-                          icon?: T;
-                          heading?: T;
-                          text?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        'd-pila'?:
-          | T
-          | {
-              idTema?: T;
-              claves?: T;
-              fondo?: T;
-              heading?: T;
-              button_text?: T;
-              button_link?: T;
-              bloques?:
-                | T
-                | {
-                    's162-b00'?:
-                      | T
-                      | {
-                          idTema?: T;
-                          claves?: T;
-                          icon?: T;
-                          text?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                    's162-b01'?:
-                      | T
-                      | {
-                          idTema?: T;
-                          claves?: T;
-                          image?: T;
-                          alt?: T;
-                          heading?: T;
-                          text?: T;
-                          icon?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        'd-problema'?:
-          | T
-          | {
-              idTema?: T;
-              claves?: T;
-              fondo?: T;
-              heading?: T;
-              image?: T;
-              alt?: T;
-              focal?: T;
-              stat?: T;
-              stat_text?: T;
-              stat_source?: T;
-              bridge?: T;
-              id?: T;
-              blockName?: T;
-            };
-        'd-resultado'?:
-          | T
-          | {
-              idTema?: T;
-              claves?: T;
-              fondo?: T;
-              heading?: T;
-              text?: T;
-              video?: T;
-              video_poster?: T;
-              video_alt?: T;
-              button_text?: T;
-              button_link?: T;
-              bloques?:
-                | T
-                | {
-                    's164-b00'?:
-                      | T
-                      | {
-                          idTema?: T;
-                          claves?: T;
-                          icon?: T;
-                          text?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        'd-usos'?:
-          | T
-          | {
-              idTema?: T;
-              claves?: T;
-              fondo?: T;
-              heading?: T;
-              bloques?:
-                | T
-                | {
-                    's165-b00'?:
-                      | T
-                      | {
-                          idTema?: T;
-                          claves?: T;
-                          image?: T;
-                          alt?: T;
-                          focal?: T;
-                          heading?: T;
-                          text?: T;
                           id?: T;
                           blockName?: T;
                         };
@@ -14605,6 +14547,384 @@ export interface PlantillasSelect<T extends boolean = true> {
                           video?: T;
                           video_text?: T;
                           text?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'c-comparacion'?:
+          | T
+          | {
+              idTema?: T;
+              claves?: T;
+              fondo?: T;
+              heading?: T;
+              logo?: T;
+              logo_alt?: T;
+              bloques?:
+                | T
+                | {
+                    's170-b00'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          image?: T;
+                          heading?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    's170-b01'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          text?: T;
+                          diluvium?: T;
+                          op_1?: T;
+                          op_2?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'c-testimonios'?:
+          | T
+          | {
+              idTema?: T;
+              claves?: T;
+              fondo?: T;
+              heading?: T;
+              logos_text?: T;
+              mano?: T;
+              bloques?:
+                | T
+                | {
+                    's171-b00'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          image?: T;
+                          alt?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    's171-b01'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          video?: T;
+                          poster?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'd-acompana'?:
+          | T
+          | {
+              idTema?: T;
+              claves?: T;
+              fondo?: T;
+              heading?: T;
+              text?: T;
+              image?: T;
+              alt?: T;
+              focal?: T;
+              caption?: T;
+              bloques?:
+                | T
+                | {
+                    's172-b00'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          when?: T;
+                          icon?: T;
+                          heading?: T;
+                          text?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'd-asesor'?:
+          | T
+          | {
+              idTema?: T;
+              claves?: T;
+              fondo?: T;
+              heading?: T;
+              text?: T;
+              image?: T;
+              alt?: T;
+              focal?: T;
+              whatsapp_link?: T;
+              whatsapp_message?: T;
+              whatsapp_text?: T;
+              phone_link?: T;
+              phone_text?: T;
+              hours_heading?: T;
+              hours?: T;
+              bloques?:
+                | T
+                | {
+                    's173-b00'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          icon?: T;
+                          text?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'd-caja'?:
+          | T
+          | {
+              idTema?: T;
+              claves?: T;
+              fondo?: T;
+              heading?: T;
+              text?: T;
+              bloques?:
+                | T
+                | {
+                    's174-b00'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          image?: T;
+                          alt?: T;
+                          heading?: T;
+                          text?: T;
+                          icon?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'd-confiar'?:
+          | T
+          | {
+              idTema?: T;
+              claves?: T;
+              fondo?: T;
+              heading?: T;
+              text?: T;
+              stores_heading?: T;
+              awards_button?: T;
+              bloques?:
+                | T
+                | {
+                    's175-b00'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          image?: T;
+                          focal?: T;
+                          alt?: T;
+                          heading?: T;
+                          text?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    's175-b01'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          name?: T;
+                          image?: T;
+                          text?: T;
+                          link?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    's175-b02'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          value?: T;
+                          text?: T;
+                          icon?: T;
+                          image?: T;
+                          alt?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'd-fuerte'?:
+          | T
+          | {
+              idTema?: T;
+              claves?: T;
+              fondo?: T;
+              heading?: T;
+              specs_button?: T;
+              bloques?:
+                | T
+                | {
+                    's176-b00'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          icon?: T;
+                          value?: T;
+                          unit?: T;
+                          text?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    's176-b01'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          label?: T;
+                          value?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'd-promesas'?:
+          | T
+          | {
+              idTema?: T;
+              claves?: T;
+              fondo?: T;
+              heading?: T;
+              bloques?:
+                | T
+                | {
+                    's177-b00'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          icon?: T;
+                          heading?: T;
+                          text?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'd-recibo'?:
+          | T
+          | {
+              idTema?: T;
+              claves?: T;
+              fondo?: T;
+              heading?: T;
+              text?: T;
+              image?: T;
+              alt?: T;
+              focal?: T;
+              receipt_heading?: T;
+              total_label?: T;
+              total?: T;
+              total_text?: T;
+              source?: T;
+              source_label?: T;
+              bridge?: T;
+              button_text?: T;
+              button_link?: T;
+              bloques?:
+                | T
+                | {
+                    's178-b00'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          icon?: T;
+                          text?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'd-tamano'?:
+          | T
+          | {
+              idTema?: T;
+              claves?: T;
+              fondo?: T;
+              heading?: T;
+              text?: T;
+              image?: T;
+              alt?: T;
+              focal?: T;
+              video?: T;
+              video_poster?: T;
+              video_text?: T;
+              wider_link?: T;
+              whatsapp_link?: T;
+              whatsapp_message?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'd-total'?:
+          | T
+          | {
+              idTema?: T;
+              claves?: T;
+              fondo?: T;
+              heading?: T;
+              text?: T;
+              total_label?: T;
+              from_text?: T;
+              cash_heading?: T;
+              cash_text?: T;
+              months_heading?: T;
+              months_unit?: T;
+              months_text?: T;
+              accept_text?: T;
+              sizes_note?: T;
+              bloques?:
+                | T
+                | {
+                    's180-b00'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          icon?: T;
+                          text?: T;
+                          value?: T;
+                          highlight?: T;
                           id?: T;
                           blockName?: T;
                         };
