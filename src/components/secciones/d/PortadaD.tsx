@@ -42,14 +42,14 @@ export function PortadaD({ seccion }: PropsSeccion) {
         </div>
         {foto && antes ? (
           // A6 (dueño, 28-nov-2026), unida el 8-dic-2026: las dos fotos pegadas, sin hueco, de orilla a orilla en el
-          // celular y más altas. A la izquierda «Sin Diluvium» (rojo) y a la derecha «Con Diluvium» (verde), con una
-          // raya blanca en medio.
-          <div className="mx-[calc(-1*var(--margen-version))] grid grid-cols-2 overflow-hidden bg-white shadow-[0_10px_30px_rgba(11,37,69,0.18)] lg:row-span-2 lg:mx-0 lg:rounded-2xl">
+          // celular y más altas. A la izquierda «Sin Diluvium» (rojo) y a la derecha «Con Diluvium» (verde), foto con
+          // foto y franja con franja, sin raya en medio (dueño, 8-dic-2026, Mapa 290 y 292).
+          <div className="mx-[calc(-1*var(--margen-version))] grid grid-cols-2 overflow-hidden shadow-[0_10px_30px_rgba(11,37,69,0.18)] lg:row-span-2 lg:mx-0 lg:rounded-2xl">
             {[
               { src: antes, alt: texto(a, "alt_before"), etiqueta: tx(a, "label_before", "Sin Diluvium"), color: "#b42318", campo: "image_before" },
               { src: foto, alt: texto(a, "alt"), etiqueta: tx(a, "label_after", "Con Diluvium"), color: "#15803d", campo: "image" },
-            ].map((f, i) => (
-              <figure key={f.campo} className={`m-0 ${i ? "border-l-2 border-white" : ""}`}>
+            ].map((f) => (
+              <figure key={f.campo} className="m-0">
                 <figcaption className="py-2 text-center text-[15px] font-bold tracking-wide text-white uppercase md:text-[17px]" style={{ background: f.color }}>
                   {f.etiqueta}
                 </figcaption>

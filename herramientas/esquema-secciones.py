@@ -137,6 +137,12 @@ SECCIONES = {
     "d-pasos": "D: su puerta protegida en 3 pasos", "d-objeciones": "D: dudas con «aunque»", "d-usos": "D: dónde se usa",
     "d-pila": "D: esto trae la caja", "d-beneficios": "D: beneficios con cita de reseña",
     "d-video": "D: video «Así se instala»", "d-despues": "D: tapón para la coladera (lo que necesita después)",
+    # Versión D, rediseño del 8-dic-2026 (distinta de C).
+    "d-promesas": "D: lo que Diluvium le promete", "d-recibo": "D: lo que una inundación se lleva (recibo)",
+    "d-acompana": "D: cómo le acompañamos (línea de tiempo)", "d-confiar": "D: por qué confiar (números, tiendas y premios)",
+    "d-asesor": "D: hable con una persona", "d-total": "D: lo que ve es lo que paga",
+    "d-tamano": "D: le ayudamos a elegir su tamaño", "d-caja": "D: qué trae la caja (foto numerada)",
+    "d-fuerte": "D: lo que la hace fuerte (números grandes y medidas)",
     # Versión E (1-dic-2026): docs/investigacion-portada-y-producto.md.
     "e-encabezado": "E: barra de la oferta y encabezado", "e-entrada": "E: primera pantalla (promesa y video real)",
     "e-problema": "E: lo que está en juego", "e-resultado": "E: el resultado", "e-pasos": "E: plan en 3 pasos",
@@ -190,6 +196,9 @@ BLOQUES = {
     # Versión D (7-dic-2026).
     "use": "Lugar donde se usa (foto, título y texto)", "featured": "Reseña escogida (se elige por su foto)",
     "extra": "Lo que viene con la compra (ícono y texto)",
+    # Versión D, rediseño del 8-dic-2026.
+    "promise": "Promesa (ícono grande, título y texto)", "line": "Renglón (ícono, texto y, si lleva, valor)",
+    "number": "Número grande (valor, texto y, si lleva, ícono o logo)",
 }
 
 # Nombres de campos que dependen de la pieza (24-nov-2026): en «Fotos de un artículo», «image» es la de arriba e

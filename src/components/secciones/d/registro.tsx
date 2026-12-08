@@ -1,6 +1,7 @@
 // Piezas propias de la versión D (25-nov-2026): portada, ficha, asistente para elegir el tamaño, reseñas por páginas,
 // las 12 dudas, confianza, ficha técnica, otros productos, encabezado, pie y WhatsApp flotante. Desde el 7-dic-2026,
-// también la historia de la portada (HistoriaD) y las partes nuevas de la ficha (FichaExtrasD).
+// también la historia de la portada (HistoriaD) y las partes nuevas de la ficha (FichaExtrasD). Desde el 8-dic-2026
+// (rediseño para que D sea distinta de C), las partes nuevas de la portada (PortadaPartesD) y de la ficha (FichaPartesD).
 
 import type { ComponentType } from "react";
 import type { PropsSeccion } from "../registro";
@@ -20,6 +21,8 @@ import { PieD } from "./PieD";
 import { BarraD } from "./BarraD";
 import { ObjecionesD, PasosD, ProblemaD, ResultadoD, UsosD } from "./HistoriaD";
 import { BeneficiosD, DespuesD, PilaD, VideoD } from "./FichaExtrasD";
+import { AcompanaD, AsesorD, ConfiarD, PromesasD, ReciboD } from "./PortadaPartesD";
+import { CajaD, FuerteD, TamanoD, TotalD } from "./FichaPartesD";
 import { PIEZAS_CD } from "../cd/registro";
 import { conDisenoD } from "./DisenoD";
 
@@ -47,6 +50,15 @@ const PROPIAS: Record<string, ComponentType<PropsSeccion>> = {
   "d-beneficios": BeneficiosD,
   "d-video": VideoD,
   "d-despues": DespuesD,
+  "d-promesas": PromesasD,
+  "d-recibo": ReciboD,
+  "d-acompana": AcompanaD,
+  "d-confiar": ConfiarD,
+  "d-asesor": AsesorD,
+  "d-total": TotalD,
+  "d-tamano": TamanoD,
+  "d-caja": CajaD,
+  "d-fuerte": FuerteD,
 };
 
 // Letras y fondos de D (dueño, 8-dic-2026): cada pieza propia va con las letras de D, y las compartidas de cd/ que usa D

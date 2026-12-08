@@ -1,5 +1,5 @@
 {
- "fuente": "Versión D1 (25-nov-2026): ficha de la compuerta como la de una tienda grande (Andafacil): precio enorme, tamaños en botones, ficha técnica, las dudas y todas las reseñas. Revisión del 7-dic-2026 (docs/revision-portada-y-ficha.md): la ficha ayuda a decidir y comprar hoy, con Shark Tank junto al título, garantía y pago seguro bajo el botón, lo que trae la caja, 4 beneficios con cita real de reseña, el video «Así se instala», barras de estrellas, 12 dudas (con pago, factura y envío) y el tapón para la coladera; sin confianza, pagos ni otros productos. Las formas de pago regresaron a la ficha (7-dic-2026), después de las dudas, porque se quitaron de la portada.",
+ "fuente": "Versión D1 (25-nov-2026): ficha de la compuerta como la de una tienda grande (Andafacil): precio enorme, tamaños en botones, ficha técnica, las dudas y todas las reseñas. Revisión del 7-dic-2026 (docs/revision-portada-y-ficha.md): la ficha ayuda a decidir y comprar hoy, con Shark Tank junto al título, garantía y pago seguro bajo el botón, lo que trae la caja, 4 beneficios con cita real de reseña, el video «Así se instala», barras de estrellas, 12 dudas (con pago, factura y envío) y el tapón para la coladera; sin confianza, pagos ni otros productos. Las formas de pago regresaron a la ficha (7-dic-2026), después de las dudas, porque se quitaron de la portada. Rediseño del 8-dic-2026 (dueño, los 8 cambios de la ficha nueva): lo que ve es lo que paga, ayuda para elegir el tamaño, qué trae la caja en una foto numerada, lo que la hace fuerte con números grandes y las medidas plegadas, así se pone, todas las reseñas y las 12 dudas, y complete su protección con el tapón.",
  "secciones": [
   {
    "id": "d_encabezado_producto",
@@ -17,8 +17,8 @@
     "cart_label": "Carrito, {n} artículos",
     "help_title": "¿No sabe cuál necesita?",
     "help_button": "Le ayudamos por WhatsApp",
-    "help_image": "/media/arcads/aprobadas/c1-ayuda-empleado-celular-sin-fondo.png",
-    "help_alt": "Empleado de Diluvium con su celular, listo para atenderle"
+    "help_image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png",
+    "help_alt": "Empleado de Diluvium con polo azul atendiendo por WhatsApp desde su celular"
    },
    "bloques": [
     {
@@ -272,13 +272,70 @@
    ]
   },
   {
-   "id": "d_pila_producto",
-   "tipo": "d-pila",
+   "id": "d_total_producto",
+   "tipo": "d-total",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Lo que ve es lo que paga",
+    "text": "El envío a todo México ya va incluido en el precio.",
+    "total_label": "Total a pagar",
+    "from_text": "Desde",
+    "cash_heading": "De contado",
+    "cash_text": "En un solo pago con tarjeta de débito o crédito, PayPal o transferencia.",
+    "months_heading": "A 6 meses sin intereses",
+    "months_unit": "al mes",
+    "months_text": "6 pagos de {mensual} con tarjeta de crédito. Al final paga lo mismo, {precio}.",
+    "accept_text": "Aceptamos",
+    "sizes_note": "Es el precio del tamaño más chico. Al elegir su tamaño, arriba ve el suyo."
+   },
+   "bloques": [
+    {
+     "id": "line_compuerta",
+     "tipo": "line",
+     "ajustes": {
+      "icon": "caja",
+      "text": "La compuerta con todo lo que trae la caja",
+      "value": "{precio}"
+     }
+    },
+    {
+     "id": "line_envio",
+     "tipo": "line",
+     "ajustes": {
+      "icon": "envio",
+      "text": "Envío a todo México",
+      "value": "Gratis",
+      "highlight": "verde"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d_tamano_producto",
+   "tipo": "d-tamano",
    "ajustes": {
     "fondo": "gris",
-    "heading": "Esto trae la caja",
-    "button_text": "Elegir mi tamaño",
-    "button_link": "#comprar"
+    "heading": "Le ayudamos a elegir su tamaño",
+    "text": "Conteste dos preguntas y le decimos cuál le queda.",
+    "image": "/media/files/Frame_734.jpg",
+    "alt": "Compuerta Diluvium puesta en una entrada",
+    "focal": "50% 100%",
+    "video": "/media/videos/donde-medir.mp4",
+    "video_poster": "/media/videos/donde-medir-inicio.jpg",
+    "video_text": "Mire dónde medir",
+    "wider_link": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, ¿me ayudan a elegir el tamaño de la compuerta para mi entrada?"
+   },
+   "bloques": []
+  },
+  {
+   "id": "d_caja_producto",
+   "tipo": "d-caja",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Qué trae la caja",
+    "text": "Todo lo que necesita para colocarla viene adentro."
    },
    "bloques": [
     {
@@ -331,141 +388,58 @@
       "heading": "Plastilina de secado rápido",
       "text": "Para sellar las esquinas."
      }
-    },
+    }
+   ]
+  },
+  {
+   "id": "d_fuerte_producto",
+   "tipo": "d-fuerte",
+   "ajustes": {
+    "fondo": "marino",
+    "heading": "Lo que la hace fuerte",
+    "specs_button": "Ver todas las medidas y materiales"
+   },
+   "bloques": [
     {
-     "id": "extra_envio",
-     "tipo": "extra",
+     "id": "number_agua",
+     "tipo": "number",
      "ajustes": {
-      "icon": "envio",
-      "text": "Envío gratis a todo México"
+      "icon": "medida",
+      "value": "50",
+      "unit": "cm de agua",
+      "text": "Es lo que detiene en su entrada."
      }
     },
     {
-     "id": "extra_meses",
-     "tipo": "extra",
+     "id": "number_minutos",
+     "tipo": "number",
      "ajustes": {
-      "icon": "meses",
-      "text": "Hasta 6 meses sin intereses"
+      "icon": "reloj",
+      "value": "10",
+      "unit": "minutos",
+      "text": "Es lo que tarda en ponerla."
      }
     },
     {
-     "id": "extra_garantia",
-     "tipo": "extra",
+     "id": "number_anos",
+     "tipo": "number",
+     "ajustes": {
+      "icon": "herramienta",
+      "value": "5 a 7",
+      "unit": "años",
+      "text": "Se usa una y otra vez."
+     }
+    },
+    {
+     "id": "number_garantia",
+     "tipo": "number",
      "ajustes": {
       "icon": "garantia",
-      "text": "1 año de garantía"
-     }
-    }
-   ]
-  },
-  {
-   "id": "d_beneficios_producto",
-   "tipo": "d-beneficios",
-   "ajustes": {
-    "fondo": "blanco",
-    "heading": "Hecha para que el agua se quede afuera"
-   },
-   "bloques": [
-    {
-     "id": "benefit_agua",
-     "tipo": "benefit",
-     "ajustes": {
-      "image": "/media/arcads/aprobadas/tipoD-1-agua-puerta-madera-sandalias.webp",
-      "alt": "La compuerta Diluvium puesta en una puerta de madera, con agua afuera y el piso seco adentro",
-      "focal": "50% 50%",
-      "heading": "Detiene hasta 50 cm de agua",
-      "text": "Funda de neopreno impermeable y tira de hule en todo el contorno. El agua se queda afuera.",
-      "quote": "Ya le pegamos el manguerazo y no pasó el agua",
-      "quote_name": "Fabricio R."
+      "value": "1",
+      "unit": "año de garantía",
+      "text": "Por defectos de fábrica."
      }
     },
-    {
-     "id": "benefit_facil",
-     "tipo": "benefit",
-     "ajustes": {
-      "image": "/media/arcads/aprobadas/g03-c1-paso2-la-pone-afuera.webp",
-      "alt": "Unas manos colocan la compuerta en el marco de cantera de la puerta",
-      "focal": "51% 18%",
-      "heading": "Se pone en minutos",
-      "text": "Se ajusta a presión con su gato mecánico. No hay que perforar y se quita fácil cuando pasa la lluvia.",
-      "quote": "Fácil de instalar y queda bien firme, la colocamos en minutos",
-      "quote_name": "Fer Z."
-     }
-    },
-    {
-     "id": "benefit_tranquilo",
-     "tipo": "benefit",
-     "ajustes": {
-      "image": "/media/arcads/aprobadas/tipoE-2-desde-adentro-calle-inundada.webp",
-      "alt": "Vista desde la sala, con la calle inundada afuera y la compuerta puesta en la puerta",
-      "focal": "50% 45%",
-      "heading": "Duerma tranquilo cuando llueva de noche",
-      "text": "Con la compuerta puesta ya no tiene que estar al pendiente de la puerta cada vez que llueve.",
-      "quote": "Ahora duermo como bebé, la recomiendo para gente con problema de inundaciones",
-      "quote_name": "Jose R. R."
-     }
-    },
-    {
-     "id": "benefit_mexico",
-     "tipo": "benefit",
-     "ajustes": {
-      "image": "/media/files/Frame_864.jpg",
-      "alt": "Luis en el set de Shark Tank México",
-      "focal": "50% 15%",
-      "heading": "Así como lo vio en Shark Tank México",
-      "text": "La fabricamos en México y la presentamos en la temporada 10 del programa.",
-      "proof_text": "Más de 2,000 familias en México ya la tienen.",
-      "video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
-      "video_text": "Ver el video de Shark Tank",
-      "popup_title": "Temporada 10 Shark Tank México"
-     }
-    }
-   ]
-  },
-  {
-   "id": "d_video_producto",
-   "tipo": "d-video",
-   "ajustes": {
-    "fondo": "gris",
-    "heading": "Mire cómo se pone en minutos",
-    "text": "Del empaque a la puerta, y al final la prueba con agua.",
-    "video": "/media/videos/e0b1071e2bbb46cd99b06fd9e2389483.HD-720p-1.6Mbps-46437998.mp4",
-    "video_poster": "/media/videos/asi-se-pone-inicio.jpg",
-    "alt": "Video de cómo se pone la compuerta en una puerta y de la prueba con agua",
-    "play_text": "Ver cómo se pone"
-   },
-   "bloques": [
-    {
-     "id": "step_1",
-     "tipo": "step",
-     "ajustes": {
-      "heading": "Selle las esquinas con la plastilina"
-     }
-    },
-    {
-     "id": "step_2",
-     "tipo": "step",
-     "ajustes": {
-      "heading": "Ponga la compuerta en el marco"
-     }
-    },
-    {
-     "id": "step_3",
-     "tipo": "step",
-     "ajustes": {
-      "heading": "Gire el gato hasta que quede firme"
-     }
-    }
-   ]
-  },
-  {
-   "id": "d_especificaciones",
-   "tipo": "d-especificaciones",
-   "ajustes": {
-    "fondo": "blanco",
-    "heading": "Medidas y materiales"
-   },
-   "bloques": [
     {
      "id": "spec_1",
      "tipo": "spec",
@@ -565,10 +539,46 @@
    ]
   },
   {
+   "id": "d_video_producto",
+   "tipo": "d-video",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "Así se pone",
+    "text": "Del empaque a la puerta, y al final la prueba con agua.",
+    "video": "/media/videos/e0b1071e2bbb46cd99b06fd9e2389483.HD-720p-1.6Mbps-46437998.mp4",
+    "video_poster": "/media/videos/asi-se-pone-inicio.jpg",
+    "alt": "Video de cómo se pone la compuerta en una puerta y de la prueba con agua",
+    "play_text": "Ver cómo se pone"
+   },
+   "bloques": [
+    {
+     "id": "step_1",
+     "tipo": "step",
+     "ajustes": {
+      "heading": "Selle las esquinas con la plastilina"
+     }
+    },
+    {
+     "id": "step_2",
+     "tipo": "step",
+     "ajustes": {
+      "heading": "Ponga la compuerta en el marco"
+     }
+    },
+    {
+     "id": "step_3",
+     "tipo": "step",
+     "ajustes": {
+      "heading": "Gire el gato hasta que quede firme"
+     }
+    }
+   ]
+  },
+  {
    "id": "d_resenas_producto",
    "tipo": "d-resenas",
    "ajustes": {
-    "fondo": "gris",
+    "fondo": "blanco",
     "heading": "Qué opinan quienes ya la compraron",
     "text": "",
     "total_text": "{n} reseñas publicadas",
@@ -638,7 +648,7 @@
    "id": "d_dudas_producto",
    "tipo": "d-dudas",
    "ajustes": {
-    "fondo": "blanco",
+    "fondo": "gris",
     "heading": "Las {n} dudas más comunes",
     "other_question": "¿No está su duda?",
     "other_text": "Escríbanos y le contesta una persona del equipo.",
@@ -746,50 +756,12 @@
    ]
   },
   {
-   "id": "d_pagos_producto",
-   "tipo": "d-pagos",
-   "ajustes": {
-    "fondo": "gris",
-    "heading": "Pague como prefiera",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
-    "whatsapp_message": "Hola, quiero pagar mi compuerta por transferencia o depósito, ¿me pasan los datos?",
-    "whatsapp_text": "Pagar por transferencia o depósito",
-    "invoice_text": "¿Necesita factura? Mándenos sus datos, y facturamos al momento"
-   },
-   "bloques": [
-    {
-     "id": "method_tarjeta",
-     "tipo": "method",
-     "ajustes": {
-      "icon": "meses",
-      "heading": "Tarjeta, hasta 6 meses sin intereses"
-     }
-    },
-    {
-     "id": "method_paypal",
-     "tipo": "method",
-     "ajustes": {
-      "icon": "pago",
-      "heading": "PayPal"
-     }
-    },
-    {
-     "id": "method_transferencia",
-     "tipo": "method",
-     "ajustes": {
-      "icon": "banco",
-      "heading": "Transferencia o depósito"
-     }
-    }
-   ]
-  },
-  {
    "id": "d_despues_producto",
    "tipo": "d-despues",
    "ajustes": {
     "fondo": "blanco",
-    "heading": "El agua también puede salir por la coladera",
-    "text": "Cuando el drenaje se satura, el agua sale por las coladeras del patio o del baño. El tapón se mete en la tubería y, al inflarlo, la cierra.",
+    "heading": "Complete su protección",
+    "text": "El agua también puede salir por la coladera cuando el drenaje se satura. El tapón se mete en la tubería y, al inflarlo, la cierra.",
     "video": "/media/videos/70f9873d92ad4624a0afd21a1e295751.HD-720p-1.6Mbps-46623892.mp4",
     "video_poster": "/media/files/70f9873d92ad4624a0afd21a1e295751.thumbnail.0000000000_small.jpg",
     "video_alt": "Video de cómo se coloca el tapón inflable en una coladera",

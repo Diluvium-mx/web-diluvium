@@ -88,6 +88,20 @@ const TRAZOS: Record<string, string> = {
   factura: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",
   banco: "M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18",
   palomita: "M5 12.5l4.5 4.5L19 7.5",
+  // Rediseño de D (8-dic-2026).
+  caja: "M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8M7.5 5.5l9 5",
+  telefono: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z",
+  mensaje: "M4 5h16v11H9l-5 4zM8 9.5h8M8 12.5h5",
+  camion: "M3 6h11v9H3zM14 9h4l3 3v3h-7zM6.5 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z",
+  sillon: "M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 18v2M19 18v2",
+  piso: "M3 20h18M3 20V9l9-5 9 5v11M3 14h18M9 14v6M15 14v6",
+  tele: "M3 5h18v11H3zM8 20h8M12 16v4",
+  papeles: "M8 3h9l3 3v13H8zM17 3v3h3M4 7v14h11M11 10h6M11 13h6M11 16h4",
+  escoba: "M14 3l-4 9M7 12h8l2 9H5zM9 21l.5-4M13 21l-.5-4",
+  persona: "M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+  estrella: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z",
+  lluvia: "M7 15a4 4 0 1 1 .9-7.9A5 5 0 0 1 17.5 9a3.5 3.5 0 0 1-.5 6H7zM8 18l-1 3M12 18l-1 3M16 18l-1 3",
+  info: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.5",
 };
 
 /** Ícono de D por su nombre: los dibujados de dos tonos (envio, meses, garantia, pago, reloj, agua, gota, coladera) o

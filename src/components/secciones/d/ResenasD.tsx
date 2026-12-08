@@ -10,6 +10,10 @@
 // una reseña publicada) la parte sale corta, como en la portada: solo esas reseñas con su foto y el botón «Ver las {n}
 // reseñas», que lleva a todas en la ficha («all_link»). Con «show_bars» (la ficha) van las barras de estrellas bajo el
 // recuadro azul, en porcentaje de todas las reseñas publicadas.
+//
+// Rediseño del 8-dic-2026 (dueño: «todas las reseñas siempre tienen que estar ahí», en la portada, plegadas): con
+// «compact» salen primero 3 reseñas cortas con foto y el botón abre las demás ahí mismo, de 10 en 10
+// (ResenasCortasDCliente). Arriba, en una sola línea, el número, las estrellas y cuántas hay.
 
 import resenas from "@contenido/resenas.json";
 import type { PropsSeccion } from "../registro";
@@ -21,6 +25,7 @@ import type { CSSProperties } from "react";
 import { ListaResenasC } from "../c/ListaResenasC";
 import Image from "next/image";
 import { BOTON_D_MARINO, EstrellaD, TARJETA_D, TituloD } from "./comun";
+import { ResenasCortasDCliente } from "./ResenasCortasDCliente";
 import { AdornoD, fondoD } from "./fondos";
 
 type Resena = { nombre: string; calificacion: number | string; texto: string; fotos: string[]; producto?: { url?: string } | null };
@@ -70,6 +75,46 @@ export function ResenasD({ seccion }: PropsSeccion) {
   const publicadas = (resenas.pagina as Resena[]).filter((r) => !filtro || r.producto?.url === filtro);
   const barras = a.show_bars === true && publicadas.length ? [5, 4, 3, 2, 1].map((e) => ({ e, pct: Math.round((publicadas.filter((r) => Number(r.calificacion) === e).length / publicadas.length) * 100) })) : [];
   const numero = filtro ? (Math.round((lista.reduce((s, r) => s + r.estrellas, 0) / lista.length) * 10) / 10).toFixed(1) : calificacion();
+  if (a.compact === true) {
+    // Primero 3 con foto y 5 estrellas; luego todas las demás en su orden.
+    const primeras = lista.filter((r) => r.foto && r.estrellas === 5).slice(0, 3);
+    const orden = [...primeras, ...lista.filter((r) => !primeras.includes(r))];
+    return (
+      <section data-seccion="d-resenas" id="resenas" aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "blanco")} py-10 md:py-14`}>
+        <AdornoD a={a} />
+        <div className="marco-version max-w-[1100px]">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <TituloD id={`titulo-${seccion.id}`}>{formato(textoVersion(a, "heading"))}</TituloD>
+            <p className="m-0 flex shrink-0 items-center gap-3 text-[#0b2545]">
+              <span className="font-titulo text-[44px] leading-none font-extrabold">{numero}</span>
+              <span>
+                <span className="flex text-estrella" role="img" aria-label={`${numero} de 5 estrellas`}>
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <EstrellaD key={i} className="size-6" />
+                  ))}
+                </span>
+                <span className="block text-[17px] font-semibold">{tx(a, "total_text", "{n} reseñas publicadas").replace("{n}", String(lista.length))}</span>
+              </span>
+            </p>
+          </div>
+          {texto(a, "text") && <p className="m-0 mt-4 text-[18px] leading-[1.6]">{formato(textoVersion(a, "text"))}</p>}
+          <div className="mt-6">
+            <ResenasCortasDCliente
+              resenas={orden.map(({ id, nombre, texto: t, estrellas, foto }) => ({ id, nombre, texto: t, estrellas, foto }))}
+              textos={{
+                verTodas: tx(a, "more_button", "Ver más de las {n} reseñas"),
+                verMas: tx(a, "next_button", "Ver {n} reseñas más"),
+                viendo: tx(a, "viewing_text", "Está viendo {n} de {total}"),
+                cerrar: tx(a, "close_text", "Cerrar las reseñas"),
+                leer: tx(a, "read_more_text", "Leer completa"),
+                leerMenos: tx(a, "read_less_text", "Leer menos"),
+              }}
+            />
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <section data-seccion="d-resenas" id="resenas" aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "blanco")} py-8 md:py-12`}>
       <AdornoD a={a} />
