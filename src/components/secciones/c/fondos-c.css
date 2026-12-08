@@ -1,6 +1,6 @@
 /* Letras y fondos de la versión C (dueño, 8-dic-2026). Eligió los fondos de la propuesta «Nivel del agua» con las letras
    de «Acero» (letras.ts) y «inundaciones» en naranja en la primera pantalla. Ninguna parte queda en texto sobre blanco:
-   en cada una sube el agua por abajo, con su orilla en olas, y atrás va una palabra grande y muy clarita. Algunas partes
+   en cada una sube el agua por abajo, con su orilla en olas, sin palabras en el fondo (dueño, 8-dic). Algunas partes
    van en «agua honda» (azul marino, con la ola arriba del color del agua de la parte de antes), para que se alternen.
    En cada título una parte va en otro color (==así== en el texto): azul en lo claro, azul cielo en lo oscuro.
    Cada pieza de C va dentro de un .diseno-c (DisenoC.tsx). Nada de esto toca a las otras versiones. */
@@ -30,20 +30,6 @@
   overflow: clip;
   background: linear-gradient(180deg, #f6fafe 0%, #ffffff 60%);
 }
-/* La palabra grande de fondo: no se lee en voz alta ni se puede tocar. */
-.diseno-c > section[data-seccion]::before {
-  content: var(--marca) / "";
-  position: absolute;
-  z-index: -1;
-  bottom: 0.18em;
-  left: -0.03em;
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
-  font: 800 clamp(100px, 27vw, 300px) / 1 var(--font-titulo);
-  color: rgba(18, 63, 119, 0.07);
-  filter: blur(1px);
-}
 /* El agua: abajo de la parte, con su orilla en olas. */
 .diseno-c > section[data-seccion]::after {
   content: "";
@@ -57,23 +43,6 @@
     linear-gradient(180deg, transparent 39px, #d6eafc 39px, #bcdaf7 100%);
 }
 
-.diseno-c [data-seccion="c-portada"] { --marca: "DILUVIUM"; }
-.diseno-c [data-seccion="c-problema"] { --marca: "LLUVIA"; }
-.diseno-c [data-seccion="c-resultado"] { --marca: "SECO"; }
-.diseno-c [data-seccion="c-historias"] { --marca: "PASOS"; }
-.diseno-c [data-seccion="c-objeciones"] { --marca: "FÁCIL"; }
-.diseno-c [data-seccion="c-usos"] { --marca: "CASA"; }
-.diseno-c [data-seccion="c-resenas"] { --marca: "4.9"; }
-.diseno-c [data-seccion="c-premios"] { --marca: "PREMIOS"; }
-.diseno-c [data-seccion="c-ayuda"] { --marca: "MÉXICO"; }
-.diseno-c [data-seccion="c-preguntas"] { --marca: "DUDAS"; }
-.diseno-c [data-seccion="c-ficha"] { --marca: "ACERO"; }
-.diseno-c [data-seccion="c-caja"] { --marca: "CAJA"; }
-.diseno-c [data-seccion="c-beneficios"] { --marca: "AFUERA"; }
-.diseno-c [data-seccion="c-video"] { --marca: "MINUTOS"; }
-.diseno-c [data-seccion="c-detalles"] { --marca: "MEDIDAS"; }
-.diseno-c [data-seccion="c-tapon"] { --marca: "TAPÓN"; }
-
 /* ───────────── Agua honda: azul marino de arriba abajo, con olas arriba del color del agua de la parte de antes ───────────── */
 .diseno-c > section:is([data-seccion="c-problema"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"]) {
   background: linear-gradient(180deg, #0d3466 0%, #06182f 100%);
@@ -82,9 +51,6 @@
   --c-acento: #9fd2fb;
   --c-texto: #dfe9f5;
   --c-suave: #b9cbe0;
-}
-.diseno-c > section:is([data-seccion="c-problema"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"])::before {
-  color: rgba(255, 255, 255, 0.06);
 }
 .diseno-c > section:is([data-seccion="c-problema"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"])::after {
   inset: 0 0 auto 0;

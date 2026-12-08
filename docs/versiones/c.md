@@ -54,7 +54,7 @@ Capturas marcadas para el dueño en la carpeta de notas de los chats (`web-c-cro
   «Cerrar» (8-dic). Hoy solo hay una, la de AMIS en C1-I3 (`NotaFuenteC`).
 - C cambia sus letras y ninguna parte se queda en texto sobre blanco liso (8-dic, ejemplo F).
 - Letras y fondos elegidos (8-dic): fondos de «Nivel del agua» (el agua sube por abajo de cada parte con olas,
-  palabra grande muy clarita atrás, 6 partes en azul hondo para alternar: I3, I6, I9, P4, P7, P9) con las letras de
+  sin textos ni palabras en el fondo, 6 partes en azul hondo para alternar: I3, I6, I9, P4, P7, P9) con las letras de
   «Acero» (Barlow Semi Condensed en títulos, Barlow en textos). En cada título una parte va en otro color (`==así==`),
   azul en lo claro y azul cielo en lo oscuro; «inundaciones» de I2 en naranja (#d97706, un poco más hondo que el del
   botón para que se lea sobre lo claro). Todo en `c/letras.ts`, `c/fondos-c.css` y `c/DisenoC.tsx` (contenedor solo de
@@ -66,6 +66,7 @@ Capturas marcadas para el dueño en la carpeta de notas de los chats (`web-c-cro
 `docs/version-c/` · nota vieja `docs/versiones/notas/version-c-f-portada-ficha-2026-12-07.md`.
 
 ## Bitácora (la más nueva arriba)
+- 8-dic-2026. Quitadas las palabras grandes del fondo (el dueño no las quiere en ninguna parte).
 - 8-dic-2026. El dueño eligió fondos «Nivel del agua» con letras «Acero» y «inundaciones» en naranja. Puesto en
   todas las partes de C (portada, ficha y páginas de adentro), títulos con su parte de color, plantillas de portada y
   ficha recargadas en el administrador y bajada solo C. Revisado en celular y compu; D, E, B y F sin cambios.

@@ -38,7 +38,8 @@ Prioridad 1 = sin esto se pierde la venta o la confianza. 2 = convence. 3 = puli
   «hecha en Los Mochis» y «vista en…». Los Mochis se menciona lo menos posible. Para Shark Tank, la frase aprobada
   en E es «Así como lo vio en Shark Tank México». `npm run textos` lo marca.
 - **Fondos con diseño** (8-dic-2026). Ninguna parte es solo texto sobre blanco. Cada una lleva un fondo pensado
-  (color, degradado, texto grande difuminado atrás, formas), como en F, que es el ejemplo. C, D y E cambian además sus
+  (color, degradado, formas, olas, luces), como en F, que es el ejemplo de colores y negritas. **Nunca textos ni
+  palabras en el fondo** (dueño, 8-dic-2026, en C, D y E: «descarta el colocar textos o palabras en el fondo»). C, D y E cambian además sus
   letras por unas profesionales y que vayan con el producto. B conserva sus letras y recibe propuestas de fondo.
   Primero se proponen 2 o 3 opciones en una página `/editor/propuestas-<v>-<tema>` y se aplica la que elija el dueño.
   Orden del dueño (8-dic-2026): primero B, C, D y E. El diseño de F y G queda en pausa hasta que él lo pida.
