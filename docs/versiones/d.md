@@ -18,13 +18,7 @@ Revisar contra `docs/cro.md`. En la revisión del 7-dic la portada salió «Regu
 y la ficha «Regular» (`docs/revision-portada-y-ficha.md` › D).
 
 ## Pendientes
-- **Letras y fondos (8-dic):** el dueño elige A, B o C en `/editor/propuestas-d-fondos` (capturas en
-  `comparaciones/fondos-d-2026-12-08/`). Con su elección: poner las letras en un contenedor solo de D (cada pieza de
-  `d/registro.tsx` y el carrito, que sale fuera), los fondos en todas las partes de portada y ficha (`fondo` y
-  `palabra_fondo` en las plantillas; la llave nueva va en `herramientas/esquema-secciones.py`, `npm run admin:esquema` y
-  `npm run admin:generar`), una opción apagada de fábrica en la pieza compartida de premios, quitar las otras dos
-  opciones de `letras.ts` y `fondos.tsx`, y mover la carpeta de propuestas a `_para-borrar/`.
-- **Administrador:** las plantillas de D cambiaron el 8-dic (textos). Hay que recargarlas con el OK del dueño antes de
+- **Administrador:** las plantillas de D cambiaron el 8-dic (textos y «Sin Diluvium» en la portada). Hay que recargarlas con el OK del dueño antes de
   cualquier bajada completa (ver arriba).
 - Confirmar con el dueño su OK final a la propuesta de D del 7-dic (nota vieja).
 - El recorte del empleado joven sale en `index.d1` y en `product.d1` (`help_image`). Se cambia cuando «Web – Fotos
@@ -36,6 +30,13 @@ y la ficha «Regular» (`docs/revision-portada-y-ficha.md` › D).
 `docs/contexto-chat-version-d.md` (solo en esta Mac) · nota vieja `docs/versiones/notas/version-d-propuesta-2026-12-07.md`.
 
 ## Bitácora (la más nueva arriba)
+- 8-dic-2026. El dueño eligió la propuesta B «Agua», sin palabras en el fondo y con más detalles. Letras Bricolage
+  Grotesque (títulos) y Atkinson Hyperlegible Next (texto) en `d/letras.ts`, puestas en cada pieza de D con
+  `d/DisenoD.tsx` (registro) y en el carrito. Fondos en `d/fondos.tsx`, sin tocar plantillas: «blanco» se pinta
+  «claro» (degradado, manchas de luz, puntos), «gris» se pinta «ola» (ola arriba, rayas de agua, burbujas) y «marino»
+  se pinta «profundo». Las piezas compartidas de cd/ dentro de D toman el fondo desde afuera; en C y E no cambian.
+  Portada: las dos fotos unidas de orilla a orilla en el celular y más altas, «Sin Diluvium» en lugar de «Sin
+  compuerta», y Shark Tank abajo de «1 año de garantía». Propuestas movidas a `_para-borrar/2026-12-08/`.
 - 8-dic-2026. Cambios generales del dueño. Menú (Mapa 26) con aire, ícono alineado y sin cortes feos en 375 y 320; foto
   del empleado más grande y el menú cabe en una pantalla de 375×812. Frases quitadas («hecha en Los Mochis», «vista
   en…»); Los Mochis queda solo en la dirección de Contacto y en la pregunta de recoger en oficina. Tres propuestas de

@@ -53,7 +53,7 @@ export function PortadaD({ seccion }: PropsSeccion) {
                 <figcaption className="py-2 text-center text-[15px] font-bold tracking-wide text-white uppercase md:text-[17px]" style={{ background: f.color }}>
                   {f.etiqueta}
                 </figcaption>
-                <div className="relative aspect-[2/3] bg-[#f4f6f8] sm:aspect-[3/4] lg:aspect-[3/4]">
+                <div className="relative aspect-[2/3] bg-[#f4f6f8] sm:aspect-[3/4] lg:aspect-[2/3]">
                   <Image src={f.src} alt={f.alt} fill priority sizes="(min-width: 1024px) 320px, 50vw" className="object-cover" style={estiloFoto(a, f.campo)} {...marcaEditar(seccion.id, "", f.campo)} />
                 </div>
               </figure>
