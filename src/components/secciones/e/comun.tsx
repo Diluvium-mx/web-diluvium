@@ -18,9 +18,9 @@ export { BOTON_D as BOTON_E, BOTON_D_MARINO as BOTON_E_MARINO, BOTON_D_CONTORNO 
 export { claseFondoD as claseFondoE, IconoD as IconoE, CalificacionD as CalificacionE } from "../d/comun";
 
 /** Título de cada parte de E: solo el título, sin etiqueta arriba ni rayita amarilla abajo. */
-export function TituloE({ id, children, oscuro = false, centrado = false }: { id?: string; children: React.ReactNode; oscuro?: boolean; centrado?: boolean }) {
+export function TituloE({ id, children, oscuro = false, centrado = false, className = "" }: { id?: string; children: React.ReactNode; oscuro?: boolean; centrado?: boolean; className?: string }) {
   return (
-    <h2 id={id} className={`titulo-version m-0 text-[30px] leading-[1.15] md:text-[40px] ${oscuro ? "text-white" : "text-[#0b2545]"} ${centrado ? "text-center" : ""}`}>
+    <h2 id={id} className={`titulo-version m-0 text-[30px] leading-[1.15] md:text-[40px] ${oscuro ? "text-white" : "text-[#0b2545]"} ${centrado ? "text-center" : ""} ${className}`}>
       {children}
     </h2>
   );

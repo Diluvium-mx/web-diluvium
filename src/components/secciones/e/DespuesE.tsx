@@ -10,7 +10,7 @@ import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { tieneSonido } from "@/lib/videos";
 import { datosVenta, pesos, tx } from "../landing/datos";
 import { VideoAutomatico } from "../landing/VideoAutomatico";
-import { formato } from "../landing/formato";
+import { formatoE as formato } from "./formatoE";
 import { BOTON_E, BOTON_E_MARINO, claseFondoE, rellenarE, TARJETA_E, TituloE } from "./comun";
 
 export function DespuesE({ seccion, producto }: PropsSeccion) {

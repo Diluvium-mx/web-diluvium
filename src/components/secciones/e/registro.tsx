@@ -8,7 +8,7 @@ import type { PropsSeccion } from "../registro";
 import { TituloCD } from "../cd/TituloCD";
 import { ProductosCD } from "../cd/ProductosCD";
 import { ContactoCD } from "../cd/ContactoCD";
-import { CitaCD, HistoriaCD, PremiosCD } from "../cd/NosotrosCD";
+import { CitaCD, HistoriaCD } from "../cd/NosotrosCD";
 import { ArticuloCD, BlogCD } from "../cd/BlogCD";
 import type { Estilo } from "../cd/estilo";
 import { EncabezadoE } from "./EncabezadoE";
@@ -32,6 +32,7 @@ import { ResenasE } from "./ResenasE";
 import { PlegablesE } from "./PlegablesE";
 import { DespuesE } from "./DespuesE";
 import { OtrosE } from "./OtrosE";
+import { PremiosE } from "./PremiosE";
 import { conDisenoE } from "./DisenoE";
 
 type PiezaCD = ComponentType<PropsSeccion & { estilo: Estilo }>;
@@ -79,7 +80,8 @@ const PIEZAS: Record<string, ComponentType<PropsSeccion>> = {
   "e-productos": estiloE(ProductosCD),
   "e-contacto": estiloE(ContactoCD),
   "e-historia": estiloE(HistoriaCD),
-  "e-premios": estiloE(PremiosCD),
+  // Desde el 8-dic-2026 E tiene su propia pieza de premios (tarjetas que se pasan de lado).
+  "e-premios": PremiosE,
   "e-cita": estiloE(CitaCD),
   "e-blog": estiloE(BlogCD),
   "e-articulo": estiloE(ArticuloCD),

@@ -5,7 +5,7 @@ import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { marcaEditar } from "@/lib/mapa";
 import { tx } from "../landing/datos";
-import { formato } from "../landing/formato";
+import { formatoE as formato } from "./formatoE";
 import { claseFondoE, rellenarE, TituloE } from "./comun";
 import { ReproductorE } from "./ReproductorE";
 

@@ -12,7 +12,7 @@ import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { datosVenta } from "../landing/datos";
-import { formato } from "../landing/formato";
+import { formatoE as formato } from "./formatoE";
 import { claseFondoE, IconoE, rellenarE } from "./comun";
 
 export function PilaE({ seccion, producto }: PropsSeccion) {

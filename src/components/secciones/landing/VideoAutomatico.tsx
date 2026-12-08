@@ -21,6 +21,7 @@ export function VideoAutomatico({
   marca,
   fotoInmediata,
   tamanos,
+  conSonido,
 }: {
   src: string;
   poster: string;
@@ -34,6 +35,8 @@ export function VideoAutomatico({
   /** Primera pantalla: el primer cuadro sale al instante como foto (VideoGaleria › fotoInmediata). */
   fotoInmediata?: boolean;
   tamanos?: string;
+  /** Empieza con sonido (VideoGaleria › conSonido; portada de E, dueño 8-dic-2026). */
+  conSonido?: boolean;
 }) {
   const caja = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -49,7 +52,7 @@ export function VideoAutomatico({
 
   return (
     <div ref={caja} className="absolute inset-0">
-      <VideoGaleria src={src} poster={poster} alt={alt} activo={visible} estilo={estilo} marca={marca} tocaParaOir={tocaParaOir} sinSonido={sinSonido} fotoInmediata={fotoInmediata} tamanos={tamanos} />
+      <VideoGaleria src={src} poster={poster} alt={alt} activo={visible} estilo={estilo} marca={marca} tocaParaOir={tocaParaOir} sinSonido={sinSonido} fotoInmediata={fotoInmediata} tamanos={tamanos} conSonido={conSonido} />
     </div>
   );
 }

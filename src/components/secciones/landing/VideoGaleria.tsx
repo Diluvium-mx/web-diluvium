@@ -19,8 +19,9 @@ type Props = {
   activo: boolean;
   estilo?: CSSProperties;
   marca?: Record<string, string>;
-  /** Empieza con sonido (cuando la persona lo pidió con un toque, p. ej. «¿Cómo medir?»). Si el teléfono no lo deja,
-   *  empieza sin sonido y queda el botón para activarlo. */
+  /** Empieza con sonido (cuando la persona lo pidió con un toque, p. ej. «¿Cómo medir?», o el video de la portada de E,
+   *  dueño 8-dic-2026). Si el teléfono no lo deja, empieza sin sonido y el sonido entra solo con el primer toque que la
+   *  persona dé en la página (salvo que ese toque sea el botón de sonido); el botón sigue para quitarlo o ponerlo. */
   conSonido?: boolean;
   /** Ajuste de la foto antes de reproducir y del video: cover (llena el cuadro) o contain (se ve completo). */
   ajuste?: "cover" | "contain";
@@ -61,6 +62,10 @@ export function VideoGaleria({ src, poster, alt, activo, estilo, marca, conSonid
   const [destello, setDestello] = useState<"play" | "pausa" | null>(null);
   // Si la persona lo pausó, ya no se vuelve a reproducir solo al regresar a esta foto.
   const pausadoPorUsuario = useRef(false);
+  // conSonido: la persona ya decidió el sonido (o ya entró con su primer toque) y no se vuelve a encender solo.
+  const sonidoElegido = useRef(false);
+  // Hora del toque sobre el video que encendió el sonido: ese mismo toque no lo pausa.
+  const toqueEncendio = useRef(0);
 
   // Se reproduce solo al llegar (sin sonido) y se pausa al irse.
   useEffect(() => {
@@ -75,12 +80,31 @@ export function VideoGaleria({ src, poster, alt, activo, estilo, marca, conSonid
       (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
     if (pausadoPorUsuario.current || (ahorro && !conSonido)) return;
     v.muted = !conSonido;
+    let quitar = () => {};
     v.play().catch(() => {
       // El teléfono no dejó reproducir con sonido: sin sonido, con el botón para activarlo.
       v.muted = true;
       setMudo(true);
       v.play().catch(() => {});
+      if (!conSonido || sonidoElegido.current) return;
+      // El navegador solo deja el sonido después de un toque: el primero que dé la persona en la página lo enciende.
+      const alTocar = (e: Event) => {
+        quitar();
+        if (sonidoElegido.current || (e.target instanceof Element && e.target.closest("[data-boton-sonido]"))) return;
+        sonidoElegido.current = true;
+        if (e.target instanceof Node && v.parentElement?.contains(e.target)) toqueEncendio.current = Date.now();
+        v.muted = false;
+        setMudo(false);
+        if (v.paused && !pausadoPorUsuario.current) v.play().catch(() => {});
+      };
+      document.addEventListener("pointerdown", alTocar, { capture: true });
+      document.addEventListener("keydown", alTocar, { capture: true });
+      quitar = () => {
+        document.removeEventListener("pointerdown", alTocar, { capture: true });
+        document.removeEventListener("keydown", alTocar, { capture: true });
+      };
     });
+    return () => quitar();
   }, [activo, conSonido]);
 
   // La barra de avance se mueve una vez por cuadro mientras corre (transform: no repinta nada más).
@@ -105,6 +129,7 @@ export function VideoGaleria({ src, poster, alt, activo, estilo, marca, conSonid
   function alternar() {
     const v = video.current;
     if (!v) return;
+    if (Date.now() - toqueEncendio.current < 800) return;
     if (v.paused) {
       pausadoPorUsuario.current = false;
       v.play().catch(() => {});
@@ -119,6 +144,7 @@ export function VideoGaleria({ src, poster, alt, activo, estilo, marca, conSonid
   function sonido() {
     const v = video.current;
     if (!v) return;
+    sonidoElegido.current = true;
     v.muted = !v.muted;
     setMudo(v.muted);
     if (v.paused) {
@@ -193,6 +219,7 @@ export function VideoGaleria({ src, poster, alt, activo, estilo, marca, conSonid
             type="button"
             onClick={sonido}
             data-evento="mira_video"
+            data-boton-sonido=""
             aria-label={mudo ? "Activar el sonido" : "Quitar el sonido"}
             aria-pressed={!mudo}
             className="absolute right-3 bottom-4 z-[3] flex size-11 cursor-pointer items-center justify-center rounded-full bg-tinta/70 text-white"

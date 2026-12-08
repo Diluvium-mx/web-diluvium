@@ -7,7 +7,7 @@ import Image from "next/image";
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { calificacion, tx } from "../landing/datos";
-import { formato } from "../landing/formato";
+import { formatoE as formato } from "./formatoE";
 import { BOTON_E_CONTORNO, CalificacionE, claseFondoE, EstrellasE, Puente, rellenarE, resenaPorFoto, TARJETA_E, TituloE } from "./comun";
 
 export function ResenasCortasE({ seccion }: PropsSeccion) {

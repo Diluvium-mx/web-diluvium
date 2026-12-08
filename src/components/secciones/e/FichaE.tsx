@@ -16,7 +16,7 @@ import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { tieneSonido } from "@/lib/videos";
 import { mediosProducto, producto as buscarProducto } from "@/components/producto/catalogo";
 import { calificacion, conMensaje, datosVenta, PRODUCTO_PRINCIPAL, tx } from "../landing/datos";
-import { formato } from "../landing/formato";
+import { formatoE as formato } from "./formatoE";
 import { Galeria, type MedioGaleria } from "../landing/Galeria";
 import { TEXTOS_COMO_MEDIR, TEXTOS_COMPRA } from "../landing/textos";
 import { VentanaSharkTank } from "../landing/VentanaSharkTank";
@@ -94,21 +94,36 @@ export function FichaE({ seccion, producto }: PropsSeccion) {
               </a>
             )}
           </div>
+          {/* Dueño, 8-dic-2026: más orden debajo de la foto. El precio, los meses y el envío van juntos en un recuadro
+              azul claro, cada dato con su ícono en su renglón. */}
           {venta && (
-            <div className="mt-3">
+            <div className="mt-4 rounded-2xl bg-[#f2f6fb] p-4 ring-1 ring-[#dde6f0] md:p-5">
               <PrecioD precio={venta.precio} antes={venta.precioAntes} grande desde={variosPrecios ? tx(a, "from_text", "Desde") : undefined} />
-              {texto(a, "months_text") && <p className="m-0 mt-2.5 text-[18px] leading-snug font-semibold text-[#15803d]">{formato(t("months_text"))}</p>}
-              {texto(a, "shipping_text") && (
-                <p className="m-0 mt-2 flex items-center gap-2.5 text-[18px] leading-snug font-semibold text-[#0b2545]">
-                  <IconoE nombre="envio" className="size-6 text-[#0b2545]" />
-                  {formato(t("shipping_text"))}
-                </p>
+              {(texto(a, "months_text") || texto(a, "shipping_text")) && (
+                <ul className="m-0 mt-4 grid list-none gap-2.5 border-t border-[#d3deea] p-0 pt-4">
+                  {texto(a, "months_text") && (
+                    <li className="flex items-center gap-3 text-[17px] leading-snug font-semibold text-[#15803d] md:text-[18px]">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[#15803d] ring-1 ring-[#d3deea]">
+                        <IconoE nombre="meses" className="size-5" />
+                      </span>
+                      <span>{formato(t("months_text"))}</span>
+                    </li>
+                  )}
+                  {texto(a, "shipping_text") && (
+                    <li className="flex items-center gap-3 text-[17px] leading-snug font-semibold text-[#0b2545] md:text-[18px]">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0b2545] ring-1 ring-[#d3deea]">
+                        <IconoE nombre="envio" className="size-5" />
+                      </span>
+                      <span>{formato(t("shipping_text"))}</span>
+                    </li>
+                  )}
+                </ul>
               )}
             </div>
           )}
           {esPropio && texto(a, "text") && <p className="m-0 mt-3 text-[18px] leading-[1.55]">{formato(t("text"))}</p>}
           {venta && (
-            <div className="mt-5 rounded-xl border-2 border-[#0b2545] p-4 md:p-5">
+            <div className="mt-5 rounded-2xl bg-white p-4 shadow-[0_18px_40px_-28px_rgba(11,37,69,0.55)] ring-1 ring-[#c9d1db] md:p-5">
               <CompraE
                 tamanos={venta.tamanos}
                 enlaceMasAncha={texto(a, "wider_link") || undefined}
@@ -167,9 +182,9 @@ export function FichaE({ seccion, producto }: PropsSeccion) {
                 className="group inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-left text-[16px] leading-tight font-bold text-[#0b2545]"
                 etiqueta={t("shark_text")}
                 titulo={tx(a, "shark_popup_title", "Shark Tank México")}
-                foto={texto(a, "shark_image") || undefined}
-                alt={texto(a, "shark_alt") || undefined}
+                // Dueño, 8-dic-2026: sin foto, solo el video de YouTube, que empieza al tocar.
                 video={sharkVideo}
+                reproducir
                 cerrar={tx(a, "shark_close", "Seguir viendo la compuerta")}
               >
                 {sharkLogo && (

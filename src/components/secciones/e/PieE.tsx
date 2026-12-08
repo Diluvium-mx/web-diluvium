@@ -9,7 +9,7 @@ import { texto } from "@/lib/contenido";
 import { marcaEditar } from "@/lib/mapa";
 import { IconoFacebook, IconoInstagram, IconoLinkedin, IconoYoutube } from "@/components/comunes/Iconos";
 import { textoVersion, tx } from "../landing/datos";
-import { formato } from "../landing/formato";
+import { formatoE as formato } from "./formatoE";
 
 const REDES: Record<string, { nombre: string; Icono: typeof IconoFacebook }> = {
   facebook: { nombre: "Facebook", Icono: IconoFacebook },

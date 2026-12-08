@@ -1,6 +1,9 @@
 "use client";
 
 // La compra en la ficha de E (investigación, producto › 4 a 6 y 14). Junta lo mejor que ya existía:
+// Dueño, 8-dic-2026 («más orden» en el recuadro): dos pasos numerados, «1 ¿Cuánto mide su entrada?» (el recuadro de la medida y
+// «¿Cómo medir?») y «2 Elija su tamaño» (los tamaños en lista, uno por renglón, distinta de los cuadros de C y D). El
+// tamaño elegido queda marcado en la lista; ya no se repite abajo con «Eligió la…».
 // - «Elija su tamaño» con «¿Cómo medir?» al lado (la ventana con el video de B, ComoMedir);
 // - el recuadro de la medida de B (CompraFicha): escribe cuánto mide su entrada y se elige solo el tamaño que le queda,
 //   o le ofrece la hecha a la medida, la Mini o WhatsApp, con las mismas animaciones (versiones.css › .medida-*);
@@ -16,7 +19,7 @@ import { conMensaje, type Tamano } from "../landing/datos";
 import { ComoMedir } from "../landing/ComoMedir";
 import { IconoWhatsapp } from "../landing/piezas";
 import type { TextosCompra, TextosComoMedir } from "../landing/textos";
-import { anadirAlCarrito, BotonesTamanoD, pesosD } from "../d/ElegirTamanoD";
+import { anadirAlCarrito, hastaCm, pesosD } from "../d/ElegirTamanoD";
 import { BOTON_D, IconoD } from "../d/comun";
 
 /** Avisa a la medición de algo que no es un clic (escribir la medida). */
@@ -90,6 +93,18 @@ const Angosto = () => (
     </g>
   </svg>
 );
+
+function TituloPaso({ numero, children, extra }: { numero?: number; children: ReactNode; extra?: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+      <p className="m-0 flex items-center gap-2.5 font-titulo text-[20px] leading-tight font-bold">
+        {numero && <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0b2545] text-[16px] font-extrabold text-[#ffc83d]">{numero}</span>}
+        {children}
+      </p>
+      {extra}
+    </div>
+  );
+}
 
 const BOTON_AZUL = "mt-2 flex min-h-12 w-full items-center justify-center rounded-xl bg-[#0b2545] px-4 text-center font-titulo text-[17px] font-semibold text-white hover:bg-[#13345e]";
 
@@ -170,6 +185,17 @@ export function CompraE({
   const conMedidas = tamanos.length > 1 && tamanos.every((x) => RANGO.test(x.medidas));
   const variosPrecios = new Set(tamanos.map((x) => x.precio)).size > 1;
   const visto = t ?? base;
+  const hasta = hastaCm(tamanos);
+  const pasoMedida = !!textos.medida && conMedidas;
+  const comoMedir =
+    textos.comoMedir && conMedidas ? (
+      <ComoMedir
+        texto={textos.comoMedir}
+        tamanos={tamanos.map((x) => ({ nombre: x.nombre, medidas: x.medidas }))}
+        textos={textos.comoMedirVentana}
+        className="min-h-11 cursor-pointer text-[17px] font-semibold text-[#0b2545] underline decoration-[#ffc83d] decoration-[3px] underline-offset-4"
+      />
+    ) : null;
 
   const cm = Number(medida.replace(",", "."));
   const cmEscrito = medida.replace(",", ".");
@@ -206,24 +232,21 @@ export function CompraE({
     <div className="text-[#0b2545]">
       {tamanos.length > 1 && (
         <div ref={caja} id="tamanos" className="scroll-mt-28">
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-            <p className="m-0 font-titulo text-[21px] font-semibold">{textos.tamano}</p>
-            {textos.comoMedir && conMedidas && (
-              <ComoMedir
-                texto={textos.comoMedir}
-                tamanos={tamanos.map((x) => ({ nombre: x.nombre, medidas: x.medidas }))}
-                textos={textos.comoMedirVentana}
-                className="min-h-11 cursor-pointer text-[17px] font-semibold text-[#0b2545] underline decoration-[#ffc83d] decoration-[3px] underline-offset-4"
-              />
-            )}
-          </div>
-
+          {pasoMedida ? (
+            <TituloPaso numero={1}>
+              {textos.medida}
+            </TituloPaso>
+          ) : (
+            <TituloPaso extra={comoMedir}>{textos.tamano}</TituloPaso>
+          )}
           {textos.medida && conMedidas && (
-            <div className="mt-2 rounded-xl bg-[#f4f6f8] px-3.5 py-3">
-              <label htmlFor={`${id}-medida`} className="block font-titulo text-[17px] leading-5 font-semibold">
+            <div className="mt-2.5 rounded-xl bg-[#f4f6f8] px-3.5 py-3">
+              {/* La pregunta ya es el título del paso 1: aquí solo para lectores de pantalla. */}
+              <label htmlFor={`${id}-medida`} className="sr-only">
                 {textos.medida}
               </label>
-              <div className="relative mt-1.5 w-36">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <div className="relative w-36">
                 <input
                   id={`${id}-medida`}
                   type="text"
@@ -236,6 +259,8 @@ export function CompraE({
                   className="h-12 w-full rounded-lg border-2 border-[#c9d1db] bg-white pr-11 pl-3 text-[18px] font-semibold text-[#0b2545] placeholder:font-normal placeholder:text-[#6b7686] focus:border-[#0b2545] focus:outline-none"
                 />
                 <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[16px] text-[#4a5568]">cm</span>
+              </div>
+              {comoMedir}
               </div>
               <div id={`${id}-resultado`} aria-live="polite" className={`medida-crece grid ${resultado ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                 <div className="min-h-0 overflow-hidden">
@@ -290,31 +315,58 @@ export function CompraE({
             </div>
           )}
 
-          <div className="mt-3">
-            <BotonesTamanoD
-              tamanos={tamanos}
-              elegido={elegido}
-              elegir={(n) => {
-                setElegido(n);
-                setAviso("");
-                medir("elige_tamano");
-              }}
-              textos={{ masAncha: textos.masAncha, masAnchaTexto: textos.masAnchaTexto, agotado: textos.agotado }}
-              enlaceMasAncha={enlaceMasAncha}
-            />
+          {pasoMedida && (
+            <div className="mt-5 border-t border-[#dde2e8] pt-4">
+              <TituloPaso numero={2}>{textos.tamano}</TituloPaso>
+            </div>
+          )}
+          <div role="radiogroup" aria-label={textos.tamano} className="mt-2.5 divide-y divide-[#dde2e8] overflow-hidden rounded-xl border border-[#c9d1db]">
+            {tamanos.map((x) => {
+              const si = x.id === elegido;
+              const agotado = x.existencias === 0;
+              return (
+                <button
+                  key={x.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={si}
+                  disabled={agotado}
+                  onClick={() => {
+                    setElegido(x.id);
+                    setAviso("");
+                    medir("elige_tamano");
+                  }}
+                  className={`flex min-h-14 w-full cursor-pointer items-center gap-3 px-3.5 py-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${si ? "bg-[#0b2545] text-white" : "bg-white text-[#0b2545] hover:bg-[#f2f6fb]"}`}
+                >
+                  <span aria-hidden="true" className={`flex size-[22px] shrink-0 items-center justify-center rounded-full border-2 ${si ? "border-[#ffc83d]" : "border-[#9fb3c8]"}`}>
+                    {si && <span className="size-2.5 rounded-full bg-[#ffc83d]" />}
+                  </span>
+                  <span className="flex-1 font-titulo text-[18px] leading-tight font-bold">{conMedidas ? x.medidas : x.nombre}</span>
+                  {(conMedidas || variosPrecios || agotado) && <span className={`text-[15px] ${si ? "text-white/85" : "text-[#4a5568]"}`}>{agotado ? textos.agotado : conMedidas ? x.nombre : pesosD(x.precio)}</span>}
+                </button>
+              );
+            })}
           </div>
+          {conMedidas && enlaceMasAncha && hasta && (
+            <a
+              href={enlaceMasAncha}
+              {...(/^https?:/.test(enlaceMasAncha) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="mt-2 flex min-h-14 items-center gap-3 rounded-xl border-2 border-dashed border-[#9a6700] bg-[#fffaeb] px-3.5 py-2 text-[#7a5200] no-underline"
+            >
+              <IconoD nombre="ancho" className="size-[22px]" />
+              <span className="flex-1 leading-tight">
+                <span className="block font-titulo text-[17px] font-bold">{textos.masAncha.replace("{hasta}", String(hasta))}</span>
+                <span className="block text-[15px]">{textos.masAnchaTexto}</span>
+              </span>
+              <span aria-hidden="true" className="text-[22px]">
+                ›
+              </span>
+            </a>
+          )}
         </div>
       )}
 
-      <div aria-live="polite">
-        {t && tamanos.length > 1 && (
-          <p className="m-0 mt-4 text-[18px]">
-            {textos.elegiste} <strong>{t.nombre}</strong>
-            {t.medidas ? ` (${t.medidas})` : ""}
-          </p>
-        )}
-      </div>
-      <button ref={boton} type="button" onClick={anadir} disabled={t?.existencias === 0} data-evento="agrega_carrito" className={`${BOTON_D} ${tamanos.length > 1 ? "mt-3" : ""} w-full text-[20px] sm:w-full`}>
+      <button ref={boton} type="button" onClick={anadir} disabled={t?.existencias === 0} data-evento="agrega_carrito" className={`${BOTON_D} ${tamanos.length > 1 ? "mt-4" : ""} w-full text-[20px] sm:w-full`}>
         {textos.anadir}
         <svg viewBox="0 0 24 24" className="size-6 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
           <path d="M3 4h2.2l2.1 10.6a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.2" />
@@ -329,7 +381,7 @@ export function CompraE({
       )}
 
       {garantias.length > 0 && (
-        <ul className="m-0 mt-4 grid list-none gap-2.5 p-0">
+        <ul className="m-0 mt-4 grid list-none gap-2.5 border-t border-[#dde2e8] p-0 pt-4">
           {garantias.map((g) => (
             <li key={g.id} data-pieza={g.id} className="flex items-center gap-3 text-[17px] leading-snug font-semibold">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#e8f5ec] text-[#15803d]">

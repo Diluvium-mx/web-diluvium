@@ -18,8 +18,8 @@
     "cart_label": "Carrito, {n} artículos",
     "help_title": "¿No sabe cuál necesita?",
     "help_button": "Le ayudamos por WhatsApp",
-    "help_image": "/media/arcads/aprobadas/c1-ayuda-empleado-celular-sin-fondo.png",
-    "help_alt": "Empleado de Diluvium con su celular, listo para atenderle"
+    "help_image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png",
+    "help_alt": "Empleado de Diluvium con polo azul atendiendo por WhatsApp desde su celular"
    },
    "bloques": [
     {
@@ -178,21 +178,6 @@
    "bloques": []
   },
   {
-   "id": "e_problema",
-   "tipo": "e-problema",
-   "ajustes": {
-    "fondo": "gris",
-    "heading": "Una sola lluvia fuerte puede costarle ==años de esfuerzo==",
-    "image": "/media/arcads/aprobadas/g10-nosotros-despues-inundacion.webp",
-    "alt": "Sala y comedor de una casa después de una inundación, con lodo en el piso y los muebles amontonados",
-    "focal": "50% 50%",
-    "stat": "157 mil pesos",
-    "stat_text": "pagaron en promedio las aseguradoras por cada casa dañada en las lluvias de octubre de 2025.",
-    "stat_source": "Fuente AMIS (Asociación Mexicana de Instituciones de Seguros), informe de enero de 2026."
-   },
-   "bloques": []
-  },
-  {
    "id": "e_resultado",
    "tipo": "e-resultado",
    "ajustes": {
@@ -234,10 +219,68 @@
    ]
   },
   {
+   "id": "e_problema",
+   "tipo": "e-problema",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "Una sola lluvia fuerte puede costarle ==años de esfuerzo==",
+    "image": "/media/arcads/aprobadas/g10-nosotros-despues-inundacion.webp",
+    "alt": "Sala y comedor de una casa después de una inundación, con lodo en el piso y los muebles amontonados",
+    "focal": "50% 50%",
+    "stat": "157 mil pesos",
+    "stat_text": "pagaron en promedio las aseguradoras por cada casa dañada en las lluvias de octubre de 2025.",
+    "stat_source": "Fuente AMIS (Asociación Mexicana de Instituciones de Seguros), informe de enero de 2026."
+   },
+   "bloques": []
+  },
+  {
+   "id": "e_usos",
+   "tipo": "e-usos",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "En su casa, su cochera o ==su negocio=="
+   },
+   "bloques": [
+    {
+     "id": "place_casa",
+     "tipo": "place",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/tipoB-2-abierta-sala-casa-azul.webp",
+      "alt": "Casa azul con la puerta abierta y la compuerta Diluvium puesta en la entrada",
+      "heading": "En su casa",
+      "text": "En la puerta de la calle o la del patio, por donde se mete el agua.",
+      "focal": "50% 50%"
+     }
+    },
+    {
+     "id": "place_cochera",
+     "tipo": "place",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/tipoE-3-real-cochera-carro-planta.webp",
+      "alt": "Desde adentro, la compuerta Diluvium puesta y afuera la cochera con el carro",
+      "heading": "En su cochera",
+      "text": "Con la compuerta hecha a la medida, hasta 2.5 m de ancho.",
+      "focal": "50% 50%"
+     }
+    },
+    {
+     "id": "place_negocio",
+     "tipo": "place",
+     "ajustes": {
+      "image": "/media/resenas/fGEWjtz7Cm-card-small.jpg",
+      "alt": "Entrada de un negocio con la compuerta Diluvium puesta",
+      "heading": "En su negocio",
+      "text": "Para que el agua no le eche a perder la mercancía.",
+      "focal": "50% 60%"
+     }
+    }
+   ]
+  },
+  {
    "id": "e_pasos",
    "tipo": "e-pasos",
    "ajustes": {
-    "fondo": "gris",
+    "fondo": "blanco",
     "heading": "Lista en ==3 simples pasos==",
     "table_size": "Tamaño",
     "table_width": "Ancho de entrada",
@@ -276,7 +319,7 @@
      "id": "step_3",
      "tipo": "step",
      "ajustes": {
-      "heading": "Llega a casa lista para poner",
+      "heading": "Llega a casa lista para colocar",
       "image": "/media/files/Frame_603.jpg",
       "alt": "Dibujo de una puerta con la compuerta puesta",
       "focal": "50% 53%",
@@ -328,131 +371,34 @@
    ]
   },
   {
-   "id": "e_usos",
-   "tipo": "e-usos",
-   "ajustes": {
-    "fondo": "gris",
-    "heading": "En su casa, su cochera o ==su negocio=="
-   },
-   "bloques": [
-    {
-     "id": "place_casa",
-     "tipo": "place",
-     "ajustes": {
-      "image": "/media/arcads/aprobadas/tipoB-2-abierta-sala-casa-azul.webp",
-      "alt": "Casa azul con la puerta abierta y la compuerta Diluvium puesta en la entrada",
-      "heading": "En su casa",
-      "text": "En la puerta de la calle o la del patio, por donde se mete el agua.",
-      "focal": "50% 50%"
-     }
-    },
-    {
-     "id": "place_cochera",
-     "tipo": "place",
-     "ajustes": {
-      "image": "/media/arcads/aprobadas/tipoE-3-real-cochera-carro-planta.webp",
-      "alt": "Desde adentro, la compuerta Diluvium puesta y afuera la cochera con el carro",
-      "heading": "En su cochera",
-      "text": "Con la compuerta hecha a la medida, hasta 2.5 m de ancho.",
-      "focal": "50% 50%"
-     }
-    },
-    {
-     "id": "place_negocio",
-     "tipo": "place",
-     "ajustes": {
-      "image": "/media/resenas/fGEWjtz7Cm-card-small.jpg",
-      "alt": "Entrada de un negocio con la compuerta Diluvium puesta",
-      "heading": "En su negocio",
-      "text": "Para que el agua no le eche a perder la mercancía.",
-      "focal": "50% 60%"
-     }
-    }
-   ]
-  },
-  {
-   "id": "e_resenas_portada",
-   "tipo": "e-resenas",
+   "id": "e_fundador",
+   "tipo": "e-fundador",
    "ajustes": {
     "fondo": "blanco",
-    "heading": "==Más de 2000 compuertas== han protegido estos hogares en todo México 👇🏻",
-    "summary_text": "+2,000 compuertas vendidas",
-    "min_stars": 1,
-    "all_text": "Todas",
-    "more_button": "Ver 10 reseñas más de {n}",
-    "read_more_text": "Ver más",
-    "viewer_title": "Reseña {n} de {total}",
-    "prev_button": "Anterior",
-    "next_button": "Siguiente",
-    "close_text": "Cerrar",
-    "open_count": 3,
-    "first_button": "Ver las {n} reseñas"
+    "heading": "No solo vendemos compuertas. ==Protegemos hogares==.",
+    "text": "Cada año veíamos a familias perder lo que les costó años. Encontramos soluciones en otros países, pero muy básicas para México. Así que hicimos la nuestra, más práctica y pensada para las casas de aquí.\n\nDespués de meses de prueba y error llegó la compuerta que hoy protege a miles de familias en todo México. ",
+    "signature": "-Equipo de Diluvium",
+    "image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png",
+    "alt": "Empleado de Diluvium con polo azul atendiendo por WhatsApp desde su celular",
+    "shark_text": "Así como lo vio en Shark Tank México",
+    "shark_logo": "/media/files/shark-tank-logo-recortado.png",
+    "shark_video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
+    "shark_popup_title": "Temporada 10 Shark Tank México",
+    "shark_image": "/media/files/Frame_864.jpg",
+    "shark_alt": "Luis en el set de Shark Tank México",
+    "shark_close": "Seguir viendo la página",
+    "link": "/pages/nosotros",
+    "link_text": "Conozca toda nuestra historia",
+    "image_cutout": true
    },
-   "bloques": [
-    {
-     "id": "tema_1",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Fácil de poner",
-      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
-     }
-    },
-    {
-     "id": "tema_2",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Buena calidad",
-      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
-     }
-    },
-    {
-     "id": "tema_3",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Llegó rápido",
-      "words": "llego, envio, entrega, rapido"
-     }
-    },
-    {
-     "id": "tema_4",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Tranquilidad",
-      "words": "tranquil, paz, duerm, dormir, preocup"
-     }
-    },
-    {
-     "id": "tema_5",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "No pasa el agua",
-      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
-     }
-    },
-    {
-     "id": "tema_6",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Buen servicio",
-      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
-     }
-    },
-    {
-     "id": "hidden_1",
-     "tipo": "hidden_review",
-     "ajustes": {
-      "name": "Guadalupe",
-      "text": "Mi puerta mide 3.90, no me funciona"
-     }
-    }
-   ]
+   "bloques": []
   },
   {
    "id": "e_premios_portada",
    "tipo": "e-premios",
    "ajustes": {
     "fondo": "gris",
-    "heading": "🏆 Reconocimientos y ==premios==",
+    "heading": "Reconocimientos y ==premios==",
     "text": "Nuestro esfuerzo ha sido reconocido en varias ocasiones, lo que nos motiva a seguir creciendo."
    },
    "bloques": [
@@ -523,27 +469,81 @@
    ]
   },
   {
-   "id": "e_fundador",
-   "tipo": "e-fundador",
+   "id": "e_resenas_portada",
+   "tipo": "e-resenas",
    "ajustes": {
     "fondo": "blanco",
-    "heading": "No solo vendemos compuertas. ==Protegemos hogares==.",
-    "text": "Cada año veíamos a familias perder lo que les costó años. Encontramos soluciones en otros países, pero muy básicas para México. Así que hicimos la nuestra, más práctica y pensada para las casas de aquí.\n\nDespués de meses de prueba y error llegó la compuerta que hoy protege a miles de familias en todo México. ",
-    "signature": "-Equipo de Diluvium",
-    "image": "/media/arcads/aprobadas/c1-ayuda-empleado-celular-sin-fondo.png",
-    "alt": "Empleado de Diluvium con su celular, listo para atenderle",
-    "shark_text": "Véanos en Shark Tank México",
-    "shark_logo": "/media/files/shark-tank-logo-recortado.png",
-    "shark_video": "https://www.youtube.com/watch?v=BZDYqZTzlzo",
-    "shark_popup_title": "Temporada 10 Shark Tank México",
-    "shark_image": "/media/files/Frame_864.jpg",
-    "shark_alt": "Luis en el set de Shark Tank México",
-    "shark_close": "Seguir viendo la página",
-    "link": "/pages/nosotros",
-    "link_text": "Conozca toda nuestra historia",
-    "image_cutout": true
+    "heading": "==Más de 2000 compuertas== han protegido estos hogares en todo México",
+    "summary_text": "+2,000 compuertas vendidas",
+    "min_stars": 1,
+    "all_text": "Todas",
+    "more_button": "Ver 10 reseñas más de {n}",
+    "read_more_text": "Ver más",
+    "viewer_title": "Reseña {n} de {total}",
+    "prev_button": "Anterior",
+    "next_button": "Siguiente",
+    "close_text": "Cerrar",
+    "open_count": 3,
+    "first_button": "Ver las {n} reseñas"
    },
-   "bloques": []
+   "bloques": [
+    {
+     "id": "tema_1",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Fácil de poner",
+      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
+     }
+    },
+    {
+     "id": "tema_2",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buena calidad",
+      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
+     }
+    },
+    {
+     "id": "tema_3",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Llegó rápido",
+      "words": "llego, envio, entrega, rapido"
+     }
+    },
+    {
+     "id": "tema_4",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Tranquilidad",
+      "words": "tranquil, paz, duerm, dormir, preocup"
+     }
+    },
+    {
+     "id": "tema_5",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "No pasa el agua",
+      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
+     }
+    },
+    {
+     "id": "tema_6",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buen servicio",
+      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
+     }
+    },
+    {
+     "id": "hidden_1",
+     "tipo": "hidden_review",
+     "ajustes": {
+      "name": "Guadalupe",
+      "text": "Mi puerta mide 3.90, no me funciona"
+     }
+    }
+   ]
   },
   {
    "id": "e_dudas_portada",

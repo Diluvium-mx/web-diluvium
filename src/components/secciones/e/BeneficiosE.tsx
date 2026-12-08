@@ -7,7 +7,7 @@ import Image from "next/image";
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
-import { formato } from "../landing/formato";
+import { formatoE as formato } from "./formatoE";
 import { VideoYoutubeC } from "../c/VideosC";
 import { claseFondoE, rellenarE, TARJETA_E, TituloE } from "./comun";
 

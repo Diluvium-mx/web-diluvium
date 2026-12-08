@@ -7,7 +7,7 @@ import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { datosVenta, pesos, tx } from "../landing/datos";
-import { formato } from "../landing/formato";
+import { formatoE as formato } from "./formatoE";
 import { claseFondoE, rellenarE, TARJETA_E, TituloE } from "./comun";
 
 export function FamiliaE({ seccion }: PropsSeccion) {

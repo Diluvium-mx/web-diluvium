@@ -32,6 +32,15 @@ const TRAZOS: Record<string, ReactNode> = {
   blog: <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7" />,
 };
 
+function IconoWhatsappContorno({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d="M3.4 20.6l1.35-4.3A8.6 8.6 0 1 1 7.9 19.5z" />
+      <path d="M9 8.3c.2-.5.6-.7.9-.7h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.1.6 0l.6-.5c.2-.1.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.2.7-.6.9-.6.3-1.6.5-3-.1a9.6 9.6 0 0 1-4.6-4.6c-.6-1.4-.4-2.4-.1-3z" />
+    </svg>
+  );
+}
+
 function IconoPagina({ nombre }: { nombre?: string }) {
   return (
     <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
@@ -81,16 +90,18 @@ export function EncabezadoECliente({
       <header data-seccion="e-encabezado" className="sticky top-0 z-40 border-b border-[#dde2e8] bg-white text-[#0b2545] shadow-[0_4px_16px_-12px_rgba(11,37,69,0.5)]">
         <div className="marco-version grid h-[64px] grid-cols-[1fr_auto_1fr] items-center gap-2 md:h-[68px]">
           <div className="flex items-center gap-3 justify-self-start">
+            {/* Dueño, 8-dic-2026: el menú ya no es el botón azul de D. Comparte el fondo blanco del encabezado; solo
+                las tres rayas azules escalonadas y la palabra «Menú», con un fondo suave al pasar el dedo. */}
             <button
               type="button"
               onClick={() => menu.current?.showModal()}
               aria-haspopup="dialog"
-              className="flex h-12 cursor-pointer items-center gap-2 rounded-xl bg-[#0b2545] px-3 font-titulo text-[16px] font-semibold text-white hover:bg-[#13345e] md:px-3.5 md:text-[17px]"
+              className="group -ml-2 flex h-12 cursor-pointer items-center gap-2.5 rounded-full px-2 font-titulo text-[16px] font-bold text-[#0b2545] hover:bg-[#eef4fb] md:text-[17px]"
             >
-              <span className="flex flex-col gap-[4px]" aria-hidden="true">
-                <span className="h-[2.5px] w-5 rounded bg-current" />
-                <span className="h-[2.5px] w-5 rounded bg-current" />
-                <span className="h-[2.5px] w-5 rounded bg-current" />
+              <span className="flex flex-col items-start gap-[5px]" aria-hidden="true">
+                <span className="h-[2.5px] w-6 rounded bg-[#1d6fbf]" />
+                <span className="h-[2.5px] w-[18px] rounded bg-[#1d6fbf] transition-[width] group-hover:w-6" />
+                <span className="h-[2.5px] w-3 rounded bg-[#1d6fbf] transition-[width] group-hover:w-6" />
               </span>
               {textos.menu}
             </button>
@@ -119,9 +130,10 @@ export function EncabezadoECliente({
                 rel="noopener noreferrer"
                 data-evento="toca_whatsapp"
                 aria-label={textos.whatsappMenu}
-                className="flex size-12 items-center justify-center rounded-full bg-[#15803d] text-white hover:bg-[#116932] md:w-auto md:gap-2 md:rounded-xl md:px-4 md:font-titulo md:text-[16px] md:font-semibold"
+                className="flex size-12 items-center justify-center rounded-full text-[#15803d] hover:bg-[#ecf7f0] md:w-auto md:gap-1.5 md:px-3 md:font-titulo md:text-[16px] md:font-semibold"
               >
-                <IconoWhatsapp className="size-6 md:size-5" />
+                {/* Dueño, 8-dic-2026: solo el ícono de WhatsApp con un contorno delgado, sin el círculo verde. */}
+                <IconoWhatsappContorno className="size-7" />
                 <span className="hidden md:inline">{textos.whatsapp}</span>
               </a>
             )}
@@ -155,7 +167,7 @@ export function EncabezadoECliente({
                 <span className={`grid items-end ${ayuda.foto ? "grid-cols-[58%_minmax(0,1fr)]" : ""}`}>
                   {ayuda.foto && (
                     // El empleado sale del fondo del recuadro, sin círculo, con los brazos sobre el botón.
-                    <Image src={ayuda.foto} loading="eager" alt={ayuda.alt} width={912} height={735} sizes="(min-width: 1024px) 260px, 58vw" className="mt-3 block h-auto w-full [filter:drop-shadow(0_6px_10px_rgba(0,0,0,0.35))]" />
+                    <Image src={ayuda.foto} loading="eager" alt={ayuda.alt} width={1217} height={941} sizes="(min-width: 1024px) 260px, 58vw" className="mt-3 block h-auto w-full [filter:drop-shadow(0_6px_10px_rgba(0,0,0,0.35))]" />
                   )}
                   {ayuda.titulo && <span className="self-center py-4 pr-4 pl-3 font-titulo text-[20px] leading-[1.15] font-bold text-balance min-[360px]:text-[22px]">{ayuda.titulo}</span>}
                 </span>

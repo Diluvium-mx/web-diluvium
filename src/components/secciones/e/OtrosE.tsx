@@ -7,7 +7,7 @@ import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { datosVenta, pesos, textoVersion, tx } from "../landing/datos";
-import { formato } from "../landing/formato";
+import { formatoE as formato } from "./formatoE";
 import { claseFondoD, TARJETA_D } from "../d/comun";
 import { TituloE } from "./comun";
 

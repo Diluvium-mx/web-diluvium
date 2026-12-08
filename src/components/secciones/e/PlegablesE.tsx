@@ -8,7 +8,7 @@
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { TextoRico } from "@/components/comunes/Texto";
-import { formato } from "../landing/formato";
+import { formatoE as formato } from "./formatoE";
 import { datosVenta, tx } from "../landing/datos";
 import { claseFondoE, rellenarE, TituloE } from "./comun";
 import { SaltarFicha } from "./SaltarFicha";

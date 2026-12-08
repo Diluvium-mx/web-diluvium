@@ -16,7 +16,7 @@ import type { CSSProperties } from "react";
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { calificacion, textoVersion, tx } from "../landing/datos";
-import { formato } from "../landing/formato";
+import { formatoE as formato } from "./formatoE";
 import { ListaResenasC } from "../c/ListaResenasC";
 import { claseFondoE, EstrellasE, Puente, RESENAS, rellenarE, TituloE } from "./comun";
 
