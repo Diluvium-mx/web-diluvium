@@ -29,6 +29,11 @@ alternativo, y cada uno la pone en su versión. Catálogo: `docs/imagenes/catalo
    cambia (en el catálogo viejo, G12 mochila de emergencia).
 3. **Sin foto real**: X1 (cinta de medir de 60 cm) y F-nueva1 (cochera ancha con poste). Pedirle al dueño una foto
    con el celular o quitarlas.
+5. **P1-P4, fotos del problema para C** (pedido de «Web C – Diseño», 8-dic). 4 fotos horizontales 16:9 (1920x1072, como g10 y g11; cambio de C, 8-dic) de daños
+   después de una inundación en una casa o calle de clase media: marca de lodo en la pared, sala mojada, muebles
+   arruinados, calle con agua. Sin compuerta, sin personas (solo manos o pies) y sin lluvia. Van en
+   `index.c1` › `c_problema_portada` (Mapa C1-I3 #414, carrusel) y en `page.nosotros.c1` › `c_titulo_nosotros_c1`
+   (C1-N1 #4). Primero la lista con captura marcada para el OK del dueño. Ya aprobadas, ruta y texto alternativo a C.
 4. **Fotos de reserva**: B3, B5, D2 y B6 (B6 enseña el número de una casa: no se usa así).
 
 ## Leer
@@ -37,6 +42,8 @@ alternativo, y cada uno la pone en su versión. Catálogo: `docs/imagenes/catalo
 `imagenes-arcads.md`).
 
 ## Bitácora (la más nueva arriba)
+- 8-dic-2026. El dueño aprobó G22 y G21 con el señor de lentes (`aprobadas/g22-contacto-empleado-lentes-telefono.webp`, `g21-nosotros-empleado-lentes-escritorio.webp`). Pidió que en C sea el de lentes en todos lados (avisado a C). Rutas mandadas a B, C, D y E. La G21 vieja sigue en aprobadas hasta que todas cambien la ruta.
+- 8-dic-2026. El dueño aprobó G24-B (con lentes) y G24-C, recortes limpiados a mano (`aprobadas/g24-empleado-40-*`). G25 se queda como está (dueño). A2 y las v1 a `arcads-sin-usar`. Siguen G22 y G21 con el señor elegido, y P1-P4 para C.
 - 8-dic-2026. Encargo nuevo (por Coordinación): propuestas de G24 a los 40 años. Captura nueva del recorte (más
   grande en el celular) en `docs/imagenes/hojas/comunes-2026-12-08/lista-g24-recorte.jpg`. Plan enseñado al dueño:
   tanda 1 G24 (3 señores) y G25 (2); tanda 2 G22 y G21 con el señor elegido. El recorte se hará en la Mac (Vision de
