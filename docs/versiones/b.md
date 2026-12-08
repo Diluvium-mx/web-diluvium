@@ -19,7 +19,6 @@ entonces la ficha ganó beneficios, video con controles, lo que trae la caja y e
   del fundador).
 - Quedan emojis en títulos de B (👇🏻 en preguntas, 🤔 en «¿Su entrada mide más de 120 cm?»); la regla del 8-dic pide
   íconos, no emojis. Esperan a la ronda de CRO.
-- La foto de Contacto (Mapa B1 5) y la de Nosotros esperan al empleado de unos 40 años (chat «Web – Fotos comunes»).
 
 ## Decisiones del dueño que no se regresan
 - La portada usa el mismo muro de reseñas que la ficha (`dos_columnas`), con 4 elegidas y «Ver más» ahí mismo.
@@ -35,6 +34,8 @@ entonces la ficha ganó beneficios, video con controles, lo que trae la caja y e
 `docs/administrador.md` › Versiones de la página para pruebas · `docs/revision-portada-y-ficha.md` › B.
 
 ## Bitácora (la más nueva arriba)
+- 8-dic-2026. Fotos nuevas del empleado de unos 40 años (aprobadas por el dueño en «Web – Fotos comunes»). G22 en el
+  primer bloque de Contacto y G21 en la cita de Nosotros. «Lista para poner» pasó a «lista para colocar» en portada y ficha.
 - 8-dic-2026. El dueño eligió los fondos «Cielo» y quedaron en toda la portada, la ficha y las demás páginas de B.
   Palabra resaltada en 13 títulos. La página de propuestas se movió a `_para-borrar/2026-12-08/`.
 - 8-dic-2026. Frases descartadas fuera de las 11 plantillas de B y de `landing/preguntas-banco.ts` (lo comparten C, G
