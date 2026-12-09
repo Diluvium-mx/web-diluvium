@@ -1,4 +1,4 @@
-// Letras de la versión E (dueño, 8-dic-2026: eligió las letras de la opción «Agua clara»). Solo se cargan aquí y se
+// Letras de la versión C (dueño, 8-dic-2026: eligió las letras de la opción «Agua clara»). Solo se cargan aquí y se
 // ponen en el contenedor de E (DisenoE) con --font-titulo y --font-texto, así las piezas que E comparte (cd/,
 // ListaResenasC) toman estas letras sin cambiar las de C y D. Nunca van en src/app/(versiones)/layout.tsx ni en
 // globals.css. Para un cliente de 40 a 60 años que lee en el celular: títulos modernos y gruesos y un texto muy claro.

@@ -1,4 +1,4 @@
-// Sección «landing-video»: un video con controles en la página (Producto de B1, revisión de portada contra ficha, dueño
+// Sección «landing-video»: un video con controles en la página (Producto de F1, revisión de portada contra ficha, dueño
 // 7-dic-2026: el video de cómo se pone solo estaba dentro de la galería). Título, una línea, el video con su portada y
 // el texto del botón de play. Se toca para verlo, con sonido (ReproductorVersion).
 

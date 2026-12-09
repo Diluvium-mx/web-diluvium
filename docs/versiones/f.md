@@ -1,108 +1,68 @@
 # Versión F · hoja del chat «Web F – Diseño»
 
-**Qué es.** Replica cómo vende bebbia.com, contada con la compuerta. La ficha es un configurador (una sola plantilla
-para los 7 productos).
+> **Letras nuevas (dueño, 9-dic-2026).** **En pausa:** no se trabaja hasta que el dueño la reactive. Esta versión antes se llamaba **B**. Lo escrito en esta hoja
+> antes del 9-dic-2026 usa las letras viejas: B = hoy F, C = hoy A, D = hoy B, E = hoy C, F = hoy G, G = hoy H, y
+> la «A» de antes (la tienda de hoy) es la 0. Tabla completa en `docs/sesiones.md` › Las versiones.
 
-**Direcciones.** `/v/f1` · `/v/f1/products/<producto>` · editor `/editor/f`. Solo existen `index.f1.json` y
-`product.f1.json`.
+**Qué es.** La primera versión de prueba, la más cercana a la tienda de hoy, con antes y después. Sus partes son las
+`landing-*`. **H toma el encabezado y el pie de F**: si F los cambia, también cambian en H.
 
-**Archivos.** `contenido/tema/index.f1.json`, `product.f1.json` y `src/components/secciones/f/`. El panel del carrito es
-el de D.
+**Direcciones.** `/v/f1` · `/v/f1/products/compuerta-anti-inundaciones` · Contacto, Nosotros, Blog y Productos en
+`/v/f1/pages/…`, `/v/f1/blogs/blog`, `/v/f1/collections/all-products` · editor `/editor/f` (con `?mapa`).
+
+**Archivos.** `contenido/tema/*.f1*.json` (13 plantillas) y `src/components/secciones/landing/`.
 
 ## Primero: CRO
-Revisar contra `docs/cro.md`. En la revisión del 7-dic la portada salió «Regular (bien como página de venta, pero
-hace el trabajo de la ficha)» y la ficha «Mal para quien llega directo» (`docs/revision-portada-y-ficha.md` › F). El
-7-dic la caja, «capa por capa» y la franja de la hecha a la medida pasaron a la ficha.
-
-### Revisión de CRO del 8-dic-2026 (celular 375 × 812 y computadora 1280 × 800)
-Hojas marcadas (fuera de git): `docs/versiones/notas/f-cro-portada-2026-12-08.jpg` y `f-cro-ficha-2026-12-08.jpg`.
-Códigos de hoy. Portada F1-I1 encabezado · I2 entrada · I3 respaldo · I4 asesor · I5 reseñas · I6 quiénes somos ·
-I7 pasos · I8 calculadora · I9 preguntas · I10 cierre · I11 pie · I12 barra. Ficha F1-P1 encabezado · P2 foto y
-reseñas · P3 configurador · P4 caja · P5 capa por capa · P6 reseñas y garantía · P7 franja XXL · P8 pie (P4, P5 y P7
-solo en la compuerta).
-
-**Portada (2 de 15 en Sí).**
-| # | Calificación | Dónde y qué falta |
-|---|---|---|
-| I1 | No | F1-I1 tiene «Comprar» y no tiene WhatsApp |
-| I2 | A medias | F1-I1 franja en 2 renglones en el celular, letra de 15 px |
-| I3 | A medias | F1-I2 con precio. Estrellas debajo de la foto (fuera de la primera pantalla en el celular). «Vista en Shark Tank» es solo texto. La foto no muestra agua. El botón dice «Elegir mi tamaño» |
-| I4 | A medias | 5 textos distintos para el mismo botón (Comprar, Elegir mi tamaño, Comprar en línea, Proteger mi casa) |
-| I5 | A medias | F1-I5 sale en la 4.ª pantalla, sin fotos de clientes ni «Ver las N reseñas» |
-| I6 | A medias | F1-I4 abre WhatsApp. Sin horario. El teléfono solo en el pie |
-| I7 | No | F1-I8 calculadora en su lugar, con precio |
-| I8 | No | El antes y después está en la ficha (F1-P5) |
-| I9 | Sí | F1-I7 |
-| I10 | No | |
-| I11 | Sí | F1-I3 y F1-I6 |
-| I12 | A medias | F1-I9 tiene 11 preguntas, también de compra (pago, envío, factura). F1-I10 cierre bien |
-| I13 | No | |
-| I14 | Sin medir | Se mide en la copia de prueba |
-| I15 | A medias | Sin medición en el WhatsApp de F1-I4, «Ver el programa» de F1-I3 y «Conozca nuestra historia» |
-
-**Ficha (1 de 17 en Sí).**
-| # | Calificación | Dónde y qué falta |
-|---|---|---|
-| P1 | A medias | F1-P2 una sola foto (chica en la compu), sin galería, sin referencia de tamaño ni video |
-| P2 | A medias | El título solo sale chico en la barra del configurador. En Mini y tapón las estrellas son las de toda la tienda |
-| P3 | A medias | Precio grande hasta el paso 3. Sin porcentaje |
-| P4 | A medias | Botones de tamaño bien. «¿Cómo medir?» es el paso 1, sin video |
-| P5 | Sí | «Añadir al carrito» y WhatsApp debajo |
-| P6 | A medias | Garantía y pago seguro sí. Falta devoluciones |
-| P7 | No | |
-| P8 | A medias | F1-P6 solo 3 reseñas, sin barras por estrellas |
-| P9 | A medias | Sí en la compuerta (paso 3 y F1-P4). No en los demás productos |
-| P10 | A medias | F1-P4 4 beneficios con icono, sin foto ni prueba |
-| P11 a P13 | No | Sin video, sin secciones que se abren, sin preguntas |
-| P14 | A medias | Shark Tank sí, «Hecha en México» no |
-| P15 y P16 | No | |
-| P17 | A medias | Falta `elige_tamano` |
-
-Otros. En el tapón el paso de tamaños dice «Cada tamaño se abre para varias medidas».
+Revisar la portada y la ficha contra `docs/cro.md` y enseñarle al dueño lo que falta, ordenado. En la revisión del
+7-dic la portada salió «Regular (casi bien)» y la ficha «Regular» (`docs/revision-portada-y-ficha.md` › B). Desde
+entonces la ficha ganó beneficios, video con controles, lo que trae la caja y el botón de Shark Tank.
 
 ## Pendientes
-- Página del producto: falta la barra fija de compra y un video en la galería.
-- Portada: las reseñas no llevan fotos de clientes.
-- «No perfora su puerta» (ficha) sigue pendiente de la decisión del dueño. La entrada ya no dice «sin perforar».
-- `npm run typecheck` marca errores solo en `.next/types/` (archivos viejos de una construcción que todavía nombran
-  la página de propuestas). Se quitan solos en la siguiente construcción.
-- El punto «Gato mecánico» de la caja todavía dice «sin perforar» (revisar con el dueño).
-- Faltan Contacto, Nosotros, Blog y Productos de F (hoy sus enlaces van a las páginas de la tienda).
-- Frases nuevas por revisar con el dueño.
-- Falta la migración de la base del administrador para las secciones nuevas de F (nota del 7-dic).
+- Portada (9-dic): el dueño elige el centro (M1 a M4) y la división (O1 a O4) en `/editor/propuestas-b-portada`. Foto 292 de Fotos comunes.
+- CRO del 8-dic: el dueño todavía no elige cuáles de las 22 propuestas aplicar, ni contesta 5 preguntas (la tabla de
+  tamaños y «Para su medida exacta» en la portada, Amazon y ML arriba, la barra de oferta en G, el horario y el nombre
+  del fundador).
+
+## Decisiones del dueño que no se regresan
+- La portada usa el mismo muro de reseñas que la ficha (`dos_columnas`), con 4 elegidas y «Ver más» ahí mismo.
+- Portada = empresa, ficha = producto (7-dic).
+- Fondos «Cielo» (8-dic): celeste con luces suaves en cada parte, portada y ficha con su degradado, cierre azul con
+  brillo, títulos en negritas con su palabra resaltada en azul (==así== en la plantilla). Nunca palabras ni textos en
+  el fondo. Las letras de B se quedan (Archivo, Instrument Sans). Código: `versiones.css` › clase `fondos-cielo`, solo
+  en `MarcoVersionB.tsx` (G tiene su marco y no cambia). Imágenes de las 3 propuestas en `docs/version-f/fondos/`.
+- Frases descartadas en B también (8-dic): ni «sin obras», ni «hecha en Los Mochis», ni «vista en»; Shark Tank dice
+  «Así como lo vio en». Los Mochis solo en la dirección, recoger en la oficina y «¿Dónde están?».
 
 ## Leer
-`docs/administrador.md` › Versión F1 · `docs/estudio-bebbia.md` · nota vieja
-`docs/versiones/notas/version-c-f-portada-ficha-2026-12-07.md`.
+`docs/administrador.md` › Versiones de la página para pruebas · `docs/revision-portada-y-ficha.md` › B.
 
 ## Bitácora (la más nueva arriba)
-- 9-dic-2026 (segunda tanda, con el OK del dueño). Ficha: galería de hasta 8 fotos con miniaturas (`GaleriaF.tsx`,
-  la foto de la plantilla primero y luego las del catálogo; sirve para los 7 productos), nombre del producto grande
-  arriba de las estrellas, 3 reseñas más con «Ver más reseñas» (`ConfianzaF`) y preguntas de la compuerta
-  (`f_preguntas_ficha`, solo en la compuerta, 5 a la vista).
-- 9-dic-2026. El dueño sacó a F de la pausa y pidió corregir las reglas y aplicar el diseño recomendado.
-  - **Fondos, sin palabras.** `claseFondoF` queda con «cielo», «brillo» (luces azules, ola y puntos) y «marino» (azul
-    marino con luces). Portada: respaldo brillo, reseñas marino, pasos brillo, preguntas cielo, cierre brillo. Ficha:
-    caja brillo y reseñas con garantía brillo (fijo en `ConfianzaF`). Se quitó la palabra «diluvium» de la entrada y
-    las opciones con palabra. La página de propuestas está en `_para-borrar/2026-12-09/` (con su línea en LISTA.md).
-  - **Portada solo de la empresa.** Sin precio, meses ni pago en la entrada. La calculadora pasó a la ficha de la
-    compuerta (después de las reseñas, `f_calculadora_ficha`; `CalculadoraF` sale solo en la compuerta). La barra de
-    abajo ya no lleva precio. Los botones de la portada dicen «Ver la compuerta» (en el encabezado «Compuerta», para
-    que quepa en el celular).
-  - **Reglas.** Horario en dos renglones en «Le contestamos por WhatsApp» (`card_status`). Sin renglón chico bajo
-    «1 año de garantía» ni «Sin compromiso de compra» repetido. Franja en un renglón («Envío gratis y hasta 6 meses
-    sin intereses»). Preguntas: «No encontramos esa pregunta.» y «Escríbala por WhatsApp». Premios en una fila que se
-    desliza en el celular. Imágenes en `docs/version-f/fondos/*-aplicado-2026-12-09.jpg`.
-- 9-dic-2026. Revisión de F contra las reglas nuevas (pedido del dueño), sin cambios en la página. Fuera de regla:
-  la cifra exacta de reseñas (entrada, F1-I5 y F1-P2, por `{resenas}`), la palabra de fondo «diluvium» de la entrada y
-  las opciones A y B de fondos (llevan palabra de fondo; solo C la cumple), falta el horario, y el renglón chico bajo
-  «Le contestamos por WhatsApp» y «1 año de garantía». Lista entregada al dueño, esperando su OK.
-- 8-dic-2026. El dueño deja los fondos de F en pausa (ahora importan B, C, D y E). No se aplica ninguna opción; la
-  página de propuestas se queda como está.
-- 8-dic-2026. Frases corregidas (pedido general del dueño). Shark Tank queda «Así como lo vio en Shark Tank México» en
-  la insignia de la entrada y en la ficha; el respaldo dice «hecha en México»; el pie de portada y ficha ya no dice Los
-  Mochis (solo queda en quiénes somos). `npm run textos -- f1` en orden. Propuestas de fondos hechas (arriba, en
-  Pendientes), esperando la elección del dueño.
-- 8-dic-2026. Revisión de CRO de portada y ficha (arriba). Se le enseñó al dueño la lista con propuestas. Sin cambios
-  en la página hasta su OK. Las fotos propuestas ya están aprobadas en otras versiones, no hacen falta fotos nuevas.
+- 9-dic-2026. «Colocar», nunca «poner» (regla del dueño para todas): 32 lugares de B (plantillas, textos de fotos y preguntas-banco). Los 3 WhatsApp de repuestos con su propia pregunta, sin «:». La descripción de la funda y la tira (del catálogo) se corrige solo en B («su compuerta», «expandirla», «cambiarla»; Ficha.tsx). «primer lugar para Diluvium» en Nosotros. `npm run textos -- b1` en orden.
+- 9-dic-2026. Portada. La tabla de tamaños de «Cómo funciona» (Mapa 184) ya no lleva a la ficha, al tocar un tamaño se abre abajo la compuerta con «Eligió la Chica», «De 79 a 90 cm.» y el botón «Ver la compuerta Chica», como el resultado de la medida en la ficha (PasosMedir, Sello de CompraFicha). «+200 reseñas» de la ficha se queda así (dueño). Foto 292 (Quiénes somos) encargada a Fotos comunes. Propuestas en `/editor/propuestas-b-portada`. Centro de la primera pantalla en lugar del antes y después, M1 mapa de México, M2 casa tranquila de noche, M3 reseñas que cambian solas, M4 la gente de Diluvium (G24). División entre partes, O1 marea en capas, O2 ola de puntos, O3 loma con filo naranja, O4 corte inclinado (Olas.tsx, «FormaPropuesta»). Imágenes en `docs/version-f/portada-propuestas/`. Falta que el dueño elija.
+- 9-dic-2026. Revisión de ventas del 8-dic (aprobada por el dueño). Ficha con «Envío gratis, llega en 3 a 5 días» junto al
+  precio (nota del precio en renglones). Botón bajo la compra «¿Dudas? Escríbanos por WhatsApp» en todas las fichas de B.
+  Contacto, mensaje de «¿Realizan envíos a todo México?» pregunta si llega a su ciudad. Shark Tank ya estaba en la ficha
+  (7-dic). Reseñas sin cifra exacta, «Más de 200 reseñas» abajo del muro, «Reseña 7» sin total y la hecha a la medida
+  solo con su calificación y estrellas.
+- 8-dic-2026. Horario completo en dos renglones (Contacto pregunta 6 y `landing/preguntas-banco.ts`, que también leen G y
+  llms.txt). Las tarjetas de preguntas de B respetan los renglones de cada respuesta. Amazon y Mercado Libre con el nombre
+  más grande (en la portada solo en computadora, en el celular no cabían en un renglón). «Tira de hule» ya no repite el
+  título («Evita que el agua se cuele por las orillas.»).
+- 8-dic-2026. El dueño pidió un ícono dibujado justo donde estaba cada emoji. Flecha en los títulos de preguntas de
+  portada y ficha (abajo en celular, a la derecha en computadora), globo con «?» después de «¿Su entrada mide más de 120
+  cm?» y trofeo dorado antes de «Reconocimientos y premios». Se ponen con la marca `[icono-abajo]`, `[icono-duda]` o
+  `[icono-trofeo]` en el texto (`landing/formato.tsx`, dibujos en `landing/iconos-dibujados.tsx`).
+- 8-dic-2026. Sin emojis en B (regla «Íconos, no emojis»). Fuera 👇🏻 de los títulos de preguntas, 🤔 de «¿Su entrada mide
+  más de 120 cm?» y 🏆 de «Reconocimientos y premios». `landing/Preguntas.tsx` ya no cambia la mano 👇 por 👉.
+- 8-dic-2026. Regla «el botón responde a lo que va antes». Cierre de las 13 plantillas «¿Otra duda? Escríbala por
+  WhatsApp.». Tarjeta de reseñas «Su reseña ayuda a otras familias», «¿Ya tiene su compuerta Diluvium?» y botón «Cuéntenos
+  cómo le fue». Entrada más angosta que la Mini «¿Quiere que revisemos su caso?» y «Sí, revisar mi caso por WhatsApp».
+  «¿Su entrada mide más de 120 cm?» sin enlace se dejó igual (decisión del dueño del 21-nov).
+- 8-dic-2026. Fotos nuevas del empleado de unos 40 años (aprobadas por el dueño en «Web – Fotos comunes»). G22 en el
+  primer bloque de Contacto y G21 en la cita de Nosotros. «Lista para poner» pasó a «lista para colocar» en portada y ficha.
+- 8-dic-2026. El dueño eligió los fondos «Cielo» y quedaron en toda la portada, la ficha y las demás páginas de B.
+  Palabra resaltada en 13 títulos. La página de propuestas se movió a `_para-borrar/2026-12-08/`.
+- 8-dic-2026. Frases descartadas fuera de las 11 plantillas de B y de `landing/preguntas-banco.ts` (lo comparten C, G
+  y llms.txt). «Los Mochis» bajó de 16 a 5. El texto del pie también cambió en G, que usa el pie de B.
+- 8-dic-2026. Revisión de CRO de portada y ficha enseñada al dueño (22 propuestas, 5 preguntas).
 - 8-dic-2026. Hoja creada al reordenar los chats.

@@ -1,4 +1,4 @@
-// Piezas nuevas de la versión C (dueño, 7-dic-2026: revisión de portada y ficha, docs/revision-portada-y-ficha.md).
+// Piezas nuevas de la versión A (dueño, 7-dic-2026: revisión de portada y ficha, docs/revision-portada-y-ficha.md).
 // Las de antes siguen en registro.tsx; las nuevas viven aquí para no tocar más la lista que comparten las versiones.
 
 import type { ComponentType } from "react";

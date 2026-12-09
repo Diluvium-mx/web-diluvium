@@ -7,7 +7,7 @@
 // - en el celular es más baja (4:3), para que título, precio y tamaños entren en la primera pantalla;
 // - en computadora lleva miniaturas debajo;
 // - el video tiene su propio reproductor (VideoGaleria.tsx): corre solo al llegar a él y se pausa con un toque;
-// - la foto de antes y después (B1) se arrastra desde su línea; el resto de esa foto desliza la galería como las demás;
+// - la foto de antes y después (F1) se arrastra desde su línea; el resto de esa foto desliza la galería como las demás;
 // - la funda que gira (Funda3D.tsx, dueño 3-dic-2026) se gira deslizando de lado; las flechas pasan a la otra foto.
 
 import Image from "next/image";
@@ -71,7 +71,7 @@ export function Galeria({
   tocaParaOir,
 }: {
   medios: MedioGaleria[];
-  /** «cuadrada» (versión E, dueño 4-dic-2026): todas las fotos y videos 1:1 en celular, tableta y computadora. */
+  /** «cuadrada» (versión C, dueño 4-dic-2026): todas las fotos y videos 1:1 en celular, tableta y computadora. */
   forma?: "normal" | "baja" | "cuadrada";
   pie?: string;
   /** Pista del antes y después («← Arrastre la línea →»). */

@@ -1,4 +1,4 @@
-// Piezas de la versión E (1-dic-2026): la portada que cuenta la historia y la ficha que decide
+// Piezas de la versión C (1-dic-2026): la portada que cuenta la historia y la ficha que decide
 // (docs/investigacion-portada-y-producto.md). Las páginas secundarias (título, productos, contacto, historia, premios,
 // mensaje, blog y artículo) usan las piezas de C y D (cd/) con el estilo de D, que es el de E, y su propio tipo «e-…»
 // para que el mapa y el editor de E las reconozcan.

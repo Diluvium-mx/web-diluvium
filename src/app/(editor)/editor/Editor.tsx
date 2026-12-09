@@ -28,7 +28,7 @@ import type { MedioBiblioteca } from "@/lib/editor/archivos";
 import { MapaElementos, precargarNumeros } from "./MapaElementos";
 import { formato } from "@/components/secciones/landing/formato";
 
-/** «version»: de qué versión es este editor (B1 en /editor, C1 en /editor/c y D1 en /editor/d; 25-nov-2026). */
+/** «version»: de qué versión es este editor (A1 en /editor y /editor/a, B1 en /editor/b, C1 en /editor/c, F1 en /editor/f y G1 en /editor/g; 9-dic-2026). */
 type Props = { version: string; plantillas: Record<ArchivoMapa, PlantillaTema>; esquema: Esquema; biblioteca: MedioBiblioteca[] };
 type Seleccion = { seccionId: string; piezaId: string; clave: string };
 type Caja = { top: number; left: number; width: number; height: number };

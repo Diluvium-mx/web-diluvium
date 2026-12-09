@@ -1,4 +1,4 @@
-// Datos de la versión G que salen del catálogo y de las reseñas publicadas (nunca escritos a mano).
+// Datos de la versión H que salen del catálogo y de las reseñas publicadas (nunca escritos a mano).
 
 import resenas from "@contenido/resenas.json";
 import { calificacionProducto, calificacionTienda, redondear } from "@/components/resenas/calificaciones";

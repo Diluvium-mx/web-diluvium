@@ -1,4 +1,4 @@
-// Sección «landing-blog»: los artículos del blog en tarjetas (página Blog de B1, /blogs/blog). Los artículos salen de
+// Sección «landing-blog»: los artículos del blog en tarjetas (página Blog de F1, /blogs/blog). Los artículos salen de
 // contenido/blog.json, del más nuevo al más viejo, igual que en la tienda: foto, fecha, título, resumen y «Leer».
 // La foto de cada tarjeta es una pieza de la sección («article_card», con el nombre del artículo; 24-nov-2026): así se
 // cambia y se acomoda en el editor local. Sin pieza, la del artículo.

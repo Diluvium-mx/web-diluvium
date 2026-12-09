@@ -1,4 +1,4 @@
-// Piezas comunes de la versión D (25-nov-2026): una tienda que te guía paso a paso, basada en cómo vende
+// Piezas comunes de la versión B (25-nov-2026): una tienda que te guía paso a paso, basada en cómo vende
 // andafacil.com (docs/estudio-andafacil.md), sin el recuadro «Lo que ves es lo que pagas» ni la calculadora de pagos
 // (dueño). Para el mismo cliente ideal (40 a 60 años, casi siempre en el celular): letra de 18 px o más, botones de
 // 56 px de alto o más y mucho contraste. Se le habla de «tú». Formas de pago: las de B (tarjeta de crédito o débito con

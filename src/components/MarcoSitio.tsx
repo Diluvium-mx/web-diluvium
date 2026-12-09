@@ -27,7 +27,7 @@ export const METADATOS_SITIO: Metadata = {
 };
 
 /** Franja, barra de contacto, encabezado, pie y botón de WhatsApp de la tienda alrededor del contenido. Lo usa
- * MarcoSitio y la versión A de las pruebas (/v/a), que tiene su propio diseño raíz. */
+ * MarcoSitio y la versión 0 de las pruebas (/v/0), que tiene su propio diseño raíz. */
 export function PiezasTienda({ children }: { children: React.ReactNode }) {
   const encabezado = plantilla("encabezado").secciones;
   const pie = plantilla("pie").secciones;

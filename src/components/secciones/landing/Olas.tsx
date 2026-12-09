@@ -17,7 +17,7 @@ export type Fondo = "blanco" | "niebla" | "cielo" | "marino";
 /** «linea», «corta», «larga» y «pie»: las de la tienda de hoy. Las demás (23-nov-2026, dueño: «se necesita variar»):
  *  para que cada cambio de parte se vea distinto al bajar; cada sección elige la suya con «ola». */
 export type FormaOla = "linea" | "corta" | "larga" | "pie" | "capas" | "rizos" | "curva" | "inclinada" | "espuma" | "lluvia" | FormaPropuesta;
-/** PROPUESTAS de división para la Portada de B1 (dueño, 9-dic-2026: cambiar el diseño de las olas). Solo las usa la vista
+/** PROPUESTAS de división para la Portada de F1 (dueño, 9-dic-2026: cambiar el diseño de las olas). Solo las usa la vista
  *  de /editor/propuestas-b-portada; al elegir, la que gana se queda y las demás salen. */
 export type FormaPropuesta = "o1" | "o2" | "o3" | "o4";
 
@@ -56,15 +56,15 @@ function fondoDe(s: Seccion): Fondo | null {
       return "niebla";
     case "landing-cierre":
       return "marino";
-    // Páginas nuevas de B1 (contacto, nosotros, blog, productos; 23-nov-2026).
+    // Páginas nuevas de F1 (contacto, nosotros, blog, productos; 23-nov-2026).
     case "landing-titulo":
     case "landing-historia":
     case "landing-cita":
     case "landing-articulo":
-    // Ficha de B1: el video de cómo se pone (7-dic-2026).
+    // Ficha de F1: el video de cómo se pone (7-dic-2026).
     case "landing-video":
       return "blanco";
-    // Ficha de B1: lo que trae la caja (7-dic-2026).
+    // Ficha de F1: lo que trae la caja (7-dic-2026).
     case "landing-caja":
       return "cielo";
     case "landing-productos":
@@ -197,7 +197,7 @@ export function Ola({ arriba, abajo, forma, espejo = false }: { arriba: Fondo; a
   );
 }
 
-/** Las partes de una versión B con su ola entre cada dos (según sus colores de fondo). */
+/** Las partes de una versión F con su ola entre cada dos (según sus colores de fondo). */
 export function SeccionesConOlas({ secciones, producto, slugArticulo }: { secciones: Seccion[]; producto?: Producto; slugArticulo?: string }) {
   return secciones.map((s, i) => {
     const antes = i > 0 ? fondoDe(secciones[i - 1]) : null;

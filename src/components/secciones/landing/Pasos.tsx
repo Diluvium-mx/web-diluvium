@@ -1,8 +1,8 @@
 // Sección «landing-pasos»: «Protegida en 3 pasos, sin albañiles». Cada paso con su número, dibujo, título y texto;
 // abajo, el botón que abre la tabla de medidas (cuenta como «abre_tabla»).
-// Con «layout» = tarjetas (Producto de B1, 21-nov-2026, propuesta A que eligió el dueño): los mismos pasos clave de la
+// Con «layout» = tarjetas (Producto de F1, 21-nov-2026, propuesta A que eligió el dueño): los mismos pasos clave de la
 // ventana «¿Cómo medir?», sin los textos grises; el paso 2 es la tabla de tamaños con la flecha que la recorre.
-// Con «table_image» (Mini de B1, 24-nov-2026) la tabla del paso 2 y la de «Ver tabla de medidas» es esa foto; con
+// Con «table_image» (Mini de F1, 24-nov-2026) la tabla del paso 2 y la de «Ver tabla de medidas» es esa foto; con
 // «producto», los tamaños y el precio son los de ese producto (si no, los de la compuerta estándar).
 
 import Image from "next/image";
@@ -39,8 +39,8 @@ export function PasosVersion({ seccion }: PropsSeccion) {
           marca: marcaEditar(seccion.id, "", "table_image"),
         }
       : undefined;
-    // «table_links» (Portada 184 de B1, dueño 3-dic-2026): la tabla del paso 2 ya no se anima y cada tamaño lleva a la
-    // página del producto con ese tamaño elegido (?variant=…); en el Producto de B1 lo elige ahí mismo. La de la ventana
+    // «table_links» (Portada 184 de F1, dueño 3-dic-2026): la tabla del paso 2 ya no se anima y cada tamaño lleva a la
+    // página del producto con ese tamaño elegido (?variant=…); en el Producto de F1 lo elige ahí mismo. La de la ventana
     // «¿Cómo medir?» queda igual.
     const tamanosTarjeta =
       seccion.ajustes.table_links === true && venta

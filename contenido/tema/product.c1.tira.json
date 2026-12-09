@@ -1,38 +1,35 @@
 {
- "fuente": "Versión C1: ficha de tira (25-nov-2026), con las fotos y textos de B1 y el aspecto de C.",
+ "fuente": "Versión C1 (1-dic-2026), a partir de la de D1: tira de hule de repuesto.",
  "secciones": [
   {
-   "id": "c_ficha_tira",
-   "tipo": "c-ficha",
+   "id": "e_ficha_tira",
+   "tipo": "e-ficha",
    "ajustes": {
     "producto": "accesorio-tira-de-hule-de-repuesto",
     "heading": "",
-    "text": "",
-    "rating_text": "más de 200 reseñas",
+    "text": "Se coloca en el contorno de la compuerta antes de expandirla. Al hacer presión crea un sello hermético que no deja pasar el agua.",
+    "from_text": "Desde",
     "shipping_text": "Envío gratis en pedidos desde $499",
-    "months_text": "",
-    "delivery_text": "Si la pide hoy, llega entre el",
-    "delivery_and": "y el",
-    "size_question": "¿Cuál se parece a su entrada?",
-    "chosen_text": "Elegida",
-    "size_result": "Eligió la",
-    "size_list": "Primero elija su tamaño",
+    "size_heading": "Elija su tamaño",
+    "chosen_text": "Eligió la",
     "add_button": "Añadir al carrito",
     "sold_out": "Agotado",
-    "wider_text": "",
-    "narrower_text": "",
-    "narrower_link_text": "",
-    "narrower_message": "Hola, mi entrada mide menos de 69 cm, ¿qué compuerta me recomiendan?",
+    "missing_text": "Primero elija su tamaño.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
-    "whatsapp_message": "Hola, quiero una tira de hule de repuesto para mi compuerta, ¿me ayudan con mi pedido?",
+    "whatsapp_message": "Hola, me interesa este repuesto, {producto}, ¿me ayudan a elegir el que necesito?",
     "whatsapp_text": "Pregúntenos por WhatsApp",
-    "show_delivery": true,
-    "show_description": true,
-    "description_heading": "Qué es y para qué sirve"
+    "policy_text": "Ver la política de devoluciones",
+    "policy_link": "/policies/refund-policy",
+    "bar_button": "Elegir mi tamaño",
+    "bar_before": "antes",
+    "sound_hint": "Toque para oír",
+    "other_text": "¿Aún no tiene la compuerta?",
+    "other_link": "/products/compuerta-anti-inundaciones",
+    "other_link_text": "Ver la compuerta"
    },
    "bloques": [
     {
-     "id": "image_1",
+     "id": "foto_1",
      "tipo": "image",
      "ajustes": {
       "image": "/media/products/Tiradehule.png",
@@ -42,57 +39,194 @@
      }
     },
     {
-     "id": "trust_1",
-     "tipo": "trust",
-     "ajustes": {
-      "icon": "envio",
-      "text": "Envío gratis",
-      "subtext": ""
-     }
-    },
-    {
-     "id": "trust_2",
-     "tipo": "trust",
+     "id": "guarantee_1",
+     "tipo": "guarantee",
      "ajustes": {
       "icon": "pago",
-      "text": "Pago seguro",
-      "subtext": ""
+      "text": "Pago seguro con tarjeta o PayPal"
      }
     }
    ]
   },
   {
-   "id": "c_ayuda_tira",
-   "tipo": "c-ayuda",
+   "id": "e_plegables_tira",
+   "tipo": "e-plegables",
    "ajustes": {
     "fondo": "blanco",
-    "image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png",
-    "image_cutout": true,
-    "alt": "Empleado de Diluvium con polo azul atendiendo por WhatsApp desde su celular",
-    "subheading": "",
-    "heading": "Y atender su problema de inundaciones",
-    "text": "Somos el equipo de Diluvium. Escríbanos o llámenos y le ayudamos a medir su entrada, elegir su tamaño y hacer su pedido.",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
-    "whatsapp_message": "Hola, quiero hablar con alguien de Diluvium, ¿me pueden atender?",
-    "whatsapp_text": "Escríbanos por WhatsApp",
-    "phone_link": "tel:+526682419579",
-    "phone_text": "Llámenos al (668) 241 9579"
+    "heading": "Medidas y material"
    },
-   "bloques": []
+   "bloques": [
+    {
+     "id": "fold_ficha",
+     "tipo": "fold",
+     "ajustes": {
+      "heading": "Ficha técnica",
+      "content": "ficha",
+      "description": "<p>¿Dudas sobre cuál necesita? Escríbanos por WhatsApp y le ayudamos.</p>"
+     }
+    },
+    {
+     "id": "fold_envio",
+     "tipo": "fold",
+     "ajustes": {
+      "heading": "Envío y devoluciones",
+      "description": "<p>El envío es gratis a todo México y llega en 3 a 5 días hábiles. En zonas extendidas puede tardar un poco más.</p><p>Si su compra llega con defecto de fábrica o dañada en el envío, avísenos en los primeros 7 días y nosotros pagamos la devolución. Tiene 30 días después de recibirla para pedir una devolución.</p>"
+     }
+    },
+    {
+     "id": "spec_1",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Medidas",
+      "value": "1 1/2 x 1/2 pulgadas, 2.3 m de largo"
+     }
+    },
+    {
+     "id": "spec_2",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Material",
+      "value": "Hule"
+     }
+    },
+    {
+     "id": "spec_3",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Dónde va",
+      "value": "En el contorno de la compuerta, antes de expandirla"
+     }
+    },
+    {
+     "id": "spec_4",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Para qué sirve",
+      "value": "Crea un sello hermético que impide el paso del agua"
+     }
+    }
+   ]
   },
   {
-   "id": "c_cierre_tira",
-   "tipo": "c-cierre",
+   "id": "e_otros_tira",
+   "tipo": "e-otros",
    "ajustes": {
-    "heading": "Que la próxima lluvia no le tome por sorpresa",
-    "text": "Pago seguro y envío gratis en pedidos desde $499.",
-    "button_text": "Proteger mi casa",
-    "button_link": "/products/compuerta-anti-inundaciones",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20duda%20antes%20de%20comprar%20la%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
-    "whatsapp_text": "Pregúntenos por WhatsApp",
-    "seal_text": "PAGO SEGURO • ENVÍO GRATIS DESDE $499 • "
+    "fondo": "gris",
+    "heading": "Otros productos",
+    "from_text": "Desde",
+    "button_text": "Ver producto"
    },
-   "bloques": []
+   "bloques": [
+    {
+     "id": "product_1",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones",
+      "heading": "Compuerta anti-inundaciones",
+      "image": "/media/files/Frame697.jpg",
+      "alt": "Compuerta anti-inundaciones"
+     }
+    },
+    {
+     "id": "product_2",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "mini-compuerta",
+      "heading": "Mini compuerta (30 cm)",
+      "image": "/media/files/IMG1.jpg",
+      "alt": "Mini compuerta (30 cm)"
+     }
+    },
+    {
+     "id": "product_3",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
+      "heading": "Compuerta XXL a su medida",
+      "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
+      "alt": "Compuerta XXL a su medida"
+     }
+    },
+    {
+     "id": "product_4",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "tapon-inflable-anti-inundaciones",
+      "heading": "Tapón para coladera",
+      "image": "/media/products/Frame237.png",
+      "alt": "Tapón para coladera"
+     }
+    },
+    {
+     "id": "product_5",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "funda-de-repuesto-compuerta-anti-inundaciones",
+      "heading": "Funda de repuesto",
+      "image": "/media/products/6.Funda1.1_451c30d4-4312-433a-9e38-636f215c6816.png",
+      "alt": "Funda de repuesto"
+     }
+    },
+    {
+     "id": "product_6",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "accesorio-tira-de-hule-de-repuesto",
+      "heading": "Tira de hule de repuesto",
+      "image": "/media/products/Tiradehule.png",
+      "alt": "Tira de hule de repuesto"
+     }
+    },
+    {
+     "id": "product_7",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "accesorio-plastilina-de-secado-rapido",
+      "heading": "Plastilina de secado rápido",
+      "image": "/media/products/Accesorio3.png",
+      "alt": "Plastilina de secado rápido"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_cierre_tira",
+   "tipo": "e-cierre",
+   "ajustes": {
+    "heading": "La temporada de lluvias no espera",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
+    "button_text": "Ver la compuerta",
+    "button_link": "/products/compuerta-anti-inundaciones",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, revisé su página y todavía tengo una duda sobre la compuerta, ¿me pueden ayudar?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
+   },
+   "bloques": [
+    {
+     "id": "chip_1",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "agua",
+      "text": "Detiene hasta 50 cm de agua en su puerta"
+     }
+    },
+    {
+     "id": "chip_2",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "reloj",
+      "text": "Lista en 10 minutos, a presión"
+     }
+    },
+    {
+     "id": "chip_3",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "garantia",
+      "text": "Garantía de 1 año"
+     }
+    }
+   ]
   }
  ]
 }

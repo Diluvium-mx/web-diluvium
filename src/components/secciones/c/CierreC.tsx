@@ -1,6 +1,6 @@
 // Sección «c-cierre»: el último empujón. Una tarjeta azul marino (letra blanca: contraste alto) con un escudo grande de
 // garantía («seal_title», 8-dic-2026), el título, el botón de comprar y, si trae enlace, el WhatsApp.
-// Si la sección trae foto («image», dueño 27-nov-2026: en el Producto de C, C1-P-134, una foto nueva de la compuerta ante
+// Si la sección trae foto («image», dueño 27-nov-2026: en el Producto de C, A1-P-134, una foto nueva de la compuerta ante
 // una lluvia fuerte), la foto va en lugar del sello: arriba de la tarjeta en el celular y a la derecha en la computadora,
 // fundida con el azul de la tarjeta.
 

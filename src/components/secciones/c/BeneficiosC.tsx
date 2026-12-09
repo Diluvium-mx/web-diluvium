@@ -3,7 +3,7 @@
 // porqué. Piezas «benefit»: foto, título, texto y, si traen «video» (el de Shark Tank), un botón que abre su ventana.
 // En el celular, una tarjeta debajo de otra; en la computadora, de dos en dos. Con una sola pieza (Shark Tank, que el
 // dueño separó de los beneficios el 8-dic-2026) la tarjeta va a lo ancho, con la foto a un lado en la computadora.
-// Desde el 9-dic-2026 (revisión de ventas, C1-P4 y C1-P6 juntos) Shark Tank vuelve como cuarta pieza, y en el celular
+// Desde el 9-dic-2026 (revisión de ventas, A1-P4 y A1-P6 juntos) Shark Tank vuelve como cuarta pieza, y en el celular
 // cada tarjeta lleva la foto chica a un lado, para que las 4 quepan en poco más de una pantalla.
 
 import Image from "next/image";

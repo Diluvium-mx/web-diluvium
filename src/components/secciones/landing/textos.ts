@@ -4,7 +4,7 @@
 export const conValores = (t: string, valores: Record<string, string | number>) =>
   t.replace(/\{(\w+)\}/g, (todo, k: string) => (k in valores ? String(valores[k]) : todo));
 
-// Textos de siempre de las piezas de B1 (los que estaban fijos en el código). Van aquí, en un archivo común, porque las
+// Textos de siempre de las piezas de F1 (los que estaban fijos en el código). Van aquí, en un archivo común, porque las
 // partes del servidor (que leen la plantilla) y las del teléfono (que los muestran) los usan las dos.
 
 export type TextosCarrito = {

@@ -5,7 +5,7 @@
 // razones en renglones grandes con palomita (piezas «point»), el botón «Ver la compuerta» que lleva al producto (dueño,
 // 27-nov-2026: toda portada debe llevar al producto, como B y D) y el de WhatsApp. «Ver tamaños y precios» pasó al
 // final de «Compra con confianza» (ConfianzaC).
-// Revisión del 7-dic-2026 (C1-I2): «Ver la compuerta» sube arriba de envío y meses, para que en el celular no lo tape la
+// Revisión del 7-dic-2026 (A1-I2): «Ver la compuerta» sube arriba de envío y meses, para que en el celular no lo tape la
 // barra de abajo, y junto a las estrellas va el sello de Shark Tank («shark_video»: abre su ventana).
 
 import Image from "next/image";

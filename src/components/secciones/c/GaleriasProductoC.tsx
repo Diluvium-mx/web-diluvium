@@ -3,7 +3,7 @@
 // Fotos del Producto de C (dueño, 3-dic-2026: propuesta VF6, en lugar de los estados de WhatsApp que se usaban desde el
 // 26-nov-2026). Todas las fotos chicas en una columna a la izquierda y la grande a la derecha: se toca la chica y cambia
 // la grande, sin que nada pase solo. Se ven todas desde el principio, pensado para 40 a 60 años.
-// La columna se mueve con el dedo, y para que se note (dueño, 3-dic-2026): abajo hay una mano (C1-P 276) mientras quedan
+// La columna se mueve con el dedo, y para que se note (dueño, 3-dic-2026): abajo hay una mano (A1-P 276) mientras quedan
 // fotos más abajo, y al abrir la página la mano hace el gesto de deslizar y la columna se mueve un poco con ella y regresa.
 // Si la persona la toca antes, ya no se mueve sola.
 // En el editor (modo Fotos) tocar la foto grande la elige para cambiarla; se cambia de foto con las chicas.
@@ -22,7 +22,7 @@ export type FotoProducto = {
   giro?: { carpeta: string; cuadros: number };
 };
 
-/** Mano que señala con el dedo (C1-P 276; dueño, 3-dic-2026: en lugar de la flechita). */
+/** Mano que señala con el dedo (A1-P 276; dueño, 3-dic-2026: en lugar de la flechita). */
 function Mano({ className = "size-9" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="#fff" stroke="var(--c-tinta)" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true" focusable="false">

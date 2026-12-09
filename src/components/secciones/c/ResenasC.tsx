@@ -7,7 +7,7 @@
 // Con «show_bars» (dueño, 7-dic-2026: ficha de C), junto a la calificación van las barras de cuántas reseñas tiene cada
 // número de estrellas, contando todas las publicadas (también las de 1 estrella), sin el número de cada una (dueño,
 // 9-dic-2026: nunca la cifra exacta de reseñas; arriba siempre «más de 200 reseñas»).
-// Con piezas «video» y «logo» (dueño, 9-dic-2026, revisión de ventas: C1-I8 y C1-I9 juntos en la portada), debajo de
+// Con piezas «video» y «logo» (dueño, 9-dic-2026, revisión de ventas: A1-I8 y A1-I9 juntos en la portada), debajo de
 // la calificación corren los videos de clientes (TestimoniosVideosC) y al final los logos de empresas que ya la usan.
 
 import resenas from "@contenido/resenas.json";

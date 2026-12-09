@@ -58,7 +58,7 @@ function SinResenas() {
   );
 }
 
-/** `sinCifras` (apagada por defecto): sin la cifra exacta de reseñas; solo la enciende la versión G. */
+/** `sinCifras` (apagada por defecto): sin la cifra exacta de reseñas; solo la enciende la versión H. */
 export function ResenasProducto({ producto, sinCifras = false }: { producto: Producto; sinCifras?: boolean }) {
   const lista = resenasDe(producto);
   // Los botones «Escriba un comentario» de adentro mandan la reseña a este producto.

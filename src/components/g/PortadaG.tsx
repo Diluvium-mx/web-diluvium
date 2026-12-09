@@ -10,7 +10,7 @@ import { producto as buscarProducto } from "@/components/producto/catalogo";
 import { ResenasProducto } from "@/components/resenas/ResenasProducto";
 import { NivelAgua } from "./NivelAgua";
 
-// Portada de la versión G. El trabajo de la portada (investigación del 1-dic-2026) es contestar «¿esto me sirve a mí?»
+// Portada de la versión H. El trabajo de la portada (investigación del 1-dic-2026) es contestar «¿esto me sirve a mí?»
 // y llevar a la compuerta. La entrada deja que el cliente ponga su caso (la altura del agua); lo demás va tranquilo y
 // cada parte contesta la duda que deja la anterior.
 

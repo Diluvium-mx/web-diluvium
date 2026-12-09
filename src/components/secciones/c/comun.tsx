@@ -1,4 +1,4 @@
-// Piezas comunes de la versión C. Desde el 25-nov-2026 C está pensada para el cliente ideal de Diluvium: personas de
+// Piezas comunes de la versión A. Desde el 25-nov-2026 C está pensada para el cliente ideal de Diluvium: personas de
 // 40 a 60 años que la abren desde el celular (estudio de andafacil.com, docs/estudio-andafacil.md). Por eso:
 //   - fondo claro y mucho contraste (azul marino casi negro sobre blanco o azul muy claro);
 //   - letra de 18 px para leer y títulos grandes; etiquetas sin mayúsculas forzadas;

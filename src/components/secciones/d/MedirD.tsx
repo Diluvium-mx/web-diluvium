@@ -1,4 +1,4 @@
-// Sección «d-medir»: en la portada de D, en lugar del asistente de 3 pasos (D1-I 48; dueño, 3-dic-2026: propuesta H5).
+// Sección «d-medir»: en la portada de D, en lugar del asistente de 3 pasos (B1-I 48; dueño, 3-dic-2026: propuesta H5).
 // El video corto de dónde medir y abajo los tamaños como botones grandes. Cada botón abre la página del producto con
 // ese tamaño ya elegido (?variant=…). El botón «Ayúdame a elegir mi tamaño» de la primera pantalla lleva aquí.
 

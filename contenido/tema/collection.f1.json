@@ -1,0 +1,147 @@
+{
+ "fuente": "Página Productos de la versión F1 (23-nov-2026): /collections/all-products",
+ "secciones": [
+  {
+   "id": "landing_titulo_productos_b1",
+   "tipo": "landing-titulo",
+   "ajustes": {
+    "fondo": "blanco",
+    "subheading": "Productos",
+    "heading": "Todo para que el agua no entre a su casa",
+    "text": ""
+   },
+   "bloques": []
+  },
+  {
+   "id": "landing_productos_b1",
+   "tipo": "landing-productos",
+   "ajustes": {
+    "fondo": "niebla",
+    "ola": "capas",
+    "heading": "",
+    "button_text": "Ver producto",
+    "from_text": "Desde",
+    "reviews_text": "reseñas",
+    "discount_text": "-{porcentaje}% en descuento"
+   },
+   "bloques": [
+    {
+     "id": "product_1",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones",
+      "badge": "La más vendida",
+      "heading": "Compuerta Anti-Inundaciones",
+      "text": "Detiene hasta 50 cm de agua. Se coloca en 10 minutos, sin perforar.",
+      "image_mobile": "/media/arcads/aprobadas/b1-productos4-compuerta-celular.jpg"
+     }
+    },
+    {
+     "id": "product_2",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
+      "badge": "A su medida",
+      "heading": "Compuerta XXL a la medida",
+      "text": "Para entradas más anchas. Hasta 2.5 m de ancho por 60 cm de alto."
+     }
+    },
+    {
+     "id": "product_3",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "mini-compuerta",
+      "badge": "",
+      "heading": "Mini Compuerta (30 cm de altura)",
+      "text": "Para encharcamientos y filtraciones ligeras que se meten por la puerta.",
+      "image_mobile": "/media/arcads/aprobadas/b1-productos6-mini-celular.jpg",
+      "image": "/media/arcads/aprobadas/b1-productos6-mini-compu.jpg"
+     }
+    },
+    {
+     "id": "product_4",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "tapon-inflable-anti-inundaciones",
+      "badge": "",
+      "heading": "Tapón inflable para coladeras",
+      "text": "Evita que el agua del drenaje salga por las coladeras de regaderas o inodoros.",
+      "image_mobile": "/media/arcads/aprobadas/b1-productos7-tapon-celular.jpg",
+      "image": "/media/arcads/aprobadas/b1-productos7-tapon-compu.jpg"
+     }
+    },
+    {
+     "id": "product_5",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "funda-de-repuesto-compuerta-anti-inundaciones",
+      "badge": "Repuesto",
+      "heading": "Funda de repuesto",
+      "text": "Elástica e impermeable, para reponer la de su compuerta. En 5 tamaños.",
+      "image_mobile": "/media/arcads/aprobadas/b1-productos8-funda-celular.jpg",
+      "image": "/media/arcads/aprobadas/b1-productos8-funda-compu.jpg"
+     }
+    },
+    {
+     "id": "product_6",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "accesorio-tira-de-hule-de-repuesto",
+      "badge": "Repuesto",
+      "heading": "Tira de hule de repuesto",
+      "text": "Va al contorno de la compuerta para crear el sello que impide el paso del agua.",
+      "image": "/media/arcads/aprobadas/b1-tira-centrada.jpg"
+     }
+    },
+    {
+     "id": "product_7",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "accesorio-plastilina-de-secado-rapido",
+      "badge": "Accesorio",
+      "heading": "Plastilina de secado rápido",
+      "text": "Sella las esquinas de abajo al colocar la compuerta. Alcanza para 2 instalaciones.",
+      "image": "/media/arcads/aprobadas/b1-plastilina-centrada.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "landing_cierre_productos_b1",
+   "tipo": "landing-cierre",
+   "ajustes": {
+    "heading": "La temporada de lluvias no espera",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
+    "rating_text": "más de 200 reseñas",
+    "button_text": "Proteger mi casa",
+    "button_link": "/products/compuerta-anti-inundaciones",
+    "whatsapp_text": "¿Otra duda? Escríbala por WhatsApp.",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20estoy%20viendo%20sus%20productos%2C%20%C2%BFcu%C3%A1l%20me%20conviene%20para%20proteger%20mi%20casa%3F",
+    "whatsapp_icon_end": true
+   },
+   "bloques": [
+    {
+     "id": "point_1",
+     "tipo": "point",
+     "ajustes": {
+      "text": "Detiene hasta 50 cm de agua en su puerta"
+     }
+    },
+    {
+     "id": "point_2",
+     "tipo": "point",
+     "ajustes": {
+      "text": "Lista en 10 minutos, sin modificaciones costosas"
+     }
+    },
+    {
+     "id": "point_3",
+     "tipo": "point",
+     "ajustes": {
+      "text": "Garantía de 1 año"
+     }
+    }
+   ]
+  }
+ ]
+}

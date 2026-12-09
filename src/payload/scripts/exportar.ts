@@ -3,7 +3,7 @@
 //
 // Uso: npm run admin:exportar                       (escribe en contenido/)
 //      npm run admin:exportar -- --en <carpeta>     (escribe en otra carpeta, p. ej. para comparar)
-//      npm run admin:exportar -- --version c1       (solo las plantillas de esa versión: index.c1, product.c1.*, …;
+//      npm run admin:exportar -- --version c1       (solo las plantillas de esa versión: index.a1, product.a1.*, …;
 //                                                    no toca productos, reseñas, blog, menús ni las otras versiones)
 // Si una plantilla falla (p. ej. trae un bloque que ya no existe), se deja su archivo como estaba, se siguen las demás y
 // al final se dice cuáles fallaron (sale con error). Así una versión rota no frena a las otras.

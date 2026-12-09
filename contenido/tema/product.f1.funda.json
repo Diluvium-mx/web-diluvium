@@ -1,0 +1,140 @@
+{
+ "fuente": "Ficha de funda de repuesto en la versión F1 (24-nov-2026, antes compartida con los demás repuestos)",
+ "secciones": [
+  {
+   "id": "landing_ficha_funda_b1",
+   "tipo": "landing-ficha",
+   "ajustes": {
+    "producto": "funda-de-repuesto-compuerta-anti-inundaciones",
+    "rating_text": "",
+    "sold_text": "",
+    "heading": "",
+    "subheading": "",
+    "price_note": "",
+    "size_heading": "Elija su tamaño",
+    "measure_text": "",
+    "helper_text": "",
+    "custom_text": "",
+    "custom_link_text": "",
+    "custom_link": "",
+    "button_text": "Añadir al carrito",
+    "error_text": "Elija el tamaño de su entrada para continuar.",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20me%20interesa%20la%20funda%20de%20repuesto%20para%20mi%20compuerta%2C%20%C2%BFme%20ayudan%20a%20elegir%20la%20de%20mi%20tama%C3%B1o%3F",
+    "trust_heading": "",
+    "marketplace_text": "Encuéntrenos en",
+    "media_caption": "",
+    "gallery_style": "normal",
+    "include_product_media": false,
+    "sticky_bar": "al_bajar",
+    "sticky_text": "Comprar",
+    "measure_placeholder": "Ej. 95",
+    "fit_text": "Para su entrada de {cm} cm, la {tamano}",
+    "wider_text": "Su entrada necesita una compuerta hecha a su medida",
+    "wider_link_text": "Ver la hecha a la medida",
+    "narrower_text": "Su entrada de {cm} cm es más angosta que nuestra compuerta más chica",
+    "narrower_link_text": "Sí, revisar mi caso por WhatsApp",
+    "sold_out_text": "Agotado",
+    "whatsapp_button_text": "¿Dudas? Escríbanos por WhatsApp",
+    "drag_hint": "← Arrastre la línea →",
+    "sound_hint": "Toque para oír",
+    "video_heading": "¿Cómo medir su entrada?",
+    "steps_button": "Ver pasos clave",
+    "steps_heading": "3 pasos clave",
+    "back_button": "Volver al video",
+    "step_1": "Mida el ancho de su entrada",
+    "step_2": "Elija su tamaño",
+    "step_3": "Recíbala y colóquela",
+    "table_size": "Tamaño",
+    "table_width": "Ancho de entrada",
+    "show_description": true,
+    "description_heading": "Qué es",
+    "discount_text": "-{porcentaje}% en descuento",
+    "fit_detail": "De {medidas}.",
+    "wider_detail": "Su entrada es más ancha que los tamaños estándar.",
+    "mini_text": "Para su entrada, la Mini Compuerta",
+    "mini_detail": "Su entrada es más angosta que la estándar. La Mini mide 30 cm de alto.",
+    "mini_link_text": "Ver la Mini Compuerta",
+    "narrower_detail": "¿Quiere que revisemos su caso?"
+   },
+   "bloques": [
+    {
+     "id": "foto_1",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/products/6.Funda1.1_451c30d4-4312-433a-9e38-636f215c6816.png",
+      "alt": "Funda de repuesto Compuerta Anti-Inundaciones",
+      "focal": "50% 50%",
+      "zoom": 0.9
+     }
+    },
+    {
+     "id": "foto_2",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/products/Funda2.jpg",
+      "alt": "Funda de repuesto de neopreno, sola, sin la compuerta. Gírela para verla por delante, con el logo, y por detrás, abierta para meter la compuerta",
+      "focal": "50% 50%",
+      "zoom": 0.8,
+      "spin": "/media/3d/funda",
+      "spin_frames": 36
+     }
+    },
+    {
+     "id": "trust_1",
+     "tipo": "trust",
+     "ajustes": {
+      "icon": "envio",
+      "heading": "Envío gratis",
+      "text": "En pedidos desde $499"
+     }
+    },
+    {
+     "id": "trust_2",
+     "tipo": "trust",
+     "ajustes": {
+      "icon": "pago",
+      "heading": "Pago seguro",
+      "text": "Tarjeta con Mercado Pago o PayPal"
+     }
+    }
+   ]
+  },
+  {
+   "id": "landing_cierre_funda_b1",
+   "tipo": "landing-cierre",
+   "ajustes": {
+    "heading": "La temporada de lluvias no espera",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
+    "rating_text": "más de 200 reseñas",
+    "button_text": "Ver la compuerta",
+    "button_link": "/products/compuerta-anti-inundaciones",
+    "whatsapp_text": "¿Otra duda? Escríbala por WhatsApp.",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20revis%C3%A9%20su%20p%C3%A1gina%20y%20todav%C3%ADa%20tengo%20una%20duda%20sobre%20la%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
+    "whatsapp_icon_end": true
+   },
+   "bloques": [
+    {
+     "id": "point_1",
+     "tipo": "point",
+     "ajustes": {
+      "text": "Detiene hasta 50 cm de agua en su puerta"
+     }
+    },
+    {
+     "id": "point_2",
+     "tipo": "point",
+     "ajustes": {
+      "text": "Lista en 10 minutos, sin modificaciones costosas"
+     }
+    },
+    {
+     "id": "point_3",
+     "tipo": "point",
+     "ajustes": {
+      "text": "Garantía de 1 año"
+     }
+    }
+   ]
+  }
+ ]
+}

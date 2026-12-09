@@ -1,6 +1,6 @@
 // Sección «d-encabezado»: la franja de avisos y el encabezado blanco de D (EncabezadoDCliente). Avisos: piezas «notice»
 // (ícono y texto). Menú: piezas «link» (texto, dirección y grupo). Desde el 7-dic-2026 (dueño: «el mismo diseño que tiene
-// de menú la versión E») el menú es el de E: «productos» en cuadros con su foto («image»); «repuestos» es el renglón
+// de menú la versión C») el menú es el de E: «productos» en cuadros con su foto («image»); «repuestos» es el renglón
 // «Repuestos y accesorios» con las fotos chicas de los «repuesto»; los demás («principal») son las páginas con su ícono
 // («icon») y también salen arriba en la computadora. Arriba del menú, el empleado con «help_title» y el botón de
 // WhatsApp («help_button», «help_image», «help_alt» y su mensaje «help_message»). En el celular, arriba, el WhatsApp va

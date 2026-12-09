@@ -1,23 +1,22 @@
 {
- "fuente": "Blog de la versión B1 (23-nov-2026): los artículos salen de contenido/blog.json",
+ "fuente": "Versión B1: blog (25-nov-2026), con los textos y fotos de B1 y el aspecto de D.",
  "secciones": [
   {
-   "id": "landing_titulo_blog_b1",
-   "tipo": "landing-titulo",
+   "id": "d_titulo_blog_d1",
+   "tipo": "d-titulo",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Blog",
     "heading": "Consejos contra las inundaciones",
-    "text": "Cómo prepararse para la temporada de lluvias, qué tener listo si hay que salir de casa y por qué cada vez se inunda más."
+    "text": "Cómo prepararse para la temporada de lluvias, qué tener listo si hay que salir de casa y por qué cada vez se inunda más.",
+    "breadcrumb_text": "Blog"
    },
    "bloques": []
   },
   {
-   "id": "landing_blog_b1",
-   "tipo": "landing-blog",
+   "id": "d_blog_d1",
+   "tipo": "d-blog",
    "ajustes": {
-    "fondo": "niebla",
-    "ola": "capas",
+    "fondo": "gris",
     "heading": "",
     "read_more": "Leer artículo"
    },
@@ -48,38 +47,42 @@
    ]
   },
   {
-   "id": "landing_cierre_blog_b1",
-   "tipo": "landing-cierre",
+   "id": "d_cierre_blog",
+   "tipo": "d-cierre",
    "ajustes": {
-    "heading": "La temporada de lluvias no espera",
-    "text": "Proteja su entrada antes de la próxima tormenta.",
-    "rating_text": "más de 200 reseñas",
-    "button_text": "Proteger mi casa",
+    "heading": "Proteja su casa antes de la próxima lluvia",
+    "text": "Elija su tamaño, pague como prefiera y recíbala en 3 a 5 días hábiles.",
+    "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
+    "alt": "Puerta roja con marco de cantera y la compuerta Diluvium colocada",
+    "button_text": "Comprar ahora",
     "button_link": "/products/compuerta-anti-inundaciones",
-    "whatsapp_text": "¿Otra duda? Escríbala por WhatsApp.",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20le%C3%AD%20su%20blog%20y%20quiero%20proteger%20mi%20casa%20de%20las%20inundaciones%2C%20%C2%BFqu%C3%A9%20me%20recomiendan%3F",
-    "whatsapp_icon_end": true
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, tengo una duda antes de comprar la compuerta, ¿me pueden ayudar?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {
-     "id": "point_1",
-     "tipo": "point",
+     "id": "chip_1",
+     "tipo": "chip",
      "ajustes": {
-      "text": "Detiene hasta 50 cm de agua en su puerta"
+      "icon": "envio",
+      "text": "Envío gratis a todo México"
      }
     },
     {
-     "id": "point_2",
-     "tipo": "point",
+     "id": "chip_2",
+     "tipo": "chip",
      "ajustes": {
-      "text": "Lista en 10 minutos, sin modificaciones costosas"
+      "icon": "garantia",
+      "text": "1 año de garantía"
      }
     },
     {
-     "id": "point_3",
-     "tipo": "point",
+     "id": "chip_3",
+     "tipo": "chip",
      "ajustes": {
-      "text": "Garantía de 1 año"
+      "icon": "pago",
+      "text": "Pago seguro"
      }
     }
    ]

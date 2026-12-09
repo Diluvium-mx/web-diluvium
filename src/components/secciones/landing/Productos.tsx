@@ -1,4 +1,4 @@
-// Sección «landing-productos»: los productos de la tienda en tarjetas (página Productos de B1, /collections/all-products).
+// Sección «landing-productos»: los productos de la tienda en tarjetas (página Productos de F1, /collections/all-products).
 // Cada pieza «product» es un producto, en el orden en que se acomodan en la plantilla: foto, etiqueta opcional («La más
 // vendida»), nombre, una línea de para qué sirve, estrellas si tiene reseñas y precio. Precio y reseñas salen del
 // catálogo y de las reseñas publicadas, nunca se escriben a mano. En el celular cada tarjeta va a lo ancho, con la foto

@@ -1,4 +1,4 @@
-// Contenedor de las letras y los fondos de la versión C (dueño, 8-dic-2026: letras de «Acero» y fondos de «Nivel del
+// Contenedor de las letras y los fondos de la versión A (dueño, 8-dic-2026: letras de «Acero» y fondos de «Nivel del
 // agua»). Envuelve cada pieza de C (las que tienen tipo «c-…») sin caja propia («contents»), como hacen D y E. Las piezas
 // compartidas con D y E (cd/, ListaResenasC) toman así las letras y los fondos solo cuando salen en C; dentro de D y E
 // nada cambia, porque solo los tipos «c-…» se envuelven y solo las plantillas de C los usan.

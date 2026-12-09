@@ -1,6 +1,6 @@
 "use client";
 
-// PROPUESTAS (dueño, 9-dic-2026): qué va al centro de la primera pantalla de la Portada de B1 en lugar de las fotos de
+// PROPUESTAS (dueño, 9-dic-2026): qué va al centro de la primera pantalla de la Portada de F1 en lugar de las fotos de
 // antes y después. La portada habla de la empresa y de para qué existe, no del producto; ninguna de estas ideas está en
 // otra versión (C carrusel de fotos, D antes y después con números, E video, F foto con la compuerta recortada, G nivel
 // del agua). Solo se ven en /editor/propuestas-b-portada (la portada recibe «centro_propuesta» desde la vista de
@@ -9,7 +9,7 @@
 //   M2 · Casa de noche, ilustrada: afuera llueve y el agua sube, adentro hay luz y calma.
 //   M3 · Lo que dicen las familias: una reseña real en grande que cambia sola.
 //   M4 · Gente real detrás de Diluvium: el empleado (foto aprobada G24, sin fondo) con lo que somos.
-// Las cifras son las que B1 ya usa («Más de 2,000 compuertas vendidas», «más de 200 reseñas»).
+// Las cifras son las que F1 ya usa («Más de 2,000 compuertas vendidas», «más de 200 reseñas»).
 
 import Image from "next/image";
 import { useEffect, useState } from "react";

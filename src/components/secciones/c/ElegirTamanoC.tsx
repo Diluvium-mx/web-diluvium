@@ -90,7 +90,7 @@ export function ElegirTamanoC({
   logo?: string;
   /** Alto de la compuerta en cm (60 la estándar, 30 la Mini), para dibujarla a escala. */
   altoCompuerta?: number;
-  /** En el Producto (C1-P 14; dueño, 3-dic-2026: propuesta V1): botones de tamaño como los de B y D, sin las puertas
+  /** En el Producto (A1-P 14; dueño, 3-dic-2026: propuesta V1): botones de tamaño como los de B y D, sin las puertas
    *  dibujadas. La medida en grande y el nombre abajo; el elegido con borde naranja, fondo naranja muy claro y una
    *  palomita en la esquina. El último suelto va al centro. */
   botones?: boolean;

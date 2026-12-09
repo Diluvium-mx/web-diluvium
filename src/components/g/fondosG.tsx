@@ -1,4 +1,4 @@
-// Propuestas de fondos de la versión G (dueño, 8-dic-2026: «ninguna parte se queda en texto sobre blanco»; el ejemplo
+// Propuestas de fondos de la versión H (dueño, 8-dic-2026: «ninguna parte se queda en texto sobre blanco»; el ejemplo
 // es F). Se ven en /editor/propuestas-g-fondos o con ?fondo=f1, f2 o f3 en la dirección de G. Sin «fondo», G se ve
 // como hoy. Mientras el dueño elige, solo cambian la primera pantalla y unas partes de la portada y de la ficha
 // (PARTES). Con su elección, ese diseño se aplica a todas las partes y lo demás de este archivo se quita.

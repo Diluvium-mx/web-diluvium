@@ -1,7 +1,7 @@
 // Administrador de la página (Payload). Guarda el contenido en una base de datos y lo exporta a contenido/*.json, que
 // es lo que la página lee al construirse (docs/administrador.md).
 //
-// Corre en Cloudflare: la base es D1 (SQLite) y las fotos subidas van a R2. En esta Mac se usan copias locales de D1 y
+// Corre en Cloudflare: la base es B1 (SQLite) y las fotos subidas van a R2. En esta Mac se usan copias locales de B1 y
 // R2 que crea wrangler (carpeta .wrangler/, fuera del repositorio); con CLOUDFLARE_REMOTO=1 se usan las de la cuenta.
 
 import path from "node:path";
@@ -62,13 +62,13 @@ export default buildConfig({
   collections: [Pedidos, Descuentos, Mensajes, Suscriptores, Correos, Productos, Resenas, Colecciones, Plantillas, Paginas, Politicas, Articulos, FichasSeo, Medios, Usuarios, Intentos],
   globals: [AjustesVenta, Menus, CarruselResenas, AjustesTema, DatosGoogle, Fuentes],
   secret: process.env.PAYLOAD_SECRET,
-  // D1 no deja que Payload copie la estructura solo («push»): las tablas se crean con migraciones (src/migrations,
+  // B1 no deja que Payload copie la estructura solo («push»): las tablas se crean con migraciones (src/migrations,
   // npm run admin:migrar), como en la plantilla oficial.
   db: sqliteD1Adapter({
     binding: cloudflare.env.D1,
     push: false,
     migrationDir: path.resolve(carpeta, "migrations"),
-    // Las secciones de las plantillas (39 tipos) se guardan como JSON: D1 no admite consultas de más de 100 columnas.
+    // Las secciones de las plantillas (39 tipos) se guardan como JSON: B1 no admite consultas de más de 100 columnas.
     blocksAsJSON: true,
   }),
   // Sin GraphQL: menos puertas abiertas. El administrador usa la API normal (/api/…).

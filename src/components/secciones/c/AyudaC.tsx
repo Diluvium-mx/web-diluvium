@@ -5,7 +5,7 @@
 // la foto es la línea de los antebrazos y cae justo en el borde de arriba del recuadro, como un mostrador: el cuerpo
 // queda detrás y no se ve el corte recto (dueño, 1-dic-2026). La sombra de los brazos sobre el recuadro y la orilla con
 // algo de fondo hacen que la persona y el recuadro se sientan una sola pieza.
-// Desde el 7-dic-2026 (revisión de portada y ficha, C1-I6) en la portada es la historia de Los Mochis: el texto en
+// Desde el 7-dic-2026 (revisión de portada y ficha, A1-I6) en la portada es la historia de Los Mochis: el texto en
 // párrafos (un renglón en blanco los separa), el sello de Shark Tank («shark_video») y un renglón con las tiendas donde
 // también estamos («stores_text» con «meli_link» y «amazon_link»).
 

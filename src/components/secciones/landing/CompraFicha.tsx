@@ -52,7 +52,7 @@ function rango(medidas: string): [number, number] | null {
 }
 
 /** Diseño M4 que eligió el dueño (30-nov-2026): franja de color con la frase y, debajo, la foto con el detalle. También lo
- *  usa la tabla de tamaños de la Portada de B1 al tocar un tamaño (PasosMedir, dueño 9-dic-2026). */
+ *  usa la tabla de tamaños de la Portada de F1 al tocar un tamaño (PasosMedir, dueño 9-dic-2026). */
 export function Sello({ color, icono, frase, foto, contenida, children }: { color: string; icono: ReactNode; frase: string; foto: string; contenida: boolean; children: ReactNode }) {
   return (
     <div className="mt-2.5 overflow-hidden rounded-xl bg-white">
@@ -160,7 +160,7 @@ export function CompraFicha({
   // Para la tabla de «Ver pasos clave»: solo los tamaños con medidas.
   const pasos = tamanos.filter((t) => t.medidas).map((t) => ({ nombre: t.nombre, medidas: t.medidas }));
 
-  // Con ?variant=… en la dirección (la tabla de tamaños de la portada de B1, dueño 3-dic-2026), ese tamaño llega elegido.
+  // Con ?variant=… en la dirección (la tabla de tamaños de la portada de F1, dueño 3-dic-2026), ese tamaño llega elegido.
   useEffect(() => {
     const id = Number(new URLSearchParams(window.location.search).get("variant"));
     const t = tamanos.find((x) => x.id === id);

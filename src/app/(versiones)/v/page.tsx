@@ -28,6 +28,8 @@ export default function ListaVersiones() {
                   <span className="titulo-version text-[28px]">{v.etiqueta}</span>
                   <span className="font-titulo text-[19px] font-bold">{v.nombre}</span>
                   {v.recomendada && <span className="text-[14px] font-semibold text-texto-suave">(recomendada)</span>}
+                  {v.pausada && <span className="text-[14px] font-semibold text-texto-suave">(en pausa)</span>}
+                  {v.fueraDePrueba && <span className="text-[14px] font-semibold text-texto-suave">(la de hoy, fuera de las pruebas)</span>}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Link

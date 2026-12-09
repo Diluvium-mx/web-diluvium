@@ -1,4 +1,4 @@
-// Piezas comunes de la versión E (1-dic-2026): la que pone en práctica docs/investigacion-portada-y-producto.md.
+// Piezas comunes de la versión C (1-dic-2026): la que pone en práctica docs/investigacion-portada-y-producto.md.
 // La portada cuenta la historia, casi sin precio, y cada parte abre una pregunta que la siguiente contesta («Puente»).
 // La ficha ayuda a decidir: precio grande junto a la foto, tamaños, botón a todo lo ancho, garantía junto al botón, la
 // pila de lo que recibe, todas las reseñas, secciones plegables y barra fija de compra.

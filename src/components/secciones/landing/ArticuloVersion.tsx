@@ -1,4 +1,4 @@
-// Sección «landing-articulo»: un artículo del blog con el aspecto de B1 (/v/b1/blogs/blog/<artículo>). La página dice
+// Sección «landing-articulo»: un artículo del blog con el aspecto de F1 (/v/f1/blogs/blog/<artículo>). La página dice
 // qué artículo es; el contenido sale de contenido/blog.json, limpio como en la tienda (limpiarCuerpo). Lleva «Volver al
 // blog», fecha y autor, la foto, el texto a lo ancho cómodo para leer y, al final, los otros artículos.
 // Las fotos de cada artículo son una pieza de la sección («article_photos», con el nombre del artículo; 24-nov-2026):

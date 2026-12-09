@@ -3,11 +3,11 @@
 // reutilizan (por su dirección en la página); solo se suben las que falten.
 //
 // Uso: npm run admin:agregar-plantillas   (en esta Mac, la copia local; con CLOUDFLARE_REMOTO=1, la de la cuenta)
-//      npm run admin:agregar-plantillas -- --reemplazar=product.b1,product.b2
+//      npm run admin:agregar-plantillas -- --reemplazar=product.f1,product.b2
 //        vuelve a cargar esas plantillas desde contenido/tema/ (borra lo que tengan en el administrador: solo para
 //        versiones de prueba que se armaron en archivos y nadie ha editado todavía en el administrador).
 //      npm run admin:agregar-plantillas -- --quitar=index.b3,product.b3
-//        borra esas plantillas del administrador (versiones de prueba descartadas; siguen en el historial de git).
+//        borra esas plantillas del administrador (versiones de prueba descartadas o renombradas; siguen en el historial de git).
 // Antes: la plantilla en PLANTILLAS (comun.ts), npm run admin:esquema y npm run admin:generar.
 
 import { existsSync } from "node:fs";
@@ -38,7 +38,8 @@ for (const archivo of reemplazar) {
 const quitar = (process.argv.find((a) => a.startsWith("--quitar="))?.split("=")[1] ?? "")
   .split(",")
   .map((x) => x.trim())
-  .filter((x) => /^(index|product)\.b\d+$/.test(x));
+  // Solo plantillas de versiones de prueba (nunca las de la tienda); 9-dic-2026: también las de nombres viejos al renombrar.
+  .filter((x) => /^(index|product|collection|blog|article|page\.contact|page\.nosotros)\.[a-h]\d+(\.[a-z-]+)?$/.test(x));
 for (const archivo of quitar) {
   if (!existentes.has(archivo)) continue;
   await payload.delete({ collection: "plantillas", where: { archivo: { equals: archivo } } });

@@ -1,64 +1,94 @@
 # Versión B · hoja del chat «Web B – Diseño»
 
-**Qué es.** La primera versión de prueba, la más cercana a la tienda de hoy, con antes y después. Sus partes son las
-`landing-*`. **G toma el encabezado y el pie de B**: si B los cambia, también cambian en G (avisarle al chat de G).
+> **Letras nuevas (dueño, 9-dic-2026).** Es una de las 3 versiones de las pruebas en vivo (A, B y C). Esta versión antes se llamaba **D**. Lo escrito en esta hoja
+> antes del 9-dic-2026 usa las letras viejas: B = hoy F, C = hoy A, D = hoy B, E = hoy C, F = hoy G, G = hoy H, y
+> la «A» de antes (la tienda de hoy) es la 0. Tabla completa en `docs/sesiones.md` › Las versiones.
 
-**Direcciones.** `/v/b1` · `/v/b1/products/compuerta-anti-inundaciones` · Contacto, Nosotros, Blog y Productos en
-`/v/b1/pages/…`, `/v/b1/blogs/blog`, `/v/b1/collections/all-products` · editor `/editor` (con `?mapa`).
+**Qué es.** Versión basada en cómo vende andafacil.com, para el mismo cliente de 40 a 60 años.
 
-**Archivos.** `contenido/tema/*.b1*.json` (13 plantillas) y `src/components/secciones/landing/`.
+**Direcciones.** `/v/b1` · `/v/b1/products/compuerta-anti-inundaciones` · y sus 13 páginas · editor `/editor/b`.
+
+**Archivos.** `contenido/tema/*.b1*.json` y `src/components/secciones/d/`. C usa partes de B.
+
+## El administrador
+Al día desde el 8-dic-2026: las 13 plantillas de D se recargaron con el OK del dueño y
+`npm run admin:exportar -- --version d1` da los mismos archivos. Si se cambia un archivo de D que nadie editó en el
+administrador: `npm run admin:agregar-plantillas -- --reemplazar=<plantilla>` y comprobar con esa bajada (en otra
+carpeta con `--en`).
 
 ## Primero: CRO
-Revisar la portada y la ficha contra `docs/cro.md` y enseñarle al dueño lo que falta, ordenado. En la revisión del
-7-dic la portada salió «Regular (casi bien)» y la ficha «Regular» (`docs/revision-portada-y-ficha.md` › B). Desde
-entonces la ficha ganó beneficios, video con controles, lo que trae la caja y el botón de Shark Tank.
+Revisar contra `docs/cro.md`. En la revisión del 7-dic la portada salió «Regular (es una ficha chica, sin historia)»
+y la ficha «Regular» (`docs/revision-portada-y-ficha.md` › D).
 
 ## Pendientes
-- Portada (9-dic): el dueño elige el centro (M1 a M4) y la división (O1 a O4) en `/editor/propuestas-b-portada`. Foto 292 de Fotos comunes.
-- CRO del 8-dic: el dueño todavía no elige cuáles de las 22 propuestas aplicar, ni contesta 5 preguntas (la tabla de
-  tamaños y «Para su medida exacta» en la portada, Amazon y ML arriba, la barra de oferta en G, el horario y el nombre
-  del fundador).
-
-## Decisiones del dueño que no se regresan
-- La portada usa el mismo muro de reseñas que la ficha (`dos_columnas`), con 4 elegidas y «Ver más» ahí mismo.
-- Portada = empresa, ficha = producto (7-dic).
-- Fondos «Cielo» (8-dic): celeste con luces suaves en cada parte, portada y ficha con su degradado, cierre azul con
-  brillo, títulos en negritas con su palabra resaltada en azul (==así== en la plantilla). Nunca palabras ni textos en
-  el fondo. Las letras de B se quedan (Archivo, Instrument Sans). Código: `versiones.css` › clase `fondos-cielo`, solo
-  en `MarcoVersionB.tsx` (G tiene su marco y no cambia). Imágenes de las 3 propuestas en `docs/version-b/fondos/`.
-- Frases descartadas en B también (8-dic): ni «sin obras», ni «hecha en Los Mochis», ni «vista en»; Shark Tank dice
-  «Así como lo vio en». Los Mochis solo en la dirección, recoger en la oficina y «¿Dónde están?».
+- **Mapa:** las secciones nuevas reciben su número cuando se abre la pestaña Mapa del editor (`/editor`).
+- **Piezas que ya no usa ninguna plantilla** (su código sigue en `d/`): d-pila, d-beneficios, d-pagos, d-problema,
+  d-resultado, d-pasos, d-usos, d-confianza, d-asistente, d-medir. Moverlas a `_para-borrar/` cuando el dueño apruebe
+  la D nueva. d-especificaciones sigue en otras fichas de D y d-premios en Nosotros.
+- Confirmar con el dueño su OK final a la propuesta de D del 7-dic (nota vieja).
+- La raya amarilla de arriba del pie se dejó a propósito (separa el cierre del pie).
 
 ## Leer
-`docs/administrador.md` › Versiones de la página para pruebas · `docs/revision-portada-y-ficha.md` › B.
+`docs/administrador.md` › Todas las páginas de C1 y D1 · `docs/estudio-andafacil.md` · `docs/version-b/` ·
+`docs/contexto-chat-version-d.md` (solo en esta Mac) · nota vieja `docs/versiones/notas/version-d-propuesta-2026-12-07.md`.
 
 ## Bitácora (la más nueva arriba)
-- 9-dic-2026. «Colocar», nunca «poner» (regla del dueño para todas): 32 lugares de B (plantillas, textos de fotos y preguntas-banco). Los 3 WhatsApp de repuestos con su propia pregunta, sin «:». La descripción de la funda y la tira (del catálogo) se corrige solo en B («su compuerta», «expandirla», «cambiarla»; Ficha.tsx). «primer lugar para Diluvium» en Nosotros. `npm run textos -- b1` en orden.
-- 9-dic-2026. Portada. La tabla de tamaños de «Cómo funciona» (Mapa 184) ya no lleva a la ficha, al tocar un tamaño se abre abajo la compuerta con «Eligió la Chica», «De 79 a 90 cm.» y el botón «Ver la compuerta Chica», como el resultado de la medida en la ficha (PasosMedir, Sello de CompraFicha). «+200 reseñas» de la ficha se queda así (dueño). Foto 292 (Quiénes somos) encargada a Fotos comunes. Propuestas en `/editor/propuestas-b-portada`. Centro de la primera pantalla en lugar del antes y después, M1 mapa de México, M2 casa tranquila de noche, M3 reseñas que cambian solas, M4 la gente de Diluvium (G24). División entre partes, O1 marea en capas, O2 ola de puntos, O3 loma con filo naranja, O4 corte inclinado (Olas.tsx, «FormaPropuesta»). Imágenes en `docs/version-b/portada-propuestas/`. Falta que el dueño elija.
-- 9-dic-2026. Revisión de ventas del 8-dic (aprobada por el dueño). Ficha con «Envío gratis, llega en 3 a 5 días» junto al
-  precio (nota del precio en renglones). Botón bajo la compra «¿Dudas? Escríbanos por WhatsApp» en todas las fichas de B.
-  Contacto, mensaje de «¿Realizan envíos a todo México?» pregunta si llega a su ciudad. Shark Tank ya estaba en la ficha
-  (7-dic). Reseñas sin cifra exacta, «Más de 200 reseñas» abajo del muro, «Reseña 7» sin total y la hecha a la medida
-  solo con su calificación y estrellas.
-- 8-dic-2026. Horario completo en dos renglones (Contacto pregunta 6 y `landing/preguntas-banco.ts`, que también leen G y
-  llms.txt). Las tarjetas de preguntas de B respetan los renglones de cada respuesta. Amazon y Mercado Libre con el nombre
-  más grande (en la portada solo en computadora, en el celular no cabían en un renglón). «Tira de hule» ya no repite el
-  título («Evita que el agua se cuele por las orillas.»).
-- 8-dic-2026. El dueño pidió un ícono dibujado justo donde estaba cada emoji. Flecha en los títulos de preguntas de
-  portada y ficha (abajo en celular, a la derecha en computadora), globo con «?» después de «¿Su entrada mide más de 120
-  cm?» y trofeo dorado antes de «Reconocimientos y premios». Se ponen con la marca `[icono-abajo]`, `[icono-duda]` o
-  `[icono-trofeo]` en el texto (`landing/formato.tsx`, dibujos en `landing/iconos-dibujados.tsx`).
-- 8-dic-2026. Sin emojis en B (regla «Íconos, no emojis»). Fuera 👇🏻 de los títulos de preguntas, 🤔 de «¿Su entrada mide
-  más de 120 cm?» y 🏆 de «Reconocimientos y premios». `landing/Preguntas.tsx` ya no cambia la mano 👇 por 👉.
-- 8-dic-2026. Regla «el botón responde a lo que va antes». Cierre de las 13 plantillas «¿Otra duda? Escríbala por
-  WhatsApp.». Tarjeta de reseñas «Su reseña ayuda a otras familias», «¿Ya tiene su compuerta Diluvium?» y botón «Cuéntenos
-  cómo le fue». Entrada más angosta que la Mini «¿Quiere que revisemos su caso?» y «Sí, revisar mi caso por WhatsApp».
-  «¿Su entrada mide más de 120 cm?» sin enlace se dejó igual (decisión del dueño del 21-nov).
-- 8-dic-2026. Fotos nuevas del empleado de unos 40 años (aprobadas por el dueño en «Web – Fotos comunes»). G22 en el
-  primer bloque de Contacto y G21 en la cita de Nosotros. «Lista para poner» pasó a «lista para colocar» en portada y ficha.
-- 8-dic-2026. El dueño eligió los fondos «Cielo» y quedaron en toda la portada, la ficha y las demás páginas de B.
-  Palabra resaltada en 13 títulos. La página de propuestas se movió a `_para-borrar/2026-12-08/`.
-- 8-dic-2026. Frases descartadas fuera de las 11 plantillas de B y de `landing/preguntas-banco.ts` (lo comparten C, G
-  y llms.txt). «Los Mochis» bajó de 16 a 5. El texto del pie también cambió en G, que usa el pie de B.
-- 8-dic-2026. Revisión de CRO de portada y ficha enseñada al dueño (22 propuestas, 5 preguntas).
+- **9-dic-2026, revisión de ventas del 8-dic aplicada (aprobada por el dueño).** El botón flotante «¿Dudas? Escríbanos» sale en la portada hasta pasar la primera pantalla (tapaba «Envío gratis»; `hide_until_scroll` en index.b1, BarraDCliente sabe si la página tiene caja de compra). Arriba en el celular, el WhatsApp va con su ícono junto al carrito. «¿Cómo medir?» quedó bajo la pregunta de los tamaños (`measure_text` en d-ficha). Mensajes de WhatsApp: el de «Le ayudamos a medir» pregunta por medir la puerta, el flotante de la ficha es una duda general y el del menú «Le decimos cuál» tiene su propio mensaje para elegir el tamaño (`help_message` en d-encabezado). Ficha más corta (13.3 pantallas, antes 14.2): «Lo que ve es lo que paga» es una sola tarjeta con los meses en un renglón, y las dudas bajaron de 12 a 8 (se juntaron instalación, devolución, meses y cochera con sus parecidas). Reseñas sin la cifra exacta: «más de 200 reseñas» solo si hay 200 o más; con menos, solo las estrellas. La garantía de 1 año para devolver coincide con la tienda en vivo y se quedó igual.
+- 8-dic-2026. Línea de tiempo (B1-I6): el dueño confirmó que no se envía en sábado (así ya funcionaba). Aviso de día
+  festivo aprobado.
+- 8-dic-2026. Línea de tiempo (B1-I6): los 3 a 5 días cuentan desde que sale (dueño). Los días festivos de México (Ley
+  Federal del Trabajo, art. 74) no se saltan; si uno cae el día que sale o mientras va en camino, ese paso lleva el
+  aviso «El viernes 25 es día festivo. Puede haber un pequeño retraso.» Solo sale en esas fechas.
+- 8-dic-2026. Línea de tiempo (B1-I6): decisión del dueño, cada quien ve las fechas con la hora de su propia ciudad
+  (la de su teléfono o computadora, no la de Los Mochis) y el corte para que salga hoy es a las 5:30 PM de esa hora.
+- 8-dic-2026. «Cómo le acompañamos» (B1-I6) con fechas, propuesta B elegida por el dueño. Cada paso lleva su fecha,
+  sacada de la hora de quien visita (`d/FechasAcompanaD.tsx`), arriba la tira «Pídala en las próximas … y sale hoy» y
+  sin textos debajo. El cuarto paso es «Lista para la próxima lluvia». Supuestos hasta que el dueño conteste: envío de
+  lunes a viernes, corte a las 2:00 PM, llega de 3 a 5 días hábiles desde que sale y sin días festivos. Los pasos ya no
+  tienen «Cuándo» ni «Texto» en el administrador (esquema y tipos generados de nuevo). Propuestas movidas a
+  `_para-borrar/2026-12-08/`.
+- 8-dic-2026. Contacto. La duda de la tienda física lleva el horario en dos renglones completos. En el celular las
+  respuestas de DudasD van a 17 px con menos margen, para que no se corte.
+- 8-dic-2026. Portada. Promesas sin sus 4 renglones (Mapa 493, 496, 499, 502); solo ícono y título. El botón «i» de la
+  fuente (524) es chico, del alto de «Total promedio por casa». Mercado Libre y Amazon sin renglón, el nombre grande.
+  «Hable con una persona» con la foto G22 (fuera `oficina.jpg`), sin la frase «¿Tiene una duda? Le contesta… no un
+  robot.» y con el horario en dos renglones completos. Reglas avisadas a Coordinación. Esperan respuesta del dueño la
+  línea de tiempo con fechas (I6) y el cambio de íconos por fotos o videos en «Funciona aunque…» (I7).
+- 8-dic-2026. Sin emojis (regla del dueño): «Reconocimientos y premios» en Nosotros ya no lleva 🏆. Recargada en el
+  administrador.
+- 8-dic-2026. Regla del dueño «el botón responde a lo que va antes». «¿No está su duda?» lleva «Escríbala por
+  WhatsApp», sin el renglón de en medio, en las dudas de 5 páginas. En DudasD ese renglón y, en D, el del blog solo
+  salen si la plantilla los trae. Ficha «¿Dudas con su medida?» lleva «Le ayudamos a medir por WhatsApp». Repuestos
+  «¿Aún no tiene la compuerta?» llevan «Pídala aquí». Recibo «Vea cómo dejarla afuera». Asesor «Escríbanos su duda por
+  WhatsApp». Menú «Le decimos cuál por WhatsApp». Las 10 plantillas recargadas en el administrador; la bajada de d1
+  sale idéntica.
+- 8-dic-2026. Con el OK del dueño, las 13 plantillas de D recargadas en el administrador. Antes se revisó que nadie
+  las hubiera editado ahí (solo diferían en cambios nuevos de los archivos). La bajada de d1 sale idéntica.
+- 8-dic-2026. Fotos del empleado de 40 años aprobadas por el dueño. G22 en Contacto (`page.contact.b1`, primera sección;
+  sale en lugar de la foto del equipo) y G21 con lentes en Nosotros (`page.nosotros.b1`, sección 6). Esa sección de
+  Nosotros pasa a fondo «marino»: con «gris» su texto blanco quedaba sobre azul claro y no se leía.
+- 8-dic-2026. Menú de `index.b1` y `product.b1` (`help_image`) con el empleado de 40 años G24 B (con lentes), aprobado
+  por el dueño. Sale en lugar del recorte del empleado joven.
+- 8-dic-2026. **Rediseño completo de D**, distinto de C (pedido del dueño). Portada: portada; promesas; «recibo» de lo
+  que se lleva una inundación (157 mil pesos, fuente AMIS detrás de una «i»); todas las reseñas, 3 cortas que se abren
+  ahí mismo de 10 en 10; «Cómo le acompañamos» con la foto de Luis (Frame_719) y 5 pasos; «Funciona aunque…»; por qué
+  confiar (números, Shark Tank, Mercado Libre y Amazon, premios contraídos); «Hable con una persona» (foto del equipo
+  `oficina.jpg`); cierre con el calendario de lluvias. Ficha: galería y precio; «Lo que ve es lo que paga»; ayudante de
+  tamaño (pregunta si ya midió y dice qué tamaño le queda); «Qué trae la caja» en una foto numerada; «Lo que la hace
+  fuerte» con números grandes; «Así se pone»; todas las reseñas; las 12 dudas; «Complete su protección» con el tapón.
+  Piezas nuevas en `d/PortadaPartesD.tsx`, `d/FichaPartesD.tsx`, `d/TamanoDCliente.tsx`, `d/ResenasCortasDCliente.tsx`;
+  cambios en ResenasD (modo `compact`), CierreD (`months`), comun (íconos) y PortadaD (sin raya blanca entre fotos).
+  Capturas en `comparaciones/d-rediseno-2026-12-08/`.
+- 8-dic-2026. El dueño eligió la propuesta B «Agua», sin palabras en el fondo y con más detalles. Letras Bricolage
+  Grotesque (títulos) y Atkinson Hyperlegible Next (texto) en `d/letras.ts`, puestas en cada pieza de D con
+  `d/DisenoD.tsx` (registro) y en el carrito. Fondos en `d/fondos.tsx`, sin tocar plantillas: «blanco» se pinta
+  «claro» (degradado, manchas de luz, puntos), «gris» se pinta «ola» (ola arriba, rayas de agua, burbujas) y «marino»
+  se pinta «profundo». Las piezas compartidas de cd/ dentro de D toman el fondo desde afuera; en C y E no cambian.
+  Portada: las dos fotos unidas de orilla a orilla en el celular y más altas, «Sin Diluvium» en lugar de «Sin
+  compuerta», y Shark Tank abajo de «1 año de garantía». Propuestas movidas a `_para-borrar/2026-12-08/`.
+- 8-dic-2026. Cambios generales del dueño. Menú (Mapa 26) con aire, ícono alineado y sin cortes feos en 375 y 320; foto
+  del empleado más grande y el menú cabe en una pantalla de 375×812. Frases quitadas («hecha en Los Mochis», «vista
+  en…»); Los Mochis queda solo en la dirección de Contacto y en la pregunta de recoger en oficina. Tres propuestas de
+  letras y fondos en `/editor/propuestas-d-fondos` (A Red Hat, B Bricolage con Atkinson, C Roboto Slab con Source Sans).
+  Los fondos nuevos viven en `d/fondos.tsx` y solo salen si la plantilla los pide: hoy D se ve igual que antes.
 - 8-dic-2026. Hoja creada al reordenar los chats.

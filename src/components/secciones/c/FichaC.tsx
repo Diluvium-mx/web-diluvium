@@ -3,10 +3,10 @@
 // compra hoy, las puertas dibujadas a su tamaño con su precio (ElegirTamanoC, propuesta T3), «Añadir al
 // carrito», WhatsApp, las garantías en renglones grandes y los puntos fuertes.
 // Fotos: piezas «image» de la plantilla (se cambian en el editor). En los demás productos (que usan esta misma ficha),
-// las fotos del catálogo de ese producto. Desde el 25-nov-2026 cada producto tiene su plantilla (product.c1.mini…):
+// las fotos del catálogo de ese producto. Desde el 25-nov-2026 cada producto tiene su plantilla (product.a1.mini…):
 // «show_description» muestra la descripción del catálogo (repuestos y accesorios), «show_delivery» en falso quita la
 // fecha de llegada (la XXL se fabrica bajo pedido) y «shipping_text» o «months_text» vacíos quitan ese renglón.
-// Desde el 7-dic-2026 (revisión de portada y ficha, C1-P2) la compra va en CompraC: el precio grande arriba con los
+// Desde el 7-dic-2026 (revisión de portada y ficha, A1-P2) la compra va en CompraC: el precio grande arriba con los
 // meses y el pago de cada mes («months_text» con {mensual}), los tamaños con «¿Cómo medir?» y el botón siempre a la
 // vista. Junto a las estrellas (llevan a las reseñas) va el sello de Shark Tank («shark_video»: abre su ventana), y
 // debajo del botón, WhatsApp, la garantía completa y el pago seguro (piezas «trust»). Con «sticky_bar», la barra fija
@@ -73,7 +73,7 @@ export function FichaC({ seccion, producto }: PropsSeccion) {
     </>
   );
 
-  // La fecha de llegada va debajo del botón (revisión de ventas, dueño 9-dic-2026, C1-P2): así los tamaños suben a la
+  // La fecha de llegada va debajo del botón (revisión de ventas, dueño 9-dic-2026, A1-P2): así los tamaños suben a la
   // primera pantalla del celular y precio, tamaños y botón quedan juntos.
   const despues = (
     <>
@@ -84,9 +84,9 @@ export function FichaC({ seccion, producto }: PropsSeccion) {
           <div className="descripcion-version descripcion-grande" dangerouslySetInnerHTML={{ __html: limpiarHtml(producto?.descripcionHtml ?? "") }} />
         </div>
       )}
-      {/* Sin «Pregúntenos por WhatsApp» debajo del botón (C1-P2 24, dueño 8-dic-2026): ya está en la barra de abajo. */}
+      {/* Sin «Pregúntenos por WhatsApp» debajo del botón (A1-P2 24, dueño 8-dic-2026): ya está en la barra de abajo. */}
       {confianza.length > 0 && (
-        // Garantía y pago seguro al centro, uno junto al otro, con su ícono al lado (C1-P2 28-29 y 34-35, dueño 8-dic-2026).
+        // Garantía y pago seguro al centro, uno junto al otro, con su ícono al lado (A1-P2 28-29 y 34-35, dueño 8-dic-2026).
         <ul className="m-0 mt-5 flex list-none flex-wrap justify-center gap-x-6 gap-y-3 border-t border-(--c-linea) p-0 pt-5">
           {confianza.map((b) => (
             <li key={b.id} data-pieza={b.id} className="flex items-center gap-2 whitespace-nowrap">

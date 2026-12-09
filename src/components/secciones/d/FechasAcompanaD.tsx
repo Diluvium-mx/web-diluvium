@@ -1,6 +1,6 @@
 "use client";
 
-// La línea de tiempo de D1-I6 «Cómo le acompañamos» con las fechas de verdad, contadas desde la hora del teléfono o la
+// La línea de tiempo de B1-I6 «Cómo le acompañamos» con las fechas de verdad, contadas desde la hora del teléfono o la
 // computadora de quien visita, y arriba la tira «Pídala en las próximas … y sale hoy» (dueño, 8-dic-2026, eligió la
 // propuesta B). Cada quien la ve con la hora de su ciudad: el corte es a las 5:30 PM de su propia hora (dueño, 8-dic).
 // Se envía de lunes a viernes, nunca en sábado; llega de 3 a 5 días hábiles contados desde que sale, y los días

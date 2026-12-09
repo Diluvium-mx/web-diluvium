@@ -1,5 +1,5 @@
 // Sección «f-prueba»: lo primero que ve quien llega directo a la ficha de F (dueño, 7-dic-2026: revisión de portada y
-// ficha, F1-P2; docs/revision-portada-y-ficha.md). Antes, la ficha empezaba en «¿Cuánto mide su entrada?» con solo el
+// ficha, G1-P2; docs/revision-portada-y-ficha.md). Antes, la ficha empezaba en «¿Cuánto mide su entrada?» con solo el
 // dibujo de una puerta, sin ninguna prueba. Ahora, arriba del configurador: una foto real del producto, las estrellas
 // con cuántas reseñas tiene la tienda (llevan a las reseñas de abajo) y el sello de Shark Tank, que abre el video.
 // Sirve para todos los productos: en el de la plantilla («producto») sale su foto real («image»); en los demás, la

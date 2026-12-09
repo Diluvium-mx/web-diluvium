@@ -5,7 +5,7 @@ import { VERSIONES, version } from "@/lib/versiones";
 import { articuloBlog, articulosBlog } from "@/components/secciones/Articulo";
 import { MarcoVersion } from "../../../../../MarcoVersion";
 
-// Un artículo del blog en una versión B (/v/b1/blogs/blog/<artículo>; 23-nov-2026). La plantilla trae la sección
+// Un artículo del blog en una versión F (/v/f1/blogs/blog/<artículo>; 23-nov-2026). La plantilla trae la sección
 // «landing-articulo», que pinta el artículo de la dirección.
 
 export function generateStaticParams() {

@@ -20,7 +20,7 @@ import { join } from 'node:path';
 const CARPETA = new URL('../contenido/tema/', import.meta.url).pathname;
 const PUBLICO = new URL('../public/', import.meta.url).pathname;
 const versiones = process.argv.slice(2).filter((a) => /^[a-z]\d$/.test(a));
-const VERSIONES = versiones.length ? versiones : ['b1', 'c1', 'd1', 'e1', 'f1', 'g1'];
+const VERSIONES = versiones.length ? versiones : ['f1', 'a1', 'b1', 'c1', 'g1', 'h1'];
 
 // Campos que no se ven como texto (enlaces, fotos, ajustes, notas internas) o que
 // son mensajes de WhatsApp con la voz del cliente.
@@ -73,7 +73,7 @@ const RE_OFICINA = /oficina\.jpg/;
 // Regla del dueño del 9-dic-2026: nunca la cifra exacta de reseñas; «más de 200 reseñas».
 const RE_CIFRA_RESENAS = /(?<!más de )(?<!\+)\b\d{2,4}\s+(reseñas|opiniones|calificaciones)(?!\s+más)|\{(total|n)\}\s*(reseñas|opiniones)(?!\s+más)|reseñas más de \{(total|n)\}/iu;
 const RE_PARA_PONER = /(?<![\p{L}])para\s+poner(?:l[oa]s?|se)?(?![\p{L}])/iu;
-// Regla del dueño del 9-dic-2026 (dada en D, D1-I6.3): toda la familia de «poner» va con «colocar».
+// Regla del dueño del 9-dic-2026 (dada en la versión B, antes D, en B1-I6.3): toda la familia de «poner» va con «colocar».
 const RE_PONER = /(?<![\p{L}])(p[oó]n(?:e|en|er|emos|go|ga|gan)?(?:l[oa]s?|se|me)?|p[oó]ngal[oa]s?|puestas?)(?![\p{L}])/iu;
 const menciones = {};
 
@@ -147,7 +147,7 @@ function contarMochis(texto, archivo) {
 }
 
 // Las mismas frases en el código de cada versión (sin contar los comentarios).
-const CODIGO = { b1: 'secciones/landing', c1: 'secciones/c', d1: 'secciones/d', e1: 'secciones/e', f1: 'secciones/f', g1: 'g' };
+const CODIGO = { f1: 'secciones/landing', a1: 'secciones/c', b1: 'secciones/d', c1: 'secciones/e', g1: 'secciones/f', h1: 'g' };
 const COMPONENTES = new URL('../src/components/', import.meta.url).pathname;
 const archivosDe = (carpeta) =>
   readdirSync(carpeta).flatMap((f) => {

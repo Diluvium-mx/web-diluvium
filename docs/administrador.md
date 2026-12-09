@@ -145,6 +145,11 @@ tablas y estilos en línea, 600 px, logo de Diluvium, azul de la marca y botón 
   poner la llave y el remitente en el hosting. Los pendientes guardados antes de eso no se reenvían solos.
 
 ## Versiones de la página para pruebas (/v, 11-nov-2026)
+
+**Letras nuevas (dueño, 9-dic-2026):** solo A1, B1 y C1 van a las pruebas en vivo; la 0 es la tienda de hoy y F1, G1
+y H1 están en pausa. A1 = la C1 de antes, B1 = la D1, C1 = la E1, F1 = la B1, G1 = la F1 y H1 = la G1. Abajo, cada
+apartado ya usa la letra nueva (las carpetas del código y los tipos de sección siguen con la vieja; `docs/sesiones.md`).
+Al renombrar se usó `--quitar` con los nombres viejos (`index.d1`…) y `--reemplazar` con todos los nuevos.
 Taller para armar y revisar versiones antes de que el dueño apruebe cuál va a la prueba A/B real. Plan:
 `~/Documents/Diluvium CRM/reportes/pruebas-abc-web/plan-landing-b-v2-2026-10-28.md`. Mapa de calor que decidió la ficha
 nueva y B5/B6: `~/Documents/Diluvium CRM/reportes/pruebas-abc-web/clarity-2026-11-11.md` (fuera del repo: datos del
@@ -152,15 +157,15 @@ negocio).
 
 - **Versiones vigentes (20-nov-2026):** A (la de hoy) y **B1**. El dueño descartó B3–B6 (18-nov) y B2 (20-nov);
   siguen en el historial de git. Luego vienen C1 y D1, completamente distintas de B1.
-- **Direcciones:** `/v` (lista), `/v/a` (la portada de hoy), `/v/b1`, y la ficha de la compuerta de cada una
-  en `/v/<versión>/products/compuerta-anti-inundaciones` (la A es la ficha de hoy). Nunca se indexan: `noindex` en
+- **Direcciones:** `/v` (lista), `/v/0` (la portada de hoy), `/v/f1`, y la ficha de la compuerta de cada una
+  en `/v/<versión>/products/compuerta-anti-inundaciones` (la 0 es la ficha de hoy). Nunca se indexan: `noindex` en
   cada página, `/v/` bloqueado en robots.txt y `X-Robots-Tag` (`next.config.ts`). Tienen su propio diseño raíz
   (`src/app/(versiones)/`), sin las 2 barras de arriba de la tienda.
-- **Las demás páginas de B1 (23-nov-2026):** Contacto (`/v/b1/pages/contact`, `page.contact.b1.json`), Nosotros
-  (`/v/b1/pages/nosotros`, `page.nosotros.b1.json`), Blog (`/v/b1/blogs/blog`, `blog.b1.json`) y cada artículo
-  (`article.b1.json`), Productos (`/v/b1/collections/all-products`, `collection.b1.json`) y la ficha de los demás
-  productos (`product.b1.mini-compuerta`, `product.b1.medida-especial`, `product.b1.tapon-inflable` y
-  una ficha para cada repuesto: `product.b1.funda`, `product.b1.tira` y `product.b1.plastilina`). Las fotos de cada
+- **Las demás páginas de F1, antes B1 (23-nov-2026):** Contacto (`/v/f1/pages/contact`, `page.contact.f1.json`), Nosotros
+  (`/v/f1/pages/nosotros`, `page.nosotros.f1.json`), Blog (`/v/f1/blogs/blog`, `blog.f1.json`) y cada artículo
+  (`article.f1.json`), Productos (`/v/f1/collections/all-products`, `collection.f1.json`) y la ficha de los demás
+  productos (`product.f1.mini-compuerta`, `product.f1.medida-especial`, `product.f1.tapon-inflable` y
+  una ficha para cada repuesto: `product.f1.funda`, `product.f1.tira` y `product.f1.plastilina`). Las fotos de cada
   ficha son piezas de su plantilla (se acomodan en el editor). No traen encabezado ni pie: usan los de la portada B1
   (`MarcoVersionB.tsx`). Secciones nuevas: `landing-titulo`, `landing-productos`, `landing-contacto` (el formulario hace
   lo mismo que el de la tienda), `landing-historia`, `landing-premios`, `landing-cita`, `landing-blog` y
@@ -171,8 +176,8 @@ negocio).
   `landing-video` (video con controles en la página, `VideoPagina.tsx`) y `landing-caja` (lo que trae la caja,
   `Caja.tsx`); el botón de Shark Tank es una pieza `logo` con `popup_video` dentro de la ficha. La portada usa el
   mismo muro de reseñas que la ficha (`dos_columnas`) con 4 elegidas, y «Ver más» abre las demás ahí mismo.
-- **Contenido:** portada en `contenido/tema/index.b1.json` («Portada · versión B1 (prueba)») y ficha en
-  `product.b1.json` («Producto · versión B1 (prueba)»…). Las secciones son de tipo
+- **Contenido:** portada en `contenido/tema/index.f1.json` («Portada · versión F1 (prueba)») y ficha en
+  `product.f1.json` («Producto · versión F1 (prueba)»…). Las secciones son de tipo
   `landing-*` (`src/components/secciones/landing/`); la ficha es `landing-ficha` (`Ficha.tsx`, `Galeria.tsx`,
   `CompraFicha.tsx`). Precio, tamaños y calificación salen del catálogo y de las reseñas: en los textos se escriben
   `{precio}`, `{precio_antes}`, `{desde}`, `{hasta}`, `{tamanos}` y `{calificacion}`.
@@ -187,7 +192,7 @@ negocio).
 - **Quitar versiones:** `npm run admin:agregar-plantillas -- --quitar=index.b3,product.b3` (y quitarlas de
   `contenido.ts`, `versiones.ts` y `comun.ts`).
 - **Agregar una versión (B7):**
-  1. Copiar `index.b1.json` a `index.b7.json` (y `product.b1.json` a `product.b7.json`) y cambiar lo propio.
+  1. Copiar `index.f1.json` a `index.b7.json` (y `product.f1.json` a `product.b7.json`) y cambiar lo propio.
   2. Agregarla en `src/lib/contenido.ts` (imports, `"portada.b7"` y `"producto.b7"`), en `src/lib/versiones.ts`
      (`VERSIONES`, con `ficha`) y en `src/payload/scripts/comun.ts` (`PLANTILLAS`).
   3. Si usa tipos de sección o de pieza nuevos: la pieza en `src/components/secciones/landing/` y en `registro.tsx`.
@@ -227,10 +232,10 @@ escritos a mano en el código. Ahora están en `contenido/productos.json` y se e
 3. **Vista previa** de la página mientras se edita.
 4. Pedidos, clientes y correos: paso 3.
 
-## Versión C1 (24 y 25-nov-2026)
+## Versión A1, antes C1 (24 y 25-nov-2026)
 Portada y producto propios para el cliente ideal de Diluvium (40 a 60 años, casi todos en el celular; estudio en
-`docs/estudio-andafacil.md`): `/v/c1` y `/v/c1/products/compuerta-anti-inundaciones`. Plantillas
-`contenido/tema/index.c1.json` y `product.c1.json`; partes en `src/components/secciones/c/` (tipos `c-…`): encabezado
+`docs/estudio-andafacil.md`): `/v/a1` y `/v/a1/products/compuerta-anti-inundaciones`. Plantillas
+`contenido/tema/index.a1.json` y `product.a1.json`; partes en `src/components/secciones/c/` (tipos `c-…`): encabezado
 blanco con «Menú» escrito, primera pantalla con precio y tres razones, compra con confianza (Shark Tank, Mercado Libre,
 Amazon, garantía), así funciona en 4 pasos quietos, elegir tamaño (escribir la medida y lista grande con precio),
 reseñas en lista, te atiende una persona (WhatsApp y llamar), formas de pago (las de B: tarjeta con hasta 6 MSI,
@@ -241,7 +246,7 @@ la misma ficha con sus fotos del catálogo. Las propuestas extra que no se eligi
 costo, temporada) se quitaron el 26-nov-2026; su código sigue en el historial de git (commit c24dfc9) por si se piden.
 
 
-### Todas las páginas de C1 y D1 (25-nov-2026)
+### Todas las páginas de A1 y B1, antes C1 y D1 (25-nov-2026)
 - Plantillas: `index`, `product`, `collection`, `page.contact`, `page.nosotros`, `blog`, `article` y
   `product.<v>.mini-compuerta`, `.medida-especial`, `.tapon-inflable`, `.funda`, `.tira`, `.plastilina` (con `<v>` =
   `c1` o `d1`). Se registran en `src/lib/contenido.ts`, `src/lib/mapa.ts`, `src/components/mapa/Superposicion.tsx`,
@@ -255,24 +260,24 @@ costo, temporada) se quitaron el 26-nov-2026; su código sigue en el historial d
   el logo `door_logo`, y el cuadro «¿Más de 120cm?…» lleva a WhatsApp) y muestra las reseñas **por tema** (propuesta R2;
   los temas son piezas «topic» con sus palabras). Escribir la medida quedó solo para B (dueño). La Mini y la XXL no
   tienen meses sin intereses (dueño, 25-nov-2026).
-- Colores de C: todas sus piezas los toman de un solo lugar (`versiones.css` › `:root`, «Colores de la versión C»:
+- Colores de C: todas sus piezas los toman de un solo lugar (`versiones.css` › `:root`, «Colores de la versión A»:
   `--c-tinta`, `--c-acento`, `--c-fondo`…). Para cambiarle el color a C basta con cambiar esos valores. Las piezas que
   C y D comparten usan los mismos valores en D, que no cambia. Los títulos de C (h1, h2 y los pasos, clase
   `.titulo-c`) tienen su propio color, `--c-titulo`, aparte de los fondos: el dueño (26-nov-2026) quiere otro color
   para los títulos y los fondos igual; eligió el azul profundo (#123f77). Imágenes de las propuestas en
-  `docs/version-c/colores/`.
+  `docs/version-a/colores/`.
 - C (dueño, 26-nov-2026):
-  - Portada con el **carrusel giratorio** (`CarruselGiratorioC`): unas 15 fotos de la compuerta que giran solas y se giran con el dedo, el mouse o el trackpad (piezas «image» de la primera pantalla). El dueño eligió la vitrina con la de enfrente más grande (G9, «vitrina-grande»), que es la única forma que quedó en el código. Imágenes de las propuestas en `docs/version-c/carrusel/`.
-  - Primera pantalla de la portada: P1 **sin** la etiqueta «Compuerta anti-inundaciones Diluvium» (se quitó el subtítulo): título, enseguida la vitrina, calificación y texto (orden en `.portada-c` de `versiones.css`). Imágenes de las propuestas en `docs/version-c/portada/`.
-  - Producto **sin vitrina**: las fotos de la ficha van «como estados de WhatsApp» (F2, `GaleriasProductoC.tsx`) en los 7 productos de C: una foto tras otra con rayitas arriba, tocar a la derecha pasa y a la izquierda regresa, dejar el dedo encima la detiene. En el editor, modo Fotos, se queda quieta (tocar la foto la elige) y se pasa de foto tocando las rayitas de arriba o «1 de 15»; sin flechas (dueño, 27-nov-2026). Imágenes de las propuestas en `docs/version-c/galeria/`.
+  - Portada con el **carrusel giratorio** (`CarruselGiratorioC`): unas 15 fotos de la compuerta que giran solas y se giran con el dedo, el mouse o el trackpad (piezas «image» de la primera pantalla). El dueño eligió la vitrina con la de enfrente más grande (G9, «vitrina-grande»), que es la única forma que quedó en el código. Imágenes de las propuestas en `docs/version-a/carrusel/`.
+  - Primera pantalla de la portada: P1 **sin** la etiqueta «Compuerta anti-inundaciones Diluvium» (se quitó el subtítulo): título, enseguida la vitrina, calificación y texto (orden en `.portada-c` de `versiones.css`). Imágenes de las propuestas en `docs/version-a/portada/`.
+  - Producto **sin vitrina**: las fotos de la ficha van «como estados de WhatsApp» (F2, `GaleriasProductoC.tsx`) en los 7 productos de C: una foto tras otra con rayitas arriba, tocar a la derecha pasa y a la izquierda regresa, dejar el dedo encima la detiene. En el editor, modo Fotos, se queda quieta (tocar la foto la elige) y se pasa de foto tocando las rayitas de arriba o «1 de 15»; sin flechas (dueño, 27-nov-2026). Imágenes de las propuestas en `docs/version-a/galeria/`.
   - «Elige tu tamaño»: sin precio en los cuadros (sale solo al elegir) y con el video «Dónde medir» debajo de «¿No sabes cómo medir?» (`video`, `video_poster`).
   - La tarjeta de Shark Tank de «Compra con confianza» lleva a Nosotros › premios (`#award-shark`), donde está el video de YouTube (pieza «award» con `video`).
   - Reseñas: los temas giran en una sola fila sin detenerse; tarjetas compactas; «Ver 10 reseñas más de {n}».
   - Textos sin «:» ni «·».
 - Portada de C (dueño, 27-nov-2026): título «La solución definitiva contra inundaciones en México» y sin los tres
   renglones con palomita (piezas «point», 9, 10 y 11 del mapa).
-- Portada de C, más sencilla (dueño, 27-nov-2026): «Así funciona» (C1-I4) solo con el número y el título de cada paso, y
-  «Formas de pago» (C1-I8) solo con el nombre de cada forma; se quitó el segundo texto (`text` de las piezas «slide» y
+- Portada de C, más sencilla (dueño, 27-nov-2026): «Así funciona» (A1-I4) solo con el número y el título de cada paso, y
+  «Formas de pago» (A1-I8) solo con el nombre de cada forma; se quitó el segundo texto (`text` de las piezas «slide» y
   «method»). Las piezas lo muestran solo si lo traen, y sin él quedan centradas. Igual en los productos de C que traen
   esas partes (la compuerta, la Mini, la XXL y el tapón).
 - Colores de C en las demás páginas (dueño, 27-nov-2026): los nombres de los productos, los precios, los títulos de las
@@ -287,14 +292,14 @@ costo, temporada) se quitaron el 26-nov-2026; su código sigue en el historial d
   - Fotos del Producto: solo la mano, sin flecha ni texto (dueño). A la derecha, un dedo que toca la foto con una onda
     hasta que la persona la toca. También sale en el editor, igual que en la página.
   - Cierre (`c-cierre`): con `image` (y `alt`) muestra una foto en lugar del sello (arriba en el celular, a la derecha en
-    la computadora, fundida con el azul). En el Producto de C (C1-P-134, solo la compuerta) va la G14 del chat de fotos,
+    la computadora, fundida con el azul). En el Producto de C (A1-P-134, solo la compuerta) va la G14 del chat de fotos,
     aprobada por el dueño el 27-nov-2026: la puerta de madera con ventana ovalada, la compuerta, el agua y la lluvia
     fuerte (`g14-c1-cierre-tormenta-puerta-ovalo.webp`). Los demás productos de C siguen con el sello.
 - D elige el tamaño con el **asistente de 3 pasos** (T2). Las reseñas (dueño, 25-nov-2026: propuesta S1 con el
   efecto E3) van en un **mazo de páginas**: arriba solo la barra del 4.9 (sin filtros), 6 por página, primero las que
   traen foto (en la computadora 9 por página, en 3 columnas por 3 filas); la página de arriba se va con el dedo, el mouse, dos dedos de lado en
   el trackpad o las flechas, y las demás asoman detrás, a los lados y al fondo; da la vuelta, la página nunca salta y abajo dice «Página 3 de 40» con su barra de avance. Imágenes de las
-  propuestas en `docs/version-d/propuestas/`.
+  propuestas en `docs/version-b/propuestas/`.
 - Dudas de D sin botón «Abrir todas» (dueño): la flecha de la primera pregunta se mueve hasta que abren alguna.
 - Carritos propios (dueño, 28-nov-2026; el de B, `CarritoHoja`, queda solo para B). C: `c/CarritoC.tsx` (KC1, hoja
   grande con el ícono del carrito junto a «Tu carrito», «Pagar» de 60 px y WhatsApp). D: `d/CarritoD.tsx`, el aviso de
@@ -316,7 +321,7 @@ costo, temporada) se quitaron el 26-nov-2026; su código sigue en el historial d
 - Producto de D como en el video de la página de producto (dueño, 27-nov-2026), en los 7 productos:
   - Enseguida del nombre, junto a la foto, el precio enorme con el de antes tachado y el % (`PrecioD`; «Desde» si los
     tamaños cuestan distinto, `from_text`). Debajo, en verde, «Hasta 6 meses sin intereses de $917» (`months_text` con
-    `{mensual}` = precio entre 6, hacia arriba): solo en la compuerta estándar (`product.d1`), que es la única con meses
+    `{mensual}` = precio entre 6, hacia arriba): solo en la compuerta estándar (`product.b1`), que es la única con meses
     sin intereses; se quitó su pieza «chip» que lo repetía.
   - Barra de compra fija abajo en el celular y la tableta (`ElegirTamanoD`, prop `barra`): el precio (con «antes»
     tachado) y el botón naranja. Sin tamaño dice «Elegir mi tamaño» (`bar_button`) y lleva a los tamaños; con tamaño,
@@ -332,10 +337,10 @@ costo, temporada) se quitaron el 26-nov-2026; su código sigue en el historial d
 - **Propuestas (dueño, 26-nov-2026):** cada página de propuestas (`/editor/propuestas-…`) se borra en cuanto el dueño
   aprueba la elección, junto con el código de las opciones que no se eligieron (`docs/editor.md` › Propuestas).
 
-## Versión E1 (1-dic-2026)
+## Versión C1, antes E1 (1-dic-2026)
 Pone en práctica `docs/investigacion-portada-y-producto.md`: la portada cuenta la historia y la ficha ayuda a decidir.
-`/v/e1` y `/v/e1/products/compuerta-anti-inundaciones`, con las mismas 13 páginas que D1, su editor (`/editor/e`) y
-sus plantillas `*.e1.json` («… · versión E1 (prueba)» en el administrador). Piezas en `src/components/secciones/e/`
+`/v/c1` y `/v/c1/products/compuerta-anti-inundaciones`, con las mismas 13 páginas que D1, su editor (`/editor/e`) y
+sus plantillas `*.c1.json` («… · versión C1 (prueba)» en el administrador). Piezas en `src/components/secciones/e/`
 (tipos `e-…`, registradas en `e/registro.tsx`). Aspecto: el de D (las páginas secundarias usan las piezas de `cd/`
 con el estilo de D y su tipo `e-…`). Se le habla de «usted». Cada parte lleva solo su título, sin etiqueta arriba
 («subheading») ni rayita amarilla abajo (dueño, 1-dic-2026; en las piezas de `cd/` la rayita se esconde desde
@@ -381,7 +386,7 @@ con el estilo de D y su tipo `e-…`). Se le habla de «usted». Cada parte llev
   reseñas de C (`c/ListaResenasC`: temas con cuántas lo dicen, piezas «topic», y la lista de 10 en 10) con los colores
   de E por variables (`PALETA_E` en `e/ResenasE.tsx`). D usa el mismo sistema desde el 4-dic-2026 (`d/ResenasD.tsx`,
   sus 4 plantillas con reseñas). La reseña de 1 estrella de la XXL no sale (pieza «hidden_review» con nombre y texto,
-  en `product.e1` y `product.e1.medida-especial`); la calificación sigue contando todas las publicadas, igual que la
+  en `product.c1` y `product.c1.medida-especial`); la calificación sigue contando todas las publicadas, igual que la
   tienda.
 - **Ficha y portada (dueño, 4-dic-2026):** galería en cuadrado 1:1 (`Galeria` con `forma="cuadrada"`); Shark Tank debajo
   del recuadro de compra, por fuera; sin el enlace a la política de devoluciones en la compuerta; foto que ilustra el
@@ -411,10 +416,10 @@ con el estilo de D y su tipo `e-…`). Se le habla de «usted». Cada parte llev
 - **Textos con datos:** además de los de siempre, `{resenas}` (reseñas publicadas) y `{mensual}` (`rellenarE`).
 - **Dato de la inundación:** AMIS, comunicado de enero de 2026 citado por El Cronista y Publimetro (9-ene-2026): en
   las lluvias de octubre de 2025 se pagaron 404 millones por 2,578 viviendas, unos 157 mil pesos por siniestro.
-## Versión F1 (4-dic-2026)
+## Versión G1, antes F1 (4-dic-2026; en pausa desde el 9-dic-2026)
 Replica cómo vende bebbia.com, contada con la compuerta (estudio y tabla de equivalencias en `docs/estudio-bebbia.md`).
-`/v/f1` y `/v/f1/products/<producto>`, con su editor (`/editor/f`) y sus plantillas `index.f1.json` y `product.f1.json`
-(«… · versión F1 (prueba)» en el administrador). Piezas en `src/components/secciones/f/` (tipos `f-…`, registradas en
+`/v/g1` y `/v/g1/products/<producto>`, con su editor (`/editor/f`) y sus plantillas `index.g1.json` y `product.g1.json`
+(«… · versión G1 (prueba)» en el administrador). Piezas en `src/components/secciones/f/` (tipos `f-…`, registradas en
 `f/registro.tsx`), sin piezas de las otras versiones a la vista (por dentro usa el mismo carrito y los mismos datos).
 - **Portada (orden de Bebbia):** encabezado con enlaces a cada parte, carrito y «Comprar», y la franja del precio
   (`f-encabezado`); promesa con precio, meses, «Mire cómo se pone su compuerta» (abre el video), pago protegido, la

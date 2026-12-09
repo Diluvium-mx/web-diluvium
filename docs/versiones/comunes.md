@@ -1,12 +1,16 @@
 # Fotos comunes · hoja del chat «Web – Fotos comunes»
 
+> **Letras nuevas (dueño, 9-dic-2026).** Solo A, B y C van a las pruebas; F, G y H están en pausa. Lo escrito antes
+> del 9-dic-2026 usa las letras viejas: B = hoy F, C = hoy A, D = hoy B, E = hoy C, F = hoy G, G = hoy H. Las rutas de
+> plantillas ya usan la letra nueva. Tabla en `docs/sesiones.md` › Las versiones.
+
 Fotos que salen en varias versiones. Este chat solo hace, retoca o elige fotos (skill `fotos-arcads`) y nunca toca
 la página: cuando el dueño aprueba una, le pasa a cada chat de diseño la ruta, el lugar en el Mapa y el texto
 alternativo, y cada uno la pone en su versión. Catálogo: `docs/imagenes/catalogos/comunes.md`.
 
 ## Pendientes
 1. **Empleado de unos 40 años** (regla del dueño, 8-dic). El muchacho joven de rizos se ve demasiado joven.
-   - **G22 Contacto (4:3)**. Va en `page.contact.{b1,c1,d1,e1}.json` › `/secciones[0]/ajustes/image` (Mapa B1 5,
+   - **G22 Contacto (4:3)**. Va en `page.contact.{f1,a1,b1,c1}.json` › `/secciones[0]/ajustes/image` (Mapa B1 5,
      C1 5, D1 8, E1 7), marco 4:3 recortado (`landing/TituloPagina.tsx`). Las dos tomas anteriores se descartaron
      por la edad.
    - **G21 Nosotros (16:9)**. Está puesta (`public/media/arcads/aprobadas/g21-nosotros-empleado-escritorio.webp`)
@@ -17,7 +21,7 @@ alternativo, y cada uno la pone en su versión. Catálogo: `docs/imagenes/catalo
      la había pedido quitar porque no se veía profesional). **Decidido (dueño, 8-dic): se queda la G21 de hoy** hasta
      que haya foto nueva aprobada. Avisado a Coordinación.
    - **G24, el recorte del empleado** (`c1-ayuda-empleado-celular-sin-fondo.png`, «te atiende una persona») sale en 10
-     archivos: `index.c1`, `index.d1`, `index.e1`, `product.d1` y 6 fichas `product.c1.*`. **Encargo del dueño (8-dic,
+     archivos: `index.a1`, `index.b1`, `index.c1`, `product.b1` y 6 fichas `product.a1.*`. **Encargo del dueño (8-dic,
      por Coordinación):** 2 o 3 propuestas de cómo se vería a sus 40 años, persona nueva, mismo papel (atiende por
      WhatsApp), polo y colores de la marca. Se va a ver más grande (C, D y E ya lo agrandan): buena resolución y recorte
      limpio. Va primero; el elegido se usa en G22 y G21. Al elegir: ruta y texto alternativo a C
@@ -29,11 +33,11 @@ alternativo, y cada uno la pone en su versión. Catálogo: `docs/imagenes/catalo
    cambia (en el catálogo viejo, G12 mochila de emergencia).
 3. **Sin foto real**: X1 (cinta de medir de 60 cm) y F-nueva1 (cochera ancha con poste). Pedirle al dueño una foto
    con el celular o quitarlas.
-5. **P1-P4, fotos del problema para C** (pedido de «Web C – Diseño», 8-dic). 4 fotos horizontales 16:9 (1920x1072, como g10 y g11; cambio de C, 8-dic) de daños
+5. **P1-P4, fotos del problema para C** (pedido de «Web A – Diseño», 8-dic). 4 fotos horizontales 16:9 (1920x1072, como g10 y g11; cambio de C, 8-dic) de daños
    después de una inundación en una casa o calle de clase media: marca de lodo en la pared, sala mojada, muebles
    arruinados, calle con agua. Sin compuerta, sin personas (solo manos o pies) y sin lluvia. Van en
-   `index.c1` › `c_problema_portada` (Mapa C1-I3 #414, carrusel) y en `page.nosotros.c1` › `c_titulo_nosotros_c1`
-   (C1-N1 #4). Primero la lista con captura marcada para el OK del dueño. Ya aprobadas, ruta y texto alternativo a C.
+   `index.a1` › `c_problema_portada` (Mapa A1-I3 #414, carrusel) y en `page.nosotros.a1` › `c_titulo_nosotros_c1`
+   (A1-N1 #4). Primero la lista con captura marcada para el OK del dueño. Ya aprobadas, ruta y texto alternativo a C.
 4. **Fotos de reserva**: B3, B5, D2 y B6 (B6 enseña el número de una casa: no se usa así).
 
 ## Leer
@@ -54,6 +58,6 @@ alternativo, y cada uno la pone en su versión. Catálogo: `docs/imagenes/catalo
   Plan propuesto: primero G22 con 3 señores distintos de unos 45; el que elija el dueño se usa en G21 y G24.
 - 8-dic-2026. Hoja creada al reordenar los chats.
 
-- **8-dic** P1-P4 (C1-I3 #414 y C1-N1 #4): dos intentos cada una, las dos veces NO PASA en la revisión (el segundo con textura de escamas de IA en toda la foto). Se paró por la regla de dos fallas; falta que el dueño decida.
+- **8-dic** P1-P4 (A1-I3 #414 y A1-N1 #4): dos intentos cada una, las dos veces NO PASA en la revisión (el segundo con textura de escamas de IA en toda la foto). Se paró por la regla de dos fallas; falta que el dueño decida.
 - **8-dic** P1-P4: el dueño eligió fotos reales de su carpeta (R06, R17 en lugar de R34, R42, R05). Recortadas a 16:9 (1920x1072), números de casa de R06 tapados a mano. Guardadas en `aprobadas/p1…p4-c-*-real.webp`, rutas y textos mandados a C y a Coordinación.
 - **8-dic** El dueño confirmó que R17 y R05 son suyas: P2 y P4 se quedan.

@@ -21,7 +21,7 @@ Para revisar versiones en línea mientras la tienda sigue en Shopify, sin pagar 
   una página dentro del Worker a veces se pasaba (error 1102, «Worker exceeded resource limits»). Las páginas de `/v…`
   se suben como archivos fijos y Cloudflare las entrega sin pasar por el Worker; los encabezados de seguridad y «no
   indexar» van en `_headers`. El resto de la tienda sigue por el Worker, porque un archivo fijo no recibe POST y las
-  acciones del servidor (total de la pantalla de pago, formularios) lo usan. En `/v/a` (tienda de hoy) el boletín y
+  acciones del servidor (total de la pantalla de pago, formularios) lo usan. En `/v/0` (tienda de hoy) el boletín y
   «Escribir reseña» no responden en esta copia.
 - **Videos por partes (18-nov-2026):** los archivos fijos de Cloudflare siempre mandan el video completo y Safari del
   iPhone exige pedazos (206). `cloudflare/worker.js` es la entrada del Worker: atiende `/media/videos/*`

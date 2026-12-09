@@ -1,7 +1,7 @@
 // Sección «e-resenas»: todas las reseñas en la ficha (investigación, producto › 10). Arriba, un recuadro blanco con la
 // calificación, las 5 estrellas debajo y un texto («summary_text», hoy «+2,000 compuertas vendidas»; {n} = cuántas
 // reseñas tiene); el dueño quitó las barras por estrella y el «Reseñas de clientes» el 1-dic-2026. Debajo, desde el
-// 4-dic-2026 (dueño, «E1-P5 como C1-P4»), el sistema de reseñas de C (ListaResenasC): botones con lo que más dicen los
+// 4-dic-2026 (dueño, «C1-P5 como A1-P4»), el sistema de reseñas de C (ListaResenasC): botones con lo que más dicen los
 // clientes y cuántos lo dicen, y la lista de 5 al abrir y de 10 en 10, que se abre en grande. Los temas son piezas
 // «topic» (su nombre y las palabras que lo cuentan, separadas por comas). Los colores de C se cambian por los de E con
 // sus variables (PALETA_E), sin tocar la pieza de C. «min_stars» decide desde cuántas estrellas entran (1 = todas). Las

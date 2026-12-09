@@ -1,0 +1,174 @@
+{
+ "fuente": "Versión A1: contacto (25-nov-2026), con los textos y fotos de B1 y el aspecto de C.",
+ "secciones": [
+  {
+   "id": "c_titulo_contacto_c1",
+   "tipo": "c-titulo",
+   "ajustes": {
+    "fondo": "blanco",
+    "subheading": "",
+    "heading": "¿Tiene dudas? Aquí las respuestas y formas de contacto",
+    "text": "Llámenos, escríbanos por WhatsApp o déjenos un mensaje. Enviamos a todo México.",
+    "button_text": "Escríbanos por WhatsApp",
+    "button_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20quiero%20hablar%20con%20alguien%20de%20Diluvium%2C%20%C2%BFme%20pueden%20atender%3F",
+    "image": "/media/arcads/aprobadas/g22-contacto-empleado-lentes-telefono.webp",
+    "alt": "Empleado de Diluvium atendiendo a un cliente por teléfono en la oficina",
+    "focal": "35% 100%",
+    "zoom": 1.1
+   },
+   "bloques": []
+  },
+  {
+   "id": "c_contacto_c1",
+   "tipo": "c-contacto",
+   "ajustes": {
+    "fondo": "claro",
+    "heading": "Formas de contacto",
+    "text": "",
+    "faq_link_text": "Ver las preguntas frecuentes",
+    "form_heading": "Contáctenos",
+    "form_text": "Llene el siguiente formato con sus datos y le atenderemos lo antes posible.",
+    "name_label": "Su nombre",
+    "email_label": "Su correo",
+    "message_label": "Su mensaje",
+    "button_label": "Enviar",
+    "sending_text": "Enviando…",
+    "thanks_text": "Gracias por escribirnos. Le contestamos lo antes posible.",
+    "required_text": "Por favor, llene los campos obligatorios"
+   },
+   "bloques": [
+    {
+     "id": "channel_whatsapp",
+     "tipo": "channel",
+     "ajustes": {
+      "icon": "whatsapp",
+      "heading": "WhatsApp",
+      "text": "(668) 241 9579",
+      "url": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20quiero%20hablar%20con%20alguien%20de%20Diluvium%2C%20%C2%BFme%20pueden%20atender%3F"
+     }
+    },
+    {
+     "id": "channel_telefono",
+     "tipo": "channel",
+     "ajustes": {
+      "icon": "telefono",
+      "heading": "Llámenos",
+      "text": "(668) 241 9579",
+      "url": "tel:+526682419579"
+     }
+    },
+    {
+     "id": "channel_correo",
+     "tipo": "channel",
+     "ajustes": {
+      "icon": "correo",
+      "heading": "Correo",
+      "text": "contacto@diluvium.com.mx",
+      "url": "mailto:contacto@diluvium.com.mx"
+     }
+    },
+    {
+     "id": "channel_direccion",
+     "tipo": "channel",
+     "ajustes": {
+      "icon": "ubicacion",
+      "heading": "Dirección",
+      "text": "Calle Morelos #254, Los Mochis, Sinaloa, México",
+      "url": "https://www.google.com/maps/search/?api=1&query=Calle+Morelos+254+Los+Mochis+Sinaloa"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c_preguntas_contacto",
+   "tipo": "c-preguntas",
+   "ajustes": {
+    "fondo": "blanco",
+    "subheading": "",
+    "heading": "Preguntas frecuentes",
+    "other_question": "¿Tiene otra pregunta?",
+    "other_text": "",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
+    "whatsapp_text": "Escríbala por WhatsApp"
+   },
+   "bloques": [
+    {
+     "id": "question_1",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Mandan fuera de México?",
+      "description": "<p>Solo enviamos a domicilios dentro de México, porque el envío internacional cuesta mucho y la compuerta se puede dañar en el camino. Si tiene una dirección en México, de un familiar, de un conocido o de su paquetería, se la mandamos ahí y usted la envía a su país.</p>",
+      "whatsapp_message": "Hola, estoy fuera de México y tengo una dirección en México donde me la pueden enviar, ¿cómo le hago?"
+     }
+    },
+    {
+     "id": "question_2",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Hacen compuertas más altas?",
+      "description": "<p>Por ahora la más alta es de 60 cm. Con más altura la presión del agua aumenta mucho y solo vendemos lo que hemos probado a fondo.</p>"
+     }
+    },
+    {
+     "id": "question_3",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Hacen compuertas más bajas?",
+      "description": "<p>Sí, la Mini Compuerta mide 30 cm de alto y cuesta {precio_mini}, con envío incluido. Es para cuando el agua sube poco.</p>"
+     }
+    },
+    {
+     "id": "question_4",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Realizan envíos a todo México?",
+      "description": "<p>Sí, el envío es gratis a todo México, también a zona extendida. Llega en 3 a 5 días hábiles después de que sale. Si la necesita urgente, escríbanos y le decimos qué opciones hay.</p>",
+      "whatsapp_message": "Hola, necesito mi compuerta lo antes posible, ¿qué opciones de envío rápido tienen?"
+     }
+    },
+    {
+     "id": "question_5",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Puedo pedir factura de mi compra?",
+      "description": "<p>Sí. Mándenos su constancia de situación fiscal por WhatsApp al 668 241 9579 o a contacto@diluvium.com.mx y le enviamos su factura. Pídala dentro de los 30 días después de su compra.</p>",
+      "whatsapp_message": "Hola, necesito factura de mi compra, ¿qué datos les mando?"
+     }
+    },
+    {
+     "id": "question_6",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Cómo puedo modificar o cancelar un pedido ya realizado?",
+      "description": "<p>Escríbanos lo antes posible, de preferencia antes de que se envíe. Si se cancela a tiempo, le devolvemos todo. Si ya salió, el reembolso se hace cuando la compuerta regresa a nuestro almacén.</p>",
+      "whatsapp_message": "Hola, quiero cambiar o cancelar mi pedido, ¿me pueden ayudar?"
+     }
+    },
+    {
+     "id": "question_7",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Tienen tienda física o solo venta en línea?",
+      "description": "<p>Vendemos en línea y enviamos gratis a todo México. Si está en Los Mochis, puede recoger su compuerta en nuestra oficina.</p><p>Lunes a viernes de 9:00 AM a 6:00 PM<br>Sábado de 9:00 AM a 1:00 PM</p><p>Escríbanos para tenerla lista.</p>",
+      "whatsapp_message": "Hola, estoy en Los Mochis, ¿puedo recoger mi compuerta en su oficina?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c_cierre_contacto",
+   "tipo": "c-cierre",
+   "ajustes": {
+    "heading": "Que la próxima lluvia no le tome por sorpresa",
+    "text": "Envío gratis a todo México, pago seguro y 1 año de garantía.",
+    "button_text": "Proteger mi casa",
+    "button_link": "/products/compuerta-anti-inundaciones",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20duda%20antes%20de%20comprar%20la%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
+    "whatsapp_text": "Pregúntenos por WhatsApp",
+    "seal_text": "1 AÑO DE GARANTÍA • ENVÍO GRATIS • PAGO SEGURO • "
+   },
+   "bloques": []
+  }
+ ]
+}

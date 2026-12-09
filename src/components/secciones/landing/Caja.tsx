@@ -1,4 +1,4 @@
-// Sección «landing-caja»: lo que trae la caja (Producto de B1, revisión de portada contra ficha, dueño 7-dic-2026).
+// Sección «landing-caja»: lo que trae la caja (Producto de F1, revisión de portada contra ficha, dueño 7-dic-2026).
 // Va en la ficha antes de las reseñas: la persona que ya está decidiendo ve qué recibe. Cada pieza «item» es una cosa
 // de la caja con su foto (o, si no tiene, el dibujo de una llave), su nombre y una línea de para qué sirve.
 // En el celular, renglones con la foto chica a la izquierda; en computadora, las cinco en fila con la foto arriba.

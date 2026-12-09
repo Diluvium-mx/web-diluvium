@@ -1,4 +1,4 @@
-// Dibujos del problema para las respuestas del asistente de D (D1-I 53, 54 y 55; dueño, 28-nov-2026: forma S2, el
+// Dibujos del problema para las respuestas del asistente de D (B1-I 53, 54 y 55; dueño, 28-nov-2026: forma S2, el
 // dibujo grande arriba). El dueño eligió el estilo W2 (escena con flecha blanca), la coladera de cerca de W3 y la ola
 // baja con movimiento; la puerta lisa, solo con la manija, y las flechas en el naranja de la marca para que se
 // distingan. Las demás variaciones se quitaron. El asistente usa ESTILO_ELEGIDO. Al

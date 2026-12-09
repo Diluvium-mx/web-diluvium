@@ -239,7 +239,7 @@ export function ListaResenas({
   resenas: ResenaTarjeta[];
   promedio: number;
   conteo: { estrellas: number; total: number }[];
-  /** Sin la cifra exacta de reseñas (dueño, 9-dic-2026; solo la enciende la versión G). El resumen dice «Más de 200
+  /** Sin la cifra exacta de reseñas (dueño, 9-dic-2026; solo la enciende la versión H). El resumen dice «Más de 200
    *  reseñas» y las barras van sin su número. Apagada, todo queda igual que la tienda en vivo. */
   sinCifras?: boolean;
 }) {

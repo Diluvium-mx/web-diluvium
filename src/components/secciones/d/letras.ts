@@ -1,6 +1,6 @@
 import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque } from "next/font/google";
 
-// Letras propias de la versión D (dueño, 8-dic-2026: eligió la propuesta B). Bricolage Grotesque para títulos y Atkinson
+// Letras propias de la versión B (dueño, 8-dic-2026: eligió la propuesta B). Bricolage Grotesque para títulos y Atkinson
 // Hyperlegible Next para leer, hecha para que se lea bien aunque se vea poco (cliente de 40 a 60 años en el celular).
 // Solo Google Fonts gratis, cargadas aquí y puestas en el contenedor de D (DisenoD.tsx y el carrito) con --font-titulo y
 // --font-texto; nunca en el diseño raíz de las versiones ni en globals.css, que son de todas. Así las piezas

@@ -1,36 +1,32 @@
 {
- "fuente": "Versión C1: ficha de medida-especial (25-nov-2026), con las fotos y textos de B1 y el aspecto de C.",
+ "fuente": "Versión C1 (1-dic-2026), a partir de la de D1: compuerta XXL hecha a la medida.",
  "secciones": [
   {
-   "id": "c_ficha_medida-especial",
-   "tipo": "c-ficha",
+   "id": "e_ficha_medida",
+   "tipo": "e-ficha",
    "ajustes": {
     "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
     "heading": "",
     "text": "Para entradas más anchas de lo normal la hacemos a su medida, hasta 2.5 m de ancho por 60 cm de alto, con un sello firme en todo el contorno.",
-    "rating_text": "más de 200 reseñas",
-    "shipping_text": "Envío gratis a todo México",
-    "months_text": "",
-    "delivery_text": "Si la pide hoy, llega entre el",
-    "delivery_and": "y el",
-    "size_question": "¿Cuál se parece a su entrada?",
-    "chosen_text": "Elegida",
-    "size_result": "Eligió la",
-    "size_list": "Primero elija su tamaño",
+    "from_text": "Desde",
+    "shipping_text": "Envío en 3 a 5 días cuando está lista",
+    "size_heading": "Elija su tamaño",
+    "chosen_text": "Eligió la",
     "add_button": "Añadir al carrito",
     "sold_out": "Agotado",
-    "wider_text": "",
-    "narrower_text": "",
-    "narrower_link_text": "",
-    "narrower_message": "Hola, mi entrada mide menos de 69 cm, ¿qué compuerta me recomiendan?",
+    "missing_text": "Primero elija su tamaño.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, quiero una compuerta hecha a la medida para mi entrada, ¿qué medidas y fotos les mando para cotizarla?",
-    "whatsapp_text": "Mándenos foto y medida por WhatsApp",
-    "show_delivery": false
+    "whatsapp_text": "Mandar mi medida por WhatsApp",
+    "policy_text": "Ver la política de devoluciones",
+    "policy_link": "/policies/refund-policy",
+    "bar_button": "Elegir mi tamaño",
+    "bar_before": "antes",
+    "sound_hint": "Toque para oír"
    },
    "bloques": [
     {
-     "id": "image_1",
+     "id": "foto_1",
      "tipo": "image",
      "ajustes": {
       "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
@@ -40,7 +36,7 @@
      }
     },
     {
-     "id": "image_2",
+     "id": "foto_2",
      "tipo": "image",
      "ajustes": {
       "image": "/media/files/6_3b8c0ccf-3412-4dc9-83dc-470da79ca652.jpg",
@@ -50,7 +46,7 @@
      }
     },
     {
-     "id": "image_3",
+     "id": "foto_3",
      "tipo": "image",
      "ajustes": {
       "image": "/media/files/1.jpg",
@@ -60,7 +56,7 @@
      }
     },
     {
-     "id": "image_4",
+     "id": "foto_4",
      "tipo": "image",
      "ajustes": {
       "image": "/media/files/3_e2c0623e-a5e2-442a-9126-61b08b856e29.jpg",
@@ -70,7 +66,7 @@
      }
     },
     {
-     "id": "image_5",
+     "id": "foto_5",
      "tipo": "image",
      "ajustes": {
       "image": "/media/files/4_e2544b69-40cf-4121-a2c9-1757f50fda5b.jpg",
@@ -80,7 +76,7 @@
      }
     },
     {
-     "id": "image_6",
+     "id": "foto_6",
      "tipo": "image",
      "ajustes": {
       "image": "/media/files/METrasera.jpg",
@@ -90,77 +86,144 @@
      }
     },
     {
-     "id": "trust_1",
-     "tipo": "trust",
+     "id": "guarantee_1",
+     "tipo": "guarantee",
      "ajustes": {
       "icon": "medida",
-      "text": "Hecha a su medida",
-      "subtext": ""
+      "text": "Hecha a su medida. Mándenos foto y medida de su entrada"
      }
     },
     {
-     "id": "trust_2",
-     "tipo": "trust",
+     "id": "guarantee_2",
+     "tipo": "guarantee",
      "ajustes": {
-      "icon": "envio",
-      "text": "Envío en 3 a 5 días",
-      "subtext": ""
+      "icon": "devolucion",
+      "text": "30 días de garantía por defectos de fábrica"
      }
     },
     {
-     "id": "trust_3",
-     "tipo": "trust",
-     "ajustes": {
-      "icon": "garantia",
-      "text": "30 días de garantía",
-      "subtext": ""
-     }
-    },
-    {
-     "id": "trust_4",
-     "tipo": "trust",
+     "id": "guarantee_3",
+     "tipo": "guarantee",
      "ajustes": {
       "icon": "pago",
-      "text": "Pago seguro",
-      "subtext": ""
-     }
-    },
-    {
-     "id": "point_1",
-     "tipo": "point",
-     "ajustes": {
-      "text": "Hasta 2.5 m de ancho por 60 cm de alto"
-     }
-    },
-    {
-     "id": "point_2",
-     "tipo": "point",
-     "ajustes": {
-      "text": "Se coloca en 10 minutos y se retira en 5"
-     }
-    },
-    {
-     "id": "point_3",
-     "tipo": "point",
-     "ajustes": {
-      "text": "Lista en unas 3 semanas, con 50 % de anticipo"
+      "text": "Pago seguro con tarjeta, PayPal o transferencia"
      }
     }
    ]
   },
   {
-   "id": "c_resenas_medida-especial",
-   "tipo": "c-resenas",
+   "id": "e_plegables_medida",
+   "tipo": "e-plegables",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "",
-    "heading": "Lo que dicen quienes la pidieron a su medida",
-    "rating_text": "más de 200 reseñas",
-    "topics_text": "Lo que más dicen",
+    "heading": "Medidas y materiales"
+   },
+   "bloques": [
+    {
+     "id": "fold_ficha",
+     "tipo": "fold",
+     "ajustes": {
+      "heading": "Ficha técnica",
+      "content": "ficha",
+      "description": "<p>Para pedirla, mándenos por WhatsApp una foto de su entrada por dentro y por fuera y la medida exacta de ancho, de marco a marco.</p>"
+     }
+    },
+    {
+     "id": "fold_caja",
+     "tipo": "fold",
+     "ajustes": {
+      "heading": "Qué viene en la caja",
+      "show": true,
+      "description": "<p>La compuerta de acero expandible, su funda hecha a la medida, la tira de hule, una llave para los tornillos y plastilina de secado rápido.</p>"
+     }
+    },
+    {
+     "id": "fold_envio",
+     "tipo": "fold",
+     "ajustes": {
+      "heading": "Envío y devoluciones",
+      "description": "<p>El envío es gratis a todo México y llega en 3 a 5 días hábiles. En zonas extendidas puede tardar un poco más.</p><p>Si su compra llega con defecto de fábrica o dañada en el envío, avísenos en los primeros 7 días y nosotros pagamos la devolución. Tiene 30 días después de recibirla para pedir una devolución.</p>"
+     }
+    },
+    {
+     "id": "spec_1",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Ancho",
+      "value": "Hasta 2.5 m, a la medida de su entrada"
+     }
+    },
+    {
+     "id": "spec_2",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Alto",
+      "value": "60 cm"
+     }
+    },
+    {
+     "id": "spec_3",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Material",
+      "value": "Acero, forrado con una funda de neopreno 100 % impermeable"
+     }
+    },
+    {
+     "id": "spec_4",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Peso",
+      "value": "De 16 a 17 kg, según qué tan ancha sea"
+     }
+    },
+    {
+     "id": "spec_5",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Colocación",
+      "value": "En unos 10 minutos; se retira en 5"
+     }
+    },
+    {
+     "id": "spec_6",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Tiempo para hacerla",
+      "value": "Unas 3 semanas, con 50 % de anticipo"
+     }
+    },
+    {
+     "id": "spec_7",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Vida útil",
+      "value": "De 5 a 7 años, reutilizable"
+     }
+    },
+    {
+     "id": "spec_8",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Garantía",
+      "value": "30 días por defectos de fabricación"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_resenas_medida",
+   "tipo": "e-resenas",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "Lo que dicen de la compuerta a la medida",
+    "summary_text": "+2,000 compuertas vendidas",
+    "text": "",
+    "product_filter": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
+    "min_stars": 1,
     "all_text": "Todas",
     "more_button": "Ver 10 reseñas más",
     "read_more_text": "Ver más",
-    "product_filter": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
     "viewer_title": "Reseña {n}",
     "prev_button": "Anterior",
     "next_button": "Siguiente",
@@ -214,73 +277,28 @@
       "text": "Buen servicio",
       "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
      }
-    }
-   ]
-  },
-  {
-   "id": "c_ayuda_medida-especial",
-   "tipo": "c-ayuda",
-   "ajustes": {
-    "fondo": "blanco",
-    "image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png",
-    "image_cutout": true,
-    "alt": "Empleado de Diluvium con polo azul atendiendo por WhatsApp desde su celular",
-    "subheading": "",
-    "heading": "Y atender su problema de inundaciones",
-    "text": "Somos el equipo de Diluvium. Escríbanos o llámenos y le ayudamos a medir su entrada, elegir su tamaño y hacer su pedido.",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
-    "whatsapp_message": "Hola, quiero hablar con alguien de Diluvium, ¿me pueden atender?",
-    "whatsapp_text": "Escríbanos por WhatsApp",
-    "phone_link": "tel:+526682419579",
-    "phone_text": "Llámenos al (668) 241 9579"
-   },
-   "bloques": []
-  },
-  {
-   "id": "c_pagos_medida-especial",
-   "tipo": "c-pagos",
-   "ajustes": {
-    "fondo": "claro",
-    "subheading": "",
-    "heading": "Pague como prefiera",
-    "invoice_text": "¿Necesita factura? Mándenos su constancia de situación fiscal y se la enviamos."
-   },
-   "bloques": [
-    {
-     "id": "method_tarjeta",
-     "tipo": "method",
-     "ajustes": {
-      "heading": "Tarjeta"
-     }
     },
     {
-     "id": "method_paypal",
-     "tipo": "method",
+     "id": "hidden_1",
+     "tipo": "hidden_review",
      "ajustes": {
-      "heading": "PayPal"
-     }
-    },
-    {
-     "id": "method_transferencia",
-     "tipo": "method",
-     "ajustes": {
-      "heading": "Transferencia"
+      "name": "Guadalupe",
+      "text": "Mi puerta mide 3.90, no me funciona"
      }
     }
    ]
   },
   {
-   "id": "c_preguntas_medida-especial",
-   "tipo": "c-preguntas",
+   "id": "e_dudas_medida",
+   "tipo": "e-dudas",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "",
-    "heading": "Lo que más nos preguntan",
-    "other_question": "¿Tiene otra pregunta?",
-    "other_text": "",
+    "heading": "Las {n} dudas más comunes",
+    "other_question": "¿No está su duda?",
+    "other_text": "Mándenos su pregunta y le ayudamos a resolverla.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
-    "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
-    "whatsapp_text": "Escríbala por WhatsApp"
+    "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta hecha a la medida, ¿me pueden ayudar?",
+    "whatsapp_text": "Preguntar por WhatsApp"
    },
    "bloques": [
     {
@@ -326,18 +344,125 @@
    ]
   },
   {
-   "id": "c_cierre_medida-especial",
-   "tipo": "c-cierre",
+   "id": "e_otros_medida",
+   "tipo": "e-otros",
    "ajustes": {
-    "heading": "Que la próxima lluvia no le tome por sorpresa",
-    "text": "Hecha a la medida de su entrada, con pago seguro y 30 días de garantía.",
-    "button_text": "Pedir la mía",
-    "button_link": "#titulo-ficha-c",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20duda%20antes%20de%20comprar%20la%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
-    "whatsapp_text": "Pregúntenos por WhatsApp",
-    "seal_text": "HECHA A SU MEDIDA • PAGO SEGURO • 30 DÍAS DE GARANTÍA • "
+    "fondo": "gris",
+    "heading": "Otros productos",
+    "from_text": "Desde",
+    "button_text": "Ver producto"
    },
-   "bloques": []
+   "bloques": [
+    {
+     "id": "product_1",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones",
+      "heading": "Compuerta anti-inundaciones",
+      "image": "/media/files/Frame697.jpg",
+      "alt": "Compuerta anti-inundaciones"
+     }
+    },
+    {
+     "id": "product_2",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "mini-compuerta",
+      "heading": "Mini compuerta (30 cm)",
+      "image": "/media/files/IMG1.jpg",
+      "alt": "Mini compuerta (30 cm)"
+     }
+    },
+    {
+     "id": "product_3",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
+      "heading": "Compuerta XXL a su medida",
+      "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
+      "alt": "Compuerta XXL a su medida"
+     }
+    },
+    {
+     "id": "product_4",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "tapon-inflable-anti-inundaciones",
+      "heading": "Tapón para coladera",
+      "image": "/media/products/Frame237.png",
+      "alt": "Tapón para coladera"
+     }
+    },
+    {
+     "id": "product_5",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "funda-de-repuesto-compuerta-anti-inundaciones",
+      "heading": "Funda de repuesto",
+      "image": "/media/products/6.Funda1.1_451c30d4-4312-433a-9e38-636f215c6816.png",
+      "alt": "Funda de repuesto"
+     }
+    },
+    {
+     "id": "product_6",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "accesorio-tira-de-hule-de-repuesto",
+      "heading": "Tira de hule de repuesto",
+      "image": "/media/products/Tiradehule.png",
+      "alt": "Tira de hule de repuesto"
+     }
+    },
+    {
+     "id": "product_7",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "accesorio-plastilina-de-secado-rapido",
+      "heading": "Plastilina de secado rápido",
+      "image": "/media/products/Accesorio3.png",
+      "alt": "Plastilina de secado rápido"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_cierre_medida",
+   "tipo": "e-cierre",
+   "ajustes": {
+    "heading": "La temporada de lluvias no espera",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
+    "button_text": "Pedir la mía",
+    "button_link": "#comprar",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, revisé la página de la compuerta a la medida y tengo una duda, ¿me pueden ayudar?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
+   },
+   "bloques": [
+    {
+     "id": "chip_1",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "medida",
+      "text": "Hecha a su medida"
+     }
+    },
+    {
+     "id": "chip_2",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "reloj",
+      "text": "Se coloca en 10 minutos"
+     }
+    },
+    {
+     "id": "chip_3",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "garantia",
+      "text": "Se guarda y se vuelve a usar"
+     }
+    }
+   ]
   }
  ]
 }

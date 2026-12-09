@@ -8,11 +8,11 @@ import { PastillaVersion } from "@/app/(versiones)/PastillaVersion";
 import { EnlacesG } from "./EnlacesG";
 import "./g.css";
 
-// Marco de la versión G: el encabezado (con su carrito) y el pie son los de B1, sin los enlaces «En esta página». Lo de
+// Marco de la versión H: el encabezado (con su carrito) y el pie son los de F1, sin los enlaces «En esta página». Lo de
 // en medio es nuevo.
 
 export function MarcoG({ children, producto }: { children: ReactNode; producto?: Producto }) {
-  const b1 = plantilla("portada.b1").secciones;
+  const b1 = plantilla("portada.f1").secciones;
   const encabezado = b1.filter((s) => s.tipo === "landing-encabezado").map((s) => ({ ...s, bloques: [] }));
   const pie = b1.filter((s) => s.tipo === "landing-pie");
   return (
@@ -30,8 +30,8 @@ export function MarcoG({ children, producto }: { children: ReactNode; producto?:
       <div data-prestada="" className="contents">
         <Secciones secciones={pie} producto={producto} />
       </div>
-      <PastillaVersion etiqueta="G1" />
-      <Medicion experimento={EXPERIMENTO} version="G1" />
+      <PastillaVersion etiqueta="H1" />
+      <Medicion experimento={EXPERIMENTO} version="H1" />
       <EnlacesG />
     </div>
   );

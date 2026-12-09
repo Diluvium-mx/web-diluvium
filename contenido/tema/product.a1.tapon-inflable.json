@@ -1,0 +1,275 @@
+{
+ "fuente": "Versión A1: ficha de tapon-inflable (25-nov-2026), con las fotos y textos de B1 y el aspecto de C.",
+ "secciones": [
+  {
+   "id": "c_ficha_tapon-inflable",
+   "tipo": "c-ficha",
+   "ajustes": {
+    "producto": "tapon-inflable-anti-inundaciones",
+    "heading": "",
+    "text": "Cuando el drenaje se satura, el agua puede salir por las coladeras. El tapón se mete en la tubería y, al inflarlo, bloquea el paso del agua.",
+    "rating_text": "más de 200 reseñas",
+    "shipping_text": "Envío gratis en pedidos desde $499",
+    "months_text": "",
+    "delivery_text": "Si la pide hoy, llega entre el",
+    "delivery_and": "y el",
+    "size_question": "Elija la medida de su tubería.",
+    "size_help": "Es el diámetro del tubo de su coladera.",
+    "chosen_text": "Elegida",
+    "size_result": "Eligió la",
+    "size_list": "Primero elija su tamaño",
+    "add_button": "Añadir al carrito",
+    "sold_out": "Agotado",
+    "wider_text": "",
+    "narrower_text": "",
+    "narrower_link_text": "",
+    "narrower_message": "Hola, mi entrada mide menos de 69 cm, ¿qué compuerta me recomiendan?",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, me interesa el tapón inflable para coladeras, ¿qué medida necesito?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
+   },
+   "bloques": [
+    {
+     "id": "image_1",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/c1-tapon-galeria1-4x5.jpg",
+      "alt": "Tapón Inflable Anti-Inundaciones - Bomba de goma inflable para tapar coladeras",
+      "focal": "50% 50%",
+      "zoom": 1
+     }
+    },
+    {
+     "id": "image_2",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/products/Frame2352.png",
+      "alt": "Tapón Inflable Anti-Inundaciones - Bomba de goma inflable para tapar coladeras",
+      "focal": "50% 50%",
+      "zoom": 0.5
+     }
+    },
+    {
+     "id": "image_3",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/products/Frametaponbueno.png",
+      "alt": "Tapón Inflable Anti-Inundaciones - Bomba de goma inflable para tapar coladeras",
+      "focal": "50% 50%",
+      "zoom": 0.95
+     }
+    },
+    {
+     "id": "image_4",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/products/Tapon1.png",
+      "alt": "Tapón Inflable Anti-Inundaciones - Bomba de goma inflable para tapar coladeras",
+      "focal": "50% 50%",
+      "zoom": 0.5
+     }
+    },
+    {
+     "id": "image_5",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/products/Tapon3.png",
+      "alt": "Tapón Inflable Anti-Inundaciones - Bomba de goma inflable para tapar coladeras",
+      "focal": "62% 100%",
+      "zoom": 0.5
+     }
+    },
+    {
+     "id": "image_6",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/products/Tapon2.png",
+      "alt": "Tapón Inflable Anti-Inundaciones - Bomba de goma inflable para tapar coladeras",
+      "focal": "50% 50%",
+      "zoom": 1
+     }
+    },
+    {
+     "id": "image_7",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/products/Medidastaponesinflables_ec99b8c3-0bf9-46f4-a78d-60ef08ba6d32.png",
+      "alt": "Tapón Inflable Anti-Inundaciones - Bomba de goma inflable para tapar coladeras",
+      "focal": "50% 50%",
+      "zoom": 1
+     }
+    },
+    {
+     "id": "trust_1",
+     "tipo": "trust",
+     "ajustes": {
+      "icon": "envio",
+      "text": "Envío gratis",
+      "subtext": ""
+     }
+    },
+    {
+     "id": "trust_2",
+     "tipo": "trust",
+     "ajustes": {
+      "icon": "garantia",
+      "text": "3 meses de garantía",
+      "subtext": ""
+     }
+    },
+    {
+     "id": "trust_3",
+     "tipo": "trust",
+     "ajustes": {
+      "icon": "pago",
+      "text": "Pago seguro",
+      "subtext": ""
+     }
+    },
+    {
+     "id": "point_1",
+     "tipo": "point",
+     "ajustes": {
+      "text": "Se infla hasta sellar el contorno de la tubería"
+     }
+    },
+    {
+     "id": "point_2",
+     "tipo": "point",
+     "ajustes": {
+      "text": "Para coladeras de regaderas o inodoros"
+     }
+    },
+    {
+     "id": "point_3",
+     "tipo": "point",
+     "ajustes": {
+      "text": "Reutilizable y de rápida colocación"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c_ayuda_tapon-inflable",
+   "tipo": "c-ayuda",
+   "ajustes": {
+    "fondo": "blanco",
+    "image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png",
+    "image_cutout": true,
+    "alt": "Empleado de Diluvium con polo azul atendiendo por WhatsApp desde su celular",
+    "subheading": "",
+    "heading": "Y atender su problema de inundaciones",
+    "text": "Somos el equipo de Diluvium. Escríbanos o llámenos y le ayudamos a medir su entrada, elegir su tamaño y hacer su pedido.",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, quiero hablar con alguien de Diluvium, ¿me pueden atender?",
+    "whatsapp_text": "Escríbanos por WhatsApp",
+    "phone_link": "tel:+526682419579",
+    "phone_text": "Llámenos al (668) 241 9579"
+   },
+   "bloques": []
+  },
+  {
+   "id": "c_pagos_tapon-inflable",
+   "tipo": "c-pagos",
+   "ajustes": {
+    "fondo": "claro",
+    "subheading": "",
+    "heading": "Pague como prefiera",
+    "invoice_text": "¿Necesita factura? Mándenos su constancia de situación fiscal y se la enviamos."
+   },
+   "bloques": [
+    {
+     "id": "method_tarjeta",
+     "tipo": "method",
+     "ajustes": {
+      "heading": "Tarjeta"
+     }
+    },
+    {
+     "id": "method_paypal",
+     "tipo": "method",
+     "ajustes": {
+      "heading": "PayPal"
+     }
+    },
+    {
+     "id": "method_transferencia",
+     "tipo": "method",
+     "ajustes": {
+      "heading": "Transferencia"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c_preguntas_tapon-inflable",
+   "tipo": "c-preguntas",
+   "ajustes": {
+    "fondo": "blanco",
+    "subheading": "",
+    "heading": "Lo que más nos preguntan",
+    "other_question": "¿Tiene otra pregunta?",
+    "other_text": "",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
+    "whatsapp_text": "Escríbala por WhatsApp"
+   },
+   "bloques": [
+    {
+     "id": "question_1",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Cómo se coloca?",
+      "description": "<p>Retire la rejilla o tapadera de la coladera y limpie la tubería. Meta el tapón, conéctele una bomba de aire convencional e ínflelo hasta que selle firme el contorno. Si al moverlo no se desplaza, quedó bien.</p>"
+     }
+    },
+    {
+     "id": "question_2",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Qué medida necesito?",
+      "description": "<p>La del diámetro de su tubería. Hay de 2, 3 y 4 pulgadas (5, 7.5 y 10 cm). Mida el hueco de la tubería sin la rejilla.</p>"
+     }
+    },
+    {
+     "id": "question_3",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿De qué está hecho?",
+      "description": "<p>De goma de alta resistencia, que se adhiere fuerte a la tubería para soportar la presión del agua cuando el drenaje se satura.</p>"
+     }
+    },
+    {
+     "id": "question_4",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Qué tanto detiene?",
+      "description": "<p>En nuestras pruebas, en condiciones óptimas, con superficies rectas y lisas, retiene hasta el 100 % del flujo de agua.</p>"
+     }
+    },
+    {
+     "id": "question_5",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Qué garantía tiene?",
+      "description": "<p>3 meses por defecto de fábrica. Se acepta devolución en 30 días solo si no se ha usado.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c_cierre_tapon-inflable",
+   "tipo": "c-cierre",
+   "ajustes": {
+    "heading": "Que la próxima lluvia no le tome por sorpresa",
+    "text": "Pago seguro y 3 meses de garantía. Envío gratis en pedidos desde $499.",
+    "button_text": "Proteger mi casa",
+    "button_link": "/products/compuerta-anti-inundaciones",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20duda%20antes%20de%20comprar%20la%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
+    "whatsapp_text": "Pregúntenos por WhatsApp",
+    "seal_text": "3 MESES DE GARANTÍA • PAGO SEGURO • ENVÍO GRATIS DESDE $499 • "
+   },
+   "bloques": []
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 "use client";
 
-// La compra de la ficha de C (dueño, 7-dic-2026: revisión de portada y ficha, C1-P2; docs/revision-portada-y-ficha.md).
+// La compra de la ficha de C (dueño, 7-dic-2026: revisión de portada y ficha, A1-P2; docs/revision-portada-y-ficha.md).
 // Desde que abre la página se ven el precio grande con el de antes tachado y el porcentaje, los meses sin intereses con
 // el pago de cada mes, el envío y la fecha de llegada (lo manda la ficha en «entrega»). Abajo, «Elija su tamaño» con
 // «¿Cómo medir?» al lado (la ventana con el video «Dónde medir», la de B), los botones de tamaño y «Añadir al carrito»

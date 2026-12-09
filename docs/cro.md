@@ -13,7 +13,7 @@ decisión del dueño (abajo).
 1. El chat de diseño abre su portada y su ficha en celular (375 × 812) y en computadora (1280 × 800), con capturas
    sin tocar el editor (Chrome sin ventana contra `localhost:3100`).
 2. Califica cada punto de las dos tablas: **Sí** · **A medias** (dice qué falta) · **No** · **No aplica** (dice por
-   qué). Cada punto con su código del Mapa (`?mapa`), por ejemplo «C1-I3» o «C1-P2».
+   qué). Cada punto con su código del Mapa (`?mapa`), por ejemplo «A1-I3» o «A1-P2».
 3. Le enseña al dueño la lista ordenada: primero lo de prioridad 1 que falta, luego 2 y 3. Para cada falta, qué
    propone poner y con qué texto o foto.
 4. Con el OK del dueño lo aplica, corre `npm run textos -- <v>1`, `npm run typecheck` y el lint de sus archivos, y
@@ -53,7 +53,7 @@ Prioridad 1 = sin esto se pierde la venta o la confianza. 2 = convence. 3 = puli
   - **Frase descartada** «¿Tiene una duda? Le contesta alguien del equipo de Diluvium, no un robot.» y sus variantes.
   - **Horario completo y en dos renglones**, sin cortes en el celular. «Lunes a viernes de 9:00 AM a 6:00 PM» y
     «Sábado de 9:00 AM a 1:00 PM». Nunca «de 9 a 6».
-- **«Colocar», nunca «poner»** (dueño, 9-dic-2026, en D1-I6.3, todas las versiones). Toda la familia va con «colocar».
+- **«Colocar», nunca «poner»** (dueño, 9-dic-2026, en B1-I6.3, todas las versiones). Toda la familia va con «colocar».
   «la pone» → «la coloca», «se pone» → «se coloca», «Ponga» → «Coloque», «puesta» → «colocada», «Fácil de poner» →
   «Fácil de colocar». También en los textos de las fotos. Solo quedan fuera las reseñas de clientes y las palabras
   internas de los filtros. Los mensajes de WhatsApp tampoco llevan «:». Cada uno es una pregunta completa.

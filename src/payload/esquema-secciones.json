@@ -6788,7 +6788,7 @@
    "tipo": "c-cierre",
    "slug": "c-cierre",
    "dbName": "s57",
-   "etiqueta": "C: cierre con sello",
+   "etiqueta": "A: cierre con sello",
    "campos": [
     {
      "clave": "heading",
@@ -6857,7 +6857,7 @@
    "tipo": "c-encabezado",
    "slug": "c-encabezado",
    "dbName": "s59",
-   "etiqueta": "C: encabezado",
+   "etiqueta": "A: encabezado",
    "campos": [
     {
      "clave": "logo",
@@ -6959,7 +6959,7 @@
    "tipo": "c-ficha",
    "slug": "c-ficha",
    "dbName": "s60",
-   "etiqueta": "C: ficha del producto",
+   "etiqueta": "A: ficha del producto",
    "campos": [
     {
      "clave": "producto",
@@ -7275,7 +7275,7 @@
    "tipo": "c-historias",
    "slug": "c-historias",
    "dbName": "s61",
-   "etiqueta": "C: así funciona (paso a paso)",
+   "etiqueta": "A: así funciona (paso a paso)",
    "campos": [
     {
      "clave": "fondo",
@@ -7347,7 +7347,7 @@
    "tipo": "c-pie",
    "slug": "c-pie",
    "dbName": "s62",
-   "etiqueta": "C: pie de página",
+   "etiqueta": "A: pie de página",
    "campos": [
     {
      "clave": "logo",
@@ -7389,7 +7389,7 @@
    "tipo": "c-portada",
    "slug": "c-portada",
    "dbName": "s63",
-   "etiqueta": "C: primera pantalla",
+   "etiqueta": "A: primera pantalla",
    "campos": [
     {
      "clave": "heading",
@@ -7545,7 +7545,7 @@
    "tipo": "c-preguntas",
    "slug": "c-preguntas",
    "dbName": "s64",
-   "etiqueta": "C: preguntas frecuentes",
+   "etiqueta": "A: preguntas frecuentes",
    "campos": [
     {
      "clave": "fondo",
@@ -7629,7 +7629,7 @@
    "tipo": "c-resenas",
    "slug": "c-resenas",
    "dbName": "s65",
-   "etiqueta": "C: reseñas",
+   "etiqueta": "A: reseñas",
    "campos": [
     {
      "clave": "fondo",
@@ -7795,7 +7795,7 @@
    "tipo": "c-ayuda",
    "slug": "c-ayuda",
    "dbName": "s67",
-   "etiqueta": "C: te atiende una persona",
+   "etiqueta": "A: te atiende una persona",
    "campos": [
     {
      "clave": "fondo",
@@ -7876,7 +7876,7 @@
    "tipo": "c-barra",
    "slug": "c-barra",
    "dbName": "s68",
-   "etiqueta": "C: barra de WhatsApp y teléfono (celular)",
+   "etiqueta": "A: barra de WhatsApp y teléfono (celular)",
    "campos": [
     {
      "clave": "whatsapp_link",
@@ -7915,7 +7915,7 @@
    "tipo": "c-pagos",
    "slug": "c-pagos",
    "dbName": "s70",
-   "etiqueta": "C: formas de pago",
+   "etiqueta": "A: formas de pago",
    "campos": [
     {
      "clave": "fondo",
@@ -7963,7 +7963,7 @@
    "tipo": "c-articulo",
    "slug": "c-articulo",
    "dbName": "s71",
-   "etiqueta": "C: artículo del blog",
+   "etiqueta": "A: artículo del blog",
    "campos": [
     {
      "clave": "fondo",
@@ -8113,7 +8113,7 @@
    "tipo": "c-blog",
    "slug": "c-blog",
    "dbName": "s72",
-   "etiqueta": "C: artículos del blog",
+   "etiqueta": "A: artículos del blog",
    "campos": [
     {
      "clave": "fondo",
@@ -8161,7 +8161,7 @@
    "tipo": "c-cita",
    "slug": "c-cita",
    "dbName": "s73",
-   "etiqueta": "C: mensaje con firma",
+   "etiqueta": "A: mensaje con firma",
    "campos": [
     {
      "clave": "fondo",
@@ -8206,7 +8206,7 @@
    "tipo": "c-contacto",
    "slug": "c-contacto",
    "dbName": "s74",
-   "etiqueta": "C: formas de contacto y formulario",
+   "etiqueta": "A: formas de contacto y formulario",
    "campos": [
     {
      "clave": "fondo",
@@ -8326,7 +8326,7 @@
    "tipo": "c-historia",
    "slug": "c-historia",
    "dbName": "s75",
-   "etiqueta": "C: historia por capítulos",
+   "etiqueta": "A: historia por capítulos",
    "campos": [
     {
      "clave": "fondo",
@@ -8410,7 +8410,7 @@
    "tipo": "c-premios",
    "slug": "c-premios",
    "dbName": "s76",
-   "etiqueta": "C: reconocimientos y premios",
+   "etiqueta": "A: reconocimientos y premios",
    "campos": [
     {
      "clave": "fondo",
@@ -8488,7 +8488,7 @@
    "tipo": "c-productos",
    "slug": "c-productos",
    "dbName": "s77",
-   "etiqueta": "C: productos en tarjetas",
+   "etiqueta": "A: productos en tarjetas",
    "campos": [
     {
      "clave": "fondo",
@@ -8566,7 +8566,7 @@
    "tipo": "c-titulo",
    "slug": "c-titulo",
    "dbName": "s78",
-   "etiqueta": "C: título de la página",
+   "etiqueta": "A: título de la página",
    "campos": [
     {
      "clave": "fondo",
@@ -8656,7 +8656,7 @@
    "tipo": "d-articulo",
    "slug": "d-articulo",
    "dbName": "s79",
-   "etiqueta": "D: artículo del blog",
+   "etiqueta": "B: artículo del blog",
    "campos": [
     {
      "clave": "fondo",
@@ -8800,7 +8800,7 @@
    "tipo": "d-barra",
    "slug": "d-barra",
    "dbName": "s81",
-   "etiqueta": "D: botón flotante de WhatsApp",
+   "etiqueta": "B: botón flotante de WhatsApp",
    "campos": [
     {
      "clave": "whatsapp_link",
@@ -8833,7 +8833,7 @@
    "tipo": "d-blog",
    "slug": "d-blog",
    "dbName": "s82",
-   "etiqueta": "D: artículos del blog",
+   "etiqueta": "B: artículos del blog",
    "campos": [
     {
      "clave": "fondo",
@@ -8881,7 +8881,7 @@
    "tipo": "d-cierre",
    "slug": "d-cierre",
    "dbName": "s83",
-   "etiqueta": "D: cierre",
+   "etiqueta": "B: cierre",
    "campos": [
     {
      "clave": "heading",
@@ -8989,7 +8989,7 @@
    "tipo": "d-cita",
    "slug": "d-cita",
    "dbName": "s84",
-   "etiqueta": "D: mensaje con firma",
+   "etiqueta": "B: mensaje con firma",
    "campos": [
     {
      "clave": "fondo",
@@ -9034,7 +9034,7 @@
    "tipo": "d-contacto",
    "slug": "d-contacto",
    "dbName": "s86",
-   "etiqueta": "D: formas de contacto y formulario",
+   "etiqueta": "B: formas de contacto y formulario",
    "campos": [
     {
      "clave": "fondo",
@@ -9160,7 +9160,7 @@
    "tipo": "d-dudas",
    "slug": "d-dudas",
    "dbName": "s87",
-   "etiqueta": "D: las dudas más comunes",
+   "etiqueta": "B: las dudas más comunes",
    "campos": [
     {
      "clave": "fondo",
@@ -9232,7 +9232,7 @@
    "tipo": "d-encabezado",
    "slug": "d-encabezado",
    "dbName": "s88",
-   "etiqueta": "D: franja de avisos y encabezado",
+   "etiqueta": "B: franja de avisos y encabezado",
    "campos": [
     {
      "clave": "logo",
@@ -9390,7 +9390,7 @@
    "tipo": "d-especificaciones",
    "slug": "d-especificaciones",
    "dbName": "s89",
-   "etiqueta": "D: ficha técnica",
+   "etiqueta": "B: ficha técnica",
    "campos": [
     {
      "clave": "fondo",
@@ -9438,7 +9438,7 @@
    "tipo": "d-ficha",
    "slug": "d-ficha",
    "dbName": "s90",
-   "etiqueta": "D: ficha del producto",
+   "etiqueta": "B: ficha del producto",
    "campos": [
     {
      "clave": "producto",
@@ -9756,7 +9756,7 @@
    "tipo": "d-historia",
    "slug": "d-historia",
    "dbName": "s91",
-   "etiqueta": "D: historia (línea de tiempo)",
+   "etiqueta": "B: historia (línea de tiempo)",
    "campos": [
     {
      "clave": "fondo",
@@ -9840,7 +9840,7 @@
    "tipo": "d-otros",
    "slug": "d-otros",
    "dbName": "s92",
-   "etiqueta": "D: otros productos",
+   "etiqueta": "B: otros productos",
    "campos": [
     {
      "clave": "fondo",
@@ -9906,7 +9906,7 @@
    "tipo": "d-pie",
    "slug": "d-pie",
    "dbName": "s94",
-   "etiqueta": "D: pie de página",
+   "etiqueta": "B: pie de página",
    "campos": [
     {
      "clave": "logo",
@@ -9986,7 +9986,7 @@
    "tipo": "d-portada",
    "slug": "d-portada",
    "dbName": "s95",
-   "etiqueta": "D: primera pantalla",
+   "etiqueta": "B: primera pantalla",
    "campos": [
     {
      "clave": "badge",
@@ -10130,7 +10130,7 @@
    "tipo": "d-premios",
    "slug": "d-premios",
    "dbName": "s96",
-   "etiqueta": "D: reconocimientos y premios",
+   "etiqueta": "B: reconocimientos y premios",
    "campos": [
     {
      "clave": "fondo",
@@ -10202,7 +10202,7 @@
    "tipo": "d-productos",
    "slug": "d-productos",
    "dbName": "s97",
-   "etiqueta": "D: productos en tarjetas",
+   "etiqueta": "B: productos en tarjetas",
    "campos": [
     {
      "clave": "fondo",
@@ -10280,7 +10280,7 @@
    "tipo": "d-resenas",
    "slug": "d-resenas",
    "dbName": "s98",
-   "etiqueta": "D: todas las reseñas por páginas",
+   "etiqueta": "B: todas las reseñas por páginas",
    "campos": [
     {
      "clave": "fondo",
@@ -10412,7 +10412,7 @@
    "tipo": "d-titulo",
    "slug": "d-titulo",
    "dbName": "s99",
-   "etiqueta": "D: título de la página",
+   "etiqueta": "B: título de la página",
    "campos": [
     {
      "clave": "fondo",
@@ -10481,7 +10481,7 @@
    "tipo": "e-articulo",
    "slug": "e-articulo",
    "dbName": "s100",
-   "etiqueta": "E: artículo del blog",
+   "etiqueta": "C: artículo del blog",
    "campos": [
     {
      "clave": "fondo",
@@ -10631,7 +10631,7 @@
    "tipo": "e-beneficios",
    "slug": "e-beneficios",
    "dbName": "s101",
-   "etiqueta": "E: beneficios con su prueba",
+   "etiqueta": "C: beneficios con su prueba",
    "campos": [
     {
      "clave": "fondo",
@@ -10709,7 +10709,7 @@
    "tipo": "e-blog",
    "slug": "e-blog",
    "dbName": "s102",
-   "etiqueta": "E: artículos del blog",
+   "etiqueta": "C: artículos del blog",
    "campos": [
     {
      "clave": "fondo",
@@ -10757,7 +10757,7 @@
    "tipo": "e-cierre",
    "slug": "e-cierre",
    "dbName": "s103",
-   "etiqueta": "E: cierre",
+   "etiqueta": "C: cierre",
    "campos": [
     {
      "clave": "heading",
@@ -10847,7 +10847,7 @@
    "tipo": "e-cita",
    "slug": "e-cita",
    "dbName": "s104",
-   "etiqueta": "E: mensaje con firma",
+   "etiqueta": "C: mensaje con firma",
    "campos": [
     {
      "clave": "fondo",
@@ -10892,7 +10892,7 @@
    "tipo": "e-contacto",
    "slug": "e-contacto",
    "dbName": "s105",
-   "etiqueta": "E: formas de contacto y formulario",
+   "etiqueta": "C: formas de contacto y formulario",
    "campos": [
     {
      "clave": "fondo",
@@ -11018,7 +11018,7 @@
    "tipo": "e-despues",
    "slug": "e-despues",
    "dbName": "s106",
-   "etiqueta": "E: lo que va a necesitar después",
+   "etiqueta": "C: lo que va a necesitar después",
    "campos": [
     {
      "clave": "fondo",
@@ -11135,7 +11135,7 @@
    "tipo": "e-dudas",
    "slug": "e-dudas",
    "dbName": "s107",
-   "etiqueta": "E: preguntas",
+   "etiqueta": "C: preguntas",
    "campos": [
     {
      "clave": "fondo",
@@ -11213,7 +11213,7 @@
    "tipo": "e-encabezado",
    "slug": "e-encabezado",
    "dbName": "s108",
-   "etiqueta": "E: barra de la oferta y encabezado",
+   "etiqueta": "C: barra de la oferta y encabezado",
    "campos": [
     {
      "clave": "logo",
@@ -11351,7 +11351,7 @@
    "tipo": "e-entrada",
    "slug": "e-entrada",
    "dbName": "s109",
-   "etiqueta": "E: primera pantalla (promesa y video real)",
+   "etiqueta": "C: primera pantalla (promesa y video real)",
    "campos": [
     {
      "clave": "heading",
@@ -11468,7 +11468,7 @@
    "tipo": "e-ficha",
    "slug": "e-ficha",
    "dbName": "s111",
-   "etiqueta": "E: ficha del producto (precio, tamaños y compra)",
+   "etiqueta": "C: ficha del producto (precio, tamaños y compra)",
    "campos": [
     {
      "clave": "producto",
@@ -11898,7 +11898,7 @@
    "tipo": "e-fundador",
    "slug": "e-fundador",
    "dbName": "s112",
-   "etiqueta": "E: hecha en Los Mochis (nota del equipo)",
+   "etiqueta": "C: hecha en Los Mochis (nota del equipo)",
    "campos": [
     {
      "clave": "fondo",
@@ -12003,7 +12003,7 @@
    "tipo": "e-historia",
    "slug": "e-historia",
    "dbName": "s113",
-   "etiqueta": "E: historia (línea de tiempo)",
+   "etiqueta": "C: historia (línea de tiempo)",
    "campos": [
     {
      "clave": "fondo",
@@ -12084,52 +12084,10 @@
    ]
   },
   {
-   "tipo": "e-objeciones",
-   "slug": "e-objeciones",
-   "dbName": "s114",
-   "etiqueta": "E: dudas con «aunque»",
-   "campos": [
-    {
-     "clave": "fondo",
-     "tipo": "texto",
-     "etiqueta": "Fondo (blanco, gris o marino)",
-     "diseno": false
-    },
-    {
-     "clave": "heading",
-     "tipo": "texto",
-     "etiqueta": "Título",
-     "diseno": false
-    }
-   ],
-   "bloques": [
-    {
-     "tipo": "objection",
-     "slug": "s114-b00",
-     "dbName": "s114b00",
-     "etiqueta": "Duda con «aunque» (ícono y título)",
-     "campos": [
-      {
-       "clave": "icon",
-       "tipo": "texto",
-       "etiqueta": "Ícono",
-       "diseno": false
-      },
-      {
-       "clave": "heading",
-       "tipo": "texto",
-       "etiqueta": "Título",
-       "diseno": false
-      }
-     ]
-    }
-   ]
-  },
-  {
    "tipo": "e-otros",
    "slug": "e-otros",
    "dbName": "s115",
-   "etiqueta": "E: otros productos",
+   "etiqueta": "C: otros productos",
    "campos": [
     {
      "clave": "fondo",
@@ -12195,7 +12153,7 @@
    "tipo": "e-pasos",
    "slug": "e-pasos",
    "dbName": "s116",
-   "etiqueta": "E: plan en 3 pasos",
+   "etiqueta": "C: plan en 3 pasos",
    "campos": [
     {
      "clave": "fondo",
@@ -12309,7 +12267,7 @@
    "tipo": "e-pie",
    "slug": "e-pie",
    "dbName": "s117",
-   "etiqueta": "E: pie de página",
+   "etiqueta": "C: pie de página",
    "campos": [
     {
      "clave": "logo",
@@ -12389,7 +12347,7 @@
    "tipo": "e-pila",
    "slug": "e-pila",
    "dbName": "s118",
-   "etiqueta": "E: lo que recibe (la pila)",
+   "etiqueta": "C: lo que recibe (la pila)",
    "campos": [
     {
      "clave": "fondo",
@@ -12479,7 +12437,7 @@
    "tipo": "e-plegables",
    "slug": "e-plegables",
    "dbName": "s119",
-   "etiqueta": "E: secciones plegables",
+   "etiqueta": "C: secciones plegables",
    "campos": [
     {
      "clave": "fondo",
@@ -12559,7 +12517,7 @@
    "tipo": "e-premios",
    "slug": "e-premios",
    "dbName": "s120",
-   "etiqueta": "E: reconocimientos y premios",
+   "etiqueta": "C: reconocimientos y premios",
    "campos": [
     {
      "clave": "fondo",
@@ -12631,7 +12589,7 @@
    "tipo": "e-problema",
    "slug": "e-problema",
    "dbName": "s121",
-   "etiqueta": "E: lo que está en juego",
+   "etiqueta": "C: lo que está en juego",
    "campos": [
     {
      "clave": "fondo",
@@ -12688,7 +12646,7 @@
    "tipo": "e-productos",
    "slug": "e-productos",
    "dbName": "s122",
-   "etiqueta": "E: productos en tarjetas",
+   "etiqueta": "C: productos en tarjetas",
    "campos": [
     {
      "clave": "fondo",
@@ -12766,7 +12724,7 @@
    "tipo": "e-resenas",
    "slug": "e-resenas",
    "dbName": "s123",
-   "etiqueta": "E: todas las reseñas",
+   "etiqueta": "C: todas las reseñas",
    "campos": [
     {
      "clave": "fondo",
@@ -12906,7 +12864,7 @@
    "tipo": "e-resultado",
    "slug": "e-resultado",
    "dbName": "s125",
-   "etiqueta": "E: el resultado",
+   "etiqueta": "C: el resultado",
    "campos": [
     {
      "clave": "fondo",
@@ -12990,7 +12948,7 @@
    "tipo": "e-titulo",
    "slug": "e-titulo",
    "dbName": "s126",
-   "etiqueta": "E: título de la página",
+   "etiqueta": "C: título de la página",
    "campos": [
     {
      "clave": "fondo",
@@ -13059,7 +13017,7 @@
    "tipo": "e-usos",
    "slug": "e-usos",
    "dbName": "s127",
-   "etiqueta": "E: dónde se usa",
+   "etiqueta": "C: dónde se usa",
    "campos": [
     {
      "clave": "fondo",
@@ -13119,7 +13077,7 @@
    "tipo": "e-video",
    "slug": "e-video",
    "dbName": "s128",
-   "etiqueta": "E: video «Así se instala»",
+   "etiqueta": "C: video «Así se instala»",
    "campos": [
     {
      "clave": "fondo",
@@ -13185,7 +13143,7 @@
    "tipo": "f-asesor",
    "slug": "f-asesor",
    "dbName": "s130",
-   "etiqueta": "F: formulario que abre WhatsApp",
+   "etiqueta": "G: formulario que abre WhatsApp",
    "campos": [
     {
      "clave": "fondo",
@@ -13213,7 +13171,7 @@
     },
     {
      "clave": "card_status",
-     "tipo": "texto",
+     "tipo": "textoLargo",
      "etiqueta": "Tarjeta status",
      "diseno": false
     },
@@ -13305,7 +13263,7 @@
    "tipo": "f-barra",
    "slug": "f-barra",
    "dbName": "s131",
-   "etiqueta": "F: barra flotante de compra",
+   "etiqueta": "G: barra flotante de compra",
    "campos": [
     {
      "clave": "price_text",
@@ -13350,7 +13308,7 @@
    "tipo": "f-calculadora",
    "slug": "f-calculadora",
    "dbName": "s132",
-   "etiqueta": "F: calculadora de lo que cuesta cada temporada",
+   "etiqueta": "G: calculadora de lo que cuesta cada temporada",
    "campos": [
     {
      "clave": "fondo",
@@ -13521,7 +13479,7 @@
    "tipo": "f-cierre",
    "slug": "f-cierre",
    "dbName": "s133",
-   "etiqueta": "F: cierre azul",
+   "etiqueta": "G: cierre azul",
    "campos": [
     {
      "clave": "fondo",
@@ -13619,7 +13577,7 @@
    "tipo": "f-configurador",
    "slug": "f-configurador",
    "dbName": "s134",
-   "etiqueta": "F: ficha (configurador por pasos)",
+   "etiqueta": "G: ficha (configurador por pasos)",
    "campos": [
     {
      "clave": "producto",
@@ -13897,7 +13855,7 @@
    "tipo": "f-encabezado",
    "slug": "f-encabezado",
    "dbName": "s135",
-   "etiqueta": "F: encabezado y franja de la promoción",
+   "etiqueta": "G: encabezado y franja de la promoción",
    "campos": [
     {
      "clave": "logo",
@@ -13993,7 +13951,7 @@
    "tipo": "f-entrada",
    "slug": "f-entrada",
    "dbName": "s136",
-   "etiqueta": "F: primera pantalla (promesa, precio y video)",
+   "etiqueta": "G: primera pantalla (promesa, precio y video)",
    "campos": [
     {
      "clave": "heading",
@@ -14155,7 +14113,7 @@
    "tipo": "f-equipo",
    "slug": "f-equipo",
    "dbName": "s137",
-   "etiqueta": "F: la compuerta con puntos y todo incluido",
+   "etiqueta": "G: la compuerta con puntos y todo incluido",
    "campos": [
     {
      "clave": "producto",
@@ -14289,7 +14247,7 @@
    "tipo": "f-franja",
    "slug": "f-franja",
    "dbName": "s138",
-   "etiqueta": "F: franja de la hecha a la medida",
+   "etiqueta": "G: franja de la hecha a la medida",
    "campos": [
     {
      "clave": "producto",
@@ -14334,7 +14292,7 @@
    "tipo": "f-pasos",
    "slug": "f-pasos",
    "dbName": "s139",
-   "etiqueta": "F: 3 pasos en ola",
+   "etiqueta": "G: 3 pasos en ola",
    "campos": [
     {
      "clave": "fondo",
@@ -14418,7 +14376,7 @@
    "tipo": "f-pie",
    "slug": "f-pie",
    "dbName": "s140",
-   "etiqueta": "F: pie de página",
+   "etiqueta": "G: pie de página",
    "campos": [
     {
      "clave": "logo",
@@ -14536,7 +14494,7 @@
    "tipo": "f-preguntas",
    "slug": "f-preguntas",
    "dbName": "s141",
-   "etiqueta": "F: preguntas con buscador",
+   "etiqueta": "G: preguntas con buscador",
    "campos": [
     {
      "clave": "fondo",
@@ -14658,7 +14616,7 @@
    "tipo": "f-recorrido",
    "slug": "f-recorrido",
    "dbName": "s142",
-   "etiqueta": "F: recorrido del agua capa por capa",
+   "etiqueta": "G: recorrido del agua capa por capa",
    "campos": [
     {
      "clave": "producto",
@@ -14760,7 +14718,7 @@
    "tipo": "f-resenas",
    "slug": "f-resenas",
    "dbName": "s143",
-   "etiqueta": "F: reseñas con flechas",
+   "etiqueta": "G: reseñas con flechas",
    "campos": [
     {
      "clave": "fondo",
@@ -14829,7 +14787,7 @@
    "tipo": "f-respaldo",
    "slug": "f-respaldo",
    "dbName": "s144",
-   "etiqueta": "F: respaldo (Shark Tank, hecha en México)",
+   "etiqueta": "G: respaldo (Shark Tank, hecha en México)",
    "campos": [
     {
      "clave": "fondo",
@@ -15012,7 +14970,7 @@
    "tipo": "c-beneficios",
    "slug": "c-beneficios",
    "dbName": "s147",
-   "etiqueta": "C: beneficios",
+   "etiqueta": "A: beneficios",
    "campos": [
     {
      "clave": "fondo",
@@ -15096,7 +15054,7 @@
    "tipo": "c-caja",
    "slug": "c-caja",
    "dbName": "s148",
-   "etiqueta": "C: qué viene en la caja",
+   "etiqueta": "A: qué viene en la caja",
    "campos": [
     {
      "clave": "fondo",
@@ -15162,7 +15120,7 @@
    "tipo": "c-detalles",
    "slug": "c-detalles",
    "dbName": "s149",
-   "etiqueta": "C: detalles plegables",
+   "etiqueta": "A: detalles plegables",
    "campos": [
     {
      "clave": "fondo",
@@ -15255,7 +15213,7 @@
    "tipo": "c-problema",
    "slug": "c-problema",
    "dbName": "s152",
-   "etiqueta": "C: el problema (lo que está en juego)",
+   "etiqueta": "A: el problema (lo que está en juego)",
    "campos": [
     {
      "clave": "fondo",
@@ -15333,7 +15291,7 @@
    "tipo": "c-resultado",
    "slug": "c-resultado",
    "dbName": "s154",
-   "etiqueta": "C: antes y después",
+   "etiqueta": "A: antes y después",
    "campos": [
     {
      "clave": "fondo",
@@ -15417,7 +15375,7 @@
    "tipo": "c-tapon",
    "slug": "c-tapon",
    "dbName": "s155",
-   "etiqueta": "C: tapón para la coladera",
+   "etiqueta": "A: tapón para la coladera",
    "campos": [
     {
      "clave": "fondo",
@@ -15480,7 +15438,7 @@
    "tipo": "c-usos",
    "slug": "c-usos",
    "dbName": "s156",
-   "etiqueta": "C: dónde se pone",
+   "etiqueta": "A: dónde se coloca",
    "campos": [
     {
      "clave": "fondo",
@@ -15546,7 +15504,7 @@
    "tipo": "c-video",
    "slug": "c-video",
    "dbName": "s157",
-   "etiqueta": "C: video de cómo se pone",
+   "etiqueta": "A: video de cómo se coloca",
    "campos": [
     {
      "clave": "fondo",
@@ -15624,7 +15582,7 @@
    "tipo": "d-despues",
    "slug": "d-despues",
    "dbName": "s159",
-   "etiqueta": "D: tapón para la coladera (lo que necesita después)",
+   "etiqueta": "B: tapón para la coladera (lo que necesita después)",
    "campos": [
     {
      "clave": "fondo",
@@ -15717,7 +15675,7 @@
    "tipo": "d-objeciones",
    "slug": "d-objeciones",
    "dbName": "s160",
-   "etiqueta": "D: dudas con «aunque»",
+   "etiqueta": "B: dudas con «aunque»",
    "campos": [
     {
      "clave": "fondo",
@@ -15759,7 +15717,7 @@
    "tipo": "d-video",
    "slug": "d-video",
    "dbName": "s166",
-   "etiqueta": "D: video «Así se instala»",
+   "etiqueta": "B: video «Así se instala»",
    "campos": [
     {
      "clave": "fondo",
@@ -15825,7 +15783,7 @@
    "tipo": "f-confianza",
    "slug": "f-confianza",
    "dbName": "s167",
-   "etiqueta": "F: reseñas con foto y garantía (ficha)",
+   "etiqueta": "G: reseñas con foto y garantía (ficha)",
    "campos": [
     {
      "clave": "producto",
@@ -15879,7 +15837,7 @@
    "tipo": "f-prueba",
    "slug": "f-prueba",
    "dbName": "s168",
-   "etiqueta": "F: foto, reseñas y Shark Tank (arriba de la ficha)",
+   "etiqueta": "G: foto, reseñas y Shark Tank (arriba de la ficha)",
    "campos": [
     {
      "clave": "producto",
@@ -15972,7 +15930,7 @@
    "tipo": "f-empresa",
    "slug": "f-empresa",
    "dbName": "s169",
-   "etiqueta": "F: quiénes somos y premios (portada)",
+   "etiqueta": "G: quiénes somos y premios (portada)",
    "campos": [
     {
      "clave": "fondo",
@@ -16190,7 +16148,7 @@
    "tipo": "d-acompana",
    "slug": "d-acompana",
    "dbName": "s172",
-   "etiqueta": "D: cómo le acompañamos (línea de tiempo)",
+   "etiqueta": "B: cómo le acompañamos (línea de tiempo)",
    "campos": [
     {
      "clave": "fondo",
@@ -16262,7 +16220,7 @@
    "tipo": "d-asesor",
    "slug": "d-asesor",
    "dbName": "s173",
-   "etiqueta": "D: hable con una persona",
+   "etiqueta": "B: hable con una persona",
    "campos": [
     {
      "clave": "fondo",
@@ -16364,7 +16322,7 @@
    "tipo": "d-caja",
    "slug": "d-caja",
    "dbName": "s174",
-   "etiqueta": "D: qué trae la caja (foto numerada)",
+   "etiqueta": "B: qué trae la caja (foto numerada)",
    "campos": [
     {
      "clave": "fondo",
@@ -16430,7 +16388,7 @@
    "tipo": "d-confiar",
    "slug": "d-confiar",
    "dbName": "s175",
-   "etiqueta": "D: por qué confiar (números, tiendas y premios)",
+   "etiqueta": "B: por qué confiar (números, tiendas y premios)",
    "campos": [
     {
      "clave": "fondo",
@@ -16572,7 +16530,7 @@
    "tipo": "d-fuerte",
    "slug": "d-fuerte",
    "dbName": "s176",
-   "etiqueta": "D: lo que la hace fuerte (números grandes y medidas)",
+   "etiqueta": "B: lo que la hace fuerte (números grandes y medidas)",
    "campos": [
     {
      "clave": "fondo",
@@ -16652,7 +16610,7 @@
    "tipo": "d-promesas",
    "slug": "d-promesas",
    "dbName": "s177",
-   "etiqueta": "D: lo que Diluvium le promete",
+   "etiqueta": "B: lo que Diluvium le promete",
    "campos": [
     {
      "clave": "fondo",
@@ -16694,7 +16652,7 @@
    "tipo": "d-recibo",
    "slug": "d-recibo",
    "dbName": "s178",
-   "etiqueta": "D: lo que una inundación se lleva (recibo)",
+   "etiqueta": "B: lo que una inundación se lleva (recibo)",
    "campos": [
     {
      "clave": "fondo",
@@ -16814,7 +16772,7 @@
    "tipo": "d-tamano",
    "slug": "d-tamano",
    "dbName": "s179",
-   "etiqueta": "D: le ayudamos a elegir su tamaño",
+   "etiqueta": "B: le ayudamos a elegir su tamaño",
    "campos": [
     {
      "clave": "fondo",
@@ -16895,7 +16853,7 @@
    "tipo": "d-total",
    "slug": "d-total",
    "dbName": "s180",
-   "etiqueta": "D: lo que ve es lo que paga",
+   "etiqueta": "B: lo que ve es lo que paga",
    "campos": [
     {
      "clave": "fondo",

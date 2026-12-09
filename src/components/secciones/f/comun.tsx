@@ -1,4 +1,4 @@
-// Piezas comunes de la versión F (4-dic-2026): la que replica cómo vende bebbia.com (docs/estudio-bebbia.md), contada
+// Piezas comunes de la versión G (4-dic-2026): la que replica cómo vende bebbia.com (docs/estudio-bebbia.md), contada
 // con la compuerta. Aspecto de Bebbia: blanco y azul muy claro, títulos azul marino muy gruesos con una palabra en azul
 // claro (se marca con ==así== en el texto), botones azules en forma de pastilla y tarjetas blancas muy redondas con
 // sombra suave. Para el cliente ideal (40 a 60 años, en el celular): letra de 17 px o más y botones de 56 px. Se le

@@ -7,7 +7,7 @@
 // precio, WhatsApp y la confianza (envío, garantía, pago, meses) junto al botón.
 //
 // Lo propio de cada versión sale de sus piezas y ajustes:
-//   «before_after»      → B1, la primera foto de la galería es el antes y después que se arrastra;
+//   «before_after»      → F1, la primera foto de la galería es el antes y después que se arrastra;
 //   «image» / «video»   → fotos propias de la versión, antes de las del producto (B3: clientes reales);
 //   «review»            → B3, una reseña publicada junto al botón;
 //   «Ayuda para medir»  → B4 y B6, se escribe el ancho de la entrada y se elige solo el tamaño;

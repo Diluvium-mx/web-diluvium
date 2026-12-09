@@ -10,7 +10,7 @@ del plan): vive en esta Mac, igual que el administrador.
   usas: si la cierras, el editor se apaga y Chrome dice «localhost rechazó la conexión».
 - A mano: en la Terminal, dentro de la carpeta del proyecto, `npm run dev`, y en Chrome `http://localhost:3100/editor`.
 - Con el editor encendido también se ven las versiones en Chrome: `http://localhost:3100/v` (lista),
-  `http://localhost:3100/v/b1` (portada) y `http://localhost:3100/v/b1/products/compuerta-anti-inundaciones` (producto).
+  `http://localhost:3100/v/a1` (portada) y `http://localhost:3100/v/a1/products/compuerta-anti-inundaciones` (producto).
 
 Desde otra computadora o celular de la casa **no abre** (a propósito): solo funciona en esta Mac.
 
@@ -43,15 +43,18 @@ termina en «:» ni deja espacios por llenar. Se cambia en Textos (campos «Mens
 ### Un editor por versión (25-nov-2026)
 | Editor | Dirección | Páginas |
 |---|---|---|
-| Editor · B | `http://localhost:3100/editor` | las 13 de B1 |
-| Editor · C | `http://localhost:3100/editor/c` | las 13 de C1 (portada, producto, productos, Mini, XXL, Tapón, Funda, Tira de hule, Plastilina, Contacto, Nosotros, Blog y Artículo) |
-| Editor · D | `http://localhost:3100/editor/d` | las mismas 13 de D1 |
-| Editor · E | `http://localhost:3100/editor/e` | las mismas 13 de E1 (1-dic-2026) |
-| Editor · F | `http://localhost:3100/editor/f` | portada y ficha de F1 (4-dic-2026) |
+| Editor · A | `http://localhost:3100/editor` o `/editor/a` | las 13 de A1 (portada, producto, productos, Mini, XXL, Tapón, Funda, Tira de hule, Plastilina, Contacto, Nosotros, Blog y Artículo) |
+| Editor · B | `http://localhost:3100/editor/b` | las mismas 13 de B1 |
+| Editor · C | `http://localhost:3100/editor/c` | las mismas 13 de C1 |
+| Editor · F (pausa) | `http://localhost:3100/editor/f` | las 13 de F1 |
+| Editor · G (pausa) | `http://localhost:3100/editor/g` | portada y ficha de G1 |
+
+Letras nuevas del 9-dic-2026 (`docs/sesiones.md` › Las versiones): A = la C de antes, B = la D, C = la E, F = la B,
+G = la F y H = la G (H no tiene editor: su código es fijo).
 
 Cada uno funciona igual (Fotos, Mapa y Textos) y solo muestra las páginas de su versión; si un enlace lleva a una
-página de otra versión, sale el aviso «Estás viendo otra página». Los números del mapa van con su versión: C1-I3,
-D1-P9… En C y D, el encabezado, el pie y la barra o botón de WhatsApp de las páginas secundarias son los de su
+página de otra versión, sale el aviso «Estás viendo otra página». Los números del mapa van con su versión: A1-I3,
+B1-P9… En A y B, el encabezado, el pie y la barra o botón de WhatsApp de las páginas secundarias son los de su
 portada: se cambian ahí (en las demás páginas no se dejan tocar).
 
 ## Qué se puede hacer
@@ -99,7 +102,7 @@ ahí no hay fotos ni números que editar.
 Los acomodos y las fotos cambiadas se ven al momento; las fotos agregadas, quitadas o movidas, al guardar.
 
 ### Textos
-Cada parte con su nombre del mapa y el título que se ve en la página («B1-P6 · «Antes de comprar»»), y **todos sus
+Cada parte con su nombre del mapa y el título que se ve en la página («F1-P6 · «Antes de comprar»»), y **todos sus
 textos** para escribirlos ahí mismo (los que llevan formato aceptan `<p>`, `<strong>`, `<a href="…">`). Se ven en la
 página de la derecha al guardar. Desde el 21-nov-2026 también los que estaban fijos en el código: la ventana «¿Cómo
 medir?» (títulos, botones y pasos), la tabla de tamaños, el resultado de la medida, «Ahorras», «Agotado», la pista del
@@ -128,7 +131,7 @@ qué dice. Para pedir un cambio: **«Producto 37: …»** o **«Portada 21: …�
 - Lo que aparece al tocar (una ventana, los pasos clave, lo que hay en el carrito, un aviso) toma número solo, sin
   botón de «Volver a leer».
 - Los números de lo que pasa por debajo del encabezado fijo no se encimen en el encabezado.
-- Las reseñas que aparecen con «Ver más» (B1-P3) no llevan número (serían cientos): solo las 6 elegidas de la sección,
+- Las reseñas que aparecen con «Ver más» (F1-P3) no llevan número (serían cientos): solo las 6 elegidas de la sección,
   el botón «Ver más» y la reseña en grande. En el código: `data-sin-numero` deja fuera del mapa a un elemento y todo lo
   que tiene adentro.
 - Los números **no cambian**: al cambiar un texto o mover fotos, cada elemento conserva su número. Lo nuevo toma el
@@ -198,12 +201,12 @@ Cuando el dueño tiene que elegir un diseño, se hace una página aparte, `http:
 - `api/elementos` decide el número: misma firma → mismo número; firma nueva pero en la misma parte y pieza
   desapareció uno con el mismo texto → hereda su número (así sobreviven a cambios de código); si no, el siguiente
   libre. Un número quitado queda apartado. Todo en `contenido/mapa-elementos.json`. Para ubicar «Producto 37»:
-  buscar `"n": 37` en `product.b1`. **Al rehacer una pieza, abrir la pestaña Mapa y comparar que los números sigan
+  buscar `"n": 37` en `product.f1`. **Al rehacer una pieza, abrir la pestaña Mapa y comparar que los números sigan
   en su lugar** (si cambió el texto y la firma a la vez, devolver el número a mano en ese archivo).
 - Las páginas que se editan están en `PAGINAS_MAPA` (`src/lib/mapa.ts`). Para C1 y D1: agregarlas ahí.
-  Una plantilla para varias direcciones (los artículos del blog: `article.b1`) va en `PREFIJOS` y `archivoDeRuta` la
+  Una plantilla para varias direcciones (los artículos del blog: `article.f1`) va en `PREFIJOS` y `archivoDeRuta` la
   reconoce; `recargar` vuelve a cargar la misma dirección si es de esa pestaña.
-- Fotos del blog (24-nov-2026): piezas `article_card` en `blog.b1` y `article_photos` en `article.b1`, con el nombre
+- Fotos del blog (24-nov-2026): piezas `article_card` en `blog.f1` y `article_photos` en `article.f1`, con el nombre
   (slug) del artículo como id; en `article_photos`, `image` es la de arriba e `image_1`, `image_2`… las del texto en
   orden (`fotosDelCuerpo` en `ArticuloVersion.tsx` les pone foto, encuadre, marca y un `<picture>` que recorta). No se
   quitan, agregan ni mueven (`PIEZAS_FIJAS` en `Editor.tsx`). Artículo nuevo en el blog → agregarle sus dos piezas.

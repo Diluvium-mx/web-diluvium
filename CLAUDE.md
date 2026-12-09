@@ -22,7 +22,7 @@ Todo lo de este proyecto vive en esta carpeta (`~/Documents/web-diluvium`).
 | Medidas reales del sitio en vivo · herramientas | `docs/sitio-actual/medidas/` · `docs/herramientas.md` |
 | Ciberseguridad (reglas de pagos, llaves, revisiones) | `docs/seguridad.md` |
 | **Administrador** (Payload: qué se edita, cómo llega a la página, comandos) | `docs/administrador.md` |
-| **Mapa de la página** (nombres B1-P2.4 para pedir cambios; `?mapa`) · **Editor local** de fotos y textos (`localhost:3100/editor`) | `docs/mapa-pagina.md` · `docs/editor.md` |
+| **Mapa de la página** (nombres A1-P2.4 para pedir cambios; `?mapa`) · **Editor local** de fotos y textos (`localhost:3100/editor`) | `docs/mapa-pagina.md` · `docs/editor.md` |
 | **Publicar en Cloudflare** (dirección de prueba sin indexar, pasos del dueño y comandos) | `docs/despliegue.md` |
 | **Portada contra página de producto** (investigación: Hormozi, Baymard, NN/g, Shopify; estructura de cada una) | `docs/investigacion-portada-y-producto.md` |
 | **SEO y chats de IA** (datos de Google Analytics y plan; fuera de git) | `docs/seo-y-chats-ia.md` |
@@ -32,8 +32,9 @@ Todo lo de este proyecto vive en esta carpeta (`~/Documents/web-diluvium`).
 Next.js **16.4.6** (App Router; las APIs cambiaron: leer `node_modules/next/dist/docs/` antes de usarlas) · React
 19.2 · Tailwind 4 · TypeScript estricto. Mismas versiones que el CRM, fijas.
 - `src/app/(sitio)/`: la tienda · `src/app/(payload)/`: el administrador (`/admin`) · `src/app/global-not-found.tsx`: 404.
-- `src/app/(versiones)/`: versiones para pruebas A/B, portada y ficha de la compuerta (`/v`, `/v/b1`,
-  `/v/b1/products/…`; nunca se indexan; `docs/administrador.md`).
+- `src/app/(versiones)/`: versiones para pruebas A/B, portada y ficha de la compuerta (`/v`, `/v/a1`,
+  `/v/a1/products/…`; nunca se indexan; `docs/administrador.md`). **Desde el 9-dic-2026 solo A1, B1 y C1 van a las
+  pruebas**; la 0 es la tienda de hoy (fuera de las pruebas) y F1, G1 y H1 están en pausa (`docs/sesiones.md`).
 - `src/app/(sitio)/globals.css`: medidas del sitio en vivo (colores, letras, márgenes `--margen`, aire `--aire`, escala `--h1…`,
   esquemas `.esquema-1…6`, `.contenedor`).
 - `contenido/`: lo que la página muestra (tema, productos, menús). Lo escribe el administrador con

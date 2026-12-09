@@ -11,7 +11,7 @@ import { GARANTIA, type Fondo, type Selector } from "./config";
 import { Adornos, claseSeccion, disenoDe, Resalta } from "./fondosG";
 import { notaCompuerta } from "./datosG";
 
-// Ficha de la compuerta en la versión G. Su trabajo (investigación del 1-dic-2026) es ayudar a decidir y comprar hoy:
+// Ficha de la compuerta en la versión H. Su trabajo (investigación del 1-dic-2026) es ayudar a decidir y comprar hoy:
 // precio grande junto a la foto, el tamaño con la cinta, el botón, y abajo todo lo que da confianza. En computadora el
 // cuadro de compra se queda fijo mientras bajan las fotos.
 

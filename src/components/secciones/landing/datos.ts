@@ -99,7 +99,7 @@ export function textoVersion(ajustes: Ajustes, clave: string, venta?: DatosVenta
 }
 
 /** Texto editable desde el editor (pestaña Textos): el de la plantilla o, si no lo trae, el de siempre (21-nov-2026: todos
- *  los textos de B1 se editan; los que estaban escritos en el código pasaron a la plantilla con estos mismos valores). */
+ *  los textos de F1 se editan; los que estaban escritos en el código pasaron a la plantilla con estos mismos valores). */
 export function tx(ajustes: Ajustes, clave: string, porDefecto: string): string {
   return texto(ajustes, clave) ? textoVersion(ajustes, clave) : porDefecto;
 }

@@ -1,6 +1,6 @@
 import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
 
-// Letras de la versión C (dueño, 8-dic-2026: eligió las letras de la opción «Acero» con los fondos de «Nivel del agua»).
+// Letras de la versión A (dueño, 8-dic-2026: eligió las letras de la opción «Acero» con los fondos de «Nivel del agua»).
 // Barlow Semi Condensed, angosta y muy gruesa como de letrero, para los títulos, y Barlow, su hermana normal, para leer.
 // Solo se cargan aquí y se ponen en el contenedor de C (DisenoC.tsx) con --font-titulo y --font-texto, así las piezas
 // que C comparte (cd/, ListaResenasC) toman estas letras sin cambiar las de D y E. Nunca van en

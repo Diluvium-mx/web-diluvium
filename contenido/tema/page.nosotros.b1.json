@@ -1,27 +1,26 @@
 {
- "fuente": "Página Nosotros de la versión B1 (23-nov-2026), con los textos y fotos de la página Nosotros de la tienda",
+ "fuente": "Versión B1: nosotros (25-nov-2026), con los textos y fotos de B1 y el aspecto de D.",
  "secciones": [
   {
-   "id": "landing_titulo_nosotros_b1",
-   "tipo": "landing-titulo",
+   "id": "d_titulo_nosotros_d1",
+   "tipo": "d-titulo",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Nuestra historia",
     "heading": "Protegiendo hogares, ==un desafío a la vez==",
     "text": "El problema era evidente. Cada año, miles de hogares y negocios sufrían por inundaciones. Viviendo en México, es imposible ignorar el daño que causan las lluvias intensas.",
     "image": "/media/arcads/aprobadas/g10-nosotros-despues-inundacion.webp",
     "alt": "Sala y comedor de una casa después de una inundación, con lodo en el piso y los muebles amontonados",
     "focal": "50% 50%",
-    "zoom": 1
+    "zoom": 1,
+    "breadcrumb_text": "Nosotros"
    },
    "bloques": []
   },
   {
-   "id": "landing_historia_nosotros_b1",
-   "tipo": "landing-historia",
+   "id": "d_historia_nosotros_d1",
+   "tipo": "d-historia",
    "ajustes": {
-    "fondo": "niebla",
-    "ola": "larga",
+    "fondo": "gris",
     "heading": "Cómo empezó"
    },
    "bloques": [
@@ -74,11 +73,10 @@
    ]
   },
   {
-   "id": "landing_mision_nosotros_b1",
-   "tipo": "landing-historia",
+   "id": "d_mision_nosotros_d1",
+   "tipo": "d-historia",
    "ajustes": {
     "fondo": "blanco",
-    "ola": "capas",
     "heading": "Más que un negocio, ==una misión=="
    },
    "bloques": [
@@ -107,13 +105,10 @@
    ]
   },
   {
-   "id": "landing_premios_nosotros_b1",
-   "tipo": "landing-premios",
+   "id": "d_premios_nosotros_d1",
+   "tipo": "d-premios",
    "ajustes": {
-    "fondo": "niebla",
-    "ola": "larga",
-    "ola_espejo": true,
-    "subheading": "También hemos tenido",
+    "fondo": "gris",
     "heading": "[icono-trofeo] Reconocimientos y premios",
     "text": "Nuestro esfuerzo ha sido reconocido en varias ocasiones, lo que nos motiva a seguir creciendo."
    },
@@ -145,7 +140,7 @@
      "tipo": "award",
      "ajustes": {
       "image": "/media/files/480881100_1042952801187486_2810394445159684620_n_1.jpg",
-      "alt": "Premio Acelera y Envía 2023, primer lugar para Diluvium",
+      "alt": "Premio Acelera y Envía 2023, primer lugar: Diluvium",
       "heading": "Ganador del premio «Acelera y Envía»",
       "text": "Elaborado por Wortev y Estafeta"
      }
@@ -185,11 +180,10 @@
    ]
   },
   {
-   "id": "landing_entrevista_nosotros_b1",
-   "tipo": "landing-historia",
+   "id": "d_entrevista_nosotros_d1",
+   "tipo": "d-historia",
    "ajustes": {
-    "fondo": "blanco",
-    "ola": "corta"
+    "fondo": "blanco"
    },
    "bloques": [
     {
@@ -208,12 +202,10 @@
    ]
   },
   {
-   "id": "landing_cita_nosotros_b1",
-   "tipo": "landing-cita",
+   "id": "d_cita_nosotros_d1",
+   "tipo": "d-cita",
    "ajustes": {
-    "fondo": "niebla",
-    "ola": "capas",
-    "ola_espejo": true,
+    "fondo": "marino",
     "image": "/media/arcads/aprobadas/g21-nosotros-empleado-lentes-escritorio.webp",
     "alt": "Empleado de Diluvium sentado en su escritorio de la oficina",
     "text": "Sabemos que esto es solo el comienzo. Queremos seguir mejorando y expandiendo nuestro alcance para ayudar a más personas en México y en otros países afectados por las inundaciones.",
@@ -223,38 +215,42 @@
    "bloques": []
   },
   {
-   "id": "landing_cierre_nosotros_b1",
-   "tipo": "landing-cierre",
+   "id": "d_cierre_nosotros",
+   "tipo": "d-cierre",
    "ajustes": {
-    "heading": "La temporada de lluvias no espera",
-    "text": "Proteja su entrada antes de la próxima tormenta.",
-    "rating_text": "más de 200 reseñas",
-    "button_text": "Proteger mi casa",
+    "heading": "Proteja su casa antes de la próxima lluvia",
+    "text": "Elija su tamaño, pague como prefiera y recíbala en 3 a 5 días hábiles.",
+    "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
+    "alt": "Puerta roja con marco de cantera y la compuerta Diluvium colocada",
+    "button_text": "Comprar ahora",
     "button_link": "/products/compuerta-anti-inundaciones",
-    "whatsapp_text": "¿Otra duda? Escríbala por WhatsApp.",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20le%C3%AD%20su%20historia%20en%20la%20p%C3%A1gina%2C%20%C2%BFme%20pueden%20dar%20informaci%C3%B3n%20sobre%20la%20compuerta%3F",
-    "whatsapp_icon_end": true
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, tengo una duda antes de comprar la compuerta, ¿me pueden ayudar?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {
-     "id": "point_1",
-     "tipo": "point",
+     "id": "chip_1",
+     "tipo": "chip",
      "ajustes": {
-      "text": "Detiene hasta 50 cm de agua en su puerta"
+      "icon": "envio",
+      "text": "Envío gratis a todo México"
      }
     },
     {
-     "id": "point_2",
-     "tipo": "point",
+     "id": "chip_2",
+     "tipo": "chip",
      "ajustes": {
-      "text": "Lista en 10 minutos, sin modificaciones costosas"
+      "icon": "garantia",
+      "text": "1 año de garantía"
      }
     },
     {
-     "id": "point_3",
-     "tipo": "point",
+     "id": "chip_3",
+     "tipo": "chip",
      "ajustes": {
-      "text": "Garantía de 1 año"
+      "icon": "pago",
+      "text": "Pago seguro"
      }
     }
    ]

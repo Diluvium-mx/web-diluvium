@@ -8,8 +8,8 @@ import { useState } from "react";
 export type OpcionFondo = { codigo: string; fondo: string; nombre: string; idea: string };
 
 const NAVY = "#0b2545";
-const PORTADA = "/v/g1";
-const FICHA = "/v/g1/products/compuerta-anti-inundaciones";
+const PORTADA = "/v/h1";
+const FICHA = "/v/h1/products/compuerta-anti-inundaciones";
 
 function conFondo(ruta: string, fondo: string) {
   return fondo === "hoy" ? ruta : `${ruta}?fondo=${fondo}`;

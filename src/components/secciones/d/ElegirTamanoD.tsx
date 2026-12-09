@@ -120,7 +120,7 @@ export function ElegirTamanoD({
   tamanos: Tamano[];
   textos: TextosElegirD;
   enlaceMasAncha?: string;
-  /** «¿Cómo medir?» pegado a los tamaños, bajo la pregunta (D1-P2, revisión de ventas del 8-dic-2026, cro.md P4). */
+  /** «¿Cómo medir?» pegado a los tamaños, bajo la pregunta (B1-P2, revisión de ventas del 8-dic-2026, cro.md P4). */
   medir?: React.ReactNode;
   /** Barra de compra fija abajo (solo en la ficha): el texto del botón sin tamaño, «desde» y «antes». */
   barra?: { elegir: string; desde: string; antes: string };
@@ -140,7 +140,7 @@ export function ElegirTamanoD({
     if (t && t.existencias !== 0) setElegido(t.id);
   }, [tamanos]);
 
-  // La barra se ve solo cuando el botón de la caja ya quedó arriba, al bajar (D1-P2, revisión del 7-dic-2026: al abrir
+  // La barra se ve solo cuando el botón de la caja ya quedó arriba, al bajar (B1-P2, revisión del 7-dic-2026: al abrir
   // la ficha tapaba el título y el precio). Se revisa al bajar.
   useEffect(() => {
     if (!conBarra) return;

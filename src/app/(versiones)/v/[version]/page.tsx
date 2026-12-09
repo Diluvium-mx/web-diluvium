@@ -9,7 +9,7 @@ import { EnlacesVersion } from "@/components/secciones/landing/EnlacesVersion";
 import { PastillaVersion } from "../../PastillaVersion";
 import { MarcoVersion } from "../../MarcoVersion";
 
-// Una versión de la portada: /v/a es la portada de hoy con el marco de la tienda; /v/b1… son las versiones B, cada
+// Una versión de la portada: /v/0 es la portada de hoy con el marco de la tienda; /v/f1… son las versiones B, cada
 // una con su contenido (contenido/tema/index.<versión>.json) y su propio encabezado. Todas llevan la medición.
 
 export function generateStaticParams() {
@@ -28,7 +28,7 @@ export default async function PaginaVersion({ params }: { params: Promise<{ vers
   if (!v) notFound();
   const secciones = plantilla(v.plantilla).secciones;
 
-  if (v.clave === "a") {
+  if (v.clave === "0") {
     return (
       <>
         <PiezasTienda>

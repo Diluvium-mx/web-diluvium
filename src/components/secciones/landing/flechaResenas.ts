@@ -1,6 +1,6 @@
 "use client";
 
-// Cuándo sale la flecha flotante que salta las reseñas (Producto B1-P3 337; dueño, 4-dic-2026). La usan el muro de B
+// Cuándo sale la flecha flotante que salta las reseñas (Producto F1-P3 337; dueño, 4-dic-2026). La usan el muro de B
 // (MuroResenas.tsx) y la lista de C (c/ListaResenasC.tsx), así las dos se portan igual. Sale solo cuando sirve, es
 // decir cuando se cumplen las 4:
 //   1. las reseñas llenan la pantalla (no se asoma la parte de arriba ni la siguiente);

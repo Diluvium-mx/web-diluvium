@@ -2,14 +2,14 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, Bevan, Instrument_Sans } from "next/font/google";
 import "./versiones.css";
 
-// Diseño raíz de las versiones de la portada para pruebas (/v, /v/a, /v/b1…). Va aparte de la tienda para que las
+// Diseño raíz de las versiones de la portada para pruebas (/v, /v/0, /v/f1…). Va aparte de la tienda para que las
 // versiones B tengan su propio encabezado, sin las 2 barras de arriba. Nunca se indexa.
 
 const instrumentSans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument-sans", display: "swap" });
 // Las mismas letras de la tienda en todas las versiones (dueño, 23-nov-2026): Archivo de ancho normal, sin el eje
 // «wdth» (el archivo de la letra pesa menos).
 const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", display: "swap" });
-// Solo la usa la versión A (la portada de hoy): sin precarga.
+// Solo la usa la versión 0 (la portada de hoy): sin precarga.
 const bevan = Bevan({ subsets: ["latin"], weight: "400", variable: "--font-bevan", display: "swap", preload: false });
 
 export const metadata: Metadata = {

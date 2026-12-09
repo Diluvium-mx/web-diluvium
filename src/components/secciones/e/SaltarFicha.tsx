@@ -2,7 +2,7 @@
 
 // La flecha flotante de la ficha técnica de E (dueño, 4-dic-2026): la tabla es larga, así que mientras la persona va
 // pasando por los renglones marcados con «jump» (peso, grosor y marco que necesita) aparece la misma flecha redonda
-// que B pone sobre su muro de reseñas (landing/MuroResenas, B1-P3 › 337), y al tocarla lleva a lo que sigue después
+// que B pone sobre su muro de reseñas (landing/MuroResenas, F1-P3 › 337), y al tocarla lleva a lo que sigue después
 // de la tabla, justo debajo del encabezado fijo. Solo se ve con la ficha abierta, porque cerrada no hay renglones.
 
 import { useEffect, useRef, useState } from "react";

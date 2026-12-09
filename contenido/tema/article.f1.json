@@ -1,0 +1,89 @@
+{
+ "fuente": "Artículo del blog en la versión F1 (23-nov-2026): el artículo sale de contenido/blog.json",
+ "secciones": [
+  {
+   "id": "landing_articulo_b1",
+   "tipo": "landing-articulo",
+   "ajustes": {
+    "fondo": "blanco",
+    "back_text": "Volver al blog",
+    "author_prefix": "Por",
+    "related_heading": "Siga leyendo"
+   },
+   "bloques": [
+    {
+     "id": "como-prepararse-para-una-inundacion-en-temporada-de-lluvias-parte-4",
+     "tipo": "article_photos",
+     "ajustes": {
+      "image": "/media/articles/Mochila_2.png",
+      "image_1": "/media/articles/Mochila_emergencia_480x480.png"
+     }
+    },
+    {
+     "id": "por-que-aumentan-las-inundaciones-en-nuestras-ciudades",
+     "tipo": "article_photos",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/g13-blog-costales.webp",
+      "alt": "Costales en la entrada de una casa que dejan pasar el agua"
+     }
+    },
+    {
+     "id": "como-prepararse-para-una-inundacion-en-temporada-de-lluvias",
+     "tipo": "article_photos",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/g11-blog-calle-inundada.webp",
+      "image_1": "/media/articles/Gotera_techo_2_480x480.jpg",
+      "image_2": "/media/articles/18f26f99-1686-418a-b568-f6f23f868bec_480x480.png",
+      "image_3": "/media/articles/Frame_241_8fb38218-1e99-474f-8e93-eac0a064f911_480x480.png",
+      "image_4": "/media/articles/SAI_480x480.png",
+      "image_5": "/media/articles/Sacos_arena_480x480.png",
+      "image_6": "/media/articles/tabla_madera_480x480.png",
+      "image_7": "/media/articles/Frame_tapon_bueno_480x480.png",
+      "image_8": "/media/articles/Frame_241_8fb38218-1e99-474f-8e93-eac0a064f911_480x480.png",
+      "image_9": "/media/articles/Valvula_check_480x480.png",
+      "image_10": "/media/articles/enjarre_480x480.png",
+      "image_11": "/media/articles/Frame_242_c1c14dd3-133c-427a-a72f-10d9c5aa1947_480x480.png",
+      "alt": "Calle inundada en una colonia"
+     }
+    }
+   ]
+  },
+  {
+   "id": "landing_cierre_articulo_b1",
+   "tipo": "landing-cierre",
+   "ajustes": {
+    "heading": "La temporada de lluvias no espera",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
+    "rating_text": "más de 200 reseñas",
+    "button_text": "Proteger mi casa",
+    "button_link": "/products/compuerta-anti-inundaciones",
+    "whatsapp_text": "¿Otra duda? Escríbala por WhatsApp.",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20le%C3%AD%20su%20blog%20y%20quiero%20proteger%20mi%20casa%20de%20las%20inundaciones%2C%20%C2%BFqu%C3%A9%20me%20recomiendan%3F",
+    "whatsapp_icon_end": true
+   },
+   "bloques": [
+    {
+     "id": "point_1",
+     "tipo": "point",
+     "ajustes": {
+      "text": "Detiene hasta 50 cm de agua en su puerta"
+     }
+    },
+    {
+     "id": "point_2",
+     "tipo": "point",
+     "ajustes": {
+      "text": "Lista en 10 minutos, sin modificaciones costosas"
+     }
+    },
+    {
+     "id": "point_3",
+     "tipo": "point",
+     "ajustes": {
+      "text": "Garantía de 1 año"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -6273,42 +6273,6 @@ export interface Plantilla {
               | null;
             fondo?: string | null;
             heading?: string | null;
-            bloques?:
-              | {
-                  idTema?: string | null;
-                  claves?:
-                    | {
-                        [k: string]: unknown;
-                      }
-                    | unknown[]
-                    | string
-                    | number
-                    | boolean
-                    | null;
-                  icon?: string | null;
-                  heading?: string | null;
-                  id?: string | null;
-                  blockName?: string | null;
-                  blockType: 's114-b00';
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'e-objeciones';
-          }
-        | {
-            idTema?: string | null;
-            claves?:
-              | {
-                  [k: string]: unknown;
-                }
-              | unknown[]
-              | string
-              | number
-              | boolean
-              | null;
-            fondo?: string | null;
-            heading?: string | null;
             from_text?: string | null;
             button_text?: string | null;
             bloques?:
@@ -13178,30 +13142,6 @@ export interface PlantillasSelect<T extends boolean = true> {
                           video?: T;
                           link_text?: T;
                           link?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        'e-objeciones'?:
-          | T
-          | {
-              idTema?: T;
-              claves?: T;
-              fondo?: T;
-              heading?: T;
-              bloques?:
-                | T
-                | {
-                    's114-b00'?:
-                      | T
-                      | {
-                          idTema?: T;
-                          claves?: T;
-                          icon?: T;
-                          heading?: T;
                           id?: T;
                           blockName?: T;
                         };

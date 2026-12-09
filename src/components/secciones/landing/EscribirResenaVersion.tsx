@@ -1,13 +1,13 @@
 "use client";
 
-// Tarjeta «¿Ya tienes tu compuerta Diluvium?» del muro de reseñas de B1 (dueño, 24-nov-2026): va en el hueco que queda
+// Tarjeta «¿Ya tienes tu compuerta Diluvium?» del muro de reseñas de F1 (dueño, 24-nov-2026): va en el hueco que queda
 // abajo de la columna más corta (MuroResenas.tsx la acomoda) y abre la ventana para escribir una reseña.
 // La ventana es la misma de la página vieja (Trustoo; en la tienda rehecha: src/components/resenas/EscribirResena.tsx)
-// con el aspecto de B1: estrellas, comentario (hasta 2,000 letras), hasta 5 fotos y nombre. Al enviarla queda guardada
+// con el aspecto de F1: estrellas, comentario (hasta 2,000 letras), hasta 5 fotos y nombre. Al enviarla queda guardada
 // en el administrador como NO publicada (Reseñas), para que el dueño la revise; la misma acción del servidor que la
 // tienda (src/lib/formularios/acciones.ts › enviarResena), con su trampa contra robots.
 // Mejoras sobre la vieja: ventana nativa (<dialog>: el foco no se sale y Escape la cierra), en celular a pantalla
-// completa, la estrella elegida dice qué significa y el botón de enviar es el naranja de B1.
+// completa, la estrella elegida dice qué significa y el botón de enviar es el naranja de F1.
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useTransition } from "react";

@@ -1,4 +1,4 @@
-// Sección «landing-cita»: un mensaje grande con firma (cierre de la página Nosotros de B1: «Porque al final, no se trata
+// Sección «landing-cita»: un mensaje grande con firma (cierre de la página Nosotros de F1: «Porque al final, no se trata
 // solo de vender un producto…», «Con cariño, Equipo Diluvium»). Puede llevar un texto antes, una foto chica y un botón.
 
 import Image from "next/image";

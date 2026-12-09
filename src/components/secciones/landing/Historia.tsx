@@ -1,4 +1,4 @@
-// Sección «landing-historia»: la historia de Diluvium por capítulos (página Nosotros de B1). Cada pieza «chapter» lleva
+// Sección «landing-historia»: la historia de Diluvium por capítulos (página Nosotros de F1). Cada pieza «chapter» lleva
 // una línea chica, su título, el texto (con **negritas** y ==naranja==) y una foto; en computadora la foto va a un lado y
 // al otro en cada capítulo, y en el celular arriba del texto. Puede llevar un «video automático» en lugar de la foto (corre
 // solo y sin sonido, como el de la galería de la compuerta; la foto queda de portada) y un enlace

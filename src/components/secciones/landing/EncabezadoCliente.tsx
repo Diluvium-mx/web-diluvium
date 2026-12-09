@@ -161,7 +161,7 @@ export function EncabezadoCliente({
             <IconoTache className="size-6" />
           </button>
         </div>
-        {/* Las páginas nuevas de B1 (Contacto, Nosotros…) no llevan «En esta página». */}
+        {/* Las páginas nuevas de F1 (Contacto, Nosotros…) no llevan «En esta página». */}
         {enPagina.length > 0 && (
           <nav aria-label="En esta página" className="px-6 pt-4">
             <p className="m-0 mb-1 text-[13px] font-semibold tracking-wide text-texto-suave uppercase">{textoEnPagina}</p>

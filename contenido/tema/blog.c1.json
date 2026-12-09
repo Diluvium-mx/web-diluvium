@@ -1,22 +1,22 @@
 {
- "fuente": "Versión C1: blog (25-nov-2026), con los textos y fotos de B1 y el aspecto de C.",
+ "fuente": "Versión C1: blog (1-dic-2026), con los textos y fotos de B1 y el aspecto de E (el de D).",
  "secciones": [
   {
-   "id": "c_titulo_blog_c1",
-   "tipo": "c-titulo",
+   "id": "e_titulo_blog_e1",
+   "tipo": "e-titulo",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "",
     "heading": "Consejos contra las inundaciones",
-    "text": "Cómo prepararse para la temporada de lluvias, qué tener listo si hay que salir de casa y por qué cada vez se inunda más."
+    "text": "Cómo prepararse para la temporada de lluvias, qué tener listo si hay que salir de casa y por qué cada vez se inunda más.",
+    "breadcrumb_text": "Blog"
    },
    "bloques": []
   },
   {
-   "id": "c_blog_c1",
-   "tipo": "c-blog",
+   "id": "e_blog_e1",
+   "tipo": "e-blog",
    "ajustes": {
-    "fondo": "claro",
+    "fondo": "gris",
     "heading": "",
     "read_more": "Leer artículo"
    },
@@ -41,24 +41,51 @@
      "tipo": "article_card",
      "ajustes": {
       "image": "/media/arcads/aprobadas/g11-blog-calle-inundada.webp",
-      "alt": "Calle inundada en una colonia de Sinaloa"
+      "alt": "Calle inundada en una colonia después de una lluvia fuerte"
      }
     }
    ]
   },
   {
-   "id": "c_cierre_blog",
-   "tipo": "c-cierre",
+   "id": "e_cierre_blog",
+   "tipo": "e-cierre",
    "ajustes": {
-    "heading": "Que la próxima lluvia no le tome por sorpresa",
-    "text": "Envío gratis a todo México, pago seguro y 1 año de garantía.",
-    "button_text": "Proteger mi casa",
+    "heading": "Proteja su casa antes de la próxima lluvia",
+    "text": "Elija su tamaño, pague como prefiera y recíbala en 3 a 5 días hábiles.",
+    "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
+    "alt": "Puerta roja con marco de cantera y la compuerta Diluvium colocada",
+    "button_text": "Comprar ahora",
     "button_link": "/products/compuerta-anti-inundaciones",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20duda%20antes%20de%20comprar%20la%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
-    "whatsapp_text": "Pregúntenos por WhatsApp",
-    "seal_text": "1 AÑO DE GARANTÍA • ENVÍO GRATIS • PAGO SEGURO • "
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, tengo una duda antes de comprar la compuerta, ¿me pueden ayudar?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
-   "bloques": []
+   "bloques": [
+    {
+     "id": "chip_1",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "envio",
+      "text": "Envío gratis a todo México"
+     }
+    },
+    {
+     "id": "chip_2",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "garantia",
+      "text": "1 año de garantía"
+     }
+    },
+    {
+     "id": "chip_3",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "pago",
+      "text": "Pago seguro"
+     }
+    }
+   ]
   }
  ]
 }

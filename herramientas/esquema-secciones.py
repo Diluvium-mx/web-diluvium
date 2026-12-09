@@ -98,73 +98,73 @@ SECCIONES = {
     "landing-beneficios": "Versión: beneficios", "landing-pasos": "Versión: cómo funciona (pasos)",
     "landing-preguntas": "Versión: preguntas frecuentes", "landing-cierre": "Versión: cierre",
     "landing-pie": "Versión: pie de página", "landing-ficha": "Versión: ficha del producto",
-    # Páginas nuevas de B1 (Contacto, Nosotros, Blog, artículo y Productos; 23-nov-2026).
+    # Páginas nuevas de F1 (Contacto, Nosotros, Blog, artículo y Productos; 23-nov-2026).
     "landing-titulo": "Versión: título de la página", "landing-productos": "Versión: productos en tarjetas",
     "landing-contacto": "Versión: formas de contacto y formulario", "landing-historia": "Versión: historia por capítulos",
     "landing-premios": "Versión: reconocimientos y premios", "landing-cita": "Versión: mensaje con firma",
     "landing-blog": "Versión: artículos del blog", "landing-articulo": "Versión: artículo del blog",
-    # Ficha de B1 (dueño, 7-dic-2026): lo que trae la caja y el video de cómo se pone.
+    # Ficha de F1 (dueño, 7-dic-2026): lo que trae la caja y el video de cómo se coloca.
     "landing-caja": "Versión: lo que trae la caja", "landing-video": "Versión: video con controles",
-    # Versión C (24-nov-2026).
-    "c-encabezado": "C: encabezado", "c-portada": "C: primera pantalla", "c-historias": "C: así funciona (paso a paso)",
-    "c-cifras": "C: cifras", "c-tamanos": "C: elegir tamaño", "c-resenas": "C: reseñas",
-    "c-preguntas": "C: preguntas frecuentes", "c-cierre": "C: cierre con sello", "c-pie": "C: pie de página",
-    "c-ficha": "C: ficha del producto", "c-ayuda": "C: te atiende una persona", "c-confianza": "C: compra con confianza",
-    "c-pagos": "C: formas de pago", "c-barra": "C: barra de WhatsApp y teléfono (celular)",
+    # Versión A (24-nov-2026).
+    "c-encabezado": "A: encabezado", "c-portada": "A: primera pantalla", "c-historias": "A: así funciona (paso a paso)",
+    "c-cifras": "A: cifras", "c-tamanos": "A: elegir tamaño", "c-resenas": "A: reseñas",
+    "c-preguntas": "A: preguntas frecuentes", "c-cierre": "A: cierre con sello", "c-pie": "A: pie de página",
+    "c-ficha": "A: ficha del producto", "c-ayuda": "A: te atiende una persona", "c-confianza": "A: compra con confianza",
+    "c-pagos": "A: formas de pago", "c-barra": "A: barra de WhatsApp y teléfono (celular)",
     # Revisión de portada y ficha de C (7-dic-2026).
-    "c-caja": "C: qué viene en la caja", "c-beneficios": "C: beneficios", "c-video": "C: video de cómo se pone",
-    "c-detalles": "C: detalles plegables", "c-tapon": "C: tapón para la coladera", "c-problema": "C: el problema (lo que está en juego)",
-    "c-resultado": "C: antes y después", "c-objeciones": "C: dudas resueltas", "c-usos": "C: dónde se pone",
-    "c-resenas-cortas": "C: tres reseñas con foto", "c-familia": "C: nuestros productos",
+    "c-caja": "A: qué viene en la caja", "c-beneficios": "A: beneficios", "c-video": "A: video de cómo se coloca",
+    "c-detalles": "A: detalles plegables", "c-tapon": "A: tapón para la coladera", "c-problema": "A: el problema (lo que está en juego)",
+    "c-resultado": "A: antes y después", "c-objeciones": "A: dudas resueltas", "c-usos": "A: dónde se coloca",
+    "c-resenas-cortas": "A: tres reseñas con foto", "c-familia": "A: nuestros productos",
     # Páginas secundarias de C y D (25-nov-2026): la misma pieza con el aspecto de cada versión.
-    "c-titulo": "C: título de la página", "c-productos": "C: productos en tarjetas",
-    "c-contacto": "C: formas de contacto y formulario", "c-historia": "C: historia por capítulos",
-    "c-premios": "C: reconocimientos y premios", "c-cita": "C: mensaje con firma", "c-blog": "C: artículos del blog",
-    "c-articulo": "C: artículo del blog",
-    "d-titulo": "D: título de la página", "d-productos": "D: productos en tarjetas",
-    "d-contacto": "D: formas de contacto y formulario", "d-historia": "D: historia (línea de tiempo)",
-    "d-premios": "D: reconocimientos y premios", "d-cita": "D: mensaje con firma", "d-blog": "D: artículos del blog",
-    "d-articulo": "D: artículo del blog",
-    # Versión D (25-nov-2026).
-    "d-encabezado": "D: franja de avisos y encabezado", "d-portada": "D: primera pantalla",
-    "d-asistente": "D: asistente para elegir el tamaño", "d-medir": "D: video de dónde medir y tamaños", "d-ficha": "D: ficha del producto",
-    "d-resenas": "D: todas las reseñas por páginas", "d-dudas": "D: las dudas más comunes",
-    "d-confianza": "D: Shark Tank, dónde más nos encuentras y garantía", "d-especificaciones": "D: ficha técnica",
-    "d-otros": "D: otros productos", "d-pagos": "D: formas de pago", "d-cierre": "D: cierre", "d-pie": "D: pie de página",
-    "d-barra": "D: botón flotante de WhatsApp",
-    # Versión D, revisión del 7-dic-2026: la historia de la portada y las partes nuevas de la ficha.
-    "d-problema": "D: lo que está en juego", "d-resultado": "D: el resultado (video de la prueba con agua)",
-    "d-pasos": "D: su puerta protegida en 3 pasos", "d-objeciones": "D: dudas con «aunque»", "d-usos": "D: dónde se usa",
-    "d-pila": "D: esto trae la caja", "d-beneficios": "D: beneficios con cita de reseña",
-    "d-video": "D: video «Así se instala»", "d-despues": "D: tapón para la coladera (lo que necesita después)",
-    # Versión D, rediseño del 8-dic-2026 (distinta de C).
-    "d-promesas": "D: lo que Diluvium le promete", "d-recibo": "D: lo que una inundación se lleva (recibo)",
-    "d-acompana": "D: cómo le acompañamos (línea de tiempo)", "d-confiar": "D: por qué confiar (números, tiendas y premios)",
-    "d-asesor": "D: hable con una persona", "d-total": "D: lo que ve es lo que paga",
-    "d-tamano": "D: le ayudamos a elegir su tamaño", "d-caja": "D: qué trae la caja (foto numerada)",
-    "d-fuerte": "D: lo que la hace fuerte (números grandes y medidas)",
-    # Versión E (1-dic-2026): docs/investigacion-portada-y-producto.md.
-    "e-encabezado": "E: barra de la oferta y encabezado", "e-entrada": "E: primera pantalla (promesa y video real)",
-    "e-problema": "E: lo que está en juego", "e-resultado": "E: el resultado", "e-pasos": "E: plan en 3 pasos",
-    "e-objeciones": "E: dudas con «aunque»", "e-usos": "E: dónde se usa", "e-resenas-cortas": "E: tres reseñas con foto",
-    "e-familia": "E: familia de productos", "e-fundador": "E: hecha en Los Mochis (nota del equipo)",
-    "e-dudas": "E: preguntas", "e-cierre": "E: cierre", "e-pie": "E: pie de página",
-    "e-ficha": "E: ficha del producto (precio, tamaños y compra)", "e-pila": "E: lo que recibe (la pila)",
-    "e-beneficios": "E: beneficios con su prueba", "e-video": "E: video «Así se instala»",
-    "e-resenas": "E: todas las reseñas", "e-plegables": "E: secciones plegables",
-    "e-despues": "E: lo que va a necesitar después", "e-otros": "E: otros productos",
-    "e-titulo": "E: título de la página", "e-productos": "E: productos en tarjetas",
-    "e-contacto": "E: formas de contacto y formulario", "e-historia": "E: historia (línea de tiempo)",
-    "e-premios": "E: reconocimientos y premios", "e-cita": "E: mensaje con firma", "e-blog": "E: artículos del blog",
-    "e-articulo": "E: artículo del blog",
-    "f-encabezado": "F: encabezado y franja de la promoción", "f-entrada": "F: primera pantalla (promesa, precio y video)",
-    "f-equipo": "F: la compuerta con puntos y todo incluido", "f-respaldo": "F: respaldo (Shark Tank, hecha en México)",
-    "f-asesor": "F: formulario que abre WhatsApp", "f-resenas": "F: reseñas con flechas", "f-pasos": "F: 3 pasos en ola",
-    "f-calculadora": "F: calculadora de lo que cuesta cada temporada", "f-recorrido": "F: recorrido del agua capa por capa",
-    "f-preguntas": "F: preguntas con buscador", "f-cierre": "F: cierre azul", "f-franja": "F: franja de la hecha a la medida",
-    "f-pie": "F: pie de página", "f-barra": "F: barra flotante de compra", "f-configurador": "F: ficha (configurador por pasos)",
-    "f-prueba": "F: foto, reseñas y Shark Tank (arriba de la ficha)", "f-confianza": "F: reseñas con foto y garantía (ficha)",
-    "f-empresa": "F: quiénes somos y premios (portada)",
+    "c-titulo": "A: título de la página", "c-productos": "A: productos en tarjetas",
+    "c-contacto": "A: formas de contacto y formulario", "c-historia": "A: historia por capítulos",
+    "c-premios": "A: reconocimientos y premios", "c-cita": "A: mensaje con firma", "c-blog": "A: artículos del blog",
+    "c-articulo": "A: artículo del blog",
+    "d-titulo": "B: título de la página", "d-productos": "B: productos en tarjetas",
+    "d-contacto": "B: formas de contacto y formulario", "d-historia": "B: historia (línea de tiempo)",
+    "d-premios": "B: reconocimientos y premios", "d-cita": "B: mensaje con firma", "d-blog": "B: artículos del blog",
+    "d-articulo": "B: artículo del blog",
+    # Versión B (25-nov-2026).
+    "d-encabezado": "B: franja de avisos y encabezado", "d-portada": "B: primera pantalla",
+    "d-asistente": "B: asistente para elegir el tamaño", "d-medir": "B: video de dónde medir y tamaños", "d-ficha": "B: ficha del producto",
+    "d-resenas": "B: todas las reseñas por páginas", "d-dudas": "B: las dudas más comunes",
+    "d-confianza": "B: Shark Tank, dónde más nos encuentras y garantía", "d-especificaciones": "B: ficha técnica",
+    "d-otros": "B: otros productos", "d-pagos": "B: formas de pago", "d-cierre": "B: cierre", "d-pie": "B: pie de página",
+    "d-barra": "B: botón flotante de WhatsApp",
+    # Versión B, revisión del 7-dic-2026: la historia de la portada y las partes nuevas de la ficha.
+    "d-problema": "B: lo que está en juego", "d-resultado": "B: el resultado (video de la prueba con agua)",
+    "d-pasos": "B: su puerta protegida en 3 pasos", "d-objeciones": "B: dudas con «aunque»", "d-usos": "B: dónde se usa",
+    "d-pila": "B: esto trae la caja", "d-beneficios": "B: beneficios con cita de reseña",
+    "d-video": "B: video «Así se instala»", "d-despues": "B: tapón para la coladera (lo que necesita después)",
+    # Versión B, rediseño del 8-dic-2026 (distinta de C).
+    "d-promesas": "B: lo que Diluvium le promete", "d-recibo": "B: lo que una inundación se lleva (recibo)",
+    "d-acompana": "B: cómo le acompañamos (línea de tiempo)", "d-confiar": "B: por qué confiar (números, tiendas y premios)",
+    "d-asesor": "B: hable con una persona", "d-total": "B: lo que ve es lo que paga",
+    "d-tamano": "B: le ayudamos a elegir su tamaño", "d-caja": "B: qué trae la caja (foto numerada)",
+    "d-fuerte": "B: lo que la hace fuerte (números grandes y medidas)",
+    # Versión C (1-dic-2026): docs/investigacion-portada-y-producto.md.
+    "e-encabezado": "C: barra de la oferta y encabezado", "e-entrada": "C: primera pantalla (promesa y video real)",
+    "e-problema": "C: lo que está en juego", "e-resultado": "C: el resultado", "e-pasos": "C: plan en 3 pasos",
+    "e-objeciones": "C: dudas con «aunque»", "e-usos": "C: dónde se usa", "e-resenas-cortas": "C: tres reseñas con foto",
+    "e-familia": "C: familia de productos", "e-fundador": "C: hecha en Los Mochis (nota del equipo)",
+    "e-dudas": "C: preguntas", "e-cierre": "C: cierre", "e-pie": "C: pie de página",
+    "e-ficha": "C: ficha del producto (precio, tamaños y compra)", "e-pila": "C: lo que recibe (la pila)",
+    "e-beneficios": "C: beneficios con su prueba", "e-video": "C: video «Así se instala»",
+    "e-resenas": "C: todas las reseñas", "e-plegables": "C: secciones plegables",
+    "e-despues": "C: lo que va a necesitar después", "e-otros": "C: otros productos",
+    "e-titulo": "C: título de la página", "e-productos": "C: productos en tarjetas",
+    "e-contacto": "C: formas de contacto y formulario", "e-historia": "C: historia (línea de tiempo)",
+    "e-premios": "C: reconocimientos y premios", "e-cita": "C: mensaje con firma", "e-blog": "C: artículos del blog",
+    "e-articulo": "C: artículo del blog",
+    "f-encabezado": "G: encabezado y franja de la promoción", "f-entrada": "G: primera pantalla (promesa, precio y video)",
+    "f-equipo": "G: la compuerta con puntos y todo incluido", "f-respaldo": "G: respaldo (Shark Tank, hecha en México)",
+    "f-asesor": "G: formulario que abre WhatsApp", "f-resenas": "G: reseñas con flechas", "f-pasos": "G: 3 pasos en ola",
+    "f-calculadora": "G: calculadora de lo que cuesta cada temporada", "f-recorrido": "G: recorrido del agua capa por capa",
+    "f-preguntas": "G: preguntas con buscador", "f-cierre": "G: cierre azul", "f-franja": "G: franja de la hecha a la medida",
+    "f-pie": "G: pie de página", "f-barra": "G: barra flotante de compra", "f-configurador": "G: ficha (configurador por pasos)",
+    "f-prueba": "G: foto, reseñas y Shark Tank (arriba de la ficha)", "f-confianza": "G: reseñas con foto y garantía (ficha)",
+    "f-empresa": "G: quiénes somos y premios (portada)",
 }
 
 BLOQUES = {
@@ -188,15 +188,15 @@ BLOQUES = {
     "topic": "Tema de las reseñas (nombre y palabras que lo cuentan)",
     "notice": "Aviso de la franja (ícono y texto)", "chip": "Dato con ícono", "fact": "Dato grande (valor y texto)",
     "option": "Respuesta del asistente (lleva a un producto o a otra página)", "spec": "Dato de la ficha técnica",
-    # Versión E (1-dic-2026).
+    # Versión C (1-dic-2026).
     "guarantee": "Junto al botón (ícono y texto: garantía, pago seguro, devolución)",
     "objection": "Duda con «aunque» (ícono y título)", "place": "Lugar donde se usa (foto, título y texto)",
     "fold": "Sección plegable (con «content» = ficha muestra la ficha técnica; «show» apagado la oculta)",
     "hidden_review": "Reseña que no se muestra (nombre y texto tal como aparecen)",
-    # Versión D (7-dic-2026).
+    # Versión B (7-dic-2026).
     "use": "Lugar donde se usa (foto, título y texto)", "featured": "Reseña escogida (se elige por su foto)",
     "extra": "Lo que viene con la compra (ícono y texto)",
-    # Versión D, rediseño del 8-dic-2026.
+    # Versión B, rediseño del 8-dic-2026.
     "promise": "Promesa (ícono grande, título y texto)", "line": "Renglón (ícono, texto y, si lleva, valor)",
     "number": "Número grande (valor, texto y, si lleva, ícono o logo)",
 }
@@ -210,7 +210,7 @@ def etiqueta_en_pieza(tipo: str, clave: str) -> str | None:
         m = re.fullmatch(r"image_(\d+)", clave)
         if m:
             return f"Foto {m.group(1)} del texto"
-    if tipo == "hidden_review":  # versión E (1-dic-2026)
+    if tipo == "hidden_review":  # versión C (1-dic-2026)
         return {"name": "Nombre como aparece en la reseña", "text": "Texto de la reseña"}.get(clave)
     return None
 
@@ -238,7 +238,7 @@ def etiqueta_bloque(tipo: str) -> str:
 
 # Nombres armados a mano para los ajustes más comunes.
 FIJAS = {
-    # Versión E (1-dic-2026): claves que solo usa E.
+    # Versión C (1-dic-2026): claves que solo usa C.
     "offer_text": "Barra de arriba: la oferta",
     "cart_label": "Carrito: nombre para quien no ve la pantalla ({n} = artículos)",
     "rating_link": "Calificación: a dónde lleva al tocarla",
@@ -286,7 +286,7 @@ FIJAS = {
     "bundle_price": "Paquete: precio (falta que el dueño lo diga)",
     "bundle_link": "Paquete: enlace",
     "bundle_button": "Paquete: texto del botón",
-    # Versión D (25-nov-2026).
+    # Versión B (25-nov-2026).
     "image_shark": "Foto de Shark Tank",
     "alt_shark": "Texto alternativo de la foto de Shark Tank",
     "focal_shark": "Encuadre de la foto de Shark Tank (x% y%)",
@@ -305,7 +305,7 @@ FIJAS = {
     "video_alt": "Video: descripción para quien no lo ve",
     "badge_link": "Etiqueta: enlace (a dónde lleva al tocarla)",
     "badge_logo": "Etiqueta: logo a un lado",
-    # Versión D, revisión del 7-dic-2026.
+    # Versión B, revisión del 7-dic-2026.
     "badge_video": "Etiqueta: video de YouTube (abre la ventana de Shark Tank)",
     "badge_popup_title": "Ventana de Shark Tank: título", "badge_popup_image": "Ventana de Shark Tank: foto",
     "badge_popup_alt": "Ventana de Shark Tank: descripción de la foto",
@@ -403,7 +403,7 @@ FIJAS = {
     "step_2": "Ventana «¿Cómo medir?»: paso 2", "step_3": "Ventana «¿Cómo medir?»: paso 3",
     "table_size": "Tabla: columna del tamaño", "table_width": "Tabla: columna del ancho",
     "table_heading": "Ventana de la tabla: título", "table_note": "Ventana de la tabla: nota",
-    # Páginas nuevas de B1 (23-nov-2026).
+    # Páginas nuevas de F1 (23-nov-2026).
     "fondo": "Fondo (blanco, niebla, cielo o marino)", "ola": "Ola de arriba (corta, larga, capas, pie o ninguna)",
     "ola_espejo": "Ola volteada", "badge": "Etiqueta sobre la foto", "from_text": "Texto antes del precio («Desde»)",
     "reviews_text": "Texto después del número de reseñas", "faq_link_text": "Enlace a las preguntas",

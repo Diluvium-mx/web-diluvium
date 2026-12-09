@@ -1,11 +1,11 @@
-// Versión G (4-dic-2026): prueba fija de un acomodo nuevo de la portada y la ficha de la compuerta, con las mismas
+// Versión H (4-dic-2026): prueba fija de un acomodo nuevo de la portada y la ficha de la compuerta, con las mismas
 // letras y colores de la tienda (dueño, 4-dic-2026). Todavía no se edita en el administrador: si el dueño la aprueba,
 // se pasa a secciones como las demás versiones.
 //
 // Las dos piezas nuevas tienen su opción sencilla lista para cambiarla (pedido del dueño). Se cambia aquí, o para
 // verla sin tocar nada, con la dirección:
-//   /v/g1?entrada=sencilla                                      portada sin el nivel del agua
-//   /v/g1/products/compuerta-anti-inundaciones?selector=botones  ficha con botones de tamaño en vez de la cinta
+//   /v/h1?entrada=sencilla                                      portada sin el nivel del agua
+//   /v/h1/products/compuerta-anti-inundaciones?selector=botones  ficha con botones de tamaño en vez de la cinta
 
 export type Entrada = "nivel" | "sencilla";
 export type Selector = "cinta" | "botones";
@@ -29,11 +29,11 @@ export function fondoDe(valor: string | string[] | undefined): Fondo {
   return valor === "f1" || valor === "f2" || valor === "f3" ? valor : "hoy";
 }
 
-/** Dirección de la versión G. */
-export const BASE_G = "/v/g1";
+/** Dirección de la versión H. */
+export const BASE_G = "/v/h1";
 export const FICHA_G = `${BASE_G}/products/compuerta-anti-inundaciones`;
 
-/** WhatsApp de la tienda (el mismo de B1). */
+/** WhatsApp de la tienda (el mismo de F1). */
 export const WHATSAPP = "https://api.whatsapp.com/send?phone=526682419579";
 
 /** Lo que aguanta cada compuerta (catálogo de la tienda). */

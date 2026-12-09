@@ -1,4 +1,4 @@
-// Piezas de la versión F (4-dic-2026): la que replica cómo vende bebbia.com, contada con la compuerta
+// Piezas de la versión G (4-dic-2026): la que replica cómo vende bebbia.com, contada con la compuerta
 // (docs/estudio-bebbia.md). La portada sigue el orden de Bebbia y la ficha es su configurador por pasos.
 
 import type { ComponentType } from "react";

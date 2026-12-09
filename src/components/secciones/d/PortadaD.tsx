@@ -73,7 +73,7 @@ export function PortadaD({ seccion }: PropsSeccion) {
               <PrecioD precio={venta.precio} antes={venta.precioAntes} grande />
             </div>
           )}
-          {/* El botón va enseguida de las fotos y antes de los datos, para que se vea sin bajar en el celular (D1-I2,
+          {/* El botón va enseguida de las fotos y antes de los datos, para que se vea sin bajar en el celular (B1-I2,
               revisión del 7-dic-2026). «Ayúdame a elegir mi tamaño» solo sale si la plantilla trae «help_text»: la
               portada ya no elige tamaño, eso es trabajo de la ficha. */}
           <div className="grid gap-3 sm:flex sm:flex-wrap">

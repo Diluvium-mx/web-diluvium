@@ -1,6 +1,6 @@
-// Sección «landing-premios»: reconocimientos y premios (página Nosotros de B1). Cada pieza «award» lleva su foto, título
+// Sección «landing-premios»: reconocimientos y premios (página Nosotros de F1). Cada pieza «award» lleva su foto, título
 // y de quién es. 1 columna en celular, 2 en tableta y 3 en computadora (como los beneficios).
-// Con «video» (dueño, 30-nov-2026: el de Shark Tank en B1-N4, en lugar del texto 46), el video de YouTube va debajo del
+// Con «video» (dueño, 30-nov-2026: el de Shark Tank en F1-N4, en lugar del texto 46), el video de YouTube va debajo del
 // título y se reproduce ahí mismo. Cada premio lleva su id (#award-shark): a esa tarjeta lleva el logo de Shark Tank de
 // la portada de B (Portada 37).
 

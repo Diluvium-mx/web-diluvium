@@ -116,7 +116,7 @@ export function PremiosCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo }
           {premios.map((b) => {
             const ba = b.ajustes;
             const foto = texto(ba, "image");
-            // Video de YouTube debajo del premio (dueño, 26-nov-2026: el de Shark Tank en C1-N4), con «video».
+            // Video de YouTube debajo del premio (dueño, 26-nov-2026: el de Shark Tank en A1-N4), con «video».
             const video = texto(ba, "video");
             return (
               <li key={b.id} id={b.id.replace(/_/g, "-")} data-pieza={b.id} className={`scroll-mt-28 overflow-hidden ${d ? e.tarjeta : `${e.tarjeta} p-4 ${video ? "md:col-span-2" : ""}`}`}>

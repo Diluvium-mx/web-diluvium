@@ -1,0 +1,88 @@
+{
+ "fuente": "Blog de la versión F1 (23-nov-2026): los artículos salen de contenido/blog.json",
+ "secciones": [
+  {
+   "id": "landing_titulo_blog_b1",
+   "tipo": "landing-titulo",
+   "ajustes": {
+    "fondo": "blanco",
+    "subheading": "Blog",
+    "heading": "Consejos contra las inundaciones",
+    "text": "Cómo prepararse para la temporada de lluvias, qué tener listo si hay que salir de casa y por qué cada vez se inunda más."
+   },
+   "bloques": []
+  },
+  {
+   "id": "landing_blog_b1",
+   "tipo": "landing-blog",
+   "ajustes": {
+    "fondo": "niebla",
+    "ola": "capas",
+    "heading": "",
+    "read_more": "Leer artículo"
+   },
+   "bloques": [
+    {
+     "id": "como-prepararse-para-una-inundacion-en-temporada-de-lluvias-parte-4",
+     "tipo": "article_card",
+     "ajustes": {
+      "image": "/media/articles/Mochila_2.png"
+     }
+    },
+    {
+     "id": "por-que-aumentan-las-inundaciones-en-nuestras-ciudades",
+     "tipo": "article_card",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/g13-blog-costales.webp",
+      "alt": "Costales en la entrada de una casa que dejan pasar el agua"
+     }
+    },
+    {
+     "id": "como-prepararse-para-una-inundacion-en-temporada-de-lluvias",
+     "tipo": "article_card",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/g11-blog-calle-inundada.webp",
+      "alt": "Calle inundada en una colonia"
+     }
+    }
+   ]
+  },
+  {
+   "id": "landing_cierre_blog_b1",
+   "tipo": "landing-cierre",
+   "ajustes": {
+    "heading": "La temporada de lluvias no espera",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
+    "rating_text": "más de 200 reseñas",
+    "button_text": "Proteger mi casa",
+    "button_link": "/products/compuerta-anti-inundaciones",
+    "whatsapp_text": "¿Otra duda? Escríbala por WhatsApp.",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20le%C3%AD%20su%20blog%20y%20quiero%20proteger%20mi%20casa%20de%20las%20inundaciones%2C%20%C2%BFqu%C3%A9%20me%20recomiendan%3F",
+    "whatsapp_icon_end": true
+   },
+   "bloques": [
+    {
+     "id": "point_1",
+     "tipo": "point",
+     "ajustes": {
+      "text": "Detiene hasta 50 cm de agua en su puerta"
+     }
+    },
+    {
+     "id": "point_2",
+     "tipo": "point",
+     "ajustes": {
+      "text": "Lista en 10 minutos, sin modificaciones costosas"
+     }
+    },
+    {
+     "id": "point_3",
+     "tipo": "point",
+     "ajustes": {
+      "text": "Garantía de 1 año"
+     }
+    }
+   ]
+  }
+ ]
+}

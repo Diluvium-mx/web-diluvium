@@ -1,51 +1,26 @@
 {
- "fuente": "Versión C1: nosotros (25-nov-2026), con los textos y fotos de B1 y el aspecto de C.",
+ "fuente": "Versión C1: nosotros (1-dic-2026), con los textos y fotos de B1 y el aspecto de E (el de D).",
  "secciones": [
   {
-   "id": "c_titulo_nosotros_c1",
-   "tipo": "c-titulo",
+   "id": "e_titulo_nosotros_e1",
+   "tipo": "e-titulo",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "",
     "heading": "Protegiendo hogares, ==un desafío a la vez==",
     "text": "El problema era evidente. Cada año, miles de hogares y negocios sufrían por inundaciones. Viviendo en México, es imposible ignorar el daño que causan las lluvias intensas.",
-    "image": "/media/arcads/aprobadas/p1-c-casas-calle-inundada-real.webp",
-    "alt": "Calle de casas blancas inundada, con el agua hasta las puertas",
+    "image": "/media/arcads/aprobadas/g10-nosotros-despues-inundacion.webp",
+    "alt": "Sala y comedor de una casa después de una inundación, con lodo en el piso y los muebles amontonados",
     "focal": "50% 50%",
-    "zoom": 1
+    "zoom": 1,
+    "breadcrumb_text": "Nosotros"
    },
-   "bloques": [
-    {
-     "id": "foto_2",
-     "tipo": "image",
-     "ajustes": {
-      "image": "/media/arcads/aprobadas/p2-c-lodo-dentro-de-casa-real.webp",
-      "alt": "Lodo dentro de una casa después de la inundación, con los muebles arruinados"
-     }
-    },
-    {
-     "id": "foto_3",
-     "tipo": "image",
-     "ajustes": {
-      "image": "/media/arcads/aprobadas/p3-c-avenida-inundada-real.webp",
-      "alt": "Avenida con palmeras inundada y carros pasando por el agua"
-     }
-    },
-    {
-     "id": "foto_4",
-     "tipo": "image",
-     "ajustes": {
-      "image": "/media/arcads/aprobadas/p4-c-sala-al-dia-siguiente-real.webp",
-      "alt": "Sala al día siguiente de la inundación, con lodo en el piso y los muebles amontonados"
-     }
-    }
-   ]
+   "bloques": []
   },
   {
-   "id": "c_historia_nosotros_c1",
-   "tipo": "c-historia",
+   "id": "e_historia_nosotros_e1",
+   "tipo": "e-historia",
    "ajustes": {
-    "fondo": "claro",
+    "fondo": "gris",
     "heading": "Cómo empezó"
    },
    "bloques": [
@@ -55,7 +30,7 @@
      "ajustes": {
       "subheading": "El problema",
       "heading": "En una inundación no solo se pierden cosas",
-      "text": "Cuando una tormenta inunda una casa, no solo se pierden objetos, también se pierden años de esfuerzo, tranquilidad y recuerdos que no se reemplazan con dinero. **Las pérdidas materiales son evidentes, pero el impacto emocional que sufren las familias es aún mayor.**\n\nLo que más nos impresionó es que **hay familias que sufren de esto cada año**, una realidad que nos motivó a buscar una solución.",
+      "text": "Cuando una tormenta inunda una casa, no solo se pierden objetos. Se pierden años de esfuerzo, tranquilidad y recuerdos que no se reemplazan con dinero. **Las pérdidas materiales son evidentes, pero el impacto emocional que sufren las familias es aún mayor.**\n\nLo que más nos impresionó es que **hay familias que sufren de esto cada año**, una realidad que nos motivó a buscar una solución.",
       "image": "/media/files/Frame_720.jpg",
       "alt": "Una cocina inundada"
      }
@@ -98,8 +73,8 @@
    ]
   },
   {
-   "id": "c_mision_nosotros_c1",
-   "tipo": "c-historia",
+   "id": "e_mision_nosotros_e1",
+   "tipo": "e-historia",
    "ajustes": {
     "fondo": "blanco",
     "heading": "Más que un negocio, ==una misión=="
@@ -130,13 +105,12 @@
    ]
   },
   {
-   "id": "c_premios_nosotros_c1",
-   "tipo": "c-premios",
+   "id": "e_premios_nosotros_e1",
+   "tipo": "e-premios",
    "ajustes": {
-    "fondo": "claro",
-    "subheading": "",
+    "fondo": "gris",
     "heading": "Reconocimientos y premios",
-    "text": ""
+    "text": "Nuestro esfuerzo ha sido reconocido en varias ocasiones, lo que nos motiva a seguir creciendo."
    },
    "bloques": [
     {
@@ -147,7 +121,6 @@
       "focal": "50% 15%",
       "alt": "Luis en el set de Shark Tank México",
       "heading": "Temporada 10 Shark Tank México",
-      "text": "",
       "video": "https://www.youtube.com/watch?v=BZDYqZTzlzo"
      }
     },
@@ -207,8 +180,8 @@
    ]
   },
   {
-   "id": "c_entrevista_nosotros_c1",
-   "tipo": "c-historia",
+   "id": "e_entrevista_nosotros_e1",
+   "tipo": "e-historia",
    "ajustes": {
     "fondo": "blanco"
    },
@@ -229,10 +202,10 @@
    ]
   },
   {
-   "id": "c_cita_nosotros_c1",
-   "tipo": "c-cita",
+   "id": "e_cita_nosotros_e1",
+   "tipo": "e-cita",
    "ajustes": {
-    "fondo": "claro",
+    "fondo": "gris",
     "image": "/media/arcads/aprobadas/g21-nosotros-empleado-lentes-escritorio.webp",
     "alt": "Empleado de Diluvium sentado en su escritorio de la oficina",
     "text": "Sabemos que esto es solo el comienzo. Queremos seguir mejorando y expandiendo nuestro alcance para ayudar a más personas en México y en otros países afectados por las inundaciones.",
@@ -242,18 +215,45 @@
    "bloques": []
   },
   {
-   "id": "c_cierre_nosotros",
-   "tipo": "c-cierre",
+   "id": "e_cierre_nosotros",
+   "tipo": "e-cierre",
    "ajustes": {
-    "heading": "Que la próxima lluvia no le tome por sorpresa",
-    "text": "Envío gratis a todo México, pago seguro y 1 año de garantía.",
-    "button_text": "Proteger mi casa",
+    "heading": "Proteja su casa antes de la próxima lluvia",
+    "text": "Elija su tamaño, pague como prefiera y recíbala en 3 a 5 días hábiles.",
+    "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
+    "alt": "Puerta roja con marco de cantera y la compuerta Diluvium colocada",
+    "button_text": "Comprar ahora",
     "button_link": "/products/compuerta-anti-inundaciones",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20duda%20antes%20de%20comprar%20la%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
-    "whatsapp_text": "Pregúntenos por WhatsApp",
-    "seal_text": "1 AÑO DE GARANTÍA • ENVÍO GRATIS • PAGO SEGURO • "
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, tengo una duda antes de comprar la compuerta, ¿me pueden ayudar?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
-   "bloques": []
+   "bloques": [
+    {
+     "id": "chip_1",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "envio",
+      "text": "Envío gratis a todo México"
+     }
+    },
+    {
+     "id": "chip_2",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "garantia",
+      "text": "1 año de garantía"
+     }
+    },
+    {
+     "id": "chip_3",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "pago",
+      "text": "Pago seguro"
+     }
+    }
+   ]
   }
  ]
 }

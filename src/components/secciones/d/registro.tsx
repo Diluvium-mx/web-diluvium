@@ -1,4 +1,4 @@
-// Piezas propias de la versión D (25-nov-2026): portada, ficha, asistente para elegir el tamaño, reseñas por páginas,
+// Piezas propias de la versión B (25-nov-2026): portada, ficha, asistente para elegir el tamaño, reseñas por páginas,
 // las 12 dudas, confianza, ficha técnica, otros productos, encabezado, pie y WhatsApp flotante. Desde el 7-dic-2026,
 // también la historia de la portada (HistoriaD) y las partes nuevas de la ficha (FichaExtrasD). Desde el 8-dic-2026
 // (rediseño para que D sea distinta de C), las partes nuevas de la portada (PortadaPartesD) y de la ficha (FichaPartesD).

@@ -1,4 +1,4 @@
-// Sección «landing-titulo»: el arranque de las páginas nuevas de B1 (Contacto, Nosotros, Blog, Productos; 23-nov-2026,
+// Sección «landing-titulo»: el arranque de las páginas nuevas de F1 (Contacto, Nosotros, Blog, Productos; 23-nov-2026,
 // dueño: «vamos desarrollando las demás páginas»). Una línea chica arriba, el título de la página, un texto y, si trae,
 // una foto (en el celular va debajo del texto; en computadora, a la derecha) y un botón.
 

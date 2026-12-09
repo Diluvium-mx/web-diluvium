@@ -1,6 +1,6 @@
 "use client";
 
-// Formulario de contacto de B1 (página Contacto). Hace lo mismo que el de la tienda de hoy
+// Formulario de contacto de F1 (página Contacto). Hace lo mismo que el de la tienda de hoy
 // (PreguntasFrecuentesFormulario): nombre, correo y mensaje, los tres obligatorios; al enviarlo sale el aviso de gracias
 // (o el de campos obligatorios), el formulario queda limpio y el mensaje se guarda en el administrador (Ventas ›
 // Mensajes) y avisa a la tienda. Solo cambia el aspecto, con el de las versiones B.

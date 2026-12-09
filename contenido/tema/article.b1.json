@@ -1,14 +1,18 @@
 {
- "fuente": "Artículo del blog en la versión B1 (23-nov-2026): el artículo sale de contenido/blog.json",
+ "fuente": "Versión B1: articulo (25-nov-2026), con los textos y fotos de B1 y el aspecto de D.",
  "secciones": [
   {
-   "id": "landing_articulo_b1",
-   "tipo": "landing-articulo",
+   "id": "d_articulo_d1",
+   "tipo": "d-articulo",
    "ajustes": {
     "fondo": "blanco",
     "back_text": "Volver al blog",
     "author_prefix": "Por",
-    "related_heading": "Siga leyendo"
+    "related_heading": "Siga leyendo",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "help_heading": "¿Tiene dudas sobre cómo proteger su casa?",
+    "whatsapp_message": "Hola, leí el artículo «{articulo}» y quiero proteger mi casa, ¿qué me recomiendan?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {
@@ -49,38 +53,42 @@
    ]
   },
   {
-   "id": "landing_cierre_articulo_b1",
-   "tipo": "landing-cierre",
+   "id": "d_cierre_articulo",
+   "tipo": "d-cierre",
    "ajustes": {
-    "heading": "La temporada de lluvias no espera",
-    "text": "Proteja su entrada antes de la próxima tormenta.",
-    "rating_text": "más de 200 reseñas",
-    "button_text": "Proteger mi casa",
+    "heading": "Proteja su casa antes de la próxima lluvia",
+    "text": "Elija su tamaño, pague como prefiera y recíbala en 3 a 5 días hábiles.",
+    "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
+    "alt": "Puerta roja con marco de cantera y la compuerta Diluvium colocada",
+    "button_text": "Comprar ahora",
     "button_link": "/products/compuerta-anti-inundaciones",
-    "whatsapp_text": "¿Otra duda? Escríbala por WhatsApp.",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20le%C3%AD%20su%20blog%20y%20quiero%20proteger%20mi%20casa%20de%20las%20inundaciones%2C%20%C2%BFqu%C3%A9%20me%20recomiendan%3F",
-    "whatsapp_icon_end": true
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, tengo una duda antes de comprar la compuerta, ¿me pueden ayudar?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {
-     "id": "point_1",
-     "tipo": "point",
+     "id": "chip_1",
+     "tipo": "chip",
      "ajustes": {
-      "text": "Detiene hasta 50 cm de agua en su puerta"
+      "icon": "envio",
+      "text": "Envío gratis a todo México"
      }
     },
     {
-     "id": "point_2",
-     "tipo": "point",
+     "id": "chip_2",
+     "tipo": "chip",
      "ajustes": {
-      "text": "Lista en 10 minutos, sin modificaciones costosas"
+      "icon": "garantia",
+      "text": "1 año de garantía"
      }
     },
     {
-     "id": "point_3",
-     "tipo": "point",
+     "id": "chip_3",
+     "tipo": "chip",
      "ajustes": {
-      "text": "Garantía de 1 año"
+      "icon": "pago",
+      "text": "Pago seguro"
      }
     }
    ]

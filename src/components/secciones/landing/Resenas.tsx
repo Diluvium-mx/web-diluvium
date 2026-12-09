@@ -1,9 +1,9 @@
 // Sección «landing-resenas»: muro de reseñas a la vista (sin carrusel ni flechas). Cada pieza elige una foto de una
 // reseña publicada; el nombre (como se publicó), las estrellas y el texto salen de esa reseña en contenido/resenas.json,
 // nunca se escriben aquí. Si la foto ya no corresponde a ninguna reseña publicada, la pieza no se muestra.
-// Con «layout» = dos_columnas (Producto de B1, 21-nov-2026): dos columnas como en la tienda de hoy y la reseña en
+// Con «layout» = dos_columnas (Producto de F1, 21-nov-2026): dos columnas como en la tienda de hoy y la reseña en
 // grande con su número y flechas (MuroResenas.tsx).
-// Con «product_filter» (XXL de B1, 24-nov-2026): solo las reseñas de ese producto (su dirección, p. ej.
+// Con «product_filter» (XXL de F1, 24-nov-2026): solo las reseñas de ese producto (su dirección, p. ej.
 // /products/compuerta-anti-inundaciones-hecha-a-la-medida), y {calificacion} y {total} del título son las de ellas.
 
 import Image from "next/image";
@@ -112,7 +112,7 @@ export function ResenasVersion({ seccion, producto }: PropsSeccion) {
       <div className="marco-version">
         <div className="mb-8 max-w-[44rem] md:mb-10">
           <h2 id="titulo-resenas" className="titulo-version m-0 text-[28px] md:text-[38px]">
-            {/* «{estrellas}» en el título (Portada de B1, dueño 3-dic-2026): las estrellas van a la derecha del número y lo
+            {/* «{estrellas}» en el título (Portada de F1, dueño 3-dic-2026): las estrellas van a la derecha del número y lo
                 que sigue baja a su propia línea («4.9 de 5 ★★★★★» y abajo «Más de 2,000 compuertas vendidas»). */}
             {titulo.includes("{estrellas}") ? (
               <>

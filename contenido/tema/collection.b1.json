@@ -1,28 +1,27 @@
 {
- "fuente": "Página Productos de la versión B1 (23-nov-2026): /collections/all-products",
+ "fuente": "Versión B1: productos (25-nov-2026), con los textos y fotos de B1 y el aspecto de D.",
  "secciones": [
   {
-   "id": "landing_titulo_productos_b1",
-   "tipo": "landing-titulo",
+   "id": "d_titulo_productos_d1",
+   "tipo": "d-titulo",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "Productos",
     "heading": "Todo para que el agua no entre a su casa",
-    "text": ""
+    "text": "",
+    "breadcrumb_text": "Productos"
    },
    "bloques": []
   },
   {
-   "id": "landing_productos_b1",
-   "tipo": "landing-productos",
+   "id": "d_productos_d1",
+   "tipo": "d-productos",
    "ajustes": {
-    "fondo": "niebla",
-    "ola": "capas",
+    "fondo": "gris",
     "heading": "",
     "button_text": "Ver producto",
     "from_text": "Desde",
-    "reviews_text": "reseñas",
-    "discount_text": "-{porcentaje}% en descuento"
+    "reviews_text": "más de 200 reseñas",
+    "discount_text": "-{porcentaje}%"
    },
    "bloques": [
     {
@@ -32,8 +31,7 @@
       "producto": "compuerta-anti-inundaciones",
       "badge": "La más vendida",
       "heading": "Compuerta Anti-Inundaciones",
-      "text": "Detiene hasta 50 cm de agua. Se coloca en 10 minutos, sin perforar.",
-      "image_mobile": "/media/arcads/aprobadas/b1-productos4-compuerta-celular.jpg"
+      "text": "Detiene hasta 50 cm de agua y se ajusta a presión en 10 minutos, sin modificaciones costosas."
      }
     },
     {
@@ -53,9 +51,7 @@
       "producto": "mini-compuerta",
       "badge": "",
       "heading": "Mini Compuerta (30 cm de altura)",
-      "text": "Para encharcamientos y filtraciones ligeras que se meten por la puerta.",
-      "image_mobile": "/media/arcads/aprobadas/b1-productos6-mini-celular.jpg",
-      "image": "/media/arcads/aprobadas/b1-productos6-mini-compu.jpg"
+      "text": "Para encharcamientos y filtraciones ligeras que se meten por la puerta."
      }
     },
     {
@@ -65,9 +61,7 @@
       "producto": "tapon-inflable-anti-inundaciones",
       "badge": "",
       "heading": "Tapón inflable para coladeras",
-      "text": "Evita que el agua del drenaje salga por las coladeras de regaderas o inodoros.",
-      "image_mobile": "/media/arcads/aprobadas/b1-productos7-tapon-celular.jpg",
-      "image": "/media/arcads/aprobadas/b1-productos7-tapon-compu.jpg"
+      "text": "Evita que el agua del drenaje salga por las coladeras de regaderas o inodoros."
      }
     },
     {
@@ -77,9 +71,7 @@
       "producto": "funda-de-repuesto-compuerta-anti-inundaciones",
       "badge": "Repuesto",
       "heading": "Funda de repuesto",
-      "text": "Elástica e impermeable, para reponer la de su compuerta. En 5 tamaños.",
-      "image_mobile": "/media/arcads/aprobadas/b1-productos8-funda-celular.jpg",
-      "image": "/media/arcads/aprobadas/b1-productos8-funda-compu.jpg"
+      "text": "Elástica e impermeable, para reponer la de su compuerta. En 5 tamaños."
      }
     },
     {
@@ -89,8 +81,7 @@
       "producto": "accesorio-tira-de-hule-de-repuesto",
       "badge": "Repuesto",
       "heading": "Tira de hule de repuesto",
-      "text": "Va al contorno de la compuerta para crear el sello que impide el paso del agua.",
-      "image": "/media/arcads/aprobadas/b1-tira-centrada.jpg"
+      "text": "Va al contorno de la compuerta para crear el sello que impide el paso del agua."
      }
     },
     {
@@ -100,45 +91,48 @@
       "producto": "accesorio-plastilina-de-secado-rapido",
       "badge": "Accesorio",
       "heading": "Plastilina de secado rápido",
-      "text": "Sella las esquinas de abajo al colocar la compuerta. Alcanza para 2 instalaciones.",
-      "image": "/media/arcads/aprobadas/b1-plastilina-centrada.jpg"
+      "text": "Sella las esquinas de abajo al colocar la compuerta. Alcanza para 2 instalaciones."
      }
     }
    ]
   },
   {
-   "id": "landing_cierre_productos_b1",
-   "tipo": "landing-cierre",
+   "id": "d_cierre_productos",
+   "tipo": "d-cierre",
    "ajustes": {
-    "heading": "La temporada de lluvias no espera",
-    "text": "Proteja su entrada antes de la próxima tormenta.",
-    "rating_text": "más de 200 reseñas",
-    "button_text": "Proteger mi casa",
+    "heading": "Proteja su casa antes de la próxima lluvia",
+    "text": "Elija su tamaño, pague como prefiera y recíbala en 3 a 5 días hábiles.",
+    "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
+    "alt": "Puerta roja con marco de cantera y la compuerta Diluvium colocada",
+    "button_text": "Comprar ahora",
     "button_link": "/products/compuerta-anti-inundaciones",
-    "whatsapp_text": "¿Otra duda? Escríbala por WhatsApp.",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20estoy%20viendo%20sus%20productos%2C%20%C2%BFcu%C3%A1l%20me%20conviene%20para%20proteger%20mi%20casa%3F",
-    "whatsapp_icon_end": true
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, tengo una duda antes de comprar la compuerta, ¿me pueden ayudar?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {
-     "id": "point_1",
-     "tipo": "point",
+     "id": "chip_1",
+     "tipo": "chip",
      "ajustes": {
-      "text": "Detiene hasta 50 cm de agua en su puerta"
+      "icon": "envio",
+      "text": "Envío gratis a todo México"
      }
     },
     {
-     "id": "point_2",
-     "tipo": "point",
+     "id": "chip_2",
+     "tipo": "chip",
      "ajustes": {
-      "text": "Lista en 10 minutos, sin modificaciones costosas"
+      "icon": "garantia",
+      "text": "1 año de garantía"
      }
     },
     {
-     "id": "point_3",
-     "tipo": "point",
+     "id": "chip_3",
+     "tipo": "chip",
      "ajustes": {
-      "text": "Garantía de 1 año"
+      "icon": "pago",
+      "text": "Pago seguro"
      }
     }
    ]

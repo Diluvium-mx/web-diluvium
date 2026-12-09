@@ -4,7 +4,7 @@ import { plantilla } from "@/lib/contenido";
 import { VERSIONES, version } from "@/lib/versiones";
 import { MarcoVersion } from "../../../../MarcoVersion";
 
-// Blog de una versión B (/v/b1/blogs/blog; 23-nov-2026): los artículos de contenido/blog.json con el aspecto de B1.
+// Blog de una versión F (/v/f1/blogs/blog; 23-nov-2026): los artículos de contenido/blog.json con el aspecto de F1.
 
 export function generateStaticParams() {
   return VERSIONES.filter((v) => v.paginas).map((v) => ({ version: v.clave }));

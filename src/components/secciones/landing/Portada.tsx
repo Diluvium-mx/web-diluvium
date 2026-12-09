@@ -1,6 +1,6 @@
 // Sección «landing-portada»: la primera pantalla de las versiones B. La base es igual en todas (estrellas, título,
 // dolor → solución, precio, botón, quita-miedos y la fila de confianza); lo propio de cada versión sale de sus piezas:
-//   «before_after»  → B1, foto de antes y después que se desliza;
+//   «before_after»  → F1, foto de antes y después que se desliza;
 //   «image» (1)     → B2, la foto del producto en grande con un acercamiento lento;
 //   «image» (2 o +) → B3, mosaico de clientes (con «Esquema de color» = marino, fondo azul);
 //   «sizes»         → B4, los tamaños y «Añadir al carrito» aquí mismo (la foto, si hay, va a un lado).
@@ -187,7 +187,7 @@ export function PortadaVersion({ seccion }: PropsSeccion) {
   const logos = seccion.bloques.filter((b) => b.tipo === "logo");
   const mosaico = !antesDespues && !tamanos && fotos.length > 1;
 
-  // «show_price» = false (Portada 31-33 de B1, dueño 3-dic-2026): la portada no lleva precio, solo la página del producto.
+  // «show_price» = false (Portada 31-33 de F1, dueño 3-dic-2026): la portada no lleva precio, solo la página del producto.
   const conPrecio = a.show_price !== false;
   const precio = venta && conPrecio ? pesos(venta.precio) : "";
   const precioAntes = venta?.precioAntes && conPrecio ? pesos(venta.precioAntes) : null;
@@ -264,7 +264,7 @@ export function PortadaVersion({ seccion }: PropsSeccion) {
         {medio && (
           <figure className="m-0 [grid-area:medio]">
             {medio}
-            {/* En B1 las etiquetas «Antes» y «Después» ya lo dicen: en celular el pie se guarda para lectores de pantalla. */}
+            {/* En F1 las etiquetas «Antes» y «Después» ya lo dicen: en celular el pie se guarda para lectores de pantalla. */}
             {pie && (
               <figcaption className={`mt-2 text-[14px] leading-5 ${tonoSuave} ${antesDespues ? "max-md:sr-only" : ""}`}>{pie}</figcaption>
             )}

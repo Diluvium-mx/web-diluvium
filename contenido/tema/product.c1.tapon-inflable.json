@@ -1,46 +1,42 @@
 {
- "fuente": "Versión C1: ficha de tapon-inflable (25-nov-2026), con las fotos y textos de B1 y el aspecto de C.",
+ "fuente": "Versión C1 (1-dic-2026), a partir de la de D1: tapón inflable para coladeras.",
  "secciones": [
   {
-   "id": "c_ficha_tapon-inflable",
-   "tipo": "c-ficha",
+   "id": "e_ficha_tapon",
+   "tipo": "e-ficha",
    "ajustes": {
     "producto": "tapon-inflable-anti-inundaciones",
     "heading": "",
     "text": "Cuando el drenaje se satura, el agua puede salir por las coladeras. El tapón se mete en la tubería y, al inflarlo, bloquea el paso del agua.",
-    "rating_text": "más de 200 reseñas",
+    "from_text": "Desde",
     "shipping_text": "Envío gratis en pedidos desde $499",
-    "months_text": "",
-    "delivery_text": "Si la pide hoy, llega entre el",
-    "delivery_and": "y el",
-    "size_question": "Elija la medida de su tubería.",
-    "size_help": "Es el diámetro del tubo de su coladera.",
-    "chosen_text": "Elegida",
-    "size_result": "Eligió la",
-    "size_list": "Primero elija su tamaño",
+    "size_heading": "Elija la medida de su tubería",
+    "chosen_text": "Eligió la",
     "add_button": "Añadir al carrito",
     "sold_out": "Agotado",
-    "wider_text": "",
-    "narrower_text": "",
-    "narrower_link_text": "",
-    "narrower_message": "Hola, mi entrada mide menos de 69 cm, ¿qué compuerta me recomiendan?",
+    "missing_text": "Primero elija su tamaño.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, me interesa el tapón inflable para coladeras, ¿qué medida necesito?",
-    "whatsapp_text": "Pregúntenos por WhatsApp"
+    "whatsapp_text": "Pregúntenos por WhatsApp",
+    "policy_text": "Ver la política de devoluciones",
+    "policy_link": "/policies/refund-policy",
+    "bar_button": "Elegir mi tamaño",
+    "bar_before": "antes",
+    "sound_hint": "Toque para oír"
    },
    "bloques": [
     {
-     "id": "image_1",
+     "id": "foto_1",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/arcads/aprobadas/c1-tapon-galeria1-4x5.jpg",
+      "image": "/media/products/Frame237.png",
       "alt": "Tapón Inflable Anti-Inundaciones - Bomba de goma inflable para tapar coladeras",
-      "focal": "50% 50%",
+      "focal": "50% 87%",
       "zoom": 1
      }
     },
     {
-     "id": "image_2",
+     "id": "foto_2",
      "tipo": "image",
      "ajustes": {
       "image": "/media/products/Frame2352.png",
@@ -50,7 +46,7 @@
      }
     },
     {
-     "id": "image_3",
+     "id": "foto_3",
      "tipo": "image",
      "ajustes": {
       "image": "/media/products/Frametaponbueno.png",
@@ -60,7 +56,7 @@
      }
     },
     {
-     "id": "image_4",
+     "id": "foto_4",
      "tipo": "image",
      "ajustes": {
       "image": "/media/products/Tapon1.png",
@@ -70,7 +66,7 @@
      }
     },
     {
-     "id": "image_5",
+     "id": "foto_5",
      "tipo": "image",
      "ajustes": {
       "image": "/media/products/Tapon3.png",
@@ -80,7 +76,7 @@
      }
     },
     {
-     "id": "image_6",
+     "id": "foto_6",
      "tipo": "image",
      "ajustes": {
       "image": "/media/products/Tapon2.png",
@@ -90,7 +86,7 @@
      }
     },
     {
-     "id": "image_7",
+     "id": "foto_7",
      "tipo": "image",
      "ajustes": {
       "image": "/media/products/Medidastaponesinflables_ec99b8c3-0bf9-46f4-a78d-60ef08ba6d32.png",
@@ -100,119 +96,178 @@
      }
     },
     {
-     "id": "trust_1",
-     "tipo": "trust",
-     "ajustes": {
-      "icon": "envio",
-      "text": "Envío gratis",
-      "subtext": ""
-     }
-    },
-    {
-     "id": "trust_2",
-     "tipo": "trust",
+     "id": "guarantee_1",
+     "tipo": "guarantee",
      "ajustes": {
       "icon": "garantia",
-      "text": "3 meses de garantía",
-      "subtext": ""
+      "text": "3 meses de garantía por defecto de fábrica"
      }
     },
     {
-     "id": "trust_3",
-     "tipo": "trust",
+     "id": "guarantee_2",
+     "tipo": "guarantee",
      "ajustes": {
       "icon": "pago",
-      "text": "Pago seguro",
-      "subtext": ""
-     }
-    },
-    {
-     "id": "point_1",
-     "tipo": "point",
-     "ajustes": {
-      "text": "Se infla hasta sellar el contorno de la tubería"
-     }
-    },
-    {
-     "id": "point_2",
-     "tipo": "point",
-     "ajustes": {
-      "text": "Para coladeras de regaderas o inodoros"
-     }
-    },
-    {
-     "id": "point_3",
-     "tipo": "point",
-     "ajustes": {
-      "text": "Reutilizable y de rápida colocación"
+      "text": "Pago seguro con tarjeta o PayPal"
      }
     }
    ]
   },
   {
-   "id": "c_ayuda_tapon-inflable",
-   "tipo": "c-ayuda",
+   "id": "e_plegables_tapon",
+   "tipo": "e-plegables",
    "ajustes": {
     "fondo": "blanco",
-    "image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png",
-    "image_cutout": true,
-    "alt": "Empleado de Diluvium con polo azul atendiendo por WhatsApp desde su celular",
-    "subheading": "",
-    "heading": "Y atender su problema de inundaciones",
-    "text": "Somos el equipo de Diluvium. Escríbanos o llámenos y le ayudamos a medir su entrada, elegir su tamaño y hacer su pedido.",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
-    "whatsapp_message": "Hola, quiero hablar con alguien de Diluvium, ¿me pueden atender?",
-    "whatsapp_text": "Escríbanos por WhatsApp",
-    "phone_link": "tel:+526682419579",
-    "phone_text": "Llámenos al (668) 241 9579"
-   },
-   "bloques": []
-  },
-  {
-   "id": "c_pagos_tapon-inflable",
-   "tipo": "c-pagos",
-   "ajustes": {
-    "fondo": "claro",
-    "subheading": "",
-    "heading": "Pague como prefiera",
-    "invoice_text": "¿Necesita factura? Mándenos su constancia de situación fiscal y se la enviamos."
+    "heading": "Medidas y material"
    },
    "bloques": [
     {
-     "id": "method_tarjeta",
-     "tipo": "method",
+     "id": "fold_ficha",
+     "tipo": "fold",
      "ajustes": {
-      "heading": "Tarjeta"
+      "heading": "Ficha técnica",
+      "content": "ficha",
+      "description": "<p>¿No sabe qué medida es su tubería? Mándenos una foto por WhatsApp y le ayudamos.</p>"
      }
     },
     {
-     "id": "method_paypal",
-     "tipo": "method",
+     "id": "fold_envio",
+     "tipo": "fold",
      "ajustes": {
-      "heading": "PayPal"
+      "heading": "Envío y devoluciones",
+      "description": "<p>El envío es gratis a todo México y llega en 3 a 5 días hábiles. En zonas extendidas puede tardar un poco más.</p><p>Si su compra llega con defecto de fábrica o dañada en el envío, avísenos en los primeros 7 días y nosotros pagamos la devolución. Tiene 30 días después de recibirla para pedir una devolución.</p>"
      }
     },
     {
-     "id": "method_transferencia",
-     "tipo": "method",
+     "id": "spec_1",
+     "tipo": "spec",
      "ajustes": {
-      "heading": "Transferencia"
+      "label": "Medidas",
+      "value": "2, 3 y 4 pulgadas (5, 7.5 y 10 cm)"
+     }
+    },
+    {
+     "id": "spec_2",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Material",
+      "value": "Goma de alta resistencia"
+     }
+    },
+    {
+     "id": "spec_3",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Para",
+      "value": "Coladeras de regaderas o inodoros"
+     }
+    },
+    {
+     "id": "spec_4",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Cómo se infla",
+      "value": "Con una bomba de aire convencional"
+     }
+    },
+    {
+     "id": "spec_5",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Uso",
+      "value": "Reutilizable y de rápida colocación"
+     }
+    },
+    {
+     "id": "spec_6",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Garantía",
+      "value": "3 meses por defecto de fábrica; devolución en 30 días solo si no se ha usado"
      }
     }
    ]
   },
   {
-   "id": "c_preguntas_tapon-inflable",
-   "tipo": "c-preguntas",
+   "id": "e_resenas_tapon",
+   "tipo": "e-resenas",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "Lo que dicen del tapón",
+    "summary_text": "+2,000 compuertas vendidas",
+    "text": "",
+    "product_filter": "/products/tapon-inflable-anti-inundaciones",
+    "min_stars": 1,
+    "all_text": "Todas",
+    "more_button": "Ver 10 reseñas más",
+    "read_more_text": "Ver más",
+    "viewer_title": "Reseña {n}",
+    "prev_button": "Anterior",
+    "next_button": "Siguiente",
+    "close_text": "Cerrar"
+   },
+   "bloques": [
+    {
+     "id": "tema_1",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Fácil de colocar",
+      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
+     }
+    },
+    {
+     "id": "tema_2",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buena calidad",
+      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
+     }
+    },
+    {
+     "id": "tema_3",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Llegó rápido",
+      "words": "llego, envio, entrega, rapido"
+     }
+    },
+    {
+     "id": "tema_4",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Tranquilidad",
+      "words": "tranquil, paz, duerm, dormir, preocup"
+     }
+    },
+    {
+     "id": "tema_5",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "No pasa el agua",
+      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
+     }
+    },
+    {
+     "id": "tema_6",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buen servicio",
+      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_dudas_tapon",
+   "tipo": "e-dudas",
    "ajustes": {
     "fondo": "blanco",
-    "subheading": "",
-    "heading": "Lo que más nos preguntan",
-    "other_question": "¿Tiene otra pregunta?",
-    "other_text": "",
+    "heading": "Las {n} dudas más comunes",
+    "other_question": "¿No está su duda?",
+    "other_text": "Mándenos su pregunta y le ayudamos a resolverla.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
-    "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
-    "whatsapp_text": "Escríbala por WhatsApp"
+    "whatsapp_message": "Hola, tengo una pregunta sobre el tapón inflable, ¿me pueden ayudar?",
+    "whatsapp_text": "Preguntar por WhatsApp"
    },
    "bloques": [
     {
@@ -258,18 +313,125 @@
    ]
   },
   {
-   "id": "c_cierre_tapon-inflable",
-   "tipo": "c-cierre",
+   "id": "e_otros_tapon",
+   "tipo": "e-otros",
    "ajustes": {
-    "heading": "Que la próxima lluvia no le tome por sorpresa",
-    "text": "Pago seguro y 3 meses de garantía. Envío gratis en pedidos desde $499.",
-    "button_text": "Proteger mi casa",
-    "button_link": "/products/compuerta-anti-inundaciones",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20duda%20antes%20de%20comprar%20la%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
-    "whatsapp_text": "Pregúntenos por WhatsApp",
-    "seal_text": "3 MESES DE GARANTÍA • PAGO SEGURO • ENVÍO GRATIS DESDE $499 • "
+    "fondo": "gris",
+    "heading": "Otros productos",
+    "from_text": "Desde",
+    "button_text": "Ver producto"
    },
-   "bloques": []
+   "bloques": [
+    {
+     "id": "product_1",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones",
+      "heading": "Compuerta anti-inundaciones",
+      "image": "/media/files/Frame697.jpg",
+      "alt": "Compuerta anti-inundaciones"
+     }
+    },
+    {
+     "id": "product_2",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "mini-compuerta",
+      "heading": "Mini compuerta (30 cm)",
+      "image": "/media/files/IMG1.jpg",
+      "alt": "Mini compuerta (30 cm)"
+     }
+    },
+    {
+     "id": "product_3",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
+      "heading": "Compuerta XXL a su medida",
+      "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
+      "alt": "Compuerta XXL a su medida"
+     }
+    },
+    {
+     "id": "product_4",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "tapon-inflable-anti-inundaciones",
+      "heading": "Tapón para coladera",
+      "image": "/media/products/Frame237.png",
+      "alt": "Tapón para coladera"
+     }
+    },
+    {
+     "id": "product_5",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "funda-de-repuesto-compuerta-anti-inundaciones",
+      "heading": "Funda de repuesto",
+      "image": "/media/products/6.Funda1.1_451c30d4-4312-433a-9e38-636f215c6816.png",
+      "alt": "Funda de repuesto"
+     }
+    },
+    {
+     "id": "product_6",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "accesorio-tira-de-hule-de-repuesto",
+      "heading": "Tira de hule de repuesto",
+      "image": "/media/products/Tiradehule.png",
+      "alt": "Tira de hule de repuesto"
+     }
+    },
+    {
+     "id": "product_7",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "accesorio-plastilina-de-secado-rapido",
+      "heading": "Plastilina de secado rápido",
+      "image": "/media/products/Accesorio3.png",
+      "alt": "Plastilina de secado rápido"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_cierre_tapon",
+   "tipo": "e-cierre",
+   "ajustes": {
+    "heading": "La temporada de lluvias no espera",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
+    "button_text": "Elegir mi medida",
+    "button_link": "#comprar",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, revisé la página del tapón inflable y tengo una duda, ¿me pueden ayudar?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
+   },
+   "bloques": [
+    {
+     "id": "chip_1",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "coladera",
+      "text": "Sella la tubería al inflarlo"
+     }
+    },
+    {
+     "id": "chip_2",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "reloj",
+      "text": "Se coloca en minutos"
+     }
+    },
+    {
+     "id": "chip_3",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "palomita",
+      "text": "Reutilizable"
+     }
+    }
+   ]
   }
  ]
 }

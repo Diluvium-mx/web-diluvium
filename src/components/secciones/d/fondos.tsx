@@ -1,6 +1,6 @@
 import { texto } from "@/lib/contenido";
 
-// Fondos con diseño de la versión D (dueño, 8-dic-2026: eligió la propuesta B «Agua», sin palabras en el fondo y con más
+// Fondos con diseño de la versión B (dueño, 8-dic-2026: eligió la propuesta B «Agua», sin palabras en el fondo y con más
 // detalles). Ninguna parte de D se queda en texto sobre blanco: los fondos de siempre de la plantilla se pintan así, solo
 // en las piezas de D (fondoD) y en las compartidas cuando van dentro de D (DisenoD.tsx):
 //   «blanco» (o sin fondo) → «claro»: degradado azul muy suave, dos manchas de luz y una esquina de puntos.

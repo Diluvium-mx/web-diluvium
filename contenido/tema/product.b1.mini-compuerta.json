@@ -1,59 +1,33 @@
 {
- "fuente": "Ficha de la Mini Compuerta en la versión B1 (23-nov-2026), con los textos de su página en la tienda",
+ "fuente": "Versión B1 (25-nov-2026): Mini Compuerta (30 cm de alto).",
  "secciones": [
   {
-   "id": "landing_ficha_mini_b1",
-   "tipo": "landing-ficha",
+   "id": "d_ficha_mini",
+   "tipo": "d-ficha",
    "ajustes": {
     "producto": "mini-compuerta",
+    "badge": "Para filtraciones ligeras",
     "rating_text": "",
-    "sold_text": "",
     "heading": "",
-    "subheading": "No toda filtración de agua es una inundación. La Mini Compuerta detiene encharcamientos y filtraciones ligeras, como la lluvia que se mete por la puerta sin que sea una emergencia.",
-    "price_note": "Hasta 6 meses sin intereses con tarjeta de crédito",
-    "size_heading": "Elija su tamaño",
-    "measure_text": "¿Cómo medir?",
-    "helper_text": "¿Cuánto mide su entrada?",
-    "custom_text": "¿Necesita detener más agua?",
-    "custom_link_text": "Vea la compuerta estándar",
-    "custom_link": "/products/compuerta-anti-inundaciones",
-    "button_text": "Añadir al carrito",
-    "error_text": "Elija el tamaño de su entrada para continuar.",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20me%20interesa%20la%20Mini%20Compuerta%2C%20%C2%BFme%20ayudan%20con%20una%20duda%20antes%20de%20comprarla%3F",
-    "trust_heading": "",
-    "marketplace_text": "Encuéntrenos en",
-    "media_caption": "",
-    "gallery_style": "normal",
-    "include_product_media": false,
-    "sticky_bar": "al_bajar",
-    "sticky_text": "Elegir mi tamaño",
-    "measure_placeholder": "Ej. 95",
-    "fit_text": "Para su entrada de {cm} cm, la {tamano}",
-    "wider_text": "Su entrada necesita una compuerta hecha a su medida",
-    "wider_link_text": "Ver la hecha a la medida",
-    "narrower_text": "Su entrada de {cm} cm es más angosta que nuestra compuerta más chica",
-    "narrower_link_text": "Sí, revisar mi caso por WhatsApp",
-    "sold_out_text": "Agotado",
-    "whatsapp_button_text": "¿Dudas? Escríbanos por WhatsApp",
-    "drag_hint": "← Arrastre la línea →",
-    "sound_hint": "Toque para oír",
-    "video_heading": "¿Cómo medir su entrada?",
-    "steps_button": "Ver pasos clave",
-    "steps_heading": "3 pasos clave",
-    "back_button": "Volver al video",
-    "step_1": "Mida el ancho de su entrada",
-    "step_2": "Elija su tamaño",
-    "step_3": "Recíbala y colóquela",
-    "table_size": "Tamaño",
-    "table_width": "Ancho de entrada",
-    "discount_text": "-{porcentaje}% en descuento",
-    "narrow_message": "Hola, mi entrada mide {cm} cm, ¿qué compuerta me recomiendan?",
-    "fit_detail": "De {medidas}.",
-    "wider_detail": "Su entrada es más ancha que los tamaños estándar.",
-    "mini_text": "Para su entrada, la Mini Compuerta",
-    "mini_detail": "Su entrada es más angosta que la estándar. La Mini mide 30 cm de alto.",
-    "mini_link_text": "Ver la Mini Compuerta",
-    "narrower_detail": "¿Quiere que revisemos su caso?"
+    "text": "No toda filtración de agua es una inundación. La Mini Compuerta detiene encharcamientos y filtraciones ligeras, como la lluvia que se mete por la puerta sin que sea una emergencia.",
+    "photo_text": "Foto {n} de {total}",
+    "zoom_text": "Ampliar",
+    "close_text": "Cerrar",
+    "size_question": "¿Qué tan ancha es su entrada?",
+    "size_help": "Mídala de marco a marco y toque la que corresponda.",
+    "wider_text": "Más de 124 cm",
+    "wider_subtext": "Escríbanos y vemos su caso",
+    "wider_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20mi%20entrada%20mide%20m%C3%A1s%20de%20124%20cm%2C%20%C2%BFqu%C3%A9%20compuerta%20me%20recomiendan%3F",
+    "chosen_text": "Eligió la",
+    "add_button": "Añadir al carrito",
+    "sold_out": "Agotado",
+    "missing_text": "Primero elija su tamaño.",
+    "other_text": "¿Necesita detener más agua?",
+    "other_link": "/products/compuerta-anti-inundaciones",
+    "other_link_text": "Vea la compuerta estándar (50 cm)",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, me interesa la Mini Compuerta, ¿me ayudan con una duda antes de comprarla?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
     {
@@ -136,6 +110,54 @@
      }
     },
     {
+     "id": "chip_1",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "envio",
+      "text": "Envío gratis, llega en 3 a 5 días hábiles"
+     }
+    },
+    {
+     "id": "chip_2",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "garantia",
+      "text": "1 año de garantía por defectos de fábrica"
+     }
+    },
+    {
+     "id": "chip_3",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "pago",
+      "text": "Pago seguro con tarjeta o PayPal"
+     }
+    },
+    {
+     "id": "fact_1",
+     "tipo": "fact",
+     "ajustes": {
+      "value": "30 cm",
+      "text": "de alto"
+     }
+    },
+    {
+     "id": "fact_2",
+     "tipo": "fact",
+     "ajustes": {
+      "value": "10 min",
+      "text": "para colocarla"
+     }
+    },
+    {
+     "id": "fact_3",
+     "tipo": "fact",
+     "ajustes": {
+      "value": "5 a 7",
+      "text": "años de vida útil"
+     }
+    },
+    {
      "id": "point_1",
      "tipo": "point",
      "ajustes": {
@@ -155,108 +177,101 @@
      "ajustes": {
       "text": "Reutilizable, con vida útil de 5 a 7 años"
      }
-    },
-    {
-     "id": "trust_1",
-     "tipo": "trust",
-     "ajustes": {
-      "icon": "envio",
-      "heading": "Envío gratis",
-      "text": "Llega en 3 a 5 días hábiles"
-     }
-    },
-    {
-     "id": "trust_2",
-     "tipo": "trust",
-     "ajustes": {
-      "icon": "garantia",
-      "heading": "1 año de garantía",
-      "text": "Por defectos de fábrica"
-     }
-    },
-    {
-     "id": "trust_3",
-     "tipo": "trust",
-     "ajustes": {
-      "icon": "meses",
-      "heading": "Hasta 6 MSI",
-      "text": "Con tarjeta de crédito"
-     }
-    },
-    {
-     "id": "trust_4",
-     "tipo": "trust",
-     "ajustes": {
-      "icon": "pago",
-      "heading": "Pago seguro",
-      "text": "Tarjeta con Mercado Pago o PayPal"
-     }
     }
    ]
   },
   {
-   "id": "landing_pasos_mini_b1",
-   "tipo": "landing-pasos",
+   "id": "d_especificaciones_mini",
+   "tipo": "d-especificaciones",
    "ajustes": {
-    "fondo": "niebla",
-    "ola": "capas",
-    "producto": "mini-compuerta",
-    "heading": "3 pasos clave",
-    "button_text": "Ver tabla de medidas",
-    "layout": "tarjetas",
-    "table_heading": "Tabla de tamaños",
-    "table_note": "Mida el ancho de su entrada de marco a marco.",
-    "table_size": "Tamaño",
-    "table_width": "Ancho de entrada",
-    "table_image": "/media/files/tabla-tamanos-mini.png",
-    "table_image_alt": "Tabla de tamaños de la Mini Compuerta. A de 62 a 70 cm, B de 71 a 79, C de 80 a 88, D de 89 a 97, E de 98 a 106, F de 107 a 115 y G de 116 a 124 cm de ancho"
+    "fondo": "blanco",
+    "heading": "Medidas y materiales"
    },
    "bloques": [
     {
-     "id": "step_1",
-     "tipo": "step",
+     "id": "spec_1",
+     "tipo": "spec",
      "ajustes": {
-      "image": "/media/files/puerta_buena.jpg",
-      "alt": "Puerta con una flecha que marca el ancho, de marco a marco",
-      "heading": "Mida el ancho de su entrada",
-      "text": "De marco a marco o de pared a pared, con una cinta métrica.",
-      "focal": "50% 50%",
-      "zoom": 1.3
+      "label": "Para entradas de",
+      "value": "{desde} a {hasta} cm de ancho, en {tamanos} tamaños"
      }
     },
     {
-     "id": "step_2",
-     "tipo": "step",
+     "id": "spec_2",
+     "tipo": "spec",
      "ajustes": {
-      "alt": "Tabla de tamaños de la Mini Compuerta",
-      "heading": "Elija su tamaño",
-      "text": "Todos cuestan {precio}, con envío gratis."
+      "label": "Alto",
+      "value": "30 cm"
      }
     },
     {
-     "id": "step_3",
-     "tipo": "step",
+     "id": "spec_3",
+     "tipo": "spec",
      "ajustes": {
-      "image": "/media/files/Frame_603.jpg",
-      "alt": "Dibujo de una puerta con la compuerta colocada",
-      "heading": "Recíbala y colóquela",
-      "text": "Llega en 3 a 5 días hábiles y la coloca en 10 minutos.",
-      "focal": "50% 53%",
-      "zoom": 1.22
+      "label": "Para qué sirve",
+      "value": "Encharcamientos y filtraciones ligeras de agua"
+     }
+    },
+    {
+     "id": "spec_4",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Material",
+      "value": "Acero, con funda de neopreno impermeable y tira de hule en el contorno"
+     }
+    },
+    {
+     "id": "spec_5",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Marco que necesita",
+      "value": "De 4 cm; su entrada queda tal como está"
+     }
+    },
+    {
+     "id": "spec_6",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Colocación",
+      "value": "En unos 10 minutos; la quita cuando quiera o la deja colocada por meses"
+     }
+    },
+    {
+     "id": "spec_7",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Vida útil",
+      "value": "De 5 a 7 años, reutilizable"
+     }
+    },
+    {
+     "id": "spec_8",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Garantía",
+      "value": "1 año por defectos de fabricación"
+     }
+    },
+    {
+     "id": "spec_9",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Incluye",
+      "value": "La Mini Compuerta de acero expandible, su funda hecha a la medida, la tira de hule, una llave y un dado para los tornillos, y plastilina de secado rápido"
      }
     }
    ]
   },
   {
-   "id": "landing_preguntas_mini_b1",
-   "tipo": "landing-preguntas",
+   "id": "d_dudas_mini",
+   "tipo": "d-dudas",
    "ajustes": {
-    "heading": "Preguntas frecuentes",
-    "text": "",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20pregunta%20sobre%20la%20Mini%20Compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
-    "fondo": "blanco",
-    "ola": "larga",
-    "cards": true
+    "fondo": "gris",
+    "heading": "Las {n} dudas más comunes",
+    "other_question": "¿No está su duda?",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, tengo una pregunta sobre la Mini Compuerta, ¿me pueden ayudar?",
+    "whatsapp_text": "Escríbala por WhatsApp"
    },
    "bloques": [
     {
@@ -272,7 +287,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Qué incluye?",
-      "description": "<p>Trae todo lo necesario para instalarla. Incluye la Mini Compuerta de acero expandible, su funda hecha a la medida, una tira de hule que va al contorno para el sello hermético, una llave y un dado para ajustar los tornillos, y plastilina de secado rápido para sellar las esquinas.</p>"
+      "description": "<p>Trae la Mini Compuerta de acero expandible, su funda hecha a la medida, una tira de hule para el contorno que hace el sello hermético, una llave y un dado para ajustar los tornillos, y plastilina de secado rápido para sellar las esquinas. Es todo lo necesario para instalarla.</p>"
      }
     },
     {
@@ -310,37 +325,121 @@
    ]
   },
   {
-   "id": "landing_cierre_mini_b1",
-   "tipo": "landing-cierre",
+   "id": "d_otros_mini",
+   "tipo": "d-otros",
    "ajustes": {
-    "heading": "La temporada de lluvias no espera",
-    "text": "Proteja su entrada antes de la próxima tormenta.",
-    "rating_text": "",
-    "button_text": "Comprar",
-    "button_link": "#tamanos",
-    "whatsapp_text": "¿Otra duda? Escríbala por WhatsApp.",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20revis%C3%A9%20la%20p%C3%A1gina%20de%20la%20Mini%20Compuerta%20y%20tengo%20una%20duda%2C%20%C2%BFme%20pueden%20ayudar%3F",
-    "whatsapp_icon_end": true
+    "fondo": "blanco",
+    "heading": "Otros productos",
+    "from_text": "Desde",
+    "button_text": "Ver producto"
    },
    "bloques": [
     {
-     "id": "point_1",
-     "tipo": "point",
+     "id": "product_1",
+     "tipo": "product",
      "ajustes": {
+      "producto": "compuerta-anti-inundaciones",
+      "heading": "Compuerta anti-inundaciones",
+      "image": "/media/files/Frame697.jpg",
+      "alt": "Compuerta anti-inundaciones"
+     }
+    },
+    {
+     "id": "product_2",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "mini-compuerta",
+      "heading": "Mini compuerta (30 cm)",
+      "image": "/media/files/IMG1.jpg",
+      "alt": "Mini compuerta (30 cm)"
+     }
+    },
+    {
+     "id": "product_3",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "compuerta-anti-inundaciones-hecha-a-la-medida",
+      "heading": "Compuerta XXL a su medida",
+      "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
+      "alt": "Compuerta XXL a su medida"
+     }
+    },
+    {
+     "id": "product_4",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "tapon-inflable-anti-inundaciones",
+      "heading": "Tapón para coladera",
+      "image": "/media/products/Frame237.png",
+      "alt": "Tapón para coladera"
+     }
+    },
+    {
+     "id": "product_5",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "funda-de-repuesto-compuerta-anti-inundaciones",
+      "heading": "Funda de repuesto",
+      "image": "/media/products/6.Funda1.1_451c30d4-4312-433a-9e38-636f215c6816.png",
+      "alt": "Funda de repuesto"
+     }
+    },
+    {
+     "id": "product_6",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "accesorio-tira-de-hule-de-repuesto",
+      "heading": "Tira de hule de repuesto",
+      "image": "/media/products/Tiradehule.png",
+      "alt": "Tira de hule de repuesto"
+     }
+    },
+    {
+     "id": "product_7",
+     "tipo": "product",
+     "ajustes": {
+      "producto": "accesorio-plastilina-de-secado-rapido",
+      "heading": "Plastilina de secado rápido",
+      "image": "/media/products/Accesorio3.png",
+      "alt": "Plastilina de secado rápido"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d_cierre_mini",
+   "tipo": "d-cierre",
+   "ajustes": {
+    "heading": "La temporada de lluvias no espera",
+    "text": "Proteja su entrada antes de la próxima tormenta.",
+    "button_text": "Elegir mi tamaño",
+    "button_link": "#comprar",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, revisé la página de la Mini Compuerta y tengo una duda, ¿me pueden ayudar?",
+    "whatsapp_text": "Pregúntenos por WhatsApp"
+   },
+   "bloques": [
+    {
+     "id": "chip_1",
+     "tipo": "chip",
+     "ajustes": {
+      "icon": "gota",
       "text": "Para filtraciones ligeras"
      }
     },
     {
-     "id": "point_2",
-     "tipo": "point",
+     "id": "chip_2",
+     "tipo": "chip",
      "ajustes": {
-      "text": "Lista en 10 minutos, sin modificaciones costosas"
+      "icon": "reloj",
+      "text": "Lista en 10 minutos, a presión"
      }
     },
     {
-     "id": "point_3",
-     "tipo": "point",
+     "id": "chip_3",
+     "tipo": "chip",
      "ajustes": {
+      "icon": "garantia",
       "text": "Garantía de 1 año"
      }
     }

@@ -1,33 +1,55 @@
-# Cómo se reparten los chats de la página (desde el 8-dic-2026)
+# Cómo se reparten los chats de la página (desde el 8-dic-2026; letras nuevas el 9-dic-2026)
 
-El dueño reordenó los chats el 8-dic-2026 para trabajar las 6 versiones al mismo tiempo sin que se pisen.
+El dueño reordenó los chats el 8-dic-2026 para trabajar las versiones al mismo tiempo sin que se pisen.
+
+## Las versiones (dueño, 9-dic-2026)
+
+Solo **3 versiones** van a las pruebas en vivo: **A, B y C**. Se trabajan solo esas. Las demás quedan **en pausa**, con
+su chat archivado o sin trabajo, y siguen el abecedario (F, G, H…). La copia de la tienda de hoy es la **versión 0**:
+sirve de referencia y no entra en las pruebas.
+
+| Ahora | Antes | Dirección | Estado | Carpeta del código (no cambió de nombre) |
+|---|---|---|---|---|
+| **0** | A | `/v/0` | La tienda de hoy, fuera de las pruebas | las piezas de la tienda |
+| **A1** | C1 | `/v/a1` | En las pruebas | `src/components/secciones/c/` |
+| **B1** | D1 | `/v/b1` | En las pruebas | `src/components/secciones/d/` |
+| **C1** | E1 | `/v/c1` | En las pruebas | `src/components/secciones/e/` |
+| **F1** | B1 | `/v/f1` | En pausa | `src/components/secciones/landing/` |
+| **G1** | F1 | `/v/g1` | En pausa | `src/components/secciones/f/` |
+| **H1** | G1 | `/v/h1` | En pausa | `src/components/g/` |
+
+Las carpetas del código, los «tipos» de sección (`c-ficha`, `d-asistente`, `e-pila`, `f-configurador`, `landing-…`) y
+los nombres de componentes (`FichaC`, `PortadaD`, `MarcoG`…) se quedaron con su letra vieja para no romper nada: la
+tabla dice de qué versión es cada uno. Las plantillas (`contenido/tema/*.a1*.json`…), las direcciones, el Mapa
+(A1-P2.4…), el administrador, el editor y las hojas (`docs/versiones/<v>.md`) ya usan la letra nueva. Los apuntes
+viejos (`docs/versiones/notas/`, catálogos de fotos y códigos de foto como E1, C2 o G21) se quedan como estaban.
 
 ## Los chats
 
 | Chat | Qué hace | Qué toca |
 |---|---|---|
 | **Web – Coordinación** | Guarda en git y sube a GitHub cuando el dueño lo pide, publica la copia de prueba, baja todo el administrador, pasa a todos los chats las reglas nuevas del dueño y abre o archiva chats. | Los archivos que se generan solos, `docs/sesiones.md`, `docs/cro.md` y las reglas. |
-| **Web B – Diseño** … **Web G – Diseño** | Una versión cada uno. Empieza por la revisión de CRO (`docs/cro.md`) de su portada y su ficha, luego las demás páginas. | Solo los archivos de su versión (abajo). |
+| **Web A – Diseño**, **Web B – Diseño** y **Web C – Diseño** | Una versión cada uno (las de las pruebas). Los de F, G y H están en pausa. Empieza por la revisión de CRO (`docs/cro.md`) de su portada y su ficha, luego las demás páginas. | Solo los archivos de su versión (abajo). |
 | **Web X – Fotos** | Lo abre su chat de diseño cuando hacen falta fotos, con `start_session`, debajo de él. Hace, retoca o elige fotos con la skill `fotos-arcads`. | Solo `docs/imagenes/` y las fotos nuevas en `public/media/arcads/aprobadas/`. Nunca la página. |
 | **Web – Fotos comunes** | Las fotos que usan varias versiones (el empleado de unos 40 años en Nosotros y Contacto, el kit de evacuación, el recorte del empleado). | Igual que un chat de fotos. |
 
-Cada chat tiene su hoja: `docs/versiones/<v>.md` (b, c, d, e, f, g y `comunes`). Ahí está su estado, sus pendientes
+Cada chat tiene su hoja: `docs/versiones/<v>.md` (a, b, c; en pausa f, g, h; y `comunes`). Ahí está su estado, sus pendientes
 y lo que el dueño ya decidió. Al empezar, el chat la lee. Al terminar cada ronda, la pone al día.
 
-Cuando un chat se hace muy largo, se abre otro con el mismo nombre y un número («Web C – Diseño 2») que empieza
+Cuando un chat se hace muy largo, se abre otro con el mismo nombre y un número («Web A – Diseño 2») que empieza
 leyendo la hoja. El viejo se archiva.
 
 ## Qué archivos son de cada versión
 
-- **B**: `contenido/tema/*.b1*.json` y `src/components/secciones/landing/`.
-- **C**: `contenido/tema/*.c1*.json` y `src/components/secciones/c/`.
-- **D**: `contenido/tema/*.d1*.json` y `src/components/secciones/d/`.
-- **E**: `contenido/tema/*.e1*.json` y `src/components/secciones/e/`.
-- **F**: `contenido/tema/*.f1*.json` y `src/components/secciones/f/`.
-- **G**: `src/components/g/` (código fijo, no está en el administrador ni en el editor).
+- **A**: `contenido/tema/*.a1*.json` y `src/components/secciones/c/`.
+- **B**: `contenido/tema/*.b1*.json` y `src/components/secciones/d/`.
+- **C**: `contenido/tema/*.c1*.json` y `src/components/secciones/e/`.
+- **F** (pausa): `contenido/tema/*.f1*.json` y `src/components/secciones/landing/`.
+- **G** (pausa): `contenido/tema/*.g1*.json` y `src/components/secciones/f/`.
+- **H** (pausa): `src/components/g/` (código fijo, no está en el administrador ni en el editor).
 
-Piezas que usan varias versiones: `secciones/cd/` (C, D y E), `c/ListaResenasC.tsx` (C, D y E), `landing/` (B, y G
-toma el encabezado y el pie de B), `MarcoSitio`, `carrito/`, `pago/`. Si un chat necesita cambiar una pieza
+Piezas que usan varias versiones: `secciones/cd/` (A, B y C), `c/ListaResenasC.tsx` (A, B y C), `landing/` (F; A, B
+y C toman sus textos de `landing/textos.ts`, y H toma el encabezado y el pie de F), `MarcoSitio`, `carrito/`, `pago/`. Si un chat necesita cambiar una pieza
 compartida, agrega una opción nueva que por omisión deja todo igual y revisa en las otras versiones que no cambió
 nada. Si no se puede, le avisa al dueño antes.
 
@@ -43,8 +65,8 @@ nada. Si no se puede, le avisa al dueño antes.
    `next/font/google`) y las pone en su propio contenedor con las variables `--font-titulo` y `--font-texto`. Nunca en
    `src/app/(versiones)/layout.tsx` ni en `globals.css`, que son de todas. Solo letras gratis para uso comercial
    (Google Fonts). Así las piezas compartidas de `cd/` toman las letras de cada versión.
-4. **Administrador.** Cada chat carga solo sus plantillas (`--reemplazar=index.c1,product.c1`) y baja solo su versión
-   (`npm run admin:exportar -- --version c1`). La bajada completa la hace solo Coordinación.
+4. **Administrador.** Cada chat carga solo sus plantillas (`--reemplazar=index.a1,product.a1`) y baja solo su versión
+   (`npm run admin:exportar -- --version a1`). La bajada completa la hace solo Coordinación.
 5. **Git.** Nada se guarda sin el OK del dueño. Cuando el dueño lo pide en un chat de diseño, ese chat guarda solo
    sus archivos, nombrándolos uno por uno (`git add <archivo>`, nunca `git add -A` ni `git add .`). Lo que es de
    todos lo guarda Coordinación. Cuando Coordinación junta una ronda de cambios generales, cada chat le manda con

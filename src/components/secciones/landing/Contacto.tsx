@@ -1,4 +1,4 @@
-// Sección «landing-contacto»: las formas de contacto de Diluvium (página Contacto de B1). A la izquierda (arriba en el
+// Sección «landing-contacto»: las formas de contacto de Diluvium (página Contacto de F1). A la izquierda (arriba en el
 // celular) cada canal en su tarjeta, que se toca para escribir, llamar o ver el mapa; a la derecha el formulario, que
 // hace lo mismo que el de la tienda de hoy (FormularioVersion). Los canales son piezas «channel» con su ícono
 // (whatsapp, telefono, correo, ubicacion u horario), título, texto y enlace.

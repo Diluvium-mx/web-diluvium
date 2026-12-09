@@ -1,7 +1,7 @@
 // Sección «c-historias»: «Así funciona, paso a paso». Desde el 25-nov-2026 (40-60 años) ya no son historias que pasan
 // solas: los 4 pasos van uno abajo de otro, cada uno con su foto, un número grande, el título y el texto, para leerlos
 // con calma. En computadora, de dos en dos. Piezas «slide»: foto, título y texto.
-// Desde el 9-dic-2026 (revisión de ventas, C1-I5 medía más de 2 pantallas) en el celular también van de dos en dos,
+// Desde el 9-dic-2026 (revisión de ventas, A1-I5 medía más de 2 pantallas) en el celular también van de dos en dos,
 // con la foto cuadrada y el número encima de la foto, para que los 4 pasos quepan en una pantalla.
 
 import Image from "next/image";

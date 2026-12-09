@@ -4,7 +4,7 @@ import { plantilla } from "@/lib/contenido";
 import { VERSIONES, version, type Version } from "@/lib/versiones";
 import { MarcoVersion } from "../../../../MarcoVersion";
 
-// Contacto y Nosotros de una versión B (/v/b1/pages/contact y /v/b1/pages/nosotros; 23-nov-2026). Misma dirección que
+// Contacto y Nosotros de una versión F (/v/f1/pages/contact y /v/f1/pages/nosotros; 23-nov-2026). Misma dirección que
 // en la tienda, dentro de la versión. Solo las versiones con «paginas»; nunca se indexan.
 
 const PAGINAS: Record<string, { clave: "contacto" | "nosotros"; titulo: string }> = {

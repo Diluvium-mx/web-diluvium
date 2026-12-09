@@ -2,7 +2,7 @@
 
 // Los 3 pasos para comprar la compuerta (21-nov-2026, dueño): 1 «Mide el ancho de tu entrada» con el dibujo,
 // 2 «Elige tu tamaño» con la tabla de tamaños y una flecha que la recorre de arriba abajo, y 3 «Recíbela y colócala».
-// Va en la ventana de «¿Cómo medir?» (Ver pasos clave) y, cuando el dueño elija diseño, en la parte de pasos (B1-P5).
+// Va en la ventana de «¿Cómo medir?» (Ver pasos clave) y, cuando el dueño elija diseño, en la parte de pasos (F1-P5).
 // Tres diseños para elegir: «a» tarjetas, «b» línea de pasos, «c» deslizable. La tabla sale del catálogo (siempre
 // con las medidas reales).
 
@@ -18,14 +18,14 @@ export type TamanoPaso = {
   /** Con enlace, la fila lleva a la ficha con ese tamaño ya elegido. */
   enlace?: string;
   id?: number;
-  /** Con «eleccion» (Portada de B1, dueño 9-dic-2026), tocar el tamaño no se va a la ficha: abajo de la tabla se despliega
+  /** Con «eleccion» (Portada de F1, dueño 9-dic-2026), tocar el tamaño no se va a la ficha: abajo de la tabla se despliega
    *  la compuerta de ese tamaño, como al escribir la medida en la ficha, con su botón para verla. */
   eleccion?: { frase: string; detalle: string; boton: string; foto: string; recorte: boolean };
 };
-/** La tabla de tamaños como foto (Mini de B1, 24-nov-2026: su tabla A–G), en lugar de la tabla con la flecha. */
+/** La tabla de tamaños como foto (Mini de F1, 24-nov-2026: su tabla A–G), en lugar de la tabla con la flecha. */
 export type FotoTabla = { src: string; alt: string; ancho: number; alto: number; estilo?: CSSProperties; marca?: Record<string, string> };
 export type VariantePasos = "a" | "b" | "c";
-/** Un paso: su título y su dibujo (o la tabla de tamaños). En la página (B1-P5) salen de la plantilla. */
+/** Un paso: su título y su dibujo (o la tabla de tamaños). En la página (F1-P5) salen de la plantilla. */
 export type PasoMedir = {
   titulo: string;
   imagen?: string;
@@ -127,7 +127,7 @@ export function TablaAnimada({ tamanos, columnas = ["Tamaño", "Ancho de entrada
   );
 }
 
-/** La tabla de tamaños sin la flecha (Portada 184 de B1, dueño 3-dic-2026). Desde el 9-dic-2026 (dueño) tocar un tamaño
+/** La tabla de tamaños sin la flecha (Portada 184 de F1, dueño 3-dic-2026). Desde el 9-dic-2026 (dueño) tocar un tamaño
  *  ya no se va a la página del producto: se marca la fila y abajo se despliega la compuerta de ese tamaño (el mismo sello
  *  de «¿Cuánto mide su entrada?» de la ficha, con su animación) y un botón para verla con ese tamaño elegido. En la propia
  *  página del producto lo elige ahí mismo. */
@@ -170,7 +170,7 @@ function TablaEnlaces({ tamanos, columnas = ["Tamaño", "Ancho de entrada"] }: {
                       href={t.enlace}
                       data-evento="elige_tamano"
                       onClick={(e) => {
-                        // En la página del producto (Producto de B1, dueño 3-dic-2026) no se recarga: se elige ese tamaño ahí
+                        // En la página del producto (Producto de F1, dueño 3-dic-2026) no se recarga: se elige ese tamaño ahí
                         // mismo y baja a los tamaños.
                         if (t.id === undefined || !document.getElementById("tamanos")) return;
                         e.preventDefault();

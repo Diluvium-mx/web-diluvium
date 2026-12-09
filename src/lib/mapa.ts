@@ -2,10 +2,10 @@
 // usa el editor local para mostrar y cambiar cada campo. Los nombres salen solos del contenido (contenido/tema/*.json)
 // y del esquema del administrador, así que siempre coinciden con la página.
 //
-//   B1-P3        versión B1 › Producto › sección 3 (contando desde arriba; el encabezado es la 1)
-//   B1-P3.4      el campo 4 de esa sección (en el orden en que está en el archivo)
-//   B1-P3.b2     la pieza 2 de esa sección (una foto de la galería, una reseña, un beneficio…)
-//   B1-P3.b2.1   el campo 1 de esa pieza
+//   F1-P3        versión F1 › Producto › sección 3 (contando desde arriba; el encabezado es la 1)
+//   F1-P3.4      el campo 4 de esa sección (en el orden en que está en el archivo)
+//   F1-P3.b2     la pieza 2 de esa sección (una foto de la galería, una reseña, un beneficio…)
+//   F1-P3.b2.1   el campo 1 de esa pieza
 //   «I» es la portada (Inicio) y «P» el producto.
 //
 // Para encontrar un nombre: contenido/tema/<archivo>.json › secciones[3-1] › ajustes (clave 4 en orden) o
@@ -25,9 +25,36 @@ export type Esquema = {
 
 /** Páginas que tienen mapa y se editan en el editor local. */
 export const PAGINAS_MAPA = {
+  "index.f1": { version: "F1", letra: "I", nombre: "Portada", ruta: "/v/f1" },
+  "product.f1": { version: "F1", letra: "P", nombre: "Producto", ruta: "/v/f1/products/compuerta-anti-inundaciones" },
+  // Las demás páginas de F1 (23-nov-2026).
+  "collection.f1": { version: "F1", letra: "L", nombre: "Productos", ruta: "/v/f1/collections/all-products" },
+  "product.f1.mini-compuerta": { version: "F1", letra: "M", nombre: "Mini", ruta: "/v/f1/products/mini-compuerta" },
+  "product.f1.medida-especial": { version: "F1", letra: "X", nombre: "XXL", ruta: "/v/f1/products/compuerta-anti-inundaciones-hecha-a-la-medida" },
+  "product.f1.tapon-inflable": { version: "F1", letra: "T", nombre: "Tapón", ruta: "/v/f1/products/tapon-inflable-anti-inundaciones" },
+  "product.f1.funda": { version: "F1", letra: "F", nombre: "Funda", ruta: "/v/f1/products/funda-de-repuesto-compuerta-anti-inundaciones" },
+  "product.f1.tira": { version: "F1", letra: "H", nombre: "Tira de hule", ruta: "/v/f1/products/accesorio-tira-de-hule-de-repuesto" },
+  "product.f1.plastilina": { version: "F1", letra: "S", nombre: "Plastilina", ruta: "/v/f1/products/accesorio-plastilina-de-secado-rapido" },
+  "page.contact.f1": { version: "F1", letra: "C", nombre: "Contacto", ruta: "/v/f1/pages/contact" },
+  "page.nosotros.f1": { version: "F1", letra: "N", nombre: "Nosotros", ruta: "/v/f1/pages/nosotros" },
+  "blog.f1": { version: "F1", letra: "B", nombre: "Blog", ruta: "/v/f1/blogs/blog" },
+  "article.f1": { version: "F1", letra: "A", nombre: "Artículo", ruta: "/v/f1/blogs/blog/por-que-aumentan-las-inundaciones-en-nuestras-ciudades" },
+  // Versión A (24-nov-2026) y D (25-nov-2026): cada una con todas las páginas; cada una tiene su editor (/editor/c, /editor/d).
+  "index.a1": { version: "A1", letra: "I", nombre: "Portada", ruta: "/v/a1" },
+  "product.a1": { version: "A1", letra: "P", nombre: "Producto", ruta: "/v/a1/products/compuerta-anti-inundaciones" },
+  "collection.a1": { version: "A1", letra: "L", nombre: "Productos", ruta: "/v/a1/collections/all-products" },
+  "product.a1.mini-compuerta": { version: "A1", letra: "M", nombre: "Mini", ruta: "/v/a1/products/mini-compuerta" },
+  "product.a1.medida-especial": { version: "A1", letra: "X", nombre: "XXL", ruta: "/v/a1/products/compuerta-anti-inundaciones-hecha-a-la-medida" },
+  "product.a1.tapon-inflable": { version: "A1", letra: "T", nombre: "Tapón", ruta: "/v/a1/products/tapon-inflable-anti-inundaciones" },
+  "product.a1.funda": { version: "A1", letra: "F", nombre: "Funda", ruta: "/v/a1/products/funda-de-repuesto-compuerta-anti-inundaciones" },
+  "product.a1.tira": { version: "A1", letra: "H", nombre: "Tira de hule", ruta: "/v/a1/products/accesorio-tira-de-hule-de-repuesto" },
+  "product.a1.plastilina": { version: "A1", letra: "S", nombre: "Plastilina", ruta: "/v/a1/products/accesorio-plastilina-de-secado-rapido" },
+  "page.contact.a1": { version: "A1", letra: "C", nombre: "Contacto", ruta: "/v/a1/pages/contact" },
+  "page.nosotros.a1": { version: "A1", letra: "N", nombre: "Nosotros", ruta: "/v/a1/pages/nosotros" },
+  "blog.a1": { version: "A1", letra: "B", nombre: "Blog", ruta: "/v/a1/blogs/blog" },
+  "article.a1": { version: "A1", letra: "A", nombre: "Artículo", ruta: "/v/a1/blogs/blog/por-que-aumentan-las-inundaciones-en-nuestras-ciudades" },
   "index.b1": { version: "B1", letra: "I", nombre: "Portada", ruta: "/v/b1" },
   "product.b1": { version: "B1", letra: "P", nombre: "Producto", ruta: "/v/b1/products/compuerta-anti-inundaciones" },
-  // Las demás páginas de B1 (23-nov-2026).
   "collection.b1": { version: "B1", letra: "L", nombre: "Productos", ruta: "/v/b1/collections/all-products" },
   "product.b1.mini-compuerta": { version: "B1", letra: "M", nombre: "Mini", ruta: "/v/b1/products/mini-compuerta" },
   "product.b1.medida-especial": { version: "B1", letra: "X", nombre: "XXL", ruta: "/v/b1/products/compuerta-anti-inundaciones-hecha-a-la-medida" },
@@ -39,7 +66,7 @@ export const PAGINAS_MAPA = {
   "page.nosotros.b1": { version: "B1", letra: "N", nombre: "Nosotros", ruta: "/v/b1/pages/nosotros" },
   "blog.b1": { version: "B1", letra: "B", nombre: "Blog", ruta: "/v/b1/blogs/blog" },
   "article.b1": { version: "B1", letra: "A", nombre: "Artículo", ruta: "/v/b1/blogs/blog/por-que-aumentan-las-inundaciones-en-nuestras-ciudades" },
-  // Versión C (24-nov-2026) y D (25-nov-2026): cada una con todas las páginas; cada una tiene su editor (/editor/c, /editor/d).
+  // Versión C (1-dic-2026), con su editor (/editor/e).
   "index.c1": { version: "C1", letra: "I", nombre: "Portada", ruta: "/v/c1" },
   "product.c1": { version: "C1", letra: "P", nombre: "Producto", ruta: "/v/c1/products/compuerta-anti-inundaciones" },
   "collection.c1": { version: "C1", letra: "L", nombre: "Productos", ruta: "/v/c1/collections/all-products" },
@@ -53,36 +80,9 @@ export const PAGINAS_MAPA = {
   "page.nosotros.c1": { version: "C1", letra: "N", nombre: "Nosotros", ruta: "/v/c1/pages/nosotros" },
   "blog.c1": { version: "C1", letra: "B", nombre: "Blog", ruta: "/v/c1/blogs/blog" },
   "article.c1": { version: "C1", letra: "A", nombre: "Artículo", ruta: "/v/c1/blogs/blog/por-que-aumentan-las-inundaciones-en-nuestras-ciudades" },
-  "index.d1": { version: "D1", letra: "I", nombre: "Portada", ruta: "/v/d1" },
-  "product.d1": { version: "D1", letra: "P", nombre: "Producto", ruta: "/v/d1/products/compuerta-anti-inundaciones" },
-  "collection.d1": { version: "D1", letra: "L", nombre: "Productos", ruta: "/v/d1/collections/all-products" },
-  "product.d1.mini-compuerta": { version: "D1", letra: "M", nombre: "Mini", ruta: "/v/d1/products/mini-compuerta" },
-  "product.d1.medida-especial": { version: "D1", letra: "X", nombre: "XXL", ruta: "/v/d1/products/compuerta-anti-inundaciones-hecha-a-la-medida" },
-  "product.d1.tapon-inflable": { version: "D1", letra: "T", nombre: "Tapón", ruta: "/v/d1/products/tapon-inflable-anti-inundaciones" },
-  "product.d1.funda": { version: "D1", letra: "F", nombre: "Funda", ruta: "/v/d1/products/funda-de-repuesto-compuerta-anti-inundaciones" },
-  "product.d1.tira": { version: "D1", letra: "H", nombre: "Tira de hule", ruta: "/v/d1/products/accesorio-tira-de-hule-de-repuesto" },
-  "product.d1.plastilina": { version: "D1", letra: "S", nombre: "Plastilina", ruta: "/v/d1/products/accesorio-plastilina-de-secado-rapido" },
-  "page.contact.d1": { version: "D1", letra: "C", nombre: "Contacto", ruta: "/v/d1/pages/contact" },
-  "page.nosotros.d1": { version: "D1", letra: "N", nombre: "Nosotros", ruta: "/v/d1/pages/nosotros" },
-  "blog.d1": { version: "D1", letra: "B", nombre: "Blog", ruta: "/v/d1/blogs/blog" },
-  "article.d1": { version: "D1", letra: "A", nombre: "Artículo", ruta: "/v/d1/blogs/blog/por-que-aumentan-las-inundaciones-en-nuestras-ciudades" },
-  // Versión E (1-dic-2026), con su editor (/editor/e).
-  "index.e1": { version: "E1", letra: "I", nombre: "Portada", ruta: "/v/e1" },
-  "product.e1": { version: "E1", letra: "P", nombre: "Producto", ruta: "/v/e1/products/compuerta-anti-inundaciones" },
-  "collection.e1": { version: "E1", letra: "L", nombre: "Productos", ruta: "/v/e1/collections/all-products" },
-  "product.e1.mini-compuerta": { version: "E1", letra: "M", nombre: "Mini", ruta: "/v/e1/products/mini-compuerta" },
-  "product.e1.medida-especial": { version: "E1", letra: "X", nombre: "XXL", ruta: "/v/e1/products/compuerta-anti-inundaciones-hecha-a-la-medida" },
-  "product.e1.tapon-inflable": { version: "E1", letra: "T", nombre: "Tapón", ruta: "/v/e1/products/tapon-inflable-anti-inundaciones" },
-  "product.e1.funda": { version: "E1", letra: "F", nombre: "Funda", ruta: "/v/e1/products/funda-de-repuesto-compuerta-anti-inundaciones" },
-  "product.e1.tira": { version: "E1", letra: "H", nombre: "Tira de hule", ruta: "/v/e1/products/accesorio-tira-de-hule-de-repuesto" },
-  "product.e1.plastilina": { version: "E1", letra: "S", nombre: "Plastilina", ruta: "/v/e1/products/accesorio-plastilina-de-secado-rapido" },
-  "page.contact.e1": { version: "E1", letra: "C", nombre: "Contacto", ruta: "/v/e1/pages/contact" },
-  "page.nosotros.e1": { version: "E1", letra: "N", nombre: "Nosotros", ruta: "/v/e1/pages/nosotros" },
-  "blog.e1": { version: "E1", letra: "B", nombre: "Blog", ruta: "/v/e1/blogs/blog" },
-  "article.e1": { version: "E1", letra: "A", nombre: "Artículo", ruta: "/v/e1/blogs/blog/por-que-aumentan-las-inundaciones-en-nuestras-ciudades" },
-  // Versión F (4-dic-2026), con su editor (/editor/f). Una sola ficha para todos los productos.
-  "index.f1": { version: "F1", letra: "I", nombre: "Portada", ruta: "/v/f1" },
-  "product.f1": { version: "F1", letra: "P", nombre: "Producto", ruta: "/v/f1/products/compuerta-anti-inundaciones" },
+  // Versión G (4-dic-2026), con su editor (/editor/f). Una sola ficha para todos los productos.
+  "index.g1": { version: "G1", letra: "I", nombre: "Portada", ruta: "/v/g1" },
+  "product.g1": { version: "G1", letra: "P", nombre: "Producto", ruta: "/v/g1/products/compuerta-anti-inundaciones" },
 } as const;
 export type ArchivoMapa = keyof typeof PAGINAS_MAPA;
 
@@ -91,7 +91,7 @@ export function esArchivoMapa(x: unknown): x is ArchivoMapa {
 }
 
 /** Páginas que usan una sola plantilla para varias direcciones: cada artículo del blog (24-nov-2026). */
-const PREFIJOS: Partial<Record<ArchivoMapa, string>> = { "article.b1": "/v/b1/blogs/blog/", "article.c1": "/v/c1/blogs/blog/", "article.d1": "/v/d1/blogs/blog/", "article.e1": "/v/e1/blogs/blog/" };
+const PREFIJOS: Partial<Record<ArchivoMapa, string>> = { "article.f1": "/v/f1/blogs/blog/", "article.a1": "/v/a1/blogs/blog/", "article.b1": "/v/b1/blogs/blog/", "article.c1": "/v/c1/blogs/blog/" };
 
 /** ¿De qué plantilla es una dirección? La de la pestaña o, para los artículos, cualquiera de ellos. */
 export function archivoDeRuta(ruta: string | null): ArchivoMapa | undefined {

@@ -1,6 +1,6 @@
 "use client";
 
-// Fotos fijas que se deslizan (dueño, 8-dic-2026): debajo de «Lo que está en juego» (C1-I3) ya no va el carrusel que
+// Fotos fijas que se deslizan (dueño, 8-dic-2026): debajo de «Lo que está en juego» (A1-I3) ya no va el carrusel que
 // gira de la primera pantalla. Cada foto se ve completa, de lado a lado de la sección, y se cambia deslizando el dedo
 // o con las flechas de abajo. La caja es horizontal (16 de ancho por 9 de alto), como las fotos, para que no se
 // recorte nada. Se usa también en el título de Nosotros.

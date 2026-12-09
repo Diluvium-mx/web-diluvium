@@ -4,7 +4,7 @@ import { plantilla } from "@/lib/contenido";
 import { VERSIONES, version } from "@/lib/versiones";
 import { MarcoVersion } from "../../../../MarcoVersion";
 
-// Página Productos de una versión B (/v/b1/collections/all-products, el «Productos» del menú; 23-nov-2026).
+// Página Productos de una versión F (/v/f1/collections/all-products, el «Productos» del menú; 23-nov-2026).
 
 const COLECCIONES = ["all-products"];
 

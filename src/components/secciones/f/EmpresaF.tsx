@@ -1,6 +1,6 @@
 // Sección «f-empresa»: quiénes somos y los premios, en la portada de F (dueño, 7-dic-2026: la portada muestra solo el
 // negocio y la empresa; docs/investigacion-portada-y-producto.md › decisión 8, opción E). Arriba, la historia corta de
-// Diluvium en Los Mochis con la foto del taller y el enlace a toda la historia en Nosotros (los mismos textos de B1-I7).
+// Diluvium en Los Mochis con la foto del taller y el enlace a toda la historia en Nosotros (los mismos textos de F1-I7).
 // Abajo, la tira de reconocimientos (piezas «award»: foto, título y de quién es; con «video», el botón que abre el
 // programa en una ventana, como el sello de Shark Tank de la ficha). En el celular, los premios van de dos en dos.
 

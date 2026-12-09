@@ -123,7 +123,7 @@ const PIEZAS: Record<string, PiezaSeccion> = {
   "landing-cierre": CierreVersion,
   "landing-pie": PieVersion,
   "landing-ficha": FichaVersion,
-  // Páginas nuevas de B1 (23-nov-2026): Contacto, Nosotros, Blog, artículo y Productos.
+  // Páginas nuevas de F1 (23-nov-2026): Contacto, Nosotros, Blog, artículo y Productos.
   "landing-titulo": TituloVersion,
   "landing-productos": ProductosVersion,
   "landing-contacto": ContactoVersion,
@@ -134,7 +134,7 @@ const PIEZAS: Record<string, PiezaSeccion> = {
   "landing-articulo": ArticuloVersion,
   "landing-caja": CajaVersion,
   "landing-video": VideoPaginaVersion,
-  // Versión C (24-nov-2026): partes completamente nuevas (src/components/secciones/c). Desde el 8-dic-2026 cada pieza
+  // Versión A (24-nov-2026): partes completamente nuevas (src/components/secciones/c). Desde el 8-dic-2026 cada pieza
   // «c-…» va dentro del contenedor de letras y fondos de C (c/DisenoC.tsx); las demás versiones no cambian.
   ...conDisenoC({
   "c-encabezado": EncabezadoC,
@@ -155,9 +155,9 @@ const PIEZAS: Record<string, PiezaSeccion> = {
   ...PIEZAS_CD,
   }),
   ...PIEZAS_D,
-  // Versión E (1-dic-2026): src/components/secciones/e.
+  // Versión C (1-dic-2026): src/components/secciones/e.
   ...PIEZAS_E,
-  // Versión F (4-dic-2026): src/components/secciones/f.
+  // Versión G (4-dic-2026): src/components/secciones/f.
   ...PIEZAS_F,
 };
 

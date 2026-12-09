@@ -12,12 +12,26 @@ import { EnlacesVersion } from "@/components/secciones/landing/EnlacesVersion";
 import { PastillaVersion } from "../../../../PastillaVersion";
 import { MarcoVersion } from "../../../../MarcoVersion";
 
-// La ficha del producto dentro de una versión: /v/a/products/<producto> es la ficha de hoy con el marco de la tienda;
-// /v/b1/products/<producto>… es la ficha nueva de cada versión (contenido/tema/product.<versión>.json), que nace del
+// La ficha del producto dentro de una versión: /v/0/products/<producto> es la ficha de hoy con el marco de la tienda;
+// /v/f1/products/<producto>… es la ficha nueva de cada versión (contenido/tema/product.<versión>.json), que nace del
 // mapa de calor del 11-nov-2026. Las dos llevan la medición con la etiqueta de su versión. Nunca se indexan.
 
 /** Archivo de cada ficha en contenido/tema (para el mapa «?mapa» y el editor local). */
 const ARCHIVO_FICHA: Partial<Record<string, string>> = {
+  "producto.f1": "product.f1",
+  "producto.f1.mini": "product.f1.mini-compuerta",
+  "producto.f1.medida": "product.f1.medida-especial",
+  "producto.f1.tapon": "product.f1.tapon-inflable",
+  "producto.f1.funda": "product.f1.funda",
+  "producto.f1.tira": "product.f1.tira",
+  "producto.f1.plastilina": "product.f1.plastilina",
+  "producto.a1": "product.a1",
+  "producto.a1.mini": "product.a1.mini-compuerta",
+  "producto.a1.medida": "product.a1.medida-especial",
+  "producto.a1.tapon": "product.a1.tapon-inflable",
+  "producto.a1.funda": "product.a1.funda",
+  "producto.a1.tira": "product.a1.tira",
+  "producto.a1.plastilina": "product.a1.plastilina",
   "producto.b1": "product.b1",
   "producto.b1.mini": "product.b1.mini-compuerta",
   "producto.b1.medida": "product.b1.medida-especial",
@@ -32,21 +46,7 @@ const ARCHIVO_FICHA: Partial<Record<string, string>> = {
   "producto.c1.funda": "product.c1.funda",
   "producto.c1.tira": "product.c1.tira",
   "producto.c1.plastilina": "product.c1.plastilina",
-  "producto.d1": "product.d1",
-  "producto.d1.mini": "product.d1.mini-compuerta",
-  "producto.d1.medida": "product.d1.medida-especial",
-  "producto.d1.tapon": "product.d1.tapon-inflable",
-  "producto.d1.funda": "product.d1.funda",
-  "producto.d1.tira": "product.d1.tira",
-  "producto.d1.plastilina": "product.d1.plastilina",
-  "producto.e1": "product.e1",
-  "producto.e1.mini": "product.e1.mini-compuerta",
-  "producto.e1.medida": "product.e1.medida-especial",
-  "producto.e1.tapon": "product.e1.tapon-inflable",
-  "producto.e1.funda": "product.e1.funda",
-  "producto.e1.tira": "product.e1.tira",
-  "producto.e1.plastilina": "product.e1.plastilina",
-  "producto.f1": "product.f1",
+  "producto.g1": "product.g1",
 };
 
 export function generateStaticParams() {

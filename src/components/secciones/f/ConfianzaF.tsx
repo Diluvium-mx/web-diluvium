@@ -1,4 +1,4 @@
-// Sección «f-confianza»: debajo del configurador de F (dueño, 7-dic-2026: revisión de portada y ficha, F1-P2). Tres
+// Sección «f-confianza»: debajo del configurador de F (dueño, 7-dic-2026: revisión de portada y ficha, G1-P2). Tres
 // reseñas con la foto que mandó el cliente y el aviso de garantía completo, para quien todavía duda antes de comprar.
 // Sirve para todos los productos: primero salen las reseñas de 5 estrellas con foto de ese producto; si tiene menos de
 // tres, se completan con las piezas «review» («photo» es la foto de la reseña publicada; el nombre, las estrellas y el

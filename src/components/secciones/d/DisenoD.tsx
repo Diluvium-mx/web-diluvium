@@ -1,4 +1,4 @@
-// Contenedor de las letras y los fondos de la versión D (dueño, 8-dic-2026: propuesta B «Agua»). Envuelve cada pieza de
+// Contenedor de las letras y los fondos de la versión B (dueño, 8-dic-2026: propuesta B «Agua»). Envuelve cada pieza de
 // D (d/registro.tsx) con las letras de D (letras.ts), sin caja propia («contents»). Las piezas compartidas con C y E (cd/:
 // título, premios, contacto, historia…) además toman aquí, desde afuera, el fondo con diseño de D; dentro de C y de E se
 // ven igual que siempre, porque solo D las envuelve.

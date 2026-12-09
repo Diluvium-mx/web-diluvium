@@ -1,6 +1,6 @@
 "use client";
 
-// Muro de reseñas en dos columnas, como en la tienda de hoy (Producto › B1-P3, 21-nov-2026): foto completa arriba,
+// Muro de reseñas en dos columnas, como en la tienda de hoy (Producto › F1-P3, 21-nov-2026): foto completa arriba,
 // estrellas, nombre y el texto (cortado con «… Mostrar más» solo si es muy largo). Al tocar una reseña se abre en grande con su
 // número («Reseña 3 de 6») y flechas (o deslizar, o ← →) para pasar a la anterior o a la siguiente, en el orden en
 // que están puestas en la sección.
@@ -15,7 +15,7 @@
 // «Ver 6 más» y las agrega. Las reseñas sin foto se ven solo con sus estrellas, nombre y texto.
 //
 // Más cómodo (21-nov-2026, dueño):
-//   - con 18 o más reseñas abiertas aparece una flecha flotante que lleva a la siguiente parte (B1-P4), para no bajar
+//   - con 18 o más reseñas abiertas aparece una flecha flotante que lleva a la siguiente parte (F1-P4), para no bajar
 //     todas a mano (solo con las reseñas llenando la pantalla y tras recorrer una pantalla dentro de ellas);
 //   - la reseña en grande siempre mide lo mismo: «Anterior» y «Siguiente» no se mueven de lugar aunque cambie la foto.
 //     La foto se ve completa en un cuadro fijo y lo que sobra se llena con la misma foto difuminada, sin oscurecer y
@@ -72,7 +72,7 @@ export type TarjetaMuro = {
   marca?: Record<string, string>;
 };
 
-// Cuándo se corta el texto (Producto/Portada B1-P3, dueño 24-nov-2026): las reseñas de hasta 200 letras se ven
+// Cuándo se corta el texto (Producto/Portada F1-P3, dueño 24-nov-2026): las reseñas de hasta 200 letras se ven
 // completas (9 de cada 10: la mitad mide 121 o menos); solo las más largas se cortan en una palabra cerca de las 150
 // letras, con «… Mostrar más».
 const COMPLETA_HASTA = 200;
@@ -238,7 +238,7 @@ export function MuroResenas({
   // La flecha flotante 337: cuándo sale está en flechaResenas.ts (igual en B y C).
   const flecha = useFlechaResenas(muro, cuantas >= PARA_FLECHA, cuantas);
 
-  /** Lleva a la parte que sigue después de las reseñas (B1-P4), justo debajo del encabezado fijo. */
+  /** Lleva a la parte que sigue después de las reseñas (F1-P4), justo debajo del encabezado fijo. */
   function saltar() {
     let siguiente = muro.current?.closest("section")?.nextElementSibling ?? null;
     while (siguiente && !(siguiente as HTMLElement).dataset.seccion) siguiente = siguiente.nextElementSibling;

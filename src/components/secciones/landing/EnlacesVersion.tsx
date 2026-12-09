@@ -3,7 +3,7 @@
 // Dentro de una versión (/v/<clave>…), los enlaces se quedan en la versión: «/products/compuerta-anti-inundaciones»
 // lleva a la ficha de esa versión y el logo («/») a su portada. Así el contenido guarda las direcciones de la tienda
 // (las mismas que en Shopify, para poder pasar una versión tal cual) y la prueba no se sale de la versión a la mitad.
-// Las versiones con páginas propias (B1, 23-nov-2026) también se quedan en su Contacto, Nosotros, Blog y Productos.
+// Las versiones con páginas propias (F1, 23-nov-2026) también se quedan en su Contacto, Nosotros, Blog y Productos.
 
 import { useEffect } from "react";
 import { PAGINAS_VERSION, PRODUCTOS_VERSION } from "@/lib/versiones";

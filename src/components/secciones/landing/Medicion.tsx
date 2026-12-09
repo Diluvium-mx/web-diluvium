@@ -1,7 +1,7 @@
 "use client";
 
 // Medición de las versiones, igual que la prueba de Shopify (tienda-tema/prueba-b/snippets/ab-prueba.liquid):
-// - etiqueta la visita en Clarity con «experiment» y «version» (A, B1…);
+// - etiqueta la visita en Clarity con «experiment» y «version» (0, A1, B1, C1…);
 // - manda los mismos eventos: boton_portada, elige_tamano, abre_tabla, agrega_carrito, toca_whatsapp, ve_precio y
 //   interaccion_util (una sola vez por visita a la página, con la primera acción útil).
 // Además, de la ficha nueva (11-nov-2026): mira_galeria, mira_video, usa_medida (escribió la medida de su entrada) y

@@ -17,7 +17,7 @@
 //   - en la ventana se ve al instante la misma foto chica que ya está cargada y la grande aparece encima, suave, en
 //     cuanto termina de cargar; la ventana entra con un desvanecido corto.
 //
-// Con flechas (dueño, 8-dic-2026, fotos de «Lo que está en juego» en C1-I3): dos flechas grandes debajo giran a la foto
+// Con flechas (dueño, 8-dic-2026, fotos de «Lo que está en juego» en A1-I3): dos flechas grandes debajo giran a la foto
 // de al lado, suave. Si hay pocas fotos se repiten para llenar el círculo.
 
 import Image from "next/image";
