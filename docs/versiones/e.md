@@ -26,6 +26,14 @@ Revisar contra `docs/cro.md`. En la revisión del 7-dic la portada y la ficha sa
   menos posible.
 
 ## Decisiones del dueño que no se regresan
+- Mapa 76 (8-dic-2026): debajo de «Funciona aunque nunca haya puesto algo así» va «Gírela usted», la compuerta en 3D
+  que la persona coloca deslizando la llave (gato y luego los 5 tornillos), con la escena de la casa y la calle.
+- Tercera vuelta (8-dic): en la primera pantalla «+2000 ventas» más grande y fotos de clientes a la derecha, sin crecer
+  el renglón (Mapa 32). Sin etiqueta sobre la foto del antes y después (304). Las fotos que cambian solas se acercan o
+  se alejan una sí y otra no (305-307). El recuadro de tamaños sale vacío hasta tocar uno (316). Sin la tarjeta de
+  Shark Tank junto al fundador, basta con la de premios (134 → 318). Preguntas sin números (140-148). Recuadro de
+  WhatsApp solo con «¿No está su duda?» al centro y el botón «Escríbala por WhatsApp» (296-298). Regla para todas las
+  versiones: el botón después de una pregunta se lee como su respuesta.
 - Letras y estilo (8-dic): Plus Jakarta Sans en títulos y Public Sans en texto, colores azul marino y acero, degradado
   en cada parte y nunca palabras grandes atrás (eso es solo de F). Estilo «Corte diagonal»: cada parte entra con un corte,
   una hacia un lado y la siguiente al revés; cada título lleva una palabra en azul subrayada (==así==).
@@ -63,6 +71,42 @@ Revisar contra `docs/cro.md`. En la revisión del 7-dic la portada y la ficha sa
 `docs/versiones/notas/version-e-entrega-2026-12-01.md`.
 
 ## Bitácora (la más nueva arriba)
+- 9-dic-2026, revisión de ventas (dueño aprobó las 5 mejoras). Portada: «Funciona aunque nunca haya puesto algo así» y
+  «Lo que más nos preguntan» son una sola parte (`e_dudas_portada`, franja azul marino: título, «Gírela usted» y la
+  lista; `e_objeciones` salió de la plantilla, copia en `_para-borrar/2026-12-09/`). Junto al WhatsApp de las dudas,
+  «Llamar al (668) 241 9579» y el horario en dos renglones (cro.md I6; textos fijos en `e/DudasE.tsx`). En compu, el
+  texto y las estrellas de la primera pantalla se juntan junto al video (`e/EntradaE.tsx`). Sin 3D, «Gírela usted»
+  muestra la foto g18b y cómo se coloca, sin aviso de falla. El botón del menú junto al empleado pide ayuda para el
+  tamaño (`e/EncabezadoE.tsx`, mensaje fijo). Reseñas sin la cifra exacta: botones «Ver más reseñas» y «Ver 10 reseñas
+  más», visor «Reseña {n}», y {resenas} dice «más de 200» (`e/comun.tsx`). Capturas `notas/capturas-e-8dic/62-*`.
+- 9-dic-2026, Mapa 310. El recuadro del ícono «i» (la fuente del dato de 157 mil pesos) sale debajo del texto y no
+  encima (`e/FuenteE.tsx`). En celular, al abrirlo, el bloque deja espacio debajo para que la orilla inclinada de la
+  parte siguiente no lo tape (`e/ProblemaE.tsx`). Capturas `notas/capturas-e-8dic/61-*`.
+- 8-dic-2026, Mapa 76 aprobado. El dueño aprobó «Gírela usted» en 3D y ya está en la portada de E: `e/ObjecionesE.tsx`
+  muestra el título y debajo `e/GirelaE.tsx` (escena en `e/escena-compuerta.ts`, con three 0.186.1). Los 4 recuadros
+  «objection» siguen en el administrador pero ya no salen. La página de propuestas se movió a
+  `_para-borrar/2026-12-08/propuestas-e-facil/`.
+- 8-dic-2026, Mapa 76, cuarta vuelta del 3D. Paredes de los lados de la sala (la derecha con el mueble, un cuadro y un
+  reloj); solo se ven desde adentro para no estorbar al girar la cámara. Luz desde la izquierda para que la pared no se
+  vea blanca. El agua de la calle se mueve más rápido, con olas más marcadas y más reflejo. Capturas
+  `notas/capturas-e-8dic/59-*`.
+- 8-dic-2026, Mapa 76, tercera vuelta del 3D. Ícono de la llave al revés (boca abierta arriba, estrella abajo). Pared
+  verde salvia y piso de duela para que la compuerta resalte. Por fuera se quitó la franja café, hay otra ventana y una
+  maceta colgada. Puerta de madera abierta pegada a la pared izquierda. Al fondo, una sala con sillón, mesa, cuadro,
+  lámpara y una cortina que se mueve. En la calle flotan hojas, una botella y una rama, y el árbol se mece. Capturas
+  `notas/capturas-e-8dic/58-*`.
+- 8-dic-2026, Mapa 76, segunda vuelta del 3D. La llave del deslizador ahora es un ícono pequeño, de pie y sencillo,
+  dentro de un botón redondo. El paso y la llave van encima del modelo para que en el celular todo quepa en la pantalla
+  y se vea la compuerta mientras se desliza. La indicación ahora dice «Arrastre la llave hacia la derecha», con flechas.
+  Escena ambientada con un mueble con lámpara y un cuadro por dentro, la fachada con ventana de herrería y farol por
+  fuera, y la calle con árbol, poste y casas de enfrente bajo un cielo nublado. Capturas `notas/capturas-e-8dic/57-*`.
+- 8-dic-2026, Mapa 76 en 3D. La compuerta se copió de la foto «¿Qué incluye el paquete?»: marco de dos mitades, gato de
+  rombo vertical, 5 tornillos abajo que bajan la barra contra el piso, etiqueta, y por fuera la funda con el logo. La
+  llave es la matraca combinada de la caja, igual en el ícono del deslizador. Las otras 3 opciones y el dibujo 2D se
+  movieron a `_para-borrar/2026-12-08/propuestas-e-facil-opciones-2d/`. Capturas `notas/capturas-e-8dic/56-*`.
+- 8-dic-2026, tercera vuelta. Cambios de arriba en `EntradaE`, `AntesDespuesE`, `FotosProblemaE`, `TamanosE`,
+  `FundadorE` y `DudasE`, más «whatsapp_text» en index.e1 y product.e1 (administrador al día). Pendiente que el dueño
+  elija qué va debajo de Mapa 76. Capturas `notas/capturas-e-8dic/53-*`.
 - 8-dic-2026. Segunda vuelta de la portada nueva y la ficha (ver Decisiones del 8-dic). Piezas nuevas `FotosProblemaE`,
   `FuenteE` y `TamanosE`; `CompraE` con dos pasos y lista de tamaños. Textos nuevos solo con su valor fijo (nada nuevo
   en el administrador). Los números del mapa se recalculan solos al abrir la pestaña Mapa. Capturas

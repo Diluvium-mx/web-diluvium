@@ -42,7 +42,7 @@ export function PreguntasC({ seccion }: PropsSeccion) {
             {texto(a, "other_text") && <p className="m-0 mt-1 text-[17px]">{textoVersion(a, "other_text")}</p>}
             <a href={conMensaje(whatsapp, tx(a, "whatsapp_message", "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?"))} target="_blank" rel="noopener noreferrer" data-evento="toca_whatsapp" className={`${BOTON_WHATSAPP_C} mt-4`}>
               <IconoWhatsapp className="size-6" />
-              {tx(a, "whatsapp_text", "Preguntar por WhatsApp")}
+              {tx(a, "whatsapp_text", "Escríbala por WhatsApp")}
             </a>
           </div>
         )}

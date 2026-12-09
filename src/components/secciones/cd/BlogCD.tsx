@@ -157,7 +157,10 @@ export function ArticuloCD({ seccion, slugArticulo, estilo }: PropsSeccion & { e
         {whatsapp && (
           <aside className={`mt-12 p-6 md:p-8 ${d ? "rounded-xl bg-[#0b2545] text-white" : "rounded-3xl bg-(--c-fondo)"}`}>
             <p className={`m-0 font-titulo text-[24px] leading-tight font-semibold ${d ? "text-white" : e.fuerte}`}>{formato(tx(a, "help_heading", "¿Tiene dudas sobre cómo proteger su casa?"))}</p>
-            <p className={`m-0 mt-2 text-[18px] leading-[1.5] ${d ? "text-white/85" : "text-(--c-suave)"}`}>{formato(tx(a, "help_text", "Le atiende una persona por WhatsApp, sin compromiso."))}</p>
+            {/* En D el botón contesta la pregunta (regla del dueño 8-dic): el renglón solo sale si la plantilla lo trae. */}
+            {(!d || texto(a, "help_text")) && (
+              <p className={`m-0 mt-2 text-[18px] leading-[1.5] ${d ? "text-white/85" : "text-(--c-suave)"}`}>{formato(tx(a, "help_text", "Le ayudamos a elegir el tamaño y el modelo para su entrada."))}</p>
+            )}
             <a
               href={conMensaje(whatsapp, tx(a, "whatsapp_message", "Hola, leí el artículo «{articulo}» y quiero proteger mi casa, ¿qué me recomiendan?").replace("{articulo}", art.titulo))}
               target="_blank"

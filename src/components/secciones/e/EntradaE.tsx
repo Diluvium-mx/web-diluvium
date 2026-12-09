@@ -12,7 +12,11 @@ import { tieneSonido } from "@/lib/videos";
 import { calificacion, tx } from "../landing/datos";
 import { formatoE as formato } from "./formatoE";
 import { VideoAutomatico } from "../landing/VideoAutomatico";
-import { BOTON_E, CalificacionE, rellenarE } from "./comun";
+import { BOTON_E, RESENAS, rellenarE } from "./comun";
+import { EstrellaD } from "../d/comun";
+
+/** Tres fotos de clientes con 5 estrellas (reseñas publicadas) para el renglón de la calificación. */
+const FOTOS_CLIENTES = RESENAS.filter((r) => Number(r.calificacion) === 5 && r.fotos?.length).slice(0, 3).map((r) => r.fotos[0]);
 
 export function EntradaE({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -22,7 +26,9 @@ export function EntradaE({ seccion }: PropsSeccion) {
   return (
     <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className="bg-white text-[#1f2a37]">
       <div className="marco-version grid gap-3.5 pt-4 pb-5 lg:grid-cols-2 lg:items-center lg:gap-x-14 lg:gap-y-5 lg:pt-12 lg:pb-14">
-        <div>
+        {/* En la computadora el texto y las estrellas se juntan al centro, junto al video, sin hueco entre ellos (revisión
+            de ventas, 9-dic-2026: la prueba social en la primera pantalla). */}
+        <div className="lg:self-end">
           <h1 id={`titulo-${seccion.id}`} className="titulo-version m-0 text-[36px] leading-[1.06] text-[#0b2545] md:text-[58px]">
             {formato(t("heading"))}
           </h1>
@@ -49,14 +55,29 @@ export function EntradaE({ seccion }: PropsSeccion) {
             )}
           </div>
         )}
-        <div>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
-            {texto(a, "rating_text") && (
-              <a href={tx(a, "rating_link", "#resenas")} data-evento="calificacion_portada" className="inline-flex min-h-11 items-center no-underline">
-                <CalificacionE numero={calificacion()} texto={t("rating_text")} />
-              </a>
-            )}
-          </div>
+        <div className="lg:self-start">
+          {/* Dueño, 8-dic-2026 (Mapa 32): «+2000 ventas» más grande y, en el hueco de la derecha, fotos de clientes
+              (reseñas publicadas), en el mismo renglón para que el botón de abajo no se mueva. */}
+          {texto(a, "rating_text") && (
+            <a href={tx(a, "rating_link", "#resenas")} data-evento="calificacion_portada" className="flex min-h-11 w-full items-center justify-between gap-2 no-underline lg:max-w-[560px]">
+              <span className="flex min-w-0 items-center gap-1.5 text-[#0b2545] md:gap-2">
+                <strong className="font-titulo text-[22px] leading-none">{calificacion()}</strong>
+                <span className="flex text-estrella" role="img" aria-label={`${calificacion()} de 5 estrellas`}>
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <EstrellaD key={i} />
+                  ))}
+                </span>
+                <span className="font-titulo text-[19px] leading-none font-extrabold whitespace-nowrap md:text-[21px]">{t("rating_text")}</span>
+              </span>
+              <span className="flex shrink-0 -space-x-2.5" aria-hidden="true">
+                {FOTOS_CLIENTES.map((f, i) => (
+                  <span key={f} className={`relative size-8 overflow-hidden rounded-full bg-white ring-2 ring-white md:size-10 ${i === 2 ? "max-[420px]:hidden" : ""}`}>
+                    <Image src={f} alt="" fill sizes="40px" className="object-cover" />
+                  </span>
+                ))}
+              </span>
+            </a>
+          )}
           <a href={tx(a, "button_link", "/products/compuerta-anti-inundaciones")} data-evento="boton_portada" className={`${BOTON_E} mt-4 sm:min-w-[320px]`}>
             {tx(a, "button_text", "Ver la compuerta")}
           </a>

@@ -19,16 +19,17 @@
     "size_list": "Primero elija su tamaño",
     "add_button": "Añadir al carrito",
     "sold_out": "Agotado",
-    "wider_text": "¿Más de 124cm? Cuéntenos más sobre el ancho de su acceso por WhatsApp.",
+    "wider_text": "¿Mide más de 124 cm? Pídala a su medida por WhatsApp",
     "narrower_text": "¿Su entrada mide menos de {desde} cm?",
-    "narrower_link_text": "Escríbanos por WhatsApp",
+    "narrower_link_text": "Pídala a su medida por WhatsApp",
     "narrower_message": "Hola, mi entrada mide menos de 62 cm, ¿qué compuerta me recomiendan?",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, me interesa la Mini Compuerta, ¿me ayudan con una duda antes de comprarla?",
     "whatsapp_text": "Pregúntenos por WhatsApp",
     "wider_message": "Hola, mi entrada mide más de 124 cm, ¿qué compuerta me recomiendan?",
     "door_logo": "/media/files/logo-compuerta-blanco.png",
-    "gate_height": 30
+    "gate_height": 30,
+    "steps_button": "Véalo en 3 pasos"
    },
    "bloques": [
     {
@@ -195,7 +196,7 @@
      "tipo": "slide",
      "ajustes": {
       "image": "/media/files/Frame_603.jpg",
-      "alt": "Dibujo de una puerta con la compuerta puesta",
+      "alt": "Dibujo de una puerta con la compuerta colocada",
       "heading": "Recíbala y colóquela",
       "focal": "50% 53%",
       "zoom": 1.22
@@ -266,7 +267,7 @@
     "other_text": "",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
-    "whatsapp_text": "Preguntar por WhatsApp"
+    "whatsapp_text": "Escríbala por WhatsApp"
    },
    "bloques": [
     {

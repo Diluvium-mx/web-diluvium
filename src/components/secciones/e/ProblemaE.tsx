@@ -44,8 +44,10 @@ export function ProblemaE({ seccion }: PropsSeccion) {
           </TituloE>
           {texto(a, "text") && <p className="m-0 mt-5 text-[19px] leading-[1.6] text-white/90">{formato(t("text"))}</p>}
         </div>
+        {/* Dueño, 9-dic-2026: el recuadro de la fuente sale debajo de Mapa 310; en celular, al abrirlo, deja espacio
+            debajo para que la orilla inclinada de la parte siguiente no lo tape. */}
         {texto(a, "stat") && (
-          <div className="relative border-l-[6px] border-[#ffc83d] pl-5">
+          <div className="relative border-l-[6px] border-[#ffc83d] pl-5 max-lg:has-[[role=note]:not([hidden])]:mb-32">
             <p className="m-0 font-titulo text-[56px] leading-none font-extrabold tracking-tight text-[#ffc83d] md:text-[76px]">{t("stat")}</p>
             {/* La fuente («stat_source») va en el ícono «i» al final del texto (dueño, 8-dic-2026, Mapa 42). */}
             <p className="m-0 mt-3 text-[19px] leading-[1.5] text-white">

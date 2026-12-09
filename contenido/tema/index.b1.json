@@ -130,16 +130,16 @@
     "subheading": "¿Qué opinan nuestros clientes de Diluvium?",
     "layout": "dos_columnas",
     "more_button": "Ver más",
-    "count_text": "{n} de {total} reseñas",
+    "count_text": "Más de 200 reseñas",
     "read_more_text": "… Mostrar más",
-    "viewer_title": "Reseña {n} de {total}",
+    "viewer_title": "Reseña {n}",
     "prev_button": "Anterior",
     "next_button": "Siguiente",
     "more_six_button": "Ver 6 más",
     "photo_blur": 35,
-    "invite_heading": "¿Ya tiene su compuerta Diluvium?",
-    "invite_text": "Cuéntenos cómo le fue, su reseña ayuda a otras familias.",
-    "invite_button": "Escribir mi reseña",
+    "invite_heading": "Su reseña ayuda a otras familias",
+    "invite_text": "¿Ya tiene su compuerta Diluvium?",
+    "invite_button": "Cuéntenos cómo le fue",
     "form_heading": "Escriba su reseña",
     "form_rating": "Su calificación",
     "form_comment": "Su comentario",
@@ -303,7 +303,7 @@
      "tipo": "benefit",
      "ajustes": {
       "image": "/media/arcads/aprobadas/g23-b1-portada101-de-noche-real.webp",
-      "alt": "De noche, la compuerta Diluvium puesta en la entrada y la casa iluminada y seca adentro",
+      "alt": "De noche, la compuerta Diluvium colocada en la entrada y la casa iluminada y seca adentro",
       "heading": "Duerma tranquilo, aunque llueva fuerte",
       "text": "Las tormentas suelen llegar de noche. La compuerta mantiene el agua afuera y a su familia a salvo.",
       "focal": "50% 50%",
@@ -359,7 +359,7 @@
      "tipo": "step",
      "ajustes": {
       "image": "/media/files/Frame_603.jpg",
-      "alt": "Dibujo de una puerta con la compuerta puesta",
+      "alt": "Dibujo de una puerta con la compuerta colocada",
       "heading": "Llega a casa lista para colocar",
       "text": "Llega en 3 a 5 días hábiles y la coloca en 10 minutos.",
       "focal": "50% 53%",
@@ -399,7 +399,7 @@
    "ajustes": {
     "fondo": "blanco",
     "ola": "larga",
-    "heading": "Antes de comprar, \n==resuelva sus dudas== 👇🏻",
+    "heading": "Antes de comprar, \n==resuelva sus dudas== [icono-abajo]",
     "text": "",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20pregunta%20antes%20de%20comprar%20mi%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
     "cards": true
@@ -418,7 +418,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Hay que perforar o modificar mi entrada?",
-      "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puede quitar cuando quiera o dejarla puesta por meses.</p>"
+      "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puede quitar cuando quiera o dejarla colocada por meses.</p>"
      }
     },
     {
@@ -456,7 +456,7 @@
     "rating_text": "más de 200 reseñas",
     "button_text": "Proteger mi casa",
     "button_link": "/products/compuerta-anti-inundaciones",
-    "whatsapp_text": "¿Tiene otra duda? Le contestamos por WhatsApp.",
+    "whatsapp_text": "¿Otra duda? Escríbala por WhatsApp.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20revis%C3%A9%20su%20p%C3%A1gina%20y%20todav%C3%ADa%20tengo%20una%20duda%20sobre%20la%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
     "whatsapp_icon_end": true
    },

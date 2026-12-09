@@ -195,7 +195,7 @@ export function VideoD({ seccion }: PropsSeccion) {
             </ol>
           )}
         </div>
-        <ReproductorD src={video} poster={texto(a, "video_poster")} alt={texto(a, "alt")} texto={tx(a, "play_text", "Ver cómo se pone")} marca={marcaEditar(seccion.id, "", "video")} />
+        <ReproductorD src={video} poster={texto(a, "video_poster")} alt={texto(a, "alt")} texto={tx(a, "play_text", "Ver cómo se coloca")} marca={marcaEditar(seccion.id, "", "video")} />
       </div>
     </section>
   );

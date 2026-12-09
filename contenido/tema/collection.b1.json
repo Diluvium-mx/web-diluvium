@@ -32,7 +32,7 @@
       "producto": "compuerta-anti-inundaciones",
       "badge": "La más vendida",
       "heading": "Compuerta Anti-Inundaciones",
-      "text": "Detiene hasta 50 cm de agua. Se pone en 10 minutos, sin perforar.",
+      "text": "Detiene hasta 50 cm de agua. Se coloca en 10 minutos, sin perforar.",
       "image_mobile": "/media/arcads/aprobadas/b1-productos4-compuerta-celular.jpg"
      }
     },
@@ -100,7 +100,7 @@
       "producto": "accesorio-plastilina-de-secado-rapido",
       "badge": "Accesorio",
       "heading": "Plastilina de secado rápido",
-      "text": "Sella las esquinas de abajo al poner la compuerta. Alcanza para 2 instalaciones.",
+      "text": "Sella las esquinas de abajo al colocar la compuerta. Alcanza para 2 instalaciones.",
       "image": "/media/arcads/aprobadas/b1-plastilina-centrada.jpg"
      }
     }
@@ -115,7 +115,7 @@
     "rating_text": "más de 200 reseñas",
     "button_text": "Proteger mi casa",
     "button_link": "/products/compuerta-anti-inundaciones",
-    "whatsapp_text": "¿Tiene otra duda? Le contestamos por WhatsApp.",
+    "whatsapp_text": "¿Otra duda? Escríbala por WhatsApp.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20estoy%20viendo%20sus%20productos%2C%20%C2%BFcu%C3%A1l%20me%20conviene%20para%20proteger%20mi%20casa%3F",
     "whatsapp_icon_end": true
    },

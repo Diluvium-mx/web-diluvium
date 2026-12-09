@@ -40,17 +40,14 @@ export function soloOtroProducto(ajustes: Record<string, unknown>, producto?: { 
 }
 
 /**
- * Fondo de cada parte: blanco o cielo (azul muy claro). Propuestas de fondos con diseño (8-dic-2026, para las partes
- * que eran texto sobre blanco; /editor/propuestas-f-fondos): «degradado» (blanco a cielo con la palabra enorme y
- * transparente detrás, como la entrada), «marino» (azul marino a azul, letras blancas) y «brillo» (blanco con luces
- * azules y una ola arriba). Las tres llevan su adorno con AdornoF.
+ * Fondo de cada parte (dueño, 9-dic-2026: ninguna parte es texto sobre blanco y nunca palabras en el fondo). «cielo»
+ * (azul muy claro, liso), «brillo» (blanco con luces azules, una ola arriba y puntos) y «marino» (azul marino que se
+ * aclara a azul, con letras blancas). «blanco» queda para las partes que ya traen su propio diseño (el cierre).
  */
 export function claseFondoF(fondo: unknown): string {
   switch (fondo) {
     case "cielo":
       return "bg-[#eef5ff]";
-    case "degradado":
-      return "relative isolate overflow-hidden bg-gradient-to-b from-white to-[#e4efff]";
     case "marino":
       return "relative isolate overflow-hidden bg-gradient-to-br from-[#0b2545] via-[#0e3367] to-[#1546b0]";
     case "brillo":
@@ -66,18 +63,17 @@ export function oscuroF(fondo: unknown): boolean {
 }
 
 /**
- * Adorno del fondo con diseño: la palabra enorme y transparente («degradado» y «marino») o la ola de arriba con puntos
- * («brillo», del color de la parte de antes). Va detrás de todo (la parte lleva «isolate»).
+ * Adorno del fondo con diseño, detrás de todo (la parte lleva «isolate»). En «brillo», la ola de arriba (del color de
+ * la parte de antes) y los puntos; en «marino», dos luces azules. Nunca palabras.
  */
-export function AdornoF({ fondo, palabra, lado = "derecha", ola = F.cielo }: { fondo: unknown; palabra?: string; lado?: "derecha" | "izquierda"; ola?: string | false }) {
-  if ((fondo === "degradado" || fondo === "marino") && palabra) {
+export function AdornoF({ fondo, lado = "derecha", ola = F.cielo }: { fondo: unknown; lado?: "derecha" | "izquierda"; ola?: string | false }) {
+  if (fondo === "marino") {
     return (
-      <span
-        aria-hidden="true"
-        className={`pointer-events-none absolute top-3 -z-10 font-titulo text-[clamp(84px,17vw,250px)] leading-none font-black tracking-[-0.04em] whitespace-nowrap select-none ${lado === "derecha" ? "right-[-3%]" : "left-[-3%]"} ${fondo === "marino" ? "text-white/[0.08]" : "text-[#155eeb]/[0.1]"}`}
-      >
-        {palabra}
-      </span>
+      <>
+        <span aria-hidden="true" className="pointer-events-none absolute -top-24 -right-20 -z-10 size-72 rounded-full bg-[#2b8ce6]/25 blur-3xl md:size-[420px]" />
+        <span aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-24 -z-10 size-72 rounded-full bg-[#155eeb]/30 blur-3xl md:size-[420px]" />
+        <span aria-hidden="true" className={`pointer-events-none absolute bottom-6 -z-10 h-28 w-36 bg-[radial-gradient(rgba(159,208,255,0.5)_1.6px,transparent_1.7px)] bg-[size:16px_16px] md:bottom-8 md:h-40 md:w-56 md:bg-[size:18px_18px] ${lado === "derecha" ? "right-3 md:right-6" : "left-3 md:left-6"}`} />
+      </>
     );
   }
   if (fondo === "brillo") {

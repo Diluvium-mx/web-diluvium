@@ -3,7 +3,6 @@
 // Con «cards» (Producto y Portada de B): las preguntas en tarjetas (PreguntasTarjetas.tsx, propuesta 1 que eligió el
 // dueño). La caja para escribir otra pregunta se quitó el 1-dic-2026 (dueño).
 
-import { Fragment } from "react";
 import type { PropsSeccion } from "../registro";
 import { texto, type Bloque } from "@/lib/contenido";
 import { TextoRico } from "@/components/comunes/Texto";
@@ -15,34 +14,19 @@ import { rellenarBanco, type EntradaBanco } from "./preguntas-banco";
 import { claseFondo, fondoPropio } from "./Olas";
 
 
-/** Texto plano de una respuesta con formato («<p>Sí. …</p>» → «Sí. …»). */
+/** Texto plano de una respuesta con formato («<p>Sí. …</p>» → «Sí. …»). Cada párrafo y cada <br> quedan en su renglón
+ *  (el horario va en dos renglones, dueño 8-dic-2026); la tarjeta los pinta con whitespace-pre-line. */
 const plano = (html: string) =>
   html
+    .replace(/<br\s*\/?>|<\/p>\s*<p[^>]*>/gi, "\n")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
-    .replace(/\s+/g, " ")
+    .replace(/[^\S\n]+/g, " ")
+    .replace(/ *\n */g, "\n")
     .trim();
-
-/** Título con la mano 👇 (las preguntas van abajo): en computadora las preguntas van a la derecha y la mano apunta
- *  hacia ellas 👉 (24-nov-2026). Es adorno: los lectores de pantalla no la leen. */
-function conMano(titulo: string) {
-  // Con o sin tono de piel («👇🏻»): el tono se queda pegado a su mano (suelto se vería como un cuadrito de color).
-  const partes = titulo.split(/(👇[\u{1F3FB}-\u{1F3FF}]?)/u);
-  if (partes.length === 1) return formato(titulo);
-  return partes.map((p, i) =>
-    i % 2 === 1 ? (
-      <span key={i} aria-hidden="true">
-        <span className="lg:hidden">{p}</span>
-        <span className="hidden lg:inline">{p.replace("👇", "👉")}</span>
-      </span>
-    ) : (
-      <Fragment key={i}>{formato(p)}</Fragment>
-    ),
-  );
-}
 
 /** Las preguntas de la sección, con su respuesta en texto plano y los precios del catálogo. */
 function tarjetas(preguntas: Bloque[]): EntradaBanco[] {
@@ -66,7 +50,7 @@ export function PreguntasVersion({ seccion }: PropsSeccion) {
       <div className="marco-version grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 id="titulo-preguntas" className="titulo-version m-0 text-[28px] md:text-[38px]">
-            {conMano(textoVersion(a, "heading"))}
+            {formato(textoVersion(a, "heading"))}
           </h2>
           {texto(a, "text") && <p className="m-0 mt-3 text-[17px] text-texto-suave">{formato(textoVersion(a, "text"))}</p>}
           {/* El enlace acompaña al texto: sin texto, no se pone (Producto: el WhatsApp va al final, en 193). */}

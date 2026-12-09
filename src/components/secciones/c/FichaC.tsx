@@ -56,11 +56,12 @@ export function FichaC({ seccion, producto }: PropsSeccion) {
   const titulo = esPropio && texto(a, "heading") ? textoVersion(a, "heading", venta) : (producto?.titulo ?? venta?.nombre ?? "");
   const whatsapp = texto(a, "whatsapp_link");
   const mensajeWhatsapp = whatsapp ? conMensaje(whatsapp, tx(a, "whatsapp_message", "Hola, estoy viendo la {producto} en su página, ¿me ayudan con una duda antes de comprar?").replace("{producto}", venta?.nombre ?? "compuerta")) : "";
-  // La compuerta lleva la calificación de toda la tienda (con cuántas reseñas: {total}); los demás productos, la suya (o ninguna).
+  // La compuerta lleva la calificación de toda la tienda («más de 200 reseñas»); los demás productos, la suya con solo
+  // las estrellas, sin cuántas son (dueño, 9-dic-2026: nunca la cifra exacta de reseñas).
   const deProducto = producto && producto.nombre !== PRODUCTO_PRINCIPAL ? resenas(producto) : undefined;
   const nota =
     producto && producto.nombre !== PRODUCTO_PRINCIPAL
-      ? deProducto && { numero: deProducto.promedio.toFixed(1), texto: `${deProducto.total} ${tx(a, "reviews_text", "reseñas")}` }
+      ? deProducto && { numero: deProducto.promedio.toFixed(1), texto: "" }
       : { numero: calificacion(), texto: tx(a, "rating_text", "más de 200 reseñas").replace("{total}", String(calificacionTienda().total)) };
   const sharkVideo = texto(a, "shark_video");
   const meses = opcional(a, "months_text", "Hasta 6 meses sin intereses");
@@ -69,12 +70,14 @@ export function FichaC({ seccion, producto }: PropsSeccion) {
   const entrega = (
     <>
       <DatosConIcono className="mt-3" datos={[{ icono: "envio", texto: opcional(a, "shipping_text", "Envío gratis a todo México") }]} />
-      {a.show_delivery !== false && <EntregaC prefijo={tx(a, "delivery_text", "Si la pide hoy, llega entre el")} y={tx(a, "delivery_and", "y el")} />}
     </>
   );
 
+  // La fecha de llegada va debajo del botón (revisión de ventas, dueño 9-dic-2026, C1-P2): así los tamaños suben a la
+  // primera pantalla del celular y precio, tamaños y botón quedan juntos.
   const despues = (
     <>
+      {a.show_delivery !== false && <EntregaC prefijo={tx(a, "delivery_text", "Si la pide hoy, llega entre el")} y={tx(a, "delivery_and", "y el")} />}
       {a.show_description === true && (producto?.descripcionHtml ?? "").trim() && (
         <div className="mt-5 rounded-3xl border-2 border-(--c-linea) p-5">
           {texto(a, "description_heading") && <p className="m-0 mb-2 font-titulo text-[20px] font-medium text-(--c-tinta)">{formato(textoVersion(a, "description_heading"))}</p>}
@@ -155,7 +158,7 @@ export function FichaC({ seccion, producto }: PropsSeccion) {
                 masAngostaEnlace: textos.masAngostaEnlace,
                 barraElegir: tx(a, "bar_button", "Elegir mi tamaño"),
                 barraWhatsapp: tx(a, "bar_whatsapp", "Escríbanos por WhatsApp"),
-                comoMedirVentana: { ...TEXTOS_COMO_MEDIR, tituloVideo: tx(a, "video_heading", TEXTOS_COMO_MEDIR.tituloVideo) },
+                comoMedirVentana: { ...TEXTOS_COMO_MEDIR, tituloVideo: tx(a, "video_heading", TEXTOS_COMO_MEDIR.tituloVideo), botonPasos: tx(a, "steps_button", "Véalo en 3 pasos") },
               }}
             />
           )}

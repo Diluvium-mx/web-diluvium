@@ -37,9 +37,9 @@ export const TEXTOS_CARRITO: TextosCarrito = {
 export type TextosMuro = { verMas: string; viendo: string; leerMas: string; resena: string; anterior: string; siguiente: string; verSeisMas: string };
 export const TEXTOS_MURO: TextosMuro = {
   verMas: "Ver más",
-  viendo: "{n} de {total} reseñas",
+  viendo: "Más de 200 reseñas",
   leerMas: "… Mostrar más",
-  resena: "Reseña {n} de {total}",
+  resena: "Reseña {n}",
   anterior: "Anterior",
   siguiente: "Siguiente",
   verSeisMas: "Ver 6 más",
@@ -112,7 +112,7 @@ export const TEXTOS_COMPRA: TextosCompra = {
   masAngostaDetalle: "Es más angosta que nuestra compuerta más chica.",
   masAngostaEnlace: "Revisar mi caso por WhatsApp",
   agotado: "Agotado",
-  whatsapp: "Pregúntenos por WhatsApp",
+  whatsapp: "¿Dudas? Escríbanos por WhatsApp",
   mensajeAngosta: "Hola, mi entrada mide {cm} cm, ¿qué compuerta me recomiendan?",
 };
 

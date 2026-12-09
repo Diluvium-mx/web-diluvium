@@ -7,7 +7,7 @@
    "ajustes": {
     "producto": "accesorio-plastilina-de-secado-rapido",
     "heading": "",
-    "text": "Se pone en las esquinas de abajo antes de colocar la compuerta. Se amolda a la esquina y se seca en unos 15 minutos, sellando las pequeñas filtraciones.",
+    "text": "Se coloca en las esquinas de abajo antes de colocar la compuerta. Se amolda a la esquina y se seca en unos 15 minutos, sellando las pequeñas filtraciones.",
     "from_text": "Desde",
     "shipping_text": "Envío gratis en pedidos desde $499",
     "size_heading": "Elija su tamaño",
@@ -112,7 +112,7 @@
      "tipo": "spec",
      "ajustes": {
       "label": "¿Se vuelve a usar?",
-      "value": "No. Se pone nueva en cada instalación"
+      "value": "No. Se coloca nueva en cada instalación"
      }
     }
    ]

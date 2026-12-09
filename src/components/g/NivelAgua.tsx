@@ -157,7 +157,7 @@ export function NivelAgua({ titulo, bajada, fondo = "hoy" }: { titulo: ReactNode
             <div className="relative aspect-[4/5] min-w-0 flex-1 sm:aspect-[4/3]">
               <Image
                 src="/media/arcads/aprobadas/g20b-b1-portada79-despues-compuerta.webp"
-                alt="Entrada de una casa con la compuerta puesta en la puerta"
+                alt="Entrada de una casa con la compuerta colocada en la puerta"
                 fill
                 priority
                 sizes="(min-width: 1024px) 680px, 100vw"

@@ -8,7 +8,6 @@ import Image from "next/image";
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
-import { LogoMastercard, LogoMercadoPago, LogoPaypal, LogoVisa } from "@/components/pago/Iconos";
 import { conMensaje, datosVenta, pesos, rellenar, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { IconoD, TARJETA_D, TituloD } from "./comun";
@@ -29,8 +28,10 @@ function Encabezado({ seccion, oscuro = false, centrado = false }: { seccion: Se
   );
 }
 
-/** «d-total»: lo que ve es lo que paga. El recibo corto (piezas «line»: concepto y valor, con {precio}) y el total con
- *  el envío incluido, y dos tarjetas: de contado y a 6 meses sin intereses con lo de cada mes ya calculado. */
+/** «d-total»: lo que ve es lo que paga. El recibo corto (piezas «line»: concepto y valor, con {precio}), el total con
+ *  el envío incluido y un renglón con los meses sin intereses («months_text» con {mensual}). Resumida en la revisión de
+ *  ventas del 8-dic-2026 (la ficha era la más larga): sin las dos tarjetas de contado y meses ni los logos de pago, que
+ *  ya están bajo el botón de compra. */
 export function TotalD({ seccion, producto }: PropsSeccion) {
   const a = seccion.ajustes;
   const venta = datosVenta(texto(a, "producto") || producto?.nombre || undefined);
@@ -64,45 +65,12 @@ export function TotalD({ seccion, producto }: PropsSeccion) {
               <span className="font-titulo text-[38px] leading-none font-extrabold text-[#0b2545] md:text-[44px]">{precio}</span>
             </span>
           </div>
-        </div>
-
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
-          <div className={`${TARJETA_D} p-5 md:p-6`}>
-            <p className="m-0 flex items-center gap-3 font-titulo text-[20px] font-bold text-[#0b2545]">
-              <span className="flex size-11 items-center justify-center rounded-full bg-[#eef3f8]">
-                <IconoD nombre="pago" className="size-6" />
-              </span>
-              {tx(a, "cash_heading", "De contado")}
+          {texto(a, "months_text") && (
+            <p className="m-0 mt-4 flex items-center gap-3 rounded-lg bg-[#0b2545] px-4 py-3 text-[18px] leading-snug font-semibold text-white">
+              <IconoD nombre="meses" className="size-6 text-[#ffc83d]" />
+              <span>{formato(poner(textoVersion(a, "months_text")))}</span>
             </p>
-            <p className="m-0 mt-4 font-titulo text-[36px] leading-none font-extrabold text-[#0b2545]">
-              {varios && <span className="mr-1.5 text-[17px] font-semibold text-[#4a5568]">{tx(a, "from_text", "Desde")}</span>}
-              {precio}
-            </p>
-            {texto(a, "cash_text") && <p className="m-0 mt-3 text-[17px] leading-[1.5]">{formato(poner(textoVersion(a, "cash_text")))}</p>}
-          </div>
-          <div className="relative rounded-xl border-2 border-[#0b2545] bg-[#0b2545] p-5 text-white shadow-[0_16px_30px_-18px_rgba(11,37,69,0.9)] md:p-6">
-            {texto(a, "months_badge") && <span className="absolute -top-3.5 right-4 rounded-full bg-[#ffc83d] px-3 py-1 font-titulo text-[15px] font-bold text-[#0b2545]">{textoVersion(a, "months_badge")}</span>}
-            <p className="m-0 flex items-center gap-3 font-titulo text-[20px] font-bold">
-              <span className="flex size-11 items-center justify-center rounded-full bg-white/10 text-[#ffc83d]">
-                <IconoD nombre="meses" className="size-6" />
-              </span>
-              {tx(a, "months_heading", "A 6 meses sin intereses")}
-            </p>
-            <p className="m-0 mt-4 font-titulo text-[36px] leading-none font-extrabold text-[#ffc83d]">
-              {mensual}
-              <span className="ml-1.5 text-[18px] font-semibold text-white">{tx(a, "months_unit", "al mes")}</span>
-            </p>
-            {texto(a, "months_text") && <p className="m-0 mt-3 text-[17px] leading-[1.5] text-white/90">{formato(poner(textoVersion(a, "months_text")))}</p>}
-          </div>
-        </div>
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          <span className="text-[17px] font-semibold text-[#0b2545]">{tx(a, "accept_text", "Aceptamos")}</span>
-          <span className="flex flex-wrap items-center gap-2 rounded-lg bg-white px-3 py-2 ring-1 ring-[#dde2e8]" aria-label="Visa, Mastercard, Mercado Pago y PayPal">
-            <LogoVisa className="h-8 w-12" />
-            <LogoMastercard className="h-8 w-12" />
-            <LogoMercadoPago className="h-8 w-12" />
-            <LogoPaypal className="text-[18px]" />
-          </span>
+          )}
         </div>
         {varios && texto(a, "sizes_note") && <p className="m-0 mt-3 text-[16px] leading-snug text-[#4a5568]">{formato(textoVersion(a, "sizes_note"))}</p>}
       </div>

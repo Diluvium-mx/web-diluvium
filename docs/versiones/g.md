@@ -23,10 +23,43 @@ Revisar contra `docs/cro.md`. En la revisión del 7-dic la portada salió «Regu
   elección se aplica a todas las partes, se quita lo de las otras dos y la página de propuestas va a
   `_para-borrar/<fecha>/` con su línea en `LISTA.md`. Imagen de las opciones en `docs/version-g/fondos/`.
 - Preguntarle al dueño si se quita el título chico «Reseñas».
-- G cuenta 204 reseñas: revisar contra el total que muestran las demás versiones.
 - El dueño decide si G pasa a secciones (administrador y editor) como las demás.
-- La foto de la oficina está en `PortadaG.tsx:288` (`oficina.jpg`). Si sale el empleado joven, espera al de unos 40
-  años («Web – Fotos comunes»).
+
+## Evaluación del diseño del 9-dic-2026 (pedida por el dueño; sin cambios de diseño todavía)
+Capturas en `docs/versiones/notas/g-evaluacion-2026-12-09/` (solo en esta Mac). G junto a B, C, D y E como quedaron.
+
+**Cómo se ve hoy.** En el celular la mitad de la portada (4,880 de 9,800 px) y cuatro quintas partes de la ficha
+(7,900 de 10,050 px) son texto o tarjetas sobre blanco. Lo demás es color liso (gris `niebla` o azul), sin degradado,
+olas ni formas. Ningún título resalta una palabra. Las partes se cortan en línea recta. Junto a B, C, D y E, G se ve
+como el «antes».
+
+**Lo que sí sirve y se queda.** La regla del agua de la entrada y la cinta de medir de la ficha (solo G las tiene), el
+orden de las partes, «Con y sin compuerta», los tres pasos y la caja en azul, y la barra fija de compra.
+
+**Las propuestas F1, F2 y F3 (`fondosG.tsx`) ya no sirven como están.**
+- Las tres llevan una palabra grande difuminada atrás, y el dueño ya no quiere palabras en el fondo (8-dic).
+- F2 «Cielo suave» es casi lo que eligió para B («Cielo»). F3 «La línea del agua» es la idea que eligió para C
+  («Nivel del agua») y D («Agua»). Con cualquiera de las dos, G se vería igual que otra versión.
+- F1 «Azul y naranja» es la única distinta, pero su crema no es un color de la marca.
+- Solo cubren 8 partes. Faltan pasos, premios, cierre, caja, video, el bloque de reseñas y las preguntas.
+
+**Qué se puede mejorar (por orden; nada se aplica sin el OK del dueño).**
+1. Fondos nuevos para todas las partes, sin palabras, con algo propio de G. Propuesta: las rayitas de la regla y de
+   la cinta de medir como orilla entre partes (en lugar de olas o cortes), azul claro en degradado que se turna con
+   azul hondo, y la palabra clave de cada título en naranja. Segunda opción: F1 sin palabras y con la crema cambiada
+   por azul cielo.
+2. Reseñas. El bloque es el de la tienda vieja (otra letra, botón chico de 12 px, título «Reseñas» repetido) y ocupa
+   4.5 pantallas de 12 en la portada. Tarjetas propias de G, 6 a la vista y «Ver más reseñas» grande.
+3. Cinta de medir en celular: los tamaños van en letra de 12 y se enciman («Mediana Grande XGrande»). Queda un hueco
+   vacío entre la cinta y el botón.
+4. «Con y sin compuerta» en computadora: las dos fotos ocupan la mitad izquierda y la otra mitad queda vacía.
+5. Ficha en computadora: «Agregar al carrito» no se ve sin bajar.
+6. La ficha termina en las preguntas y brinca al pie. Falta un cierre con botón y el contacto con horario en dos
+   renglones.
+7. Portada sin barra delgada de la oferta, sin teléfono ni horario y sin preguntas (C, D y E ya los tienen).
+8. Premios: 6 tarjetas con un renglón chico debajo de cada título. Preguntar al dueño si se quedan (regla «sin
+   subtextos repetidos»).
+9. El cierre azul queda pegado al pie, que también es azul: no se distingue.
 
 ## Leer
 `src/components/g/config.ts` (opciones) · `docs/revision-portada-y-ficha.md` › G.
@@ -78,6 +111,21 @@ Celular 375 × 812 y computadora 1280 × 800, con `?entrada=sencilla` y `?select
 El revisor de textos (`npm run textos`) no cubre G: los textos de G se revisan a mano.
 
 ## Bitácora (la más nueva arriba)
+- 9-dic-2026 (Coordinación). La pregunta de la ficha pasó a «¿Puedo cerrar la puerta con la compuerta colocada?»,
+  igual que en el banco de preguntas de B (G la busca por su nombre exacto). `npm run textos -- g1` sin avisos.
+- 9-dic-2026. Reseñas sin cifra exacta también en el bloque (encargo de Coordinación). Opción nueva `sinCifras` en
+  `resenas/ResenasProducto.tsx` y `resenas/ListaResenas.tsx`, apagada por defecto y encendida solo en G (portada y
+  ficha). Con ella el resumen dice «Más de 200 reseñas» (misma cuenta que `masDeResenas` de E, de 50 en 50) y las
+  barras van sin su número. La tienda (`/products/…`) y su copia (`/v/a/products/…`) siguen con «204 reseñas» y los
+  números, comprobado en celular y computadora.
+- 9-dic-2026. El dueño pidió revisar G contra las reglas y evaluar el diseño (arriba). Textos corregidos por las
+  reglas de todas las versiones, sin tocar diseño. Ninguna forma de «poner»: «La coloca en 10 minutos», «Se coloca sin
+  perforar», «Se coloca en unos 10 minutos», «la vuelve a colocar», «Véala colocada en un minuto», «Lo dicen quienes
+  ya la usan» y los textos de 4 fotos. Reseñas sin cifra exacta: «de 5 en más de 200 reseñas» en la portada y «más de
+  200 reseñas» en la ficha. `npm run textos -- g1` deja 2 avisos que no son de G: la pregunta «¿Puedo cerrar la puerta
+  con la compuerta puesta?» (banco de preguntas de B) y el nombre del archivo `g03-c1-paso2-la-pone-afuera.webp`.
+- 8-dic-2026. Reglas nuevas de todas las versiones. En la historia de la portada, la foto de la oficina pasó a G21
+  (el empleado en su escritorio) y la frase del robot se quitó («Hoy protege a más de 2,000 familias.»).
 - 8-dic-2026. Regla nueva de todas las versiones (no «para poner»). En la ficha, «…ni llamar a nadie para ponerla»
   pasó a «…para colocarla». Solo ese texto, nada de diseño.
 - 8-dic-2026 (Coordinación). El dueño deja el diseño de G en pausa (ahora importan B, C, D y E) y detuvo este chat

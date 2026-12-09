@@ -13,6 +13,7 @@ import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { calificacion, datosVenta, PRODUCTO_PRINCIPAL, tx } from "../landing/datos";
 import { VentanaSharkTank } from "../landing/VentanaSharkTank";
 import { EstrellasF, rellenarF } from "./comun";
+import { GaleriaF, type FotoGaleriaF } from "./GaleriaF";
 
 export function PruebaF({ seccion, producto }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -20,29 +21,26 @@ export function PruebaF({ seccion, producto }: PropsSeccion) {
   const nombre = producto?.nombre ?? propio;
   const venta = datosVenta(nombre);
   const esPropio = nombre === propio && !!texto(a, "image");
-  const foto = esPropio ? texto(a, "image") : (producto?.imagenes[0]?.src ?? "");
-  const alt = esPropio ? texto(a, "alt") : (producto?.imagenes[0]?.alt || venta?.nombre || "");
+  // La galería: en el producto de la plantilla va primero su foto real («image») y luego las de su catálogo; en los
+  // demás, las de su catálogo. Hasta 8.
+  const titulo = venta?.nombre || producto?.titulo || "";
+  const catalogo: FotoGaleriaF[] = (producto?.imagenes ?? []).map((f) => ({ src: f.src, alt: f.alt || titulo }));
+  const primera: FotoGaleriaF[] = esPropio ? [{ src: texto(a, "image"), alt: texto(a, "alt"), cubre: true, estilo: estiloFoto(a), marca: marcaEditar(seccion.id, "", "image") }] : [];
+  const fotos = [...primera, ...catalogo.filter((f) => !primera.some((x) => x.src === f.src))].slice(0, 8);
   const sharkVideo = texto(a, "shark_video");
   const sharkLogo = texto(a, "shark_logo");
   const sharkTexto = tx(a, "shark_text", "Así como lo vio en Shark Tank México");
   return (
     <section data-seccion={seccion.tipo} aria-label={tx(a, "label", "Fotos y reseñas")} className="bg-[#f7faff]">
-      <div className="mx-auto w-full max-w-[640px] px-4 pt-5 md:flex md:items-center md:gap-6">
-        {foto && (
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] bg-white shadow-[0_12px_40px_-18px_rgba(11,37,69,0.28)] md:aspect-[4/3] md:w-[250px] md:shrink-0">
-            <Image
-              src={foto}
-              alt={alt}
-              fill
-              priority
-              sizes="(min-width: 768px) 250px, calc(100vw - 32px)"
-              className={esPropio ? "object-cover" : "object-contain"}
-              style={esPropio ? estiloFoto(a) : undefined}
-              {...(esPropio ? marcaEditar(seccion.id, "", "image") : {})}
-            />
+      <div className="mx-auto w-full max-w-[640px] px-4 pt-5 md:flex md:max-w-[980px] md:items-center md:gap-8">
+        {fotos.length > 0 && (
+          <div className="md:w-[460px] md:shrink-0">
+            <GaleriaF fotos={fotos} textos={{ anterior: tx(a, "prev_button", "Foto anterior"), siguiente: tx(a, "next_button", "Foto siguiente"), foto: tx(a, "photo_label", "Ver la foto") }} />
           </div>
         )}
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 md:mt-0 md:flex-col md:items-start md:gap-2">
+        <div className="mt-3 md:mt-0 md:min-w-0 md:flex-1">
+          {titulo && <p className="m-0 text-center font-titulo text-[27px] leading-[1.1] font-black tracking-[-0.01em] text-[#0b2545] md:text-left md:text-[36px]">{titulo}</p>}
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 md:mt-3 md:flex-col md:items-start md:gap-2">
           <a href={tx(a, "rating_link", "#resenas")} data-evento="calificacion_ficha" className="inline-flex min-h-11 items-center gap-2 text-[17px] font-bold text-[#0b2545] no-underline">
             <EstrellasF className="size-5" />
             <span className="underline decoration-[#cfe0fa] decoration-2 underline-offset-4">{rellenarF(tx(a, "rating_text", "{calificacion} de 5 en {resenas} reseñas"), venta).replaceAll("{calificacion}", calificacion())}</span>
@@ -65,6 +63,7 @@ export function PruebaF({ seccion, producto }: PropsSeccion) {
               <span className="underline decoration-[#155eeb] decoration-2 underline-offset-4">{sharkTexto}</span>
             </VentanaSharkTank>
           )}
+        </div>
         </div>
       </div>
     </section>

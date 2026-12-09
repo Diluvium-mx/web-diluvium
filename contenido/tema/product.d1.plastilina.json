@@ -9,7 +9,7 @@
     "badge": "",
     "rating_text": "",
     "heading": "",
-    "text": "Se pone en las esquinas de abajo antes de colocar la compuerta. Se amolda a la esquina y se seca en unos 15 minutos, sellando las pequeñas filtraciones.",
+    "text": "Va en las esquinas de abajo antes de colocar la compuerta. Se amolda a la esquina y se seca en unos 15 minutos, sellando las pequeñas filtraciones.",
     "photo_text": "Foto {n} de {total}",
     "zoom_text": "Ampliar",
     "close_text": "Cerrar",
@@ -17,9 +17,9 @@
     "sold_out": "Agotado",
     "other_text": "¿Aún no tiene la compuerta?",
     "other_link": "/products/compuerta-anti-inundaciones",
-    "other_link_text": "Ver la compuerta",
+    "other_link_text": "Pídala aquí",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
-    "whatsapp_message": "Hola, me interesa este repuesto: {producto}. ¿Me ayudan?",
+    "whatsapp_message": "Hola, me interesa la plastilina de secado rápido, ¿me ayudan con una duda antes de comprarla?",
     "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
@@ -123,7 +123,7 @@
      "tipo": "spec",
      "ajustes": {
       "label": "¿Se vuelve a usar?",
-      "value": "No. Se pone nueva en cada instalación"
+      "value": "No. Se usa nueva en cada instalación"
      }
     }
    ]

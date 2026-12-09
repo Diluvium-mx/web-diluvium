@@ -22,7 +22,15 @@ export function EncabezadoE({ seccion }: PropsSeccion) {
       enlaces={seccion.bloques
         .filter((b) => b.tipo === "link" && texto(b.ajustes, "text") && texto(b.ajustes, "url"))
         .map((b) => ({ id: b.id, texto: textoVersion(b.ajustes, "text"), url: texto(b.ajustes, "url"), grupo: texto(b.ajustes, "group"), foto: texto(b.ajustes, "image"), icono: texto(b.ajustes, "icon") }))}
-      ayuda={{ titulo: textoVersion(a, "help_title"), boton: tx(a, "help_button", "Le ayudamos por WhatsApp"), foto: texto(a, "help_image"), alt: texto(a, "help_alt") }}
+      ayuda={{
+        titulo: textoVersion(a, "help_title"),
+        boton: tx(a, "help_button", "Le ayudamos por WhatsApp"),
+        foto: texto(a, "help_image"),
+        alt: texto(a, "help_alt"),
+        // El botón junto al empleado pide ayuda para elegir el tamaño, no información general (revisión de ventas,
+        // 9-dic-2026). E no tiene la clave en el administrador: el mensaje va fijo aquí, como en D.
+        enlace: whatsapp ? conMensaje(whatsapp, tx(a, "help_message", "Hola, no sé qué tamaño de compuerta necesito para mi entrada, ¿me ayudan a elegirlo?")) : "",
+      }}
       whatsapp={whatsapp ? conMensaje(whatsapp, tx(a, "whatsapp_message", "Hola, vi su página, ¿me pueden dar información sobre la compuerta anti-inundaciones?")) : ""}
       textos={{
         menu: tx(a, "menu_text", "Menú"),

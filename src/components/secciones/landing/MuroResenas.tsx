@@ -11,7 +11,7 @@
 //
 // Todas las reseñas de la tienda (21-nov-2026, dueño): primero las 6 elegidas en la sección y abajo «Ver más», que
 // agrega 6 más cada vez hasta llegar a todas (como el «Ver más» de las reseñas de la tienda de hoy). En la reseña en
-// grande se cuenta sobre el total («Reseña 7 de 238») y, al llegar a la última que está a la vista, «Siguiente» dice
+// grande va su número sin el total («Reseña 7»; nunca la cifra exacta, dueño 9-dic-2026) y, al llegar a la última que está a la vista, «Siguiente» dice
 // «Ver 6 más» y las agrega. Las reseñas sin foto se ven solo con sus estrellas, nombre y texto.
 //
 // Más cómodo (21-nov-2026, dueño):
@@ -133,7 +133,7 @@ function Tarjeta({ t, alAbrir, leerMas }: { t: TarjetaMuro; alAbrir: () => void;
     <li data-pieza={t.id} data-sin-numero={t.marca ? undefined : ""} onClick={alAbrir} className="cursor-pointer overflow-hidden rounded-xl bg-white shadow-[1px_1px_8px_rgb(0_0_0/0.12)]">
       {t.foto && (
         <div className="relative overflow-hidden bg-niebla">
-          <Image src={t.foto} alt={`Compuerta de ${t.nombre} puesta en su entrada`} width={t.ancho} height={t.alto} sizes="(min-width: 768px) 360px, 50vw" className="block h-auto w-full" style={t.estilo} {...t.marca} />
+          <Image src={t.foto} alt={`Compuerta de ${t.nombre} colocada en su entrada`} width={t.ancho} height={t.alto} sizes="(min-width: 768px) 360px, 50vw" className="block h-auto w-full" style={t.estilo} {...t.marca} />
           {(t.fotos?.length ?? 0) > 1 && (
             <span data-sin-numero="" className="absolute top-2 right-2 flex items-center gap-1 rounded-full bg-tinta/70 px-2 py-1 text-[12.5px] leading-none font-semibold text-white tabular-nums">
               <IconoFotos className="size-3.5" />
@@ -403,7 +403,7 @@ export function MuroResenas({
                   />
                   <Image
                     src={fotosT[fi].src}
-                    alt={fotosT.length > 1 ? `Foto ${fi + 1} de ${fotosT.length} de la compuerta de ${t.nombre}` : `Compuerta de ${t.nombre} puesta en su entrada`}
+                    alt={fotosT.length > 1 ? `Foto ${fi + 1} de ${fotosT.length} de la compuerta de ${t.nombre}` : `Compuerta de ${t.nombre} colocada en su entrada`}
                     fill
                     sizes="560px"
                     className="object-contain"
@@ -454,7 +454,7 @@ export function MuroResenas({
                 ← {textos.anterior}
               </button>
               <span className="w-16 text-center text-[14px] font-semibold text-texto-suave tabular-nums">
-                {abierta + 1}/{total}
+                {abierta + 1}
               </span>
               <button
                 type="button"

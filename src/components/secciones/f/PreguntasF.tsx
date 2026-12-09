@@ -5,12 +5,14 @@
 
 import type { PropsSeccion } from "../registro";
 import { numero, texto } from "@/lib/contenido";
-import { tx } from "../landing/datos";
-import { AdornoF, claseFondoF, oscuroF, rellenarF, TituloF } from "./comun";
+import { PRODUCTO_PRINCIPAL, tx } from "../landing/datos";
+import { AdornoF, claseFondoF, oscuroF, rellenarF, soloOtroProducto, TituloF } from "./comun";
 import { PreguntasFCliente } from "./PreguntasFCliente";
 
-export function PreguntasF({ seccion }: PropsSeccion) {
+export function PreguntasF({ seccion, producto }: PropsSeccion) {
   const a = seccion.ajustes;
+  // En la ficha (9-dic-2026) las preguntas son de la compuerta: salen solo en ese producto (o en el de «producto»).
+  if (soloOtroProducto({ producto: texto(a, "producto") || PRODUCTO_PRINCIPAL }, producto)) return null;
   const t = (clave: string) => rellenarF(texto(a, clave));
   const preguntas = seccion.bloques
     .filter((b) => b.tipo === "question" && texto(b.ajustes, "heading"))
@@ -20,7 +22,7 @@ export function PreguntasF({ seccion }: PropsSeccion) {
   const oscuro = oscuroF(fondo);
   return (
     <section data-seccion={seccion.tipo} id={seccion.id} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoF(fondo)} scroll-mt-28 py-14 md:py-20`}>
-      <AdornoF fondo={fondo} palabra={tx(a, "watermark", "dudas")} lado="izquierda" />
+      <AdornoF fondo={fondo} lado="izquierda" />
       <div className="marco-version max-w-[1000px]">
         <TituloF id={`titulo-${seccion.id}`} centrado oscuro={oscuro}>
           {t("heading")}

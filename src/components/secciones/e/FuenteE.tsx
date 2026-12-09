@@ -2,7 +2,8 @@
 
 // Ícono «más información» (dueño, 8-dic-2026, Mapa 42): la fuente de un dato ya no va en un renglón aparte; un
 // círculo con «i» al final del texto la muestra al tocarlo y la esconde al tocarlo otra vez o tocar fuera. El recuadro
-// sale encima del bloque con «relative» que lo contiene, a todo su ancho.
+// sale justo debajo del bloque con «relative» que lo contiene (dueño, 9-dic-2026: debajo de Mapa 310, no arriba), a todo
+// su ancho.
 
 import { useEffect, useId, useRef, useState } from "react";
 
@@ -40,7 +41,7 @@ export function FuenteE({ fuente, etiqueta = "Ver la fuente del dato" }: { fuent
         id={id}
         role="note"
         hidden={!abierta}
-        className="absolute bottom-[calc(100%+10px)] right-0 left-0 z-10 rounded-xl bg-white p-3.5 text-[15px] leading-snug font-normal whitespace-normal text-[#1f2a37] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)]"
+        className="absolute top-[calc(100%+10px)] right-0 left-0 z-10 rounded-xl bg-white p-3.5 text-[15px] leading-snug font-normal whitespace-normal text-[#1f2a37] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)]"
       >
         {fuente}
       </span>

@@ -233,7 +233,7 @@
      "tipo": "spec",
      "ajustes": {
       "label": "Colocación",
-      "value": "En unos 10 minutos; la quita cuando quiera o la deja puesta por meses"
+      "value": "En unos 10 minutos; la quita cuando quiera o la deja colocada por meses"
      }
     },
     {
@@ -269,10 +269,9 @@
     "fondo": "gris",
     "heading": "Las {n} dudas más comunes",
     "other_question": "¿No está su duda?",
-    "other_text": "Escríbanos y le contesta una persona del equipo.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la Mini Compuerta, ¿me pueden ayudar?",
-    "whatsapp_text": "Preguntar por WhatsApp"
+    "whatsapp_text": "Escríbala por WhatsApp"
    },
    "bloques": [
     {

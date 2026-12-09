@@ -34,7 +34,7 @@ export function ResenasCortasC({ seccion }: PropsSeccion) {
           {formato(textoVersion(a, "heading"))}
         </h2>
         <div className="mt-3">
-          <CalificacionC numero={calificacion()} texto={conTotal(tx(a, "rating_text", "{total} reseñas"))} grande />
+          <CalificacionC numero={calificacion()} texto={conTotal(tx(a, "rating_text", "más de 200 reseñas"))} grande />
         </div>
         <ul className="m-0 mt-6 grid list-none gap-4 p-0 md:grid-cols-3 md:gap-5">
           {elegidas.map(({ id, foto, resena }) => {
@@ -58,7 +58,7 @@ export function ResenasCortasC({ seccion }: PropsSeccion) {
           })}
         </ul>
         <a href={texto(a, "button_link") || "/products/compuerta-anti-inundaciones#resenas"} data-evento="ver_resenas" className={`${BOTON_C_SEC} mt-6 sm:w-full md:mx-auto md:flex md:w-fit`}>
-          {conTotal(tx(a, "button_text", "Ver las {total} reseñas"))} →
+          {conTotal(tx(a, "button_text", "Ver las reseñas"))} →
         </a>
       </div>
     </section>

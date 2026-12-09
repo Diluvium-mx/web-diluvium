@@ -74,6 +74,9 @@ export function ResenasD({ seccion }: PropsSeccion) {
   // Barras de estrellas: porcentaje de cada calificación entre todas las publicadas (también las de 1 estrella).
   const publicadas = (resenas.pagina as Resena[]).filter((r) => !filtro || r.producto?.url === filtro);
   const barras = a.show_bars === true && publicadas.length ? [5, 4, 3, 2, 1].map((e) => ({ e, pct: Math.round((publicadas.filter((r) => Number(r.calificacion) === e).length / publicadas.length) * 100) })) : [];
+  // Nunca la cifra exacta (dueño, 9-dic-2026): con 200 o más, «más de 200 reseñas» («total_text»); con menos (los
+  // productos con pocas reseñas), solo las estrellas.
+  const total = lista.length >= 200 ? tx(a, "total_text", "más de 200 reseñas") : "";
   const numero = filtro ? (Math.round((lista.reduce((s, r) => s + r.estrellas, 0) / lista.length) * 10) / 10).toFixed(1) : calificacion();
   if (a.compact === true) {
     // Primero 3 con foto y 5 estrellas; luego todas las demás en su orden.
@@ -93,7 +96,7 @@ export function ResenasD({ seccion }: PropsSeccion) {
                     <EstrellaD key={i} className="size-6" />
                   ))}
                 </span>
-                <span className="block text-[17px] font-semibold">{tx(a, "total_text", "{n} reseñas publicadas").replace("{n}", String(lista.length))}</span>
+                {total && <span className="block text-[17px] font-semibold">{total}</span>}
               </span>
             </p>
           </div>
@@ -102,9 +105,9 @@ export function ResenasD({ seccion }: PropsSeccion) {
             <ResenasCortasDCliente
               resenas={orden.map(({ id, nombre, texto: t, estrellas, foto }) => ({ id, nombre, texto: t, estrellas, foto }))}
               textos={{
-                verTodas: tx(a, "more_button", "Ver más de las {n} reseñas"),
+                verTodas: tx(a, "more_button", "Ver más reseñas"),
                 verMas: tx(a, "next_button", "Ver {n} reseñas más"),
-                viendo: tx(a, "viewing_text", "Está viendo {n} de {total}"),
+                viendo: texto(a, "viewing_text") ? textoVersion(a, "viewing_text") : "",
                 cerrar: tx(a, "close_text", "Cerrar las reseñas"),
                 leer: tx(a, "read_more_text", "Leer completa"),
                 leerMenos: tx(a, "read_less_text", "Leer menos"),
@@ -129,7 +132,7 @@ export function ResenasD({ seccion }: PropsSeccion) {
                 <EstrellaD key={i} className="size-7" />
               ))}
             </span>
-            <p className="m-0 mt-1 text-[17px]">{tx(a, "total_text", "{n} reseñas publicadas").replace("{n}", String(lista.length))}</p>
+            {total && <p className="m-0 mt-1 text-[17px]">{total}</p>}
           </div>
         </div>
         {barras.length > 0 && (
@@ -171,7 +174,7 @@ export function ResenasD({ seccion }: PropsSeccion) {
             {texto(a, "all_button") && (
               <div className="mt-7 text-center">
                 <a href={tx(a, "all_link", "/products/compuerta-anti-inundaciones#resenas")} data-evento="ver_resenas" className={BOTON_D_MARINO}>
-                  {tx(a, "all_button", "Ver las {n} reseñas").replace("{n}", String(lista.length))}
+                  {tx(a, "all_button", "Ver todas las reseñas")}
                 </a>
               </div>
             )}
@@ -184,9 +187,9 @@ export function ResenasD({ seccion }: PropsSeccion) {
             textos={{
               temas: tx(a, "topics_text", "Lo que más dicen"),
               todas: tx(a, "all_text", "Todas"),
-              verMas: tx(a, "more_button", "Ver 10 reseñas más de {n}"),
+              verMas: tx(a, "more_button", "Ver 10 reseñas más"),
               leer: tx(a, "read_more_text", "Ver más"),
-              resena: tx(a, "viewer_title", "Reseña {n} de {total}"),
+              resena: tx(a, "viewer_title", "Reseña {n}"),
               anterior: tx(a, "prev_button", "Anterior"),
               siguiente: tx(a, "next_button", "Siguiente"),
               cerrar: tx(a, "close_text", "Cerrar"),

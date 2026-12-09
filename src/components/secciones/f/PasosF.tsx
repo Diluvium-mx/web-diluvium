@@ -17,7 +17,7 @@ export function PasosF({ seccion }: PropsSeccion) {
   const oscuro = oscuroF(fondo);
   return (
     <section data-seccion={seccion.tipo} id={seccion.id} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoF(fondo)} scroll-mt-28 py-14 md:py-20`}>
-      <AdornoF fondo={fondo} palabra={tx(a, "watermark", "fácil")} />
+      <AdornoF fondo={fondo} />
       <div className="marco-version">
         <TituloF id={`titulo-${seccion.id}`} centrado oscuro={oscuro}>
           {t("heading")}

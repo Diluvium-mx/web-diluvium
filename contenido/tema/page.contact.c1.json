@@ -90,7 +90,7 @@
     "other_text": "",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
-    "whatsapp_text": "Preguntar por WhatsApp"
+    "whatsapp_text": "Escríbala por WhatsApp"
    },
    "bloques": [
     {
@@ -150,7 +150,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Tienen tienda física o solo venta en línea?",
-      "description": "<p>Vendemos en línea y enviamos gratis a todo México. Si está en Los Mochis, puede recoger su compuerta en nuestra oficina de lunes a viernes de 9 a 6 y sábado de 9 a 1. Escríbanos para tenerla lista.</p>",
+      "description": "<p>Vendemos en línea y enviamos gratis a todo México. Si está en Los Mochis, puede recoger su compuerta en nuestra oficina.</p><p>Lunes a viernes de 9:00 AM a 6:00 PM<br>Sábado de 9:00 AM a 1:00 PM</p><p>Escríbanos para tenerla lista.</p>",
       "whatsapp_message": "Hola, estoy en Los Mochis, ¿puedo recoger mi compuerta en su oficina?"
      }
     }

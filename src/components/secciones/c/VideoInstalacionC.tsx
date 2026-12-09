@@ -72,7 +72,7 @@ export function VideoInstalacionC({ seccion }: PropsSeccion) {
           {pasos.length > 0 && <Pasos seccionId={seccion.id} pasos={pasos} className="hidden lg:grid" marcar />}
         </div>
         <div className="lg:order-1">
-          {video && <VideoC src={video} poster={texto(a, "video_poster")} alt={texto(a, "alt")} texto={tx(a, "play_text", "Ver cómo se pone")} />}
+          {video && <VideoC src={video} poster={texto(a, "video_poster")} alt={texto(a, "alt")} texto={tx(a, "play_text", "Ver cómo se coloca")} />}
           {pasos.length > 0 && <Pasos seccionId={seccion.id} pasos={pasos} className="grid lg:hidden" />}
         </div>
       </div>

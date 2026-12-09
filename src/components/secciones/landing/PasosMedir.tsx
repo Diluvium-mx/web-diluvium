@@ -7,11 +7,21 @@
 // con las medidas reales).
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { formato } from "./formato";
 import { elegir, irATamanos } from "./eleccion";
+import { IconoPalomita, Sello } from "./CompraFicha";
 
-export type TamanoPaso = { nombre: string; medidas: string; /** Con enlace, la fila lleva a la ficha con ese tamaño ya elegido. */ enlace?: string; id?: number };
+export type TamanoPaso = {
+  nombre: string;
+  medidas: string;
+  /** Con enlace, la fila lleva a la ficha con ese tamaño ya elegido. */
+  enlace?: string;
+  id?: number;
+  /** Con «eleccion» (Portada de B1, dueño 9-dic-2026), tocar el tamaño no se va a la ficha: abajo de la tabla se despliega
+   *  la compuerta de ese tamaño, como al escribir la medida en la ficha, con su botón para verla. */
+  eleccion?: { frase: string; detalle: string; boton: string; foto: string; recorte: boolean };
+};
 /** La tabla de tamaños como foto (Mini de B1, 24-nov-2026: su tabla A–G), en lugar de la tabla con la flecha. */
 export type FotoTabla = { src: string; alt: string; ancho: number; alto: number; estilo?: CSSProperties; marca?: Record<string, string> };
 export type VariantePasos = "a" | "b" | "c";
@@ -36,7 +46,7 @@ const ACERCAR_COMPUERTA: CSSProperties = { transform: "scale(1.22)", transformOr
 export const PASOS_MEDIR: PasoMedir[] = [
   { titulo: "Mida el ancho de su entrada", imagen: "/media/files/puerta_buena.jpg", alt: "Puerta con una flecha que marca el ancho, de marco a marco", estilo: ACERCAR_PUERTA },
   { titulo: "Elija su tamaño", tabla: true },
-  { titulo: "Recíbala y colóquela", imagen: "/media/files/Frame_603.jpg", alt: "La compuerta Diluvium puesta en la parte de abajo de una puerta", estilo: ACERCAR_COMPUERTA },
+  { titulo: "Recíbala y colóquela", imagen: "/media/files/Frame_603.jpg", alt: "La compuerta Diluvium colocada en la parte de abajo de una puerta", estilo: ACERCAR_COMPUERTA },
 ];
 
 /** Tabla de tamaños con una flecha que baja de tamaño en tamaño y vuelve a empezar arriba (ligera: solo se mueve
@@ -117,9 +127,14 @@ export function TablaAnimada({ tamanos, columnas = ["Tamaño", "Ancho de entrada
   );
 }
 
-/** La tabla de tamaños sin la flecha (Portada 184 de B1, dueño 3-dic-2026): cada fila lleva a la página del producto
- *  con ese tamaño ya elegido. En la propia página del producto lo elige ahí mismo. */
+/** La tabla de tamaños sin la flecha (Portada 184 de B1, dueño 3-dic-2026). Desde el 9-dic-2026 (dueño) tocar un tamaño
+ *  ya no se va a la página del producto: se marca la fila y abajo se despliega la compuerta de ese tamaño (el mismo sello
+ *  de «¿Cuánto mide su entrada?» de la ficha, con su animación) y un botón para verla con ese tamaño elegido. En la propia
+ *  página del producto lo elige ahí mismo. */
 function TablaEnlaces({ tamanos, columnas = ["Tamaño", "Ancho de entrada"] }: { tamanos: TamanoPaso[]; columnas?: [string, string] }) {
+  const [tocado, setTocado] = useState<string | null>(null);
+  const idResultado = `${useId()}-tamano`;
+  const elegido = tamanos.find((t) => t.nombre === tocado && t.eleccion);
   return (
     <div className="mx-auto w-full max-w-[320px]">
       <table className="w-full border-separate border-spacing-0 overflow-hidden rounded-xl border border-linea text-[16px]">
@@ -131,35 +146,76 @@ function TablaEnlaces({ tamanos, columnas = ["Tamaño", "Ancho de entrada"] }: {
           </tr>
         </thead>
         <tbody>
-          {tamanos.map((t) => (
-            <tr key={t.nombre} className="relative bg-white transition-colors hover:bg-[#fdf1dd] has-[:focus-visible]:bg-[#fdf1dd]">
-              <td className="h-11 border-t border-linea px-2.5 whitespace-nowrap text-tinta">
-                <a
-                  href={t.enlace}
-                  data-evento="elige_tamano"
-                  onClick={(e) => {
-                    // En la página del producto (Producto de B1, dueño 3-dic-2026) no se recarga: se elige ese tamaño ahí
-                    // mismo y baja a los tamaños.
-                    if (t.id === undefined || !document.getElementById("tamanos")) return;
-                    e.preventDefault();
-                    elegir(t.id);
-                    irATamanos();
-                  }}
-                  className="font-semibold text-tinta no-underline after:absolute after:inset-0 focus-visible:outline-none"
-                >
-                  {t.nombre}
-                </a>
-              </td>
-              <td className="h-11 border-t border-linea px-2.5 whitespace-nowrap text-tinta tabular-nums">{t.medidas}</td>
-              <td className="h-11 border-t border-linea pr-2 text-right text-boton" aria-hidden="true">
-                <svg viewBox="0 0 24 24" className="ml-auto size-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" focusable="false">
-                  <path d="M9 6l6 6-6 6" />
-                </svg>
-              </td>
-            </tr>
-          ))}
+          {tamanos.map((t) => {
+            const marcado = elegido?.nombre === t.nombre;
+            return (
+              <tr
+                key={t.nombre}
+                className={`relative transition-colors hover:bg-[#fdf1dd] has-[:focus-visible]:bg-[#fdf1dd] ${marcado ? "bg-[#fdf1dd]" : "bg-white"}`}
+              >
+                <td className="h-11 border-t border-linea px-2.5 whitespace-nowrap text-tinta">
+                  {t.eleccion ? (
+                    <button
+                      type="button"
+                      data-evento="elige_tamano"
+                      aria-expanded={marcado}
+                      aria-controls={idResultado}
+                      onClick={() => setTocado(t.nombre)}
+                      className="cursor-pointer bg-transparent p-0 font-semibold text-tinta after:absolute after:inset-0 focus-visible:outline-none"
+                    >
+                      {t.nombre}
+                    </button>
+                  ) : (
+                    <a
+                      href={t.enlace}
+                      data-evento="elige_tamano"
+                      onClick={(e) => {
+                        // En la página del producto (Producto de B1, dueño 3-dic-2026) no se recarga: se elige ese tamaño ahí
+                        // mismo y baja a los tamaños.
+                        if (t.id === undefined || !document.getElementById("tamanos")) return;
+                        e.preventDefault();
+                        elegir(t.id);
+                        irATamanos();
+                      }}
+                      className="font-semibold text-tinta no-underline after:absolute after:inset-0 focus-visible:outline-none"
+                    >
+                      {t.nombre}
+                    </a>
+                  )}
+                </td>
+                <td className="h-11 border-t border-linea px-2.5 whitespace-nowrap text-tinta tabular-nums">{t.medidas}</td>
+                <td className="h-11 border-t border-linea pr-2 text-right text-boton" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" className={`ml-auto size-5 transition-transform ${t.eleccion ? (marcado ? "-rotate-90" : "rotate-90") : ""}`} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+                    <path d="M9 6l6 6-6 6" />
+                  </svg>
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
+      {tamanos.some((t) => t.eleccion) && (
+        <div id={idResultado} aria-live="polite" className={`medida-crece grid ${elegido ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+          <div className="min-h-0 overflow-hidden">
+            {elegido?.eleccion && (
+              <div key={elegido.nombre} className="medida-entra [&>div]:border [&>div]:border-linea">
+                <Sello color="bg-[#1a7f37]" icono={<IconoPalomita />} frase={elegido.eleccion.frase} foto={elegido.eleccion.foto} contenida={elegido.eleccion.recorte}>
+                  <p className="m-0 font-titulo text-[20px] leading-tight font-bold text-marino">{elegido.nombre}</p>
+                  <p className="m-0">{elegido.eleccion.detalle}</p>
+                </Sello>
+                {elegido.enlace && (
+                  <a
+                    href={elegido.enlace}
+                    className="mt-2 flex min-h-12 w-full items-center justify-center rounded-xl bg-marino px-4 text-center font-titulo text-[16px] font-medium text-white no-underline hover:bg-marino/90"
+                  >
+                    {elegido.eleccion.boton}
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

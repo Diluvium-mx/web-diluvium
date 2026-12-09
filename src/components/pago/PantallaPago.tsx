@@ -30,6 +30,7 @@ import {
 import { AvisoOpcion, GrupoOpciones, type Opcion } from "./Opciones";
 import { estadoPorIp } from "./region";
 import { Costos, Lineas, dinero } from "./Resumen";
+import { useTurnstile } from "./turnstile";
 
 type Cotizacion = Resumen & { codigoInvalido: boolean };
 type Errores = Partial<Record<ErrorCampo, string>>;
@@ -352,6 +353,8 @@ function Formulario() {
 
   const terminado = useRef(false);
   const secuencia = useRef(0);
+  // Freno contra robots: captcha invisible de Cloudflare (src/components/pago/turnstile.ts).
+  const { contenedor: cajaTurnstile, visible: turnstileVisible, pedirToken, reiniciar: reiniciarTurnstile } = useTurnstile("pedido");
 
   const facturacionIgual = metodo === "tarjeta" ? facturacionIgualTarjeta : facturacionOpcion === "misma";
 
@@ -452,6 +455,7 @@ function Formulario() {
       // Paso 3: con tarjeta, aquí va lo que entregan los campos seguros de Mercado Pago (token, método, emisor, meses).
     };
     try {
+      datos.turnstile = await pedirToken();
       const r = await crearPedido(datos);
       if (r.ok) {
         if (guardarInfo) guardar({ correo: correo.trim(), novedades, entrega });
@@ -462,11 +466,13 @@ function Formulario() {
         else router.push(r.siguiente.url);
         return;
       }
+      reiniciarTurnstile();
       setErrores(r.errores);
       if (r.errores.codigoDescuento) setErrorCodigo(r.errores.codigoDescuento);
       setMensaje(r.mensaje ?? "");
       setIntento((i) => i + 1);
     } catch {
+      reiniciarTurnstile();
       setMensaje("No pudimos procesar tu pedido. Revisa tu conexión e inténtalo de nuevo.");
       setIntento((i) => i + 1);
     }
@@ -832,6 +838,8 @@ function Formulario() {
 
               <div className={`${metodo === "tarjeta" ? "mt-[14px] c:mt-[54px]" : "mt-[14px] c:mt-[38px]"}`}>
                 <h2 className="solo-lector">Finalizar pedido</h2>
+                {/* Turnstile: no ocupa lugar; solo si Cloudflare pide confirmar aparece su casilla aquí. */}
+                <div ref={cajaTurnstile} className={turnstileVisible ? "mb-[14px]" : undefined} />
                 {metodo === "paypal" ? (
                   // Paso 3: PayPal (se crea el pedido y se va a PayPal a pagar).
                   <BotonPaypal className="w-full" alto={50} alPulsar={() => pagar()} />

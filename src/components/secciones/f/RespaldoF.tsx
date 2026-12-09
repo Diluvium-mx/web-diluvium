@@ -6,7 +6,6 @@ import Image from "next/image";
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { marcaEditar } from "@/lib/mapa";
-import { tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { AdornoF, claseFondoF, IconoF, oscuroF, rellenarF } from "./comun";
 
@@ -18,7 +17,7 @@ export function RespaldoF({ seccion }: PropsSeccion) {
   const liso = !fondo || fondo === "blanco" || fondo === "cielo";
   return (
     <section data-seccion={seccion.tipo} className={`${claseFondoF(fondo)} ${liso ? "" : "pt-4"} pb-14 md:pb-20`}>
-      <AdornoF fondo={fondo} palabra={tx(a, "watermark", "méxico")} lado="izquierda" ola={false} />
+      <AdornoF fondo={fondo} lado="izquierda" ola={false} />
       <div className="marco-version">
         <div className={`grid gap-6 pt-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10 ${liso ? "border-t border-[#e6edf7]" : ""}`}>
           <p className={`m-0 max-w-[36em] text-[18px] leading-[1.6] ${oscuro ? "text-[#d3e2f7] [&_strong]:text-white" : "text-[#3b4a5e] [&_strong]:text-[#0b2545]"}`}>{formato(rellenarF(texto(a, "text")))}</p>

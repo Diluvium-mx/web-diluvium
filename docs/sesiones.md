@@ -45,8 +45,6 @@ nada. Si no se puede, le avisa al dueño antes.
    (Google Fonts). Así las piezas compartidas de `cd/` toman las letras de cada versión.
 4. **Administrador.** Cada chat carga solo sus plantillas (`--reemplazar=index.c1,product.c1`) y baja solo su versión
    (`npm run admin:exportar -- --version c1`). La bajada completa la hace solo Coordinación.
-   **Ojo:** el administrador tiene la ficha de D atrasada. Una bajada completa regresaría la D vieja hasta que el
-   chat de D recargue `product.d1` y sus partes nuevas.
 5. **Git.** Nada se guarda sin el OK del dueño. Cuando el dueño lo pide en un chat de diseño, ese chat guarda solo
    sus archivos, nombrándolos uno por uno (`git add <archivo>`, nunca `git add -A` ni `git add .`). Lo que es de
    todos lo guarda Coordinación. Cuando Coordinación junta una ronda de cambios generales, cada chat le manda con
@@ -63,9 +61,12 @@ nada. Si no se puede, le avisa al dueño antes.
      alternativo. El de diseño la pone en la página.
    - El catálogo de cada versión está en `docs/imagenes/catalogos/<v>.md` (solo en esta Mac). El catálogo viejo
      (`docs/imagenes/catalogo.md`) queda como historial.
-7. **Antes de entregar.** `npm run textos -- <v>1`, `npm run typecheck` y `npm run lint -- <sus archivos>`.
-8. **Notion.** Solo al final y solo cuando el dueño lo pide.
-9. **Reglas de siempre.** `CLAUDE.md` del proyecto y las memorias. Nunca se borra nada: lo que sobra se junta en una
+7. **Reglas nuevas del dueño** (dueño, 8-dic-2026). Si el dueño da una regla nueva en el chat de una versión, ese chat
+   la aplica en la suya y se la manda enseguida a Coordinación con un ejemplo. Coordinación la anota en `docs/cro.md`
+   (y en `npm run textos` si se puede revisar sola) y se la pasa a las demás versiones. Así ninguna se queda atrás.
+8. **Antes de entregar.** `npm run textos -- <v>1`, `npm run typecheck` y `npm run lint -- <sus archivos>`.
+9. **Notion.** Solo al final y solo cuando el dueño lo pide.
+10. **Reglas de siempre.** `CLAUDE.md` del proyecto y las memorias. Nunca se borra nada: lo que sobra se junta en una
    carpeta con la lista de dónde venía y el dueño lo borra a mano. Comandos con `npm run`, nunca `npx`.
 
 ## Notas de los chats viejos

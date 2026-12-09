@@ -32,11 +32,13 @@ export function BarraFCliente(a: TextosBarra) {
     >
       <div className="flex items-center gap-3 rounded-[22px] bg-[#0b2545] py-2.5 pr-2.5 pl-4 text-white shadow-[0_18px_40px_-14px_rgba(11,37,69,0.7)] sm:rounded-full sm:pl-6">
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="m-0 flex flex-wrap items-baseline gap-x-2">
-            <strong className="font-titulo text-[22px] font-black text-[#ffd34d]">{a.price_text}</strong>
-            {a.before_text && <s className="text-[14px] text-white/60">{a.before_text}</s>}
-          </p>
-          {a.text && <p className="m-0 mt-0.5 truncate text-[14px] text-white/85">{a.text}</p>}
+          {a.price_text && (
+            <p className="m-0 flex flex-wrap items-baseline gap-x-2">
+              <strong className="font-titulo text-[22px] font-black text-[#ffd34d]">{a.price_text}</strong>
+              {a.before_text && <s className="text-[14px] text-white/60">{a.before_text}</s>}
+            </p>
+          )}
+          {a.text && <p className={`m-0 ${a.price_text ? "mt-0.5 truncate text-[14px] text-white/85" : "font-titulo text-[16px] leading-snug font-bold text-white"}`}>{a.text}</p>}
         </div>
         <a href={a.button_link || "/products/compuerta-anti-inundaciones"} data-evento="boton_portada" className="inline-flex min-h-12 shrink-0 items-center rounded-full bg-[#155eeb] px-5 font-titulo text-[16px] font-bold text-white no-underline hover:bg-[#0f4fd0]">
           {a.button_text || "Comprar"}

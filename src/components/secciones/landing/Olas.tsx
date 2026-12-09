@@ -16,13 +16,16 @@ import type { Producto } from "@/components/producto/catalogo";
 export type Fondo = "blanco" | "niebla" | "cielo" | "marino";
 /** «linea», «corta», «larga» y «pie»: las de la tienda de hoy. Las demás (23-nov-2026, dueño: «se necesita variar»):
  *  para que cada cambio de parte se vea distinto al bajar; cada sección elige la suya con «ola». */
-export type FormaOla = "linea" | "corta" | "larga" | "pie" | "capas" | "rizos" | "curva" | "inclinada" | "espuma" | "lluvia";
+export type FormaOla = "linea" | "corta" | "larga" | "pie" | "capas" | "rizos" | "curva" | "inclinada" | "espuma" | "lluvia" | FormaPropuesta;
+/** PROPUESTAS de división para la Portada de B1 (dueño, 9-dic-2026: cambiar el diseño de las olas). Solo las usa la vista
+ *  de /editor/propuestas-b-portada; al elegir, la que gana se queda y las demás salen. */
+export type FormaPropuesta = "o1" | "o2" | "o3" | "o4";
 
 export const COLOR: Record<Fondo, string> = { blanco: "#ffffff", niebla: "var(--color-niebla)", cielo: "#e6f0fb", marino: "var(--color-marino)" };
 const LINEA = "var(--color-marino-hondo)";
 
 const FONDOS: Fondo[] = ["blanco", "niebla", "cielo", "marino"];
-const FORMAS = Object.keys({ linea: 1, corta: 1, larga: 1, pie: 1, capas: 1, rizos: 1, curva: 1, inclinada: 1, espuma: 1, lluvia: 1 } satisfies Record<FormaOla, 1>) as FormaOla[];
+const FORMAS = Object.keys({ linea: 1, corta: 1, larga: 1, pie: 1, capas: 1, rizos: 1, curva: 1, inclinada: 1, espuma: 1, lluvia: 1, o1: 1, o2: 1, o3: 1, o4: 1 } satisfies Record<FormaOla, 1>) as FormaOla[];
 
 /** Clases del fondo de una parte (las secciones que aceptan «fondo» en su plantilla). */
 export function claseFondo(f: Fondo): string {
@@ -85,7 +88,20 @@ function formaEntre(arriba: Fondo, abajo: Fondo): FormaOla | null {
 // «grosor» 0 = sin línea; «capa» = una ola de fondo, azul muy claro, detrás de la principal; «espuma» = una segunda
 // línea fina encima; «gotas» = tres gotas que caen sobre la ola (van aparte para que no se estiren); «filo» = el filo
 // gris de la ola del pie.
-type Dibujo = { alto: number; d: string; grosor: number; alturas: string; capa?: string; espuma?: boolean; gotas?: boolean; filo?: boolean };
+type Dibujo = {
+  alto: number;
+  d: string;
+  grosor: number;
+  alturas: string;
+  capa?: string;
+  espuma?: boolean;
+  gotas?: boolean;
+  filo?: boolean;
+  /** Propuestas: más olas de fondo, cada una un poco más fuerte; la línea en puntos; otro color de línea. */
+  capas?: string[];
+  punteada?: boolean;
+  colorLinea?: string;
+};
 
 const DIBUJO: Record<FormaOla, Dibujo> = {
   // Dos olas y media, como la de la tabla comparativa.
@@ -114,6 +130,20 @@ const DIBUJO: Record<FormaOla, Dibujo> = {
   espuma: { alto: 72, d: "M0,44 C160,22 320,22 480,44 S800,66 960,44 S1280,22 1440,44", grosor: 4, alturas: "h-10 md:h-14", espuma: true },
   // Gotas: una ola larga con tres gotas que caen sobre ella.
   lluvia: { alto: 76, d: "M0,58 C240,66 480,68 720,58 S1200,38 1440,42", grosor: 4, alturas: "h-11 md:h-16", gotas: true },
+  // O1 · Marea en tres capas: tres olas encimadas que se aclaran hacia arriba, sin línea.
+  o1: {
+    alto: 96,
+    capas: ["M0,30 C240,6 520,10 760,30 S1200,58 1440,22", "M0,50 C300,26 600,68 900,48 S1300,28 1440,42"],
+    d: "M0,72 C280,52 560,90 860,70 S1260,52 1440,66",
+    grosor: 0,
+    alturas: "h-12 md:h-20",
+  },
+  // O2 · Ola de puntos: la orilla dibujada con puntos redondos, más ligera que una línea.
+  o2: { alto: 56, d: "M0,30 C180,14 360,14 540,30 S900,46 1080,30 S1260,14 1440,30", grosor: 6, alturas: "h-8 md:h-12", punteada: true },
+  // O3 · Loma amplia: una sola curva grande que sube, con un filo naranja delgado.
+  o3: { alto: 84, d: "M0,70 C420,6 900,8 1440,58", grosor: 3, alturas: "h-10 md:h-16", colorLinea: "#f8a01d" },
+  // O4 · Corte inclinado: un corte recto en diagonal, que cambia de lado en cada parte.
+  o4: { alto: 56, d: "M0,50 L1440,8", grosor: 3, alturas: "h-8 md:h-12" },
 };
 
 /** Gota de 12×16 (no se estira con la ola). */
@@ -138,12 +168,21 @@ export function Ola({ arriba, abajo, forma, espejo = false }: { arriba: Fondo; a
         focusable="false"
       >
         {t.capa && <path d={cerrar(t.capa)} fill="var(--color-marino)" opacity="0.16" />}
+        {t.capas?.map((c, i) => <path key={i} d={cerrar(c)} fill="var(--color-marino)" opacity={0.08 + i * 0.08} />)}
         <path d={cerrar(t.d)} fill={COLOR[abajo]} />
         {t.filo ? (
           // Filo gris claro sobre la ola azul, como en la tienda.
           <path d={t.d} fill="none" stroke="#e5e5e5" strokeWidth={t.grosor} vectorEffect="non-scaling-stroke" transform="translate(0,-2)" />
         ) : t.grosor > 0 ? (
-          <path d={t.d} fill="none" stroke={LINEA} strokeWidth={t.grosor} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <path
+            d={t.d}
+            fill="none"
+            stroke={t.colorLinea ?? LINEA}
+            strokeWidth={t.grosor}
+            strokeLinecap="round"
+            strokeDasharray={t.punteada ? "0 14" : undefined}
+            vectorEffect="non-scaling-stroke"
+          />
         ) : null}
         {t.espuma && <path d={t.d} fill="none" stroke={LINEA} strokeWidth={1.5} opacity="0.5" vectorEffect="non-scaling-stroke" transform="translate(0,-11)" />}
       </svg>

@@ -115,10 +115,13 @@ export function ElegirTamanoD({
   textos,
   enlaceMasAncha,
   barra,
+  medir,
 }: {
   tamanos: Tamano[];
   textos: TextosElegirD;
   enlaceMasAncha?: string;
+  /** «¿Cómo medir?» pegado a los tamaños, bajo la pregunta (D1-P2, revisión de ventas del 8-dic-2026, cro.md P4). */
+  medir?: React.ReactNode;
   /** Barra de compra fija abajo (solo en la ficha): el texto del botón sin tamaño, «desde» y «antes». */
   barra?: { elegir: string; desde: string; antes: string };
 }) {
@@ -188,7 +191,8 @@ export function ElegirTamanoD({
       {tamanos.length > 1 && (
         <div ref={caja}>
           <p className="m-0 font-titulo text-[21px] font-semibold">{textos.pregunta}</p>
-          {textos.ayuda && <p className="m-0 mt-1 mb-3 text-[17px] text-[#4a5568]">{textos.ayuda}</p>}
+          {textos.ayuda && <p className={`m-0 mt-1 text-[17px] text-[#4a5568] ${medir ? "" : "mb-3"}`}>{textos.ayuda}</p>}
+          {medir && <div className="mt-1 mb-3">{medir}</div>}
           <BotonesTamanoD
             tamanos={tamanos}
             elegido={elegido}

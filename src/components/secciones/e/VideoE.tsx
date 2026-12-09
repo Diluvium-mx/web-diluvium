@@ -34,7 +34,7 @@ export function VideoE({ seccion }: PropsSeccion) {
             </ol>
           )}
         </div>
-        <ReproductorE src={video} poster={texto(a, "video_poster")} alt={texto(a, "alt")} texto={tx(a, "play_text", "Ver cómo se pone")} marca={marcaEditar(seccion.id, "", "video")} />
+        <ReproductorE src={video} poster={texto(a, "video_poster")} alt={texto(a, "alt")} texto={tx(a, "play_text", "Ver cómo se coloca")} marca={marcaEditar(seccion.id, "", "video")} />
       </div>
     </section>
   );

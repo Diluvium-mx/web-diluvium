@@ -25,6 +25,8 @@ import { BOTON_D_WHATSAPP, CalificacionD, ChipsD, DatosGrandesD, IconoD } from "
 import { EtiquetaSharkD } from "./PortadaD";
 import { GaleriaD } from "./GaleriaD";
 import { ElegirTamanoD, PrecioD } from "./ElegirTamanoD";
+import { ComoMedir } from "../landing/ComoMedir";
+import { TEXTOS_COMO_MEDIR } from "../landing/textos";
 import { AdornoD, fondoD } from "./fondos";
 
 export function FichaD({ seccion, producto }: PropsSeccion) {
@@ -101,6 +103,17 @@ export function FichaD({ seccion, producto }: PropsSeccion) {
               <ElegirTamanoD
                 tamanos={venta.tamanos}
                 enlaceMasAncha={texto(a, "wider_link") || undefined}
+                medir={
+                  venta.tamanos.length > 1 && texto(a, "measure_text") ? (
+                    <ComoMedir
+                      texto={textoVersion(a, "measure_text")}
+                      tamanos={venta.tamanos.map((x) => ({ nombre: x.nombre, medidas: x.medidas }))}
+                      textos={{ ...TEXTOS_COMO_MEDIR, tituloVideo: tx(a, "video_heading", TEXTOS_COMO_MEDIR.tituloVideo), botonPasos: tx(a, "steps_button", "Véalo en 3 pasos") }}
+                      iconoVideo
+                      className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[18px] font-semibold text-[#0b2545] underline decoration-[#ffc83d] decoration-[3px] underline-offset-4"
+                    />
+                  ) : undefined
+                }
                 barra={{ elegir: tx(a, "bar_button", "Elegir mi tamaño"), desde: tx(a, "from_text", "Desde"), antes: tx(a, "bar_before", "antes") }}
                 textos={{
                   pregunta: tx(a, "size_question", "¿Qué tan ancha es su entrada?"),

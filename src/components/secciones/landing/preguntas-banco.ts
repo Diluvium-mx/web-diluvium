@@ -142,7 +142,7 @@ export const BANCO_EXTRA: EntradaBanco[] = [
   {
     pregunta: "¿Cómo mido mi entrada?",
     respuesta:
-      "Mídala así.\n1. Ponga la cinta de un lado al otro del marco, justo donde se va a apoyar la compuerta.\n2. Anote el ancho en centímetros.\n3. Escríbalo aquí y le digo qué tamaño le queda.",
+      "Mídala así.\n1. Coloque la cinta de un lado al otro del marco, justo donde se va a apoyar la compuerta.\n2. Anote el ancho en centímetros.\n3. Escríbalo aquí y le digo qué tamaño le queda.",
     frases: ["Cómo saco la medida", "Dónde mido", "Cómo sé qué tamaño necesito", "Qué medida tomo", "Cómo se mide la puerta", "Mido por dentro o por fuera"],
   },
   {
@@ -229,12 +229,12 @@ export const BANCO_EXTRA: EntradaBanco[] = [
   },
   {
     pregunta: "¿Para qué es la plastilina?",
-    respuesta: "Se pone en las esquinas antes de la tira de hule. Se amolda y sella las grietas para que el agua no se filtre por ahí.",
+    respuesta: "Se coloca en las esquinas antes de la tira de hule. Se amolda y sella las grietas para que el agua no se filtre por ahí.",
     frases: ["Qué es la plastilina", "Para qué sirve la masilla", "Hay que poner silicón"],
   },
   {
     pregunta: "¿La plastilina se reutiliza?",
-    respuesta: "Se pone una sola vez y sirve todas las veces que use la compuerta, porque al secarse queda firme en las esquinas. Muchos clientes la pintan del color del piso o del marco.",
+    respuesta: "Se coloca una sola vez y sirve todas las veces que use la compuerta, porque al secarse queda firme en las esquinas. Muchos clientes la pintan del color del piso o del marco.",
     frases: ["Cada vez hay que poner plastilina", "La plastilina se queda puesta"],
   },
   {
@@ -246,13 +246,13 @@ export const BANCO_EXTRA: EntradaBanco[] = [
     pregunta: "¿Y si mi piso o mi marco están chuecos?",
     respuesta: "La tira de hule absorbe pequeñas grietas y ligeros desniveles. Si el marco está muy irregular, mándenos una foto por WhatsApp y le decimos si se puede.",
     frases: ["Mi piso está disparejo", "Tiene desnivel", "El marco está torcido", "Mi piso tiene grietas", "Hay un escalón"],
-    whatsapp: "Hola, mi piso o mi marco están un poco chuecos, ¿les mando una foto para ver si se puede poner la compuerta?",
+    whatsapp: "Hola, mi piso o mi marco están un poco chuecos, ¿les mando una foto para ver si se puede colocar la compuerta?",
   },
   // ── Instalación ──
   {
     pregunta: "¿Cómo se instala?",
     respuesta:
-      "Se instala así.\n1. Ponga la plastilina en las esquinas del piso, solo la primera vez.\n2. Meta la compuerta con su funda en el marco de la entrada.\n3. Gire los tornillos con la llave hasta que quede firme a presión.\nSe pone en unos 10 minutos y se quita en 5.",
+      "Se instala así.\n1. Coloque la plastilina en las esquinas del piso, solo la primera vez.\n2. Meta la compuerta con su funda en el marco de la entrada.\n3. Gire los tornillos con la llave hasta que quede firme a presión.\nSe coloca en unos 10 minutos y se quita en 5.",
     frases: ["Cómo se coloca", "Cómo se pone", "Es difícil de instalar", "La puedo instalar yo solo", "Es fácil de instalar", "Es fácil de poner", "Pasos para instalar", "Cómo la armo", "Instrucciones de instalación"],
     enlace: INSTALACION,
   },
@@ -271,10 +271,10 @@ export const BANCO_EXTRA: EntradaBanco[] = [
     respuesta:
       "En entradas con un marco firme y plano de al menos 4 cm. En rejas, escalones, rampas, ventanales o puertas corredizas depende de cada caso. Mándenos una foto de frente donde se vean el piso y los dos lados y le decimos.",
     frases: ["En qué tipo de puertas funciona", "Funciona en puertas de madera", "Sirve en puerta de metal", "Sirve en puerta corrediza", "Se puede en una reja", "En un ventanal", "En una puerta de dos hojas", "En puerta de vidrio", "En mi puerta de herrería"],
-    whatsapp: "Hola, quiero saber si la compuerta se puede poner en mi entrada, ¿les mando una foto de frente donde se vean el piso y los dos lados?",
+    whatsapp: "Hola, quiero saber si la compuerta se puede colocar en mi entrada, ¿les mando una foto de frente donde se vean el piso y los dos lados?",
   },
   {
-    pregunta: "¿Puedo cerrar la puerta con la compuerta puesta?",
+    pregunta: "¿Puedo cerrar la puerta con la compuerta colocada?",
     respuesta: "Sí, y se recomienda. La compuerta va en el marco, del lado contrario a donde abre la puerta, así que la puerta cierra normal.",
     frases: ["Se puede cerrar la puerta", "Puedo abrir la puerta con la compuerta", "Estorba para cerrar"],
   },
@@ -425,12 +425,12 @@ export const BANCO_EXTRA: EntradaBanco[] = [
   },
   {
     pregunta: "¿Viene armada?",
-    respuesta: "Sí, viene lista para instalarse. Solo pone la plastilina la primera vez y la coloca en el marco en unos 10 minutos.",
+    respuesta: "Sí, viene lista para instalarse. Solo coloca la plastilina la primera vez, y la compuerta queda en el marco en unos 10 minutos.",
     frases: ["Hay que armarla", "Llega lista", "Viene en piezas", "Viene completa y armada"],
   },
   {
-    pregunta: "¿Cuánto tiempo la puedo dejar puesta?",
-    respuesta: "El tiempo que necesite. La puede dejar puesta varios días o toda la temporada de lluvias y quitarla cuando pase.",
+    pregunta: "¿Cuánto tiempo la puedo dejar colocada?",
+    respuesta: "El tiempo que necesite. La puede dejar colocada varios días o toda la temporada de lluvias y quitarla cuando pase.",
     frases: ["La puedo dejar puesta", "La puedo dejar puesta toda la temporada", "Cuántos días puede estar puesta", "Se daña si la dejo mucho tiempo", "La dejo puesta al sol"],
   },
   {
@@ -459,18 +459,18 @@ export const BANCO_EXTRA: EntradaBanco[] = [
   {
     pregunta: "¿Cuál es su dirección? ¿Tienen tienda física?",
     respuesta:
-      "Nuestra oficina está en la calle José María Morelos y Pavón #254, colonia Centro, en Los Mochis, Sinaloa. Atendemos de lunes a viernes de 9 a 6 y sábado de 9 a 1. No tenemos sucursales en otras ciudades.",
+      "Nuestra oficina está en la calle José María Morelos y Pavón #254, colonia Centro, en Los Mochis, Sinaloa. No tenemos sucursales en otras ciudades. Atendemos en este horario.\nLunes a viernes de 9:00 AM a 6:00 PM\nSábado de 9:00 AM a 1:00 PM",
     frases: ["Dirección de la oficina", "Tienen tienda física", "Puedo ir a verla", "Ubicación exacta", "En qué calle están"],
   },
   {
     pregunta: "¿Puedo recogerla en su oficina?",
-    respuesta: "Sí, las compuertas estándar las puede recoger en nuestra oficina de Los Mochis, de lunes a viernes de 9 a 6 y sábado de 9 a 1. Escríbanos para tenerla lista.",
+    respuesta: "Sí, las compuertas estándar las puede recoger en nuestra oficina de Los Mochis en este horario.\nLunes a viernes de 9:00 AM a 6:00 PM\nSábado de 9:00 AM a 1:00 PM\nEscríbanos para tenerla lista.",
     frases: ["Puedo pasar por ella", "Entrega en oficina", "Recoger en tienda", "Voy por ella"],
     whatsapp: "Hola, quiero recoger mi compuerta en su oficina, ¿cuándo puedo pasar?",
   },
   {
     pregunta: "¿Qué horario tienen?",
-    respuesta: "De lunes a viernes de 9 de la mañana a 6 de la tarde, corrido. Sábado de 9 a 1 y domingo cerrado.",
+    respuesta: "Lunes a viernes de 9:00 AM a 6:00 PM\nSábado de 9:00 AM a 1:00 PM\nDomingo cerrado.",
     frases: ["A qué hora abren", "A qué hora cierran", "Abren los sábados", "Trabajan en domingo", "Horario de atención"],
   },
   {

@@ -9,18 +9,34 @@
     "subheading": "",
     "heading": "Protegiendo hogares, ==un desafío a la vez==",
     "text": "El problema era evidente. Cada año, miles de hogares y negocios sufrían por inundaciones. Viviendo en México, es imposible ignorar el daño que causan las lluvias intensas.",
-    "image": "/media/arcads/aprobadas/g10-nosotros-despues-inundacion.webp",
-    "alt": "Sala y comedor de una casa después de una inundación, con lodo en el piso y los muebles amontonados",
+    "image": "/media/arcads/aprobadas/p1-c-casas-calle-inundada-real.webp",
+    "alt": "Calle de casas blancas inundada, con el agua hasta las puertas",
     "focal": "50% 50%",
     "zoom": 1
    },
    "bloques": [
     {
-     "id": "foto_calle",
+     "id": "foto_2",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/arcads/aprobadas/g11-blog-calle-inundada.webp",
-      "alt": "Calle de casas con el agua de la inundación hasta las banquetas"
+      "image": "/media/arcads/aprobadas/p2-c-lodo-dentro-de-casa-real.webp",
+      "alt": "Lodo dentro de una casa después de la inundación, con los muebles arruinados"
+     }
+    },
+    {
+     "id": "foto_3",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/p3-c-avenida-inundada-real.webp",
+      "alt": "Avenida con palmeras inundada y carros pasando por el agua"
+     }
+    },
+    {
+     "id": "foto_4",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/p4-c-sala-al-dia-siguiente-real.webp",
+      "alt": "Sala al día siguiente de la inundación, con lodo en el piso y los muebles amontonados"
      }
     }
    ]
@@ -97,7 +113,7 @@
       "heading": "Cada hogar protegido cuenta",
       "text": "Desde el principio, este proyecto significó mucho más que vender un producto. Nos motivaba la idea de ayudar a las personas a protegerse de un problema que afecta miles de hogares y negocios cada año.\n\nLas inundaciones son el desastre natural que más pérdidas económicas genera a nivel mundial, y sabemos que no podemos resolver el problema de la noche a la mañana.\n\nPero cada hogar protegido es una familia que duerme tranquila cuando llueve. Cada negocio que se salva de una inundación es un emprendedor que protege su inversión. **Y eso, para nosotros, ya es hacer una diferencia.**",
       "image": "/media/files/Frame697.jpg",
-      "alt": "Compuerta Diluvium puesta en una entrada mientras el agua sube afuera"
+      "alt": "Compuerta Diluvium colocada en una entrada mientras el agua sube afuera"
      }
     },
     {
@@ -131,7 +147,7 @@
       "focal": "50% 15%",
       "alt": "Luis en el set de Shark Tank México",
       "heading": "Temporada 10 Shark Tank México",
-      "text": "Nadando con tiburones, sin dejar pasar el agua.",
+      "text": "",
       "video": "https://www.youtube.com/watch?v=BZDYqZTzlzo"
      }
     },

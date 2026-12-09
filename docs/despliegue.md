@@ -66,11 +66,48 @@ pasos están abajo.
 | Cargar el contenido | `CLOUDFLARE_REMOTO=1 npm run admin:sembrar` |
 | Publicar la copia de prueba | `npm run cf:desplegar-prueba` |
 | Crear el usuario del dueño | Lo crea el dueño en `/admin` justo después de publicar (antes de compartir la dirección) |
+| Llaves del freno contra robots | Las pone el dueño antes de publicar (sección Turnstile, abajo) |
+
+## Turnstile (freno contra robots en la pantalla de pago, 9-dic-2026)
+Sin estas dos llaves, la página publicada **no crea pedidos**. La pantalla de pago se ve igual, pero al pulsar «Pagar
+ahora» sale el aviso «No pudimos confirmar su pedido…». Las hace el dueño; Claude no crea cuentas ni ve la llave
+secreta. Qué hace el freno: `docs/seguridad.md` §3.
+
+1. **Crear el widget.** En Cloudflare › Turnstile › Agregar widget:
+   - nombre «Diluvium pago»;
+   - modo **Administrado**;
+   - nombres de host `diluvium.com.mx`, `www.diluvium.com.mx`, `nueva.diluvium.com.mx` y la dirección
+     `diluvium.<cuenta>.workers.dev` (sin `https://`).
+
+   Cloudflare da dos llaves: la del sitio (pública) y la secreta.
+2. **Llave del sitio.** En el archivo `.env` de esta Mac, agregar la línea
+   `NEXT_PUBLIC_TURNSTILE_SITE_KEY=<llave del sitio>`, antes de construir y publicar.
+   - Es pública: va dentro de la página.
+   - Se lee al construir: si cambia, hay que volver a publicar.
+   - Si un día se publica desde GitHub, va también como variable de construcción allá.
+3. **Llave secreta.** En la Terminal, dentro de la carpeta del proyecto, correr `npm run cf:turnstile`.
+   - Wrangler pide la llave: se pega ahí y queda guardada en Cloudflare como `TURNSTILE_SECRET_KEY`.
+   - Nunca va en `.env`, en el repositorio ni en el chat.
+   - No hace falta volver a publicar.
+4. **Comprobar.** Hacer un pedido de prueba en la dirección publicada. Si sale el aviso, revisar los registros del
+   Worker:
+   - «Falta TURNSTILE_SECRET_KEY» quiere decir que falta el paso 3;
+   - si no aparece ese mensaje, la dirección no está en la lista del paso 1.
+5. **Firewall.** Al pasar el dominio a Cloudflare, poner la regla de límite de `/checkout` (`docs/seguridad.md` §3).
+
+**En esta Mac:**
+- Con `npm run dev` no hace falta nada: sin llaves se usan las de prueba de Cloudflare, que siempre pasan.
+- Para probar la versión publicada en esta Mac (`npm run cf:local`):
+  - poner en `.dev.vars` y en `.env.local` la llave secreta de prueba de Cloudflare que siempre pasa (documentación de Turnstile, sección «Testing»; ver `.dev.vars.example`). Nunca en el repositorio;
+  - construir con `NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA`.
+  - Son llaves de prueba públicas.
+- La copia ligera de prueba no guarda pedidos, así que no usa estas llaves.
 
 ## Después
 - **Proteger `/admin` con Cloudflare Access** (código por correo, gratis hasta 50 usuarios).
 - **Publicación automática** al guardar en el administrador.
-- **Dominio:** pasar el DNS a Cloudflare para usar `nueva.diluvium.com.mx` y, al final, `www.diluvium.com.mx`.
+- **Dominio:** pasar el DNS a Cloudflare para usar `nueva.diluvium.com.mx` y, al final, `www.diluvium.com.mx`. Ese
+  mismo día, la regla del firewall para `/checkout` (`docs/seguridad.md` §3).
 - **Robots de IA (obligatorio al pasar el dominio, 25-nov-2026):** Cloudflare bloquea a los robots de IA en dominios
   nuevos. En Seguridad › Bots (o «AI Crawl Control») hay que dejar pasar a los de búsqueda: OAI-SearchBot y
   ChatGPT-User (ChatGPT), Claude-SearchBot y Claude-User (Claude), PerplexityBot, Googlebot y Bingbot. Si se quedan

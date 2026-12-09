@@ -37,6 +37,9 @@ export type DatosPago = {
   lineas: LineaPedido[];
   /** Con tarjeta: lo que entregan los campos seguros de Mercado Pago (la tarjeta nunca pasa por nuestro servidor). */
   tarjeta?: { token: string; metodoPagoId: string; emisorId?: string; meses: number };
+  /** Token de Turnstile (captcha invisible de Cloudflare). Sin uno válido el servidor no crea el pedido
+   * (src/lib/seguridad/freno.ts). */
+  turnstile?: string;
 };
 
 export type LineaResumen = {

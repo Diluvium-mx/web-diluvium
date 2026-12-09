@@ -51,13 +51,13 @@ export function EmpresaF({ seccion }: PropsSeccion) {
           <div className="mt-12 md:mt-16">
             {texto(a, "awards_heading") && <h3 className="m-0 text-center font-titulo text-[24px] leading-tight font-black text-[#0b2545] md:text-[28px]">{t("awards_heading")}</h3>}
             {texto(a, "awards_text") && <p className="m-0 mx-auto mt-2 max-w-[36em] text-center text-[17px] text-[#5b6b80]">{t("awards_text")}</p>}
-            <ul className="m-0 mt-6 grid list-none grid-cols-2 gap-3 p-0 md:grid-cols-3 md:gap-4 xl:grid-cols-6">
+            <ul className="m-0 -mx-4 mt-6 flex snap-x snap-mandatory list-none gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-6 [&::-webkit-scrollbar]:hidden">
               {premios.map((b) => {
                 const ba = b.ajustes;
                 const fotoPremio = texto(ba, "image");
                 const video = texto(ba, "video");
                 return (
-                  <li key={b.id} data-pieza={b.id} className={`${TARJETA_F} flex flex-col overflow-hidden`}>
+                  <li key={b.id} data-pieza={b.id} className={`${TARJETA_F} flex w-[62%] shrink-0 snap-start flex-col overflow-hidden md:w-auto`}>
                     {fotoPremio && (
                       <div className="relative aspect-[4/3] shrink-0 bg-[#eef5ff]">
                         <Image src={fotoPremio} alt={texto(ba, "alt")} fill sizes="(min-width: 1280px) 190px, (min-width: 768px) 30vw, 45vw" style={estiloFoto(ba)} {...marcaEditar(seccion.id, b.id, "image")} className="object-cover" />

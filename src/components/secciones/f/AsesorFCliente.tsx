@@ -49,16 +49,20 @@ export function AsesorFCliente({ whatsapp, mensaje, textos }: { whatsapp: string
         <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#155eeb] text-white">
           <IconoF nombre="chat" className="size-6" />
         </span>
-        <div>
-          <p className="m-0 font-titulo text-[20px] leading-tight font-black text-[#0b2545]">{textos.titulo}</p>
-          {textos.disponible && (
-            <p className="m-0 mt-1 flex items-center gap-2 text-[15px] text-[#5b6b80]">
-              <span className="size-2.5 rounded-full bg-[#34c759]" aria-hidden="true" />
-              {textos.disponible}
-            </p>
-          )}
-        </div>
+        <p className="m-0 font-titulo text-[20px] leading-tight font-black text-[#0b2545]">{textos.titulo}</p>
       </div>
+      {textos.disponible && (
+        // El horario, un renglón por día y sin cortes en el celular (dueño, 8-dic-2026).
+        <p className="m-0 mt-3 rounded-[14px] bg-[#eef5ff] px-2 py-2.5 text-center text-[14px] leading-[1.5] font-semibold text-[#0b2545] sm:text-[15px]">
+          <span>
+            {textos.disponible.split("\n").map((renglon) => (
+              <span key={renglon} className="block whitespace-nowrap">
+                {renglon}
+              </span>
+            ))}
+          </span>
+        </p>
+      )}
       <label htmlFor={`${id}-nombre`} className="mt-4 block text-[16px] font-bold text-[#0b2545]">
         {textos.nombre}
       </label>

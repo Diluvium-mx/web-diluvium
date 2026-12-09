@@ -16,7 +16,8 @@
     "pages_heading": "Diluvium",
     "cart_label": "Carrito, {n} artículos",
     "help_title": "¿No sabe cuál necesita?",
-    "help_button": "Le ayudamos por WhatsApp",
+    "help_button": "Le decimos cuál por WhatsApp",
+    "help_message": "Hola, no sé qué tamaño de compuerta necesito para mi entrada, ¿me ayudan a elegirlo?",
     "help_image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png",
     "help_alt": "Empleado de Diluvium con polo azul atendiendo por WhatsApp desde su celular"
    },
@@ -197,6 +198,7 @@
     "close_text": "Cerrar",
     "size_question": "¿Qué tan ancha es su entrada?",
     "size_help": "Mídala de marco a marco y toque la que corresponda.",
+    "measure_text": "¿Cómo medir?",
     "wider_text": "Más de {hasta} cm",
     "wider_subtext": "Se la hacemos a la medida",
     "wider_link": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
@@ -208,8 +210,8 @@
     "secure_text": "Pago seguro con Mercado Pago",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_heading": "¿Dudas con su medida?",
-    "whatsapp_message": "Hola, estoy viendo la {producto} en su página, ¿me ayudan con una duda antes de comprar?",
-    "whatsapp_text": "Pregúntenos por WhatsApp"
+    "whatsapp_message": "Hola, estoy viendo la {producto} en su página, ¿me ayudan a medir mi puerta para saber qué tamaño me queda?",
+    "whatsapp_text": "Le ayudamos a medir por WhatsApp"
    },
    "bloques": [
     {
@@ -233,7 +235,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/arcads/aprobadas/tipoE-1-real-departamento-pasillo.webp",
-      "alt": "Desde adentro de un departamento, la compuerta Diluvium puesta en la puerta y el pasillo afuera",
+      "alt": "Desde adentro de un departamento, la compuerta Diluvium colocada en la puerta y el pasillo afuera",
       "focal": "50% 50%"
      }
     },
@@ -280,12 +282,7 @@
     "text": "El envío a todo México ya va incluido en el precio.",
     "total_label": "Total a pagar",
     "from_text": "Desde",
-    "cash_heading": "De contado",
-    "cash_text": "En un solo pago con tarjeta de débito o crédito, PayPal o transferencia.",
-    "months_heading": "A 6 meses sin intereses",
-    "months_unit": "al mes",
-    "months_text": "6 pagos de {mensual} con tarjeta de crédito. Al final paga lo mismo, {precio}.",
-    "accept_text": "Aceptamos",
+    "months_text": "O a 6 meses sin intereses de {mensual} al mes.",
     "sizes_note": "Es el precio del tamaño más chico. Al elegir su tamaño, arriba ve el suyo."
    },
    "bloques": [
@@ -318,7 +315,7 @@
     "heading": "Le ayudamos a elegir su tamaño",
     "text": "Conteste dos preguntas y le decimos cuál le queda.",
     "image": "/media/files/Frame_734.jpg",
-    "alt": "Compuerta Diluvium puesta en una entrada",
+    "alt": "Compuerta Diluvium colocada en una entrada",
     "focal": "50% 100%",
     "video": "/media/videos/donde-medir.mp4",
     "video_poster": "/media/videos/donde-medir-inicio.jpg",
@@ -417,7 +414,7 @@
       "icon": "reloj",
       "value": "10",
       "unit": "minutos",
-      "text": "Es lo que tarda en ponerla."
+      "text": "Es lo que tarda en colocarla."
      }
     },
     {
@@ -543,12 +540,12 @@
    "tipo": "d-video",
    "ajustes": {
     "fondo": "gris",
-    "heading": "Así se pone",
+    "heading": "Así se coloca",
     "text": "Del empaque a la puerta, y al final la prueba con agua.",
     "video": "/media/videos/e0b1071e2bbb46cd99b06fd9e2389483.HD-720p-1.6Mbps-46437998.mp4",
     "video_poster": "/media/videos/asi-se-pone-inicio.jpg",
-    "alt": "Video de cómo se pone la compuerta en una puerta y de la prueba con agua",
-    "play_text": "Ver cómo se pone"
+    "alt": "Video de cómo se coloca la compuerta en una puerta y de la prueba con agua",
+    "play_text": "Ver cómo se coloca"
    },
    "bloques": [
     {
@@ -562,7 +559,7 @@
      "id": "step_2",
      "tipo": "step",
      "ajustes": {
-      "heading": "Ponga la compuerta en el marco"
+      "heading": "Coloque la compuerta en el marco"
      }
     },
     {
@@ -581,12 +578,12 @@
     "fondo": "blanco",
     "heading": "Qué opinan quienes ya la compraron",
     "text": "",
-    "total_text": "{n} reseñas publicadas",
+    "total_text": "más de 200 reseñas",
     "topics_text": "Lo que más dicen",
     "all_text": "Todas",
-    "more_button": "Ver 10 reseñas más de {n}",
+    "more_button": "Ver 10 reseñas más",
     "read_more_text": "Ver más",
-    "viewer_title": "Reseña {n} de {total}",
+    "viewer_title": "Reseña {n}",
     "prev_button": "Anterior",
     "next_button": "Siguiente",
     "close_text": "Cerrar",
@@ -598,7 +595,7 @@
      "id": "tema_1",
      "tipo": "topic",
      "ajustes": {
-      "text": "Fácil de poner",
+      "text": "Fácil de colocar",
       "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
      }
     },
@@ -651,10 +648,9 @@
     "fondo": "gris",
     "heading": "Las {n} dudas más comunes",
     "other_question": "¿No está su duda?",
-    "other_text": "Escríbanos y le contesta una persona del equipo.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
-    "whatsapp_text": "Preguntar por WhatsApp"
+    "whatsapp_text": "Escríbala por WhatsApp"
    },
    "bloques": [
     {
@@ -662,15 +658,15 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Me va a quedar en mi puerta?",
-      "description": "<p>Mida el ancho de su entrada de marco a marco o de pared a pared. Si mide de {desde} a {hasta} cm hay un tamaño estándar; si es más ancha, la hacemos a la medida (hasta 2.5 m). Necesita un marco firme de 4 cm donde la compuerta haga presión.</p>"
+      "description": "<p>Mida el ancho de su entrada de marco a marco o de pared a pared. Si mide de {desde} a {hasta} cm hay un tamaño estándar. Si es más ancha, como una cochera, se la hacemos a la medida hasta de 2.5 m. Necesita un marco firme de 4 cm donde la compuerta haga presión.</p>"
      }
     },
     {
      "id": "question_2",
      "tipo": "question",
      "ajustes": {
-      "heading": "¿Hay que perforar mi puerta?",
-      "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puede quitar cuando quiera o dejarla puesta por meses.</p>"
+      "heading": "¿Hay que perforar o pagarle a alguien para colocarla?",
+      "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Usted mismo la coloca en unos 10 minutos cuando va a llover y la quita en 5 cuando pasa la lluvia. También la puede dejar colocada por meses.</p>"
      }
     },
     {
@@ -682,14 +678,6 @@
      }
     },
     {
-     "id": "question_instalan",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Ustedes la instalan?",
-      "description": "<p>No la instalamos nosotros, pero es muy fácil. Está hecha para colocarse en unos 10 minutos cuando va a llover y quitarse en 5 cuando pasa la lluvia.</p>"
-     }
-    },
-    {
      "id": "question_envio",
      "tipo": "question",
      "ajustes": {
@@ -698,35 +686,19 @@
      }
     },
     {
-     "id": "question_devolucion",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Y si no me convence?",
-      "description": "<p>Tiene 1 año para devolverla en su estado original y sin daños. Escríbanos y le decimos cómo.</p>"
-     }
-    },
-    {
      "id": "question_5",
      "tipo": "question",
      "ajustes": {
       "heading": "¿Qué garantía tiene?",
-      "description": "<p>1 año de garantía por defectos de fábrica. Si algo falla o quiere cambiar de tamaño, le ayudamos.</p>"
+      "description": "<p>1 año de garantía por defectos de fábrica. Si algo falla o quiere cambiar de tamaño, le ayudamos. Y si no le convence, tiene 1 año para devolverla en su estado original y sin daños. Escríbanos y le decimos cómo.</p>"
      }
     },
     {
      "id": "question_6",
      "tipo": "question",
      "ajustes": {
-      "heading": "¿Cómo pago?",
-      "description": "<p>Con tarjeta de crédito o débito (hasta 6 meses sin intereses con tarjeta de crédito) o con PayPal. Si prefiere transferencia o depósito, escríbanos por WhatsApp.</p>"
-     }
-    },
-    {
-     "id": "question_meses",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Puedo pagarla a meses sin intereses?",
-      "description": "<p>Sí. Con tarjeta de crédito, hasta 6 meses sin intereses. Lo elige al momento de pagar.</p>"
+      "heading": "¿Cómo pago? ¿Hay meses sin intereses?",
+      "description": "<p>Con tarjeta de crédito o débito, o con PayPal. Con tarjeta de crédito puede pagarla hasta en 6 meses sin intereses, y lo elige al momento de pagar. Si prefiere transferencia o depósito, escríbanos por WhatsApp.</p>"
      }
     },
     {
@@ -735,14 +707,6 @@
      "ajustes": {
       "heading": "¿Me dan factura?",
       "description": "<p>Sí. Mándenos sus datos y facturamos al momento.</p>"
-     }
-    },
-    {
-     "id": "question_cochera",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Sirve para mi cochera o una entrada ancha?",
-      "description": "<p>Sí. Para entradas de más de {hasta} cm la hacemos a la medida, hasta de 2.5 metros. Escríbanos con la medida de su entrada.</p>"
      }
     },
     {
@@ -783,7 +747,7 @@
     "heading": "Elija su tamaño y proteja su casa hoy",
     "text": "Le llega en 3 a 5 días hábiles, con envío gratis y 1 año de garantía.",
     "image": "/media/arcads/aprobadas/tipoA-v2-3-puerta-pino-banqueta.webp",
-    "alt": "Puerta de madera en una casa azul con la compuerta Diluvium puesta, junto a la banqueta",
+    "alt": "Puerta de madera en una casa azul con la compuerta Diluvium colocada, junto a la banqueta",
     "button_text": "Elegir mi tamaño",
     "button_link": "#comprar",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
@@ -958,7 +922,7 @@
    "tipo": "d-barra",
    "ajustes": {
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
-    "whatsapp_message": "Hola, estoy viendo la compuerta en su página y quiero saber qué tamaño me queda, ¿me pueden ayudar?",
+    "whatsapp_message": "Hola, estoy viendo la compuerta en su página y tengo una duda, ¿me pueden ayudar?",
     "whatsapp_text": "¿Dudas? Escríbanos",
     "hide_until_scroll": true
    },

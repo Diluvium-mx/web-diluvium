@@ -31,6 +31,41 @@
    "sonido": false,
    "maximoDb": -65.2
   },
+  "/media/admin/resenas-c/cliente-10.mp4": {
+   "bytes": 1666558,
+   "sonido": true,
+   "maximoDb": -18.2
+  },
+  "/media/admin/resenas-c/cliente-11.mp4": {
+   "bytes": 753933,
+   "sonido": true,
+   "maximoDb": -10.2
+  },
+  "/media/admin/resenas-c/cliente-5.mp4": {
+   "bytes": 5550845,
+   "sonido": true,
+   "maximoDb": 0
+  },
+  "/media/admin/resenas-c/cliente-6.mp4": {
+   "bytes": 363946,
+   "sonido": true,
+   "maximoDb": -1.8
+  },
+  "/media/admin/resenas-c/cliente-7.mp4": {
+   "bytes": 600497,
+   "sonido": true,
+   "maximoDb": -14.3
+  },
+  "/media/admin/resenas-c/cliente-8.mp4": {
+   "bytes": 2017243,
+   "sonido": true,
+   "maximoDb": -1.2
+  },
+  "/media/admin/resenas-c/cliente-9.mp4": {
+   "bytes": 619071,
+   "sonido": true,
+   "maximoDb": -3.3
+  },
   "/media/videos/0f6dc8a163ee49a7880a0d90cfe862be.HD-720p-1.6Mbps-46333397.mp4": {
    "bytes": 4136199,
    "sonido": true,

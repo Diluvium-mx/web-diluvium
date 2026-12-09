@@ -283,7 +283,7 @@ export function ResenasDCliente({ resenas, numero, textos }: { resenas: ResenaD[
         <span className="font-titulo text-[56px] leading-none font-bold">{numero}</span>
         <div>
           <Estrellas n={5} clase="size-7" />
-          <p className="m-0 mt-1 text-[17px]">{textos.total.replace("{n}", String(resenas.length))}</p>
+          {textos.total && <p className="m-0 mt-1 text-[17px]">{textos.total}</p>}
         </div>
       </div>
 

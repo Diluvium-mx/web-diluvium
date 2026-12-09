@@ -40,23 +40,11 @@ P6 reseñas · P7 medidas y materiales · P8 preguntas · P9 tapón · P10 cierr
 Capturas marcadas para el dueño en la carpeta de notas de los chats (`web-c-cro-2026-12-08/`). Espera su OK.
 
 ## Pendientes
-- Propuestas de la portada en `/editor/propuestas-c-portada` (8-dic), esperan la elección del dueño:
-  - las fotos de antes y después más grandes (3);
-  - los videos de clientes (3).
-  - Cada pieza elige con «diseno» (ResultadoC con ComparadorC, TestimoniosVideosC).
-  - Al elegir: poner el valor y los datos en `index.c1` («duration» de cada video), quitar las opciones que no ganaron
-    y VideoClienteC si ya no se usa, y mover la carpeta de propuestas a `_para-borrar`.
-  - Los 7 videos nuevos de clientes reales están en `public/media/admin/resenas-c/` (fuera de git, origen en
-    `origen.txt`). Antes de pasarlos a una carpeta que entre al repositorio público, el dueño confirma que pueden ser
-    públicos.
-- 4 fotos nuevas del problema (portada C1-I3 #414 y Nosotros C1-N1 #4), horizontales 16 por 9, pedidas a «Web – Fotos comunes» el 8-dic.
-  Mientras llegan se ven g10 y g11. Cuando el dueño las apruebe entran como bloques «image» en
-  `c_problema_portada` (`index.c1`) y `c_titulo_nosotros_c1` (`page.nosotros.c1`).
+- Los 7 videos nuevos de clientes reales ya se ven en la portada, pero siguen en `public/media/admin/resenas-c/` (fuera
+  de git, origen en `origen.txt`). Antes de subirlos al repositorio público el dueño confirma que pueden ser públicos;
+  mientras, en la copia publicada esos 7 no cargarían.
 - La portada todavía tiene partes que parecen del producto: «Antes y después», «Dudas resueltas» y «Dónde se pone».
   Preguntarle al dueño con la lista de CRO, parte por parte («¿esto es la empresa o el producto?»).
-- El recorte del empleado joven (`c1-ayuda-empleado-celular-sin-fondo.png`, en `index.c1` y 6 fichas `product.c1.*`)
-  ya se ve más grande (8-dic). La foto se cambia cuando «Web – Fotos comunes» pase la ruta del empleado de unos 40 años
-  que apruebe el dueño.
 
 ## Decisiones del dueño que no se regresan
 - Portada = empresa (7-dic). C1-I9 es «Reconocimientos y premios», sin el video de Shark Tank.
@@ -84,6 +72,20 @@ Capturas marcadas para el dueño en la carpeta de notas de los chats (`web-c-cro
 `docs/version-c/` · nota vieja `docs/versiones/notas/version-c-f-portada-ficha-2026-12-07.md`.
 
 ## Bitácora (la más nueva arriba)
+- 9-dic-2026. Reseñas: primero salen todas las que traen foto (92) y al final las de puro texto. Va en la portada, en la ficha y al elegir un tema.
+- 9-dic-2026. Reseñas (528, «Ver 10 reseñas más»). Al tocarlo, la página ya no se mueve. Las 10 nuevas se abren hacia abajo y al final vuelve a salir el botón. Antes la vista seguía al botón y las reseñas parecían salir hacia arriba. Va en la portada y en la ficha.
+- 9-dic-2026. Mejoras de la revisión de ventas, que aprobó el dueño.
+  - Reseñas sin la cifra exacta: siempre «más de 200 reseñas». Los botones de temas y las barras de estrellas van sin número, y los otros productos llevan solo las estrellas.
+  - Ficha: la fecha de llegada pasó debajo del botón, la foto grande es cuadrada en el celular y los tamaños son más bajos. Así los tamaños se ven en la primera pantalla. Shark Tank entró como cuarta tarjeta de «Hecha para que el agua se quede afuera», con foto chica a un lado en el celular. La ficha pasó de 12.8 a 12 pantallas.
+  - Portada: los 4 pasos van de dos en dos en el celular (de más de 2 pantallas a 0.9). Videos, reseñas y logos quedaron en una sola parte con el título «No necesita confiar en nosotros. Confíe en ellos.». La portada pasó de 13.5 a 12.5 pantallas.
+  - El menú de C no tiene «¿No sabe cuál necesita? Le decimos cuál» (ese es de D); su botón «Escríbanos por WhatsApp» manda un mensaje general, que sigue a su texto.
+- 9-dic-2026. En los videos de clientes de la portada se quitaron «Toque a un cliente para ver su video» (615) y «11 clientes reales contando cómo les fue» (638).
+- 8-dic-2026. El dueño eligió en la portada la opción 3 de «Antes y después» (fotos lado a lado de orilla a orilla, más altas) y la opción 2 de los videos de clientes (corren solos de lado; al tocar uno se abre grande). Ya son 11 videos, con lo que dura cada uno. Se quitaron las otras opciones, la foto con barra y la mano que enseñaba a deslizar (a `_para-borrar/2026-12-08/`). También se quitó el lema debajo del premio de Shark Tank en Nosotros.
+- 8-dic-2026. Las fotos reales P1 a P4 (aprobadas por el dueño, todavía fuera de git) van en «Lo que está en juego» de la portada y en Nosotros, en lugar de G10 y G11. Se deslizan, 1 de 4.
+- 8-dic-2026, regla del dueño «el botón responde a lo que va antes».
+  - «¿Tiene otra pregunta?» lleva el botón «Escríbala por WhatsApp» (portada, ficha, Contacto y las fichas con preguntas).
+  - «¿Su entrada mide menos de 69 cm?» lleva «Pídala a su medida por WhatsApp». El cuadro de las entradas anchas dice «¿Mide más de 120 cm? Pídala a su medida por WhatsApp» (124 en la mini).
+  - En la ventana «¿Cómo medir su entrada?», el botón dice «Véalo en 3 pasos» (`steps_button`, solo C).
 - 8-dic-2026, tercera vuelta del dueño.
   - El paso 1 (29) dice «Anuncian lluvia fuerte».
   - La mano que enseña a deslizar los videos de clientes ganó la opción 3 (a la derecha, encima de los videos). Las otras dos se quitaron y `/editor/propuestas-c-portada-2` se movió a `_para-borrar/2026-12-08/`.

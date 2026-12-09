@@ -9,7 +9,8 @@ import Image from "next/image";
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
-import { datosVenta, textoVersion, tx } from "./datos";
+import { datosVenta, textoVersion, tx, PRODUCTO_PRINCIPAL } from "./datos";
+import { producto as buscarProducto } from "@/components/producto/catalogo";
 import { formato } from "./formato";
 import { PasosMedir, type PasoMedir } from "./PasosMedir";
 import { TablaMedidas } from "./TablaMedidas";
@@ -43,7 +44,27 @@ export function PasosVersion({ seccion }: PropsSeccion) {
     // «¿Cómo medir?» queda igual.
     const tamanosTarjeta =
       seccion.ajustes.table_links === true && venta
-        ? (venta.tamanos ?? []).filter((t) => t.medidas).map((t) => ({ nombre: t.nombre, medidas: t.medidas, enlace: `${venta.enlace}?variant=${t.id}`, id: t.id }))
+        ? (venta.tamanos ?? [])
+            .filter((t) => t.medidas)
+            .map((t) => {
+              const [desde, hasta] = t.medidas.match(/\d+/g) ?? [];
+              const conTamano = (clave: string, base: string) =>
+                tx(seccion.ajustes, clave, base).replace(/\{tamano\}/g, t.nombre).replace("{desde}", desde ?? "").replace("{hasta}", hasta ?? "");
+              return {
+                nombre: t.nombre,
+                medidas: t.medidas,
+                enlace: `${venta.enlace}?variant=${t.id}`,
+                id: t.id,
+                // Al tocar el tamaño se despliega abajo (dueño, 9-dic-2026). La compuerta estándar va recortada, como en la ficha.
+                eleccion: {
+                  frase: conTamano("pick_text", "Eligió la {tamano}"),
+                  detalle: conTamano("pick_detail", "De {desde} a {hasta} cm."),
+                  boton: conTamano("pick_button", "Ver la compuerta {tamano}"),
+                  foto: venta.enlace.endsWith(`/${PRODUCTO_PRINCIPAL}`) ? "/media/arcads/aprobadas/recorte-compuerta.png" : (buscarProducto(venta.enlace.split("/").pop() ?? "")?.imagenes[0]?.src ?? ""),
+                  recorte: venta.enlace.endsWith(`/${PRODUCTO_PRINCIPAL}`),
+                },
+              };
+            })
         : tamanos;
     const columnas: [string, string] = [tx(seccion.ajustes, "table_size", "Tamaño"), tx(seccion.ajustes, "table_width", "Ancho de entrada")];
     const tarjetas: PasoMedir[] = pasos.map((p, i) => ({

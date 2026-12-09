@@ -222,9 +222,9 @@
     "product_filter": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
     "min_stars": 1,
     "all_text": "Todas",
-    "more_button": "Ver 10 reseñas más de {n}",
+    "more_button": "Ver 10 reseñas más",
     "read_more_text": "Ver más",
-    "viewer_title": "Reseña {n} de {total}",
+    "viewer_title": "Reseña {n}",
     "prev_button": "Anterior",
     "next_button": "Siguiente",
     "close_text": "Cerrar"
@@ -234,7 +234,7 @@
      "id": "tema_1",
      "tipo": "topic",
      "ajustes": {
-      "text": "Fácil de poner",
+      "text": "Fácil de colocar",
       "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
      }
     },
@@ -295,7 +295,7 @@
     "fondo": "blanco",
     "heading": "Las {n} dudas más comunes",
     "other_question": "¿No está su duda?",
-    "other_text": "Escríbanos y le contesta una persona del equipo.",
+    "other_text": "Mándenos su pregunta y le ayudamos a resolverla.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta hecha a la medida, ¿me pueden ayudar?",
     "whatsapp_text": "Preguntar por WhatsApp"

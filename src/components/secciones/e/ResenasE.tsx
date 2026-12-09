@@ -9,8 +9,9 @@
 // de la XXL el 1-dic-2026); la calificación sigue contando todas las publicadas, igual que la tienda. Con
 // «product_filter» (p. ej. la XXL), solo las de ese producto. En la portada (dueño, 4-dic-2026) va este mismo bloque
 // entero, sin mandar a la ficha, y termina con la pregunta para la parte siguiente («bridge»). Desde el 7-dic-2026
-// (dueño) la portada abre con 3 («open_count») y el botón «Ver las {n} reseñas» («first_button»); al tocarlo siguen
-// apareciendo ahí mismo de 10 en 10.
+// (dueño) la portada abre con 3 («open_count») y el botón «Ver más reseñas» («first_button»); al tocarlo siguen
+// apareciendo ahí mismo de 10 en 10. Regla del dueño (9-dic-2026): nunca la cifra exacta de reseñas, ni en botones ni
+// en el visor ni en los filtros; si hace falta, «más de 200 reseñas».
 
 import type { CSSProperties } from "react";
 import type { PropsSeccion } from "../registro";
@@ -90,9 +91,9 @@ export function ResenasE({ seccion }: PropsSeccion) {
               textos={{
                 temas: texto(a, "topics_text"),
                 todas: tx(a, "all_text", "Todas"),
-                verMas: tx(a, "more_button", "Ver 10 reseñas más de {n}"),
+                verMas: tx(a, "more_button", "Ver 10 reseñas más"),
                 leer: tx(a, "read_more_text", "Ver más"),
-                resena: tx(a, "viewer_title", "Reseña {n} de {total}"),
+                resena: tx(a, "viewer_title", "Reseña {n}"),
                 anterior: tx(a, "prev_button", "Anterior"),
                 siguiente: tx(a, "next_button", "Siguiente"),
                 cerrar: tx(a, "close_text", "Cerrar"),

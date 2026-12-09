@@ -1,11 +1,12 @@
 // Sección «c-tamanos» (portada de C): «Elige tu tamaño». Las puertas dibujadas a su tamaño (ElegirTamanoC, propuesta
-// T3), para comprar ahí mismo; abajo «¿No sabes cómo medir? Mira nuestro video 👇🏻», el video «Dónde medir» (en lugar
+// T3), para comprar ahí mismo; abajo «¿No sabe cómo medir?», el video «Dónde medir» (en lugar
 // de la foto fija; «video», «video_poster») y, debajo del video, WhatsApp para dudas (dueño, 26-nov-2026).
 
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { conMensaje, datosVenta, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
+import { IconoDibujado } from "../landing/iconos-dibujados";
 import { IconoWhatsapp } from "../landing/piezas";
 import { claseFondoC, Etiqueta, TITULO_C } from "./comun";
 import { ElegirTamanoC, type TextosTamano } from "./ElegirTamanoC";
@@ -24,7 +25,7 @@ export function textosTamano(a: Record<string, unknown>): TextosTamano {
     masAncha: texto(a, "wider_text") ? textoVersion(a, "wider_text") : "",
     // Sin texto por omisión (dueño, 30-nov-2026: en la Portada de C se quitó el 50, «¿Su entrada mide menos de 69 cm?»).
     masAngosta: texto(a, "narrower_text") ? textoVersion(a, "narrower_text") : "",
-    masAngostaEnlace: tx(a, "narrower_link_text", "Escríbanos por WhatsApp"),
+    masAngostaEnlace: tx(a, "narrower_link_text", "Pídala a su medida por WhatsApp"),
   };
 }
 
@@ -65,7 +66,12 @@ export function TamanosC({ seccion }: PropsSeccion) {
         {video ? (
           <>
             {/* Arriba del video, solo el aviso de que ahí está cómo medir; abajo, WhatsApp para dudas (dueño, 26-nov-2026). */}
-            <p className="m-0 mt-5 text-[18px] font-semibold text-(--c-tinta)">{tx(a, "measure_intro", "¿No sabe cómo medir? Mire nuestro video 👇🏻")}</p>
+            {/* La flecha dibujada va en el lugar de la mano 👇🏻 de la tienda de hoy y apunta al video, que queda abajo
+                también en computadora (dueño, 8-dic-2026: un emoji que indicaba algo se cambia por un ícono). */}
+            <p className="m-0 mt-5 flex items-center gap-2 text-[18px] font-semibold text-(--c-tinta)">
+              {tx(a, "measure_intro", "¿No sabe cómo medir?")}
+              <IconoDibujado nombre="abajo" className="size-9 text-(--c-acento)" />
+            </p>
             <div className="mt-3">
               <VideoMedirC src={video} poster={texto(a, "video_poster")} alt={tx(a, "video_alt", "Video de dónde medir su entrada para elegir el tamaño de la compuerta")} texto={tx(a, "video_text", "Mire dónde medir")} />
             </div>
@@ -90,7 +96,7 @@ function EnlaceMedir({ a, whatsapp }: { a: Record<string, unknown>; whatsapp: st
       className="mt-4 inline-flex min-h-12 items-center gap-2.5 text-[18px] font-semibold text-(--c-tinta) underline underline-offset-4"
     >
       <IconoWhatsapp className="size-6 shrink-0 text-[#1a7f37]" />
-      {tx(a, "measure_text", "¿Dudas? Mándenos mensaje, respondemos al instante 😉")}
+      {tx(a, "measure_text", "¿Dudas al medir? Le ayudamos por WhatsApp")}
     </a>
   );
 }

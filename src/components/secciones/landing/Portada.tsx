@@ -13,6 +13,7 @@ import type { PropsSeccion } from "../registro";
 import type { Bloque } from "@/lib/contenido";
 import { texto } from "@/lib/contenido";
 import { Comparador } from "./Comparador";
+import { CentroPortadaB, type CentroPropuesta } from "./CentroPortadaB";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { SelectorTamano } from "./SelectorTamano";
 import { BarraCompra } from "./BarraCompra";
@@ -95,7 +96,8 @@ function FilaConfianza({ logos, seccionId }: { logos: Bloque[]; seccionId: strin
                       />
                     </picture>
                   )}
-                  {nombre && <span>{nombre}</span>}
+                  {/* Tiendas (Amazon, Mercado Libre): solo el nombre, grande (dueño, 8-dic-2026). En el celular se queda en 15 px para que las dos quepan en un renglón. */}
+                  {nombre && <span className={externo ? "font-bold md:text-[19px]" : undefined}>{nombre}</span>}
                   {boton && (
                     <svg viewBox="0 0 24 24" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                       <path d="M9 6l6 6-6 6" />
@@ -191,11 +193,15 @@ export function PortadaVersion({ seccion }: PropsSeccion) {
   const precioAntes = venta?.precioAntes && conPrecio ? pesos(venta.precioAntes) : null;
   const boton = r("button_text");
   const enlace = texto(a, "button_link") || venta?.enlace || "#";
-  const pie = r("media_caption");
+  // Propuestas del centro (dueño, 9-dic-2026): solo las manda la vista de /editor/propuestas-b-portada.
+  const propuesta = texto(a, "centro_propuesta") as CentroPropuesta | "";
+  const pie = propuesta ? "" : r("media_caption");
 
   // Lo propio de la versión (la columna derecha en computadora).
   let medio: React.ReactNode = null;
-  if (antesDespues) {
+  if (propuesta) {
+    medio = <CentroPortadaB tipo={propuesta} />;
+  } else if (antesDespues) {
     const b = antesDespues.ajustes;
     medio = (
       <Comparador

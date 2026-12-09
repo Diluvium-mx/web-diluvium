@@ -12,6 +12,9 @@
 // Dueño, 30-nov-2026: al abrir más reseñas («Ver más» una vez o más) aparece la flecha flotante de B (MuroResenas.tsx)
 // que lleva a la parte que sigue (Producto 79 «Más de 2,000 familias…»; en la Portada, la que siga), para no bajar
 // todas a mano. Solo mientras la lista está en pantalla.
+// Dueño, 9-dic-2026 (C, 528): con «haciaAbajo», al tocar «Ver 10 reseñas más» la página no se mueve. Las 10 nuevas se
+// abren debajo, el cliente las baja deslizando y al final vuelve a salir el botón. Sin esto el navegador seguía al botón
+// (el ajuste automático de la vista) y las reseñas nuevas parecían salir hacia arriba.
 
 import Image from "next/image";
 import { useRef, useState } from "react";
@@ -39,6 +42,7 @@ export function ListaResenasC({
   textos,
   alAbrir = AL_ABRIR,
   primerBoton,
+  haciaAbajo = false,
 }: {
   resenas: R[];
   temas: { id: string; nombre: string }[];
@@ -47,6 +51,8 @@ export function ListaResenasC({
   alAbrir?: number;
   /** Texto del botón mientras solo se ven las del principio ({n} = todas las de la lista); después, «verMas». */
   primerBoton?: string;
+  /** La página no sigue al botón al abrir más: las nuevas salen hacia abajo (C, dueño 9-dic-2026). */
+  haciaAbajo?: boolean;
 }) {
   const [tema, setTema] = useState<string | null>(null);
   const [cuantas, setCuantas] = useState(alAbrir);
@@ -65,6 +71,21 @@ export function ListaResenasC({
     if (!siguiente) return;
     const cabeza = document.querySelector("header")?.getBoundingClientRect().height ?? 64;
     window.scrollTo({ top: siguiente.getBoundingClientRect().top + window.scrollY - cabeza, behavior: "smooth" });
+  }
+  /** Abre 10 más. Con «haciaAbajo», apaga un momento el ajuste automático de la vista para que no siga al botón. */
+  function verMas() {
+    if (haciaAbajo) {
+      const raiz = document.documentElement;
+      const y = window.scrollY;
+      raiz.style.overflowAnchor = "none";
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          if (Math.abs(window.scrollY - y) > 2) window.scrollTo({ top: y, behavior: "instant" });
+          raiz.style.overflowAnchor = "";
+        }),
+      );
+    }
+    setCuantas((c) => c + DE_A);
   }
   const lista = tema ? resenas.filter((r) => r.temas.includes(tema)) : resenas;
   const elegir = (t: string | null) => {
@@ -96,7 +117,7 @@ export function ListaResenasC({
     <div className="flex shrink-0 gap-2.5 pr-2.5" aria-hidden={copia || undefined}>
       {botones.map((b) => (
         <button key={b.id ?? "todas"} type="button" tabIndex={copia ? -1 : undefined} aria-pressed={copia ? undefined : tema === b.id} onClick={() => elegir(b.id)} className={chip(tema === b.id)}>
-          {b.nombre} ({b.n})
+          {b.nombre}
         </button>
       ))}
     </div>
@@ -156,7 +177,7 @@ export function ListaResenasC({
         <div className="mt-6 flex justify-center">
           <button
             type="button"
-            onClick={() => setCuantas((c) => c + DE_A)}
+            onClick={verMas}
             data-evento="ver_mas_resenas"
             className="inline-flex min-h-[60px] w-full cursor-pointer flex-wrap items-center justify-center gap-x-2 rounded-2xl border-[2.5px] border-(--c-tinta) bg-white px-7 font-titulo text-[18px] font-medium text-(--c-tinta) hover:bg-(--c-tinta) hover:text-white sm:w-auto"
           >
@@ -200,7 +221,7 @@ export function ListaResenasC({
             <div className="min-h-0 flex-1 overflow-y-auto">
               {fotosR.length > 0 && (
                 <div className="relative h-[40dvh] max-h-[360px] bg-(--c-fondo)">
-                  <Image key={fotosR[foto]} src={fotosR[foto]} alt={`Compuerta de ${r.nombre} puesta en su entrada`} fill sizes="560px" className="object-contain" />
+                  <Image key={fotosR[foto]} src={fotosR[foto]} alt={`Compuerta de ${r.nombre} colocada en su entrada`} fill sizes="560px" className="object-contain" />
                   {fotosR.length > 1 && (
                     <>
                       <button type="button" aria-label="Foto anterior" onClick={() => setFoto((f) => (f - 1 + fotosR.length) % fotosR.length)} onPointerDown={(e) => e.stopPropagation()} className="absolute top-1/2 left-2 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-(--c-tinta) shadow">

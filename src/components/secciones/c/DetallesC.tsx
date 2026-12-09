@@ -24,7 +24,7 @@ export function DetallesC({ seccion }: PropsSeccion) {
             { label: tx(a, "data_1_label", "Detiene"), value: tx(a, "data_1", "50 cm de agua") },
             { label: tx(a, "data_2_label", "Peso"), value: tx(a, "data_2", "13 kg") },
             { label: tx(a, "data_3_label", "Grosor"), value: tx(a, "data_3", "4 cm") },
-            { label: tx(a, "data_4_label", "Se pone en"), value: tx(a, "data_4", "10 minutos") },
+            { label: tx(a, "data_4_label", "Se coloca en"), value: tx(a, "data_4", "10 minutos") },
           ]}
           promesas={[
             tx(a, "promise_1", "Envío gratis, llega en 3 a 5 días hábiles"),

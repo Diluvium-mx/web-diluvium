@@ -82,6 +82,7 @@ export interface Config {
     'fichas-seo': FichasSeo;
     medios: Medio;
     usuarios: Usuario;
+    intentos: Intento;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -104,6 +105,7 @@ export interface Config {
     'fichas-seo': FichasSeoSelect<false> | FichasSeoSelect<true>;
     medios: MediosSelect<false> | MediosSelect<true>;
     usuarios: UsuariosSelect<false> | UsuariosSelect<true>;
+    intentos: IntentosSelect<false> | IntentosSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -4037,6 +4039,7 @@ export interface Plantilla {
             wider_message?: string | null;
             door_logo?: (number | null) | Medio;
             gallery_label?: string | null;
+            steps_button?: string | null;
             size_question?: string | null;
             size_help?: string | null;
             size_result?: string | null;
@@ -4306,26 +4309,64 @@ export interface Plantilla {
             next_button?: string | null;
             close_text?: string | null;
             subheading?: string | null;
+            logos_text?: string | null;
             show_bars?: boolean | null;
             product_filter?: string | null;
             bloques?:
-              | {
-                  idTema?: string | null;
-                  claves?:
-                    | {
-                        [k: string]: unknown;
-                      }
-                    | unknown[]
-                    | string
-                    | number
-                    | boolean
-                    | null;
-                  text?: string | null;
-                  words?: string | null;
-                  id?: string | null;
-                  blockName?: string | null;
-                  blockType: 's65-b00';
-                }[]
+              | (
+                  | {
+                      idTema?: string | null;
+                      claves?:
+                        | {
+                            [k: string]: unknown;
+                          }
+                        | unknown[]
+                        | string
+                        | number
+                        | boolean
+                        | null;
+                      text?: string | null;
+                      words?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 's65-b00';
+                    }
+                  | {
+                      idTema?: string | null;
+                      claves?:
+                        | {
+                            [k: string]: unknown;
+                          }
+                        | unknown[]
+                        | string
+                        | number
+                        | boolean
+                        | null;
+                      image?: (number | null) | Medio;
+                      alt?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 's65-b01';
+                    }
+                  | {
+                      idTema?: string | null;
+                      claves?:
+                        | {
+                            [k: string]: unknown;
+                          }
+                        | unknown[]
+                        | string
+                        | number
+                        | boolean
+                        | null;
+                      video?: (number | null) | Medio;
+                      poster?: (number | null) | Medio;
+                      duration?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 's65-b02';
+                    }
+                )[]
               | null;
             id?: string | null;
             blockName?: string | null;
@@ -4764,7 +4805,6 @@ export interface Plantilla {
             related_heading?: string | null;
             whatsapp_link?: string | null;
             help_heading?: string | null;
-            help_text?: string | null;
             whatsapp_message?: string | null;
             whatsapp_text?: string | null;
             bloques?:
@@ -4989,7 +5029,6 @@ export interface Plantilla {
             fondo?: string | null;
             heading?: string | null;
             other_question?: string | null;
-            other_text?: string | null;
             whatsapp_link?: string | null;
             whatsapp_message?: string | null;
             whatsapp_text?: string | null;
@@ -5043,6 +5082,7 @@ export interface Plantilla {
             cart_label?: string | null;
             help_title?: string | null;
             help_button?: string | null;
+            help_message?: string | null;
             help_image?: (number | null) | Medio;
             help_alt?: string | null;
             bloques?:
@@ -5164,6 +5204,7 @@ export interface Plantilla {
             shark_popup_alt?: string | null;
             rating_link?: string | null;
             months_text?: string | null;
+            measure_text?: string | null;
             wider_text?: string | null;
             wider_subtext?: string | null;
             wider_link?: string | null;
@@ -5545,7 +5586,6 @@ export interface Plantilla {
             total_text?: string | null;
             more_button?: string | null;
             next_button?: string | null;
-            viewing_text?: string | null;
             close_text?: string | null;
             read_more_text?: string | null;
             read_less_text?: string | null;
@@ -8241,63 +8281,6 @@ export interface Plantilla {
               | null;
             fondo?: string | null;
             heading?: string | null;
-            logos_text?: string | null;
-            mano?: string | null;
-            bloques?:
-              | (
-                  | {
-                      idTema?: string | null;
-                      claves?:
-                        | {
-                            [k: string]: unknown;
-                          }
-                        | unknown[]
-                        | string
-                        | number
-                        | boolean
-                        | null;
-                      image?: (number | null) | Medio;
-                      alt?: string | null;
-                      id?: string | null;
-                      blockName?: string | null;
-                      blockType: 's171-b00';
-                    }
-                  | {
-                      idTema?: string | null;
-                      claves?:
-                        | {
-                            [k: string]: unknown;
-                          }
-                        | unknown[]
-                        | string
-                        | number
-                        | boolean
-                        | null;
-                      video?: (number | null) | Medio;
-                      poster?: (number | null) | Medio;
-                      id?: string | null;
-                      blockName?: string | null;
-                      blockType: 's171-b01';
-                    }
-                )[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'c-testimonios';
-          }
-        | {
-            idTema?: string | null;
-            claves?:
-              | {
-                  [k: string]: unknown;
-                }
-              | unknown[]
-              | string
-              | number
-              | boolean
-              | null;
-            fondo?: string | null;
-            heading?: string | null;
             text?: string | null;
             image?: (number | null) | Medio;
             alt?: string | null;
@@ -8315,10 +8298,8 @@ export interface Plantilla {
                     | number
                     | boolean
                     | null;
-                  when?: string | null;
                   icon?: string | null;
                   heading?: string | null;
-                  text?: string | null;
                   id?: string | null;
                   blockName?: string | null;
                   blockType: 's172-b00';
@@ -8341,7 +8322,6 @@ export interface Plantilla {
               | null;
             fondo?: string | null;
             heading?: string | null;
-            text?: string | null;
             image?: (number | null) | Medio;
             alt?: string | null;
             focal?: string | null;
@@ -8466,7 +8446,6 @@ export interface Plantilla {
                         | null;
                       name?: string | null;
                       image?: (number | null) | Medio;
-                      text?: string | null;
                       link?: string | null;
                       id?: string | null;
                       blockName?: string | null;
@@ -8583,7 +8562,6 @@ export interface Plantilla {
                     | null;
                   icon?: string | null;
                   heading?: string | null;
-                  text?: string | null;
                   id?: string | null;
                   blockName?: string | null;
                   blockType: 's177-b00';
@@ -8685,12 +8663,7 @@ export interface Plantilla {
             text?: string | null;
             total_label?: string | null;
             from_text?: string | null;
-            cash_heading?: string | null;
-            cash_text?: string | null;
-            months_heading?: string | null;
-            months_unit?: string | null;
             months_text?: string | null;
-            accept_text?: string | null;
             sizes_note?: string | null;
             bloques?:
               | {
@@ -8872,6 +8845,17 @@ export interface Usuario {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "intentos".
+ */
+export interface Intento {
+  id: number;
+  clave: string;
+  accion: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -8953,6 +8937,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'usuarios';
         value: number | Usuario;
+      } | null)
+    | ({
+        relationTo: 'intentos';
+        value: number | Intento;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -11594,6 +11582,7 @@ export interface PlantillasSelect<T extends boolean = true> {
               wider_message?: T;
               door_logo?: T;
               gallery_label?: T;
+              steps_button?: T;
               size_question?: T;
               size_help?: T;
               size_result?: T;
@@ -11784,6 +11773,7 @@ export interface PlantillasSelect<T extends boolean = true> {
               next_button?: T;
               close_text?: T;
               subheading?: T;
+              logos_text?: T;
               show_bars?: T;
               product_filter?: T;
               bloques?:
@@ -11796,6 +11786,27 @@ export interface PlantillasSelect<T extends boolean = true> {
                           claves?: T;
                           text?: T;
                           words?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    's65-b01'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          image?: T;
+                          alt?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    's65-b02'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          video?: T;
+                          poster?: T;
+                          duration?: T;
                           id?: T;
                           blockName?: T;
                         };
@@ -12113,7 +12124,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               related_heading?: T;
               whatsapp_link?: T;
               help_heading?: T;
-              help_text?: T;
               whatsapp_message?: T;
               whatsapp_text?: T;
               bloques?:
@@ -12276,7 +12286,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               fondo?: T;
               heading?: T;
               other_question?: T;
-              other_text?: T;
               whatsapp_link?: T;
               whatsapp_message?: T;
               whatsapp_text?: T;
@@ -12315,6 +12324,7 @@ export interface PlantillasSelect<T extends boolean = true> {
               cart_label?: T;
               help_title?: T;
               help_button?: T;
+              help_message?: T;
               help_image?: T;
               help_alt?: T;
               bloques?:
@@ -12403,6 +12413,7 @@ export interface PlantillasSelect<T extends boolean = true> {
               shark_popup_alt?: T;
               rating_link?: T;
               months_text?: T;
+              measure_text?: T;
               wider_text?: T;
               wider_subtext?: T;
               wider_link?: T;
@@ -12668,7 +12679,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               total_text?: T;
               more_button?: T;
               next_button?: T;
-              viewing_text?: T;
               close_text?: T;
               read_more_text?: T;
               read_less_text?: T;
@@ -14592,42 +14602,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        'c-testimonios'?:
-          | T
-          | {
-              idTema?: T;
-              claves?: T;
-              fondo?: T;
-              heading?: T;
-              logos_text?: T;
-              mano?: T;
-              bloques?:
-                | T
-                | {
-                    's171-b00'?:
-                      | T
-                      | {
-                          idTema?: T;
-                          claves?: T;
-                          image?: T;
-                          alt?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                    's171-b01'?:
-                      | T
-                      | {
-                          idTema?: T;
-                          claves?: T;
-                          video?: T;
-                          poster?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                  };
-              id?: T;
-              blockName?: T;
-            };
         'd-acompana'?:
           | T
           | {
@@ -14648,10 +14622,8 @@ export interface PlantillasSelect<T extends boolean = true> {
                       | {
                           idTema?: T;
                           claves?: T;
-                          when?: T;
                           icon?: T;
                           heading?: T;
-                          text?: T;
                           id?: T;
                           blockName?: T;
                         };
@@ -14666,7 +14638,6 @@ export interface PlantillasSelect<T extends boolean = true> {
               claves?: T;
               fondo?: T;
               heading?: T;
-              text?: T;
               image?: T;
               alt?: T;
               focal?: T;
@@ -14755,7 +14726,6 @@ export interface PlantillasSelect<T extends boolean = true> {
                           claves?: T;
                           name?: T;
                           image?: T;
-                          text?: T;
                           link?: T;
                           id?: T;
                           blockName?: T;
@@ -14831,7 +14801,6 @@ export interface PlantillasSelect<T extends boolean = true> {
                           claves?: T;
                           icon?: T;
                           heading?: T;
-                          text?: T;
                           id?: T;
                           blockName?: T;
                         };
@@ -14906,12 +14875,7 @@ export interface PlantillasSelect<T extends boolean = true> {
               text?: T;
               total_label?: T;
               from_text?: T;
-              cash_heading?: T;
-              cash_text?: T;
-              months_heading?: T;
-              months_unit?: T;
               months_text?: T;
-              accept_text?: T;
               sizes_note?: T;
               bloques?:
                 | T
@@ -15067,6 +15031,16 @@ export interface UsuariosSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "intentos_select".
+ */
+export interface IntentosSelect<T extends boolean = true> {
+  clave?: T;
+  accion?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

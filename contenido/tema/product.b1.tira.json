@@ -19,7 +19,7 @@
     "custom_link": "",
     "button_text": "Añadir al carrito",
     "error_text": "Elija el tamaño de su entrada para continuar.",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20me%20interesa%20este%20repuesto%3A%20%7Bproducto%7D.%20%C2%BFMe%20ayudan%3F",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20me%20interesa%20la%20tira%20de%20hule%20de%20repuesto%2C%20%C2%BFme%20confirman%20si%20es%20la%20que%20lleva%20mi%20compuerta%3F",
     "trust_heading": "",
     "marketplace_text": "Encuéntrenos en",
     "media_caption": "",
@@ -31,10 +31,10 @@
     "fit_text": "Para su entrada de {cm} cm, la {tamano}",
     "wider_text": "Su entrada necesita una compuerta hecha a su medida",
     "wider_link_text": "Ver la hecha a la medida",
-    "narrower_text": "¿Su entrada mide {cm} cm?",
-    "narrower_link_text": "Revisar mi caso por WhatsApp",
+    "narrower_text": "Su entrada de {cm} cm es más angosta que nuestra compuerta más chica",
+    "narrower_link_text": "Sí, revisar mi caso por WhatsApp",
     "sold_out_text": "Agotado",
-    "whatsapp_button_text": "Pregúntenos por WhatsApp",
+    "whatsapp_button_text": "¿Dudas? Escríbanos por WhatsApp",
     "drag_hint": "← Arrastre la línea →",
     "sound_hint": "Toque para oír",
     "video_heading": "¿Cómo medir su entrada?",
@@ -54,7 +54,7 @@
     "mini_text": "Para su entrada, la Mini Compuerta",
     "mini_detail": "Su entrada es más angosta que la estándar. La Mini mide 30 cm de alto.",
     "mini_link_text": "Ver la Mini Compuerta",
-    "narrower_detail": "Es más angosta que nuestra compuerta más chica."
+    "narrower_detail": "¿Quiere que revisemos su caso?"
    },
    "bloques": [
     {
@@ -96,7 +96,7 @@
     "rating_text": "más de 200 reseñas",
     "button_text": "Ver la compuerta",
     "button_link": "/products/compuerta-anti-inundaciones",
-    "whatsapp_text": "¿Tiene otra duda? Le contestamos por WhatsApp.",
+    "whatsapp_text": "¿Otra duda? Escríbala por WhatsApp.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20revis%C3%A9%20su%20p%C3%A1gina%20y%20todav%C3%ADa%20tengo%20una%20duda%20sobre%20la%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
     "whatsapp_icon_end": true
    },

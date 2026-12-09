@@ -2,6 +2,7 @@ import * as migration_20261105_183915_inicial from './20261105_183915_inicial';
 import * as migration_20261106_161852_pedidos from './20261106_161852_pedidos';
 import * as migration_20261110_172155_formularios from './20261110_172155_formularios';
 import * as migration_20261110_172507_correos from './20261110_172507_correos';
+import * as migration_20261209_162144_freno from './20261209_162144_freno';
 
 export const migrations = [
   {
@@ -22,6 +23,11 @@ export const migrations = [
   {
     up: migration_20261110_172507_correos.up,
     down: migration_20261110_172507_correos.down,
-    name: '20261110_172507_correos'
+    name: '20261110_172507_correos',
+  },
+  {
+    up: migration_20261209_162144_freno.up,
+    down: migration_20261209_162144_freno.down,
+    name: '20261209_162144_freno'
   },
 ];

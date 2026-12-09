@@ -3,6 +3,8 @@
 // porqué. Piezas «benefit»: foto, título, texto y, si traen «video» (el de Shark Tank), un botón que abre su ventana.
 // En el celular, una tarjeta debajo de otra; en la computadora, de dos en dos. Con una sola pieza (Shark Tank, que el
 // dueño separó de los beneficios el 8-dic-2026) la tarjeta va a lo ancho, con la foto a un lado en la computadora.
+// Desde el 9-dic-2026 (revisión de ventas, C1-P4 y C1-P6 juntos) Shark Tank vuelve como cuarta pieza, y en el celular
+// cada tarjeta lleva la foto chica a un lado, para que las 4 quepan en poco más de una pantalla.
 
 import Image from "next/image";
 import type { PropsSeccion } from "../registro";
@@ -32,14 +34,14 @@ export function BeneficiosC({ seccion }: PropsSeccion) {
             const foto = texto(ba, "image");
             const video = texto(ba, "video");
             return (
-              <li key={b.id} data-pieza={b.id} className={`overflow-hidden rounded-3xl bg-(--c-fondo) ring-1 ring-(--c-linea) ${sola ? "md:grid md:grid-cols-2 md:items-center" : ""}`}>
+              <li key={b.id} data-pieza={b.id} className={`overflow-hidden rounded-3xl bg-(--c-fondo) ring-1 ring-(--c-linea) ${sola ? "md:grid md:grid-cols-2 md:items-center" : "flex items-center md:block"}`}>
                 {foto && (
-                  <div className={`relative aspect-[4/3] ${sola ? "md:h-full" : "md:aspect-[16/10]"}`}>
-                    <Image src={foto} alt={texto(ba, "alt")} fill sizes="(min-width: 768px) 560px, calc(100vw - 32px)" className="object-cover" style={estiloFoto(ba)} {...marcaEditar(seccion.id, b.id, "image")} />
+                  <div className={`relative ${sola ? "aspect-[4/3] md:h-full" : "aspect-square w-[40%] shrink-0 self-stretch md:aspect-[16/10] md:w-auto"}`}>
+                    <Image src={foto} alt={texto(ba, "alt")} fill sizes={sola ? "(min-width: 768px) 560px, calc(100vw - 32px)" : "(min-width: 768px) 560px, 40vw"} className="object-cover" style={estiloFoto(ba)} {...marcaEditar(seccion.id, b.id, "image")} />
                   </div>
                 )}
-                <div className={texto(ba, "text") || video ? "p-5 md:p-6" : "px-5 py-4 md:px-6"}>
-                  <p className="m-0 font-titulo text-[23px] leading-snug font-medium text-(--c-tinta)">{formato(textoVersion(ba, "heading"))}</p>
+                <div className={`min-w-0 ${texto(ba, "text") || video ? "p-4 md:p-6" : "px-4 py-4 md:px-6"}`}>
+                  <p className={`m-0 font-titulo leading-snug font-medium text-(--c-tinta) ${sola ? "text-[23px]" : "text-[21px] md:text-[23px]"}`}>{formato(textoVersion(ba, "heading"))}</p>
                   {texto(ba, "text") && <p className="m-0 mt-2 text-[18px] leading-[1.6]">{formato(textoVersion(ba, "text"))}</p>}
                   {video && (
                     <VentanaSharkTank

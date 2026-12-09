@@ -14,6 +14,7 @@ import { IconoWhatsapp } from "../landing/piezas";
 import { medidasImagen } from "../ImagenBanner";
 import { BOTON_D, BOTON_D_CONTORNO, BOTON_D_WHATSAPP, IconoD, TARJETA_D, TituloD } from "./comun";
 import { AdornoD, fondoD, tipoFondoD } from "./fondos";
+import { AvisoFestivo, FechaPaso, TiraSaleHoy } from "./FechasAcompanaD";
 
 type Seccion = PropsSeccion["seccion"];
 
@@ -127,13 +128,14 @@ export function ReciboD({ seccion }: PropsSeccion) {
                   <p className="m-0 font-titulo text-[18px] leading-snug font-bold text-[#0b2545]">{formato(textoVersion(a, "total_label"))}</p>
                   {texto(a, "source") && (
                     <details className="group relative shrink-0">
+                      {/* Botón chico, del alto del renglón de al lado (dueño, 8-dic); el área para tocarlo sigue de 44 px. */}
                       <summary
-                        className="flex size-11 cursor-pointer list-none items-center justify-center rounded-full border-2 border-[#0b2545] font-titulo text-[20px] font-bold text-[#0b2545] group-open:bg-[#0b2545] group-open:text-white"
+                        className="-m-2 flex size-11 cursor-pointer list-none items-center justify-center"
                         aria-label={tx(a, "source_label", "Ver de dónde sale este dato")}
                       >
-                        i
+                        <span className="flex size-6 items-center justify-center rounded-full border-[1.5px] border-[#0b2545] font-titulo text-[14px] leading-none font-bold text-[#0b2545] group-open:bg-[#0b2545] group-open:text-white">i</span>
                       </summary>
-                      <p className="absolute top-12 right-0 z-10 m-0 w-[260px] rounded-xl bg-[#0b2545] p-4 text-[16px] leading-snug text-white shadow-xl">{formato(textoVersion(a, "source"))}</p>
+                      <p className="absolute top-10 right-0 z-10 m-0 w-[260px] rounded-xl bg-[#0b2545] p-4 text-[16px] leading-snug text-white shadow-xl">{formato(textoVersion(a, "source"))}</p>
                     </details>
                   )}
                 </div>
@@ -156,7 +158,9 @@ export function ReciboD({ seccion }: PropsSeccion) {
 }
 
 /** «d-acompana»: cómo le acompañamos, de que nos escribe a la garantía. Una foto de una persona real del equipo
- *  («image» y su pie «caption») y la línea de tiempo (piezas «step»: cuándo, ícono, título y texto). */
+ *  («image» y su pie «caption») y la línea de tiempo (piezas «step»: ícono y título). Cada paso lleva su fecha, sacada
+ *  de la hora de quien visita, y arriba la tira de cuánto falta para que salga hoy (dueño, 8-dic-2026, FechasAcompanaD).
+ *  Las fechas van por orden: escribe, enviamos, llega, lista y garantía. */
 export function AcompanaD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
   const pasos = seccion.bloques.filter((b) => b.tipo === "step" && texto(b.ajustes, "heading"));
@@ -182,6 +186,8 @@ export function AcompanaD({ seccion }: PropsSeccion) {
             </figure>
           )}
         </div>
+        <div>
+        <TiraSaleHoy />
         <ol className="m-0 grid list-none gap-0 p-0">
           {pasos.map((b, i) => {
             const ultimo = i === pasos.length - 1;
@@ -192,14 +198,15 @@ export function AcompanaD({ seccion }: PropsSeccion) {
                   <IconoD nombre={texto(b.ajustes, "icon") || "palomita"} className="size-7" />
                 </span>
                 <div className={`${TARJETA_D} p-4 md:p-5`}>
-                  {texto(b.ajustes, "when") && <span className="block font-titulo text-[15px] font-bold tracking-[0.08em] text-[#9a6700] uppercase">{textoVersion(b.ajustes, "when")}</span>}
+                  <FechaPaso indice={i} />
                   <span className="mt-0.5 block font-titulo text-[21px] leading-tight font-bold text-[#0b2545] md:text-[23px]">{formato(textoVersion(b.ajustes, "heading"))}</span>
-                  {texto(b.ajustes, "text") && <span className="mt-1.5 block text-[18px] leading-[1.5]">{formato(textoVersion(b.ajustes, "text"))}</span>}
+                  <AvisoFestivo indice={i} />
                 </div>
               </li>
             );
           })}
         </ol>
+        </div>
       </div>
     </section>
   );
@@ -265,7 +272,7 @@ export function ConfiarD({ seccion }: PropsSeccion) {
                         </span>
                       )}
                       <span className="flex-1">
-                        <span className="block font-titulo text-[20px] leading-tight font-bold">{textoVersion(b.ajustes, "name")}</span>
+                        <span className={`block font-titulo leading-tight font-bold ${texto(b.ajustes, "text") ? "text-[20px]" : "text-[26px] md:text-[28px]"}`}>{textoVersion(b.ajustes, "name")}</span>
                         {texto(b.ajustes, "text") && <span className="mt-0.5 block text-[16px] leading-snug text-[#4a5568]">{textoVersion(b.ajustes, "text")}</span>}
                       </span>
                       <span aria-hidden="true" className="text-[28px] leading-none text-[#9a6700]">
@@ -368,13 +375,21 @@ export function AsesorD({ seccion }: PropsSeccion) {
               )}
             </div>
             {texto(a, "hours") && (
-              <p className="m-0 mt-5 flex items-start gap-3 text-[17px] leading-snug text-[#4a5568]">
-                <IconoD nombre="reloj" className="mt-0.5 size-6 text-[#0b2545]" />
-                <span>
-                  {texto(a, "hours_heading") && <strong className="block text-[#0b2545]">{textoVersion(a, "hours_heading")}</strong>}
-                  {formato(textoVersion(a, "hours"))}
-                </span>
-              </p>
+              /* Un renglón por día, completo y sin cortes en 375 (dueño, 8-dic): el reloj va junto al título. */
+              <div className="mt-5 text-[17px] leading-[1.5] text-[#4a5568]">
+                <p className="m-0 flex items-center gap-2 font-bold text-[#0b2545]">
+                  <IconoD nombre="reloj" className="size-6" />
+                  {tx(a, "hours_heading", "Horario")}
+                </p>
+                {textoVersion(a, "hours")
+                  .split("\n")
+                  .filter(Boolean)
+                  .map((renglon) => (
+                    <p key={renglon} className="m-0 mt-1 whitespace-nowrap max-[359px]:whitespace-normal">
+                      {formato(renglon)}
+                    </p>
+                  ))}
+              </div>
             )}
           </div>
         </div>

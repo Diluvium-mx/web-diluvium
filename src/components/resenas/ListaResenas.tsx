@@ -234,10 +234,14 @@ export function ListaResenas({
   resenas,
   promedio,
   conteo,
+  sinCifras = false,
 }: {
   resenas: ResenaTarjeta[];
   promedio: number;
   conteo: { estrellas: number; total: number }[];
+  /** Sin la cifra exacta de reseñas (dueño, 9-dic-2026; solo la enciende la versión G). El resumen dice «Más de 200
+   *  reseñas» y las barras van sin su número. Apagada, todo queda igual que la tienda en vivo. */
+  sinCifras?: boolean;
 }) {
   const [orden, setOrden] = useState<Orden>("foto");
   const [menu, setMenu] = useState(false);
@@ -256,6 +260,8 @@ export function ListaResenas({
   const conFoto = ordenadas.filter((r) => r.foto);
   const corte = anchoVentana < 768 ? 75 : 175;
   const total = resenas.length;
+  // La misma cuenta que masDeResenas de e/comun.tsx: de 50 en 50, solo cuando de verdad pasan (251 → «más de 250»).
+  const masDe = Math.max(0, Math.floor((total - 1) / 50) * 50);
 
   // Ancho de la lista y de la ventana (para columnas y corte del texto).
   useLayoutEffect(() => {
@@ -326,13 +332,23 @@ export function ListaResenas({
         <div className="flex flex-wrap md:mt-10 md:justify-center md:gap-5 min-[1025px]:flex-nowrap min-[1025px]:items-center min-[1025px]:justify-between">
           <div className="w-full md:flex md:w-auto md:items-center md:gap-2">
             <div className="mb-5 flex justify-center p-px md:w-[152px] min-[1025px]:mb-0 min-[1025px]:w-[150px] min-[1025px]:p-0">
-              <div className="mt-5 w-[110px] text-center md:flex md:h-[100px] md:w-[150px] md:flex-col md:justify-between min-[1025px]:mt-0">
+              <div className={`mt-5 ${sinCifras ? "w-[150px]" : "w-[110px]"} text-center md:flex md:h-[100px] md:w-[150px] md:flex-col md:justify-between min-[1025px]:mt-0`}>
                 <p className="m-0 text-sm leading-[normal]">
                   <span className="text-[32px] leading-[normal] font-bold md:leading-8">{etiquetaPromedio}</span>
                 </p>
                 <EstrellasResena valor={promedio} tamano={20} className="mb-2 justify-center md:my-2 min-[1025px]:mb-0" />
                 <p className="m-0 text-sm leading-[18px] md:mt-2">
-                  {total} <span>reseñas</span>
+                  {sinCifras ? (
+                    masDe > 0 && (
+                      <>
+                        Más de {masDe} <span>reseñas</span>
+                      </>
+                    )
+                  ) : (
+                    <>
+                      {total} <span>reseñas</span>
+                    </>
+                  )}
                 </p>
               </div>
             </div>
@@ -346,7 +362,7 @@ export function ListaResenas({
                   <span className="mx-2.5 block h-2 w-[42.5vw] overflow-hidden rounded-[10px] bg-[#d9d9d9] min-[1025px]:w-auto">
                     <span className="block h-full rounded-[10px] bg-[#fdab01]" style={{ width: `${total ? (100 * c.total) / total : 0}%` }} />
                   </span>
-                  <span className="block">{c.total}</span>
+                  <span className="block">{sinCifras ? null : c.total}</span>
                 </div>
               ))}
             </div>

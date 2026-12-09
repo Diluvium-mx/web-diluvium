@@ -3,7 +3,8 @@
 // de menú la versión E») el menú es el de E: «productos» en cuadros con su foto («image»); «repuestos» es el renglón
 // «Repuestos y accesorios» con las fotos chicas de los «repuesto»; los demás («principal») son las páginas con su ícono
 // («icon») y también salen arriba en la computadora. Arriba del menú, el empleado con «help_title» y el botón de
-// WhatsApp («help_button», «help_image», «help_alt»).
+// WhatsApp («help_button», «help_image», «help_alt» y su mensaje «help_message»). En el celular, arriba, el WhatsApp va
+// solo con su ícono junto al carrito (cro.md I1).
 
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
@@ -22,7 +23,14 @@ export function EncabezadoD({ seccion }: PropsSeccion) {
       enlaces={seccion.bloques
         .filter((b) => b.tipo === "link" && texto(b.ajustes, "text") && texto(b.ajustes, "url"))
         .map((b) => ({ id: b.id, texto: textoVersion(b.ajustes, "text"), url: texto(b.ajustes, "url"), grupo: texto(b.ajustes, "group"), foto: texto(b.ajustes, "image"), icono: texto(b.ajustes, "icon") }))}
-      ayuda={{ titulo: textoVersion(a, "help_title"), boton: tx(a, "help_button", "Le ayudamos por WhatsApp"), foto: texto(a, "help_image"), alt: texto(a, "help_alt") }}
+      ayuda={{
+        titulo: textoVersion(a, "help_title"),
+        boton: tx(a, "help_button", "Le ayudamos por WhatsApp"),
+        foto: texto(a, "help_image"),
+        alt: texto(a, "help_alt"),
+        // Su propio mensaje, para elegir el tamaño (revisión de ventas del 8-dic-2026); sin él, el de arriba.
+        enlace: whatsapp && texto(a, "help_message") ? conMensaje(whatsapp, textoVersion(a, "help_message")) : "",
+      }}
       whatsapp={whatsapp ? conMensaje(whatsapp, tx(a, "whatsapp_message", "Hola, vi su página, ¿me pueden dar información sobre la compuerta anti-inundaciones?")) : ""}
       textos={{
         menu: tx(a, "menu_text", "Menú"),

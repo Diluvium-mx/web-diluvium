@@ -97,7 +97,7 @@ export function EncabezadoFCliente({
             <a
               href={boton.url}
               data-evento="boton_portada"
-              className="inline-flex min-h-11 items-center rounded-full bg-[#155eeb] px-5 font-titulo text-[16px] font-bold text-white no-underline hover:bg-[#0f4fd0] md:min-h-12 md:px-6"
+              className="inline-flex min-h-11 items-center rounded-full bg-[#155eeb] px-4 font-titulo text-[15px] font-bold whitespace-nowrap text-white no-underline hover:bg-[#0f4fd0] md:min-h-12 md:px-6 md:text-[16px]"
             >
               {boton.texto}
             </a>

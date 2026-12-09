@@ -6,22 +6,18 @@
 
 **Archivos.** `contenido/tema/*.d1*.json` y `src/components/secciones/d/`. E usa partes de D.
 
-## Antes que nada: el administrador
-El administrador todavía tiene las plantillas viejas de D (cargadas el 4-dic). Una bajada completa regresaría la D
-vieja. Con el OK del dueño (borra lo que tengan esas páginas en el administrador; revisar antes las que no son
-`index.d1`): `npm run admin:generar`, la migración y
-`npm run admin:agregar-plantillas -- --reemplazar=index.d1,product.d1,blog.d1,collection.d1,page.contact.d1,page.nosotros.d1,product.d1.funda,product.d1.medida-especial,product.d1.mini-compuerta,product.d1.plastilina,product.d1.tapon-inflable,product.d1.tira` (lista de la nota vieja; revisar si `article.d1` también va).
-Después `npm run admin:exportar -- --version d1` debe dar los mismos archivos. Avisar a Coordinación cuando quede.
+## El administrador
+Al día desde el 8-dic-2026: las 13 plantillas de D se recargaron con el OK del dueño y
+`npm run admin:exportar -- --version d1` da los mismos archivos. Si se cambia un archivo de D que nadie editó en el
+administrador: `npm run admin:agregar-plantillas -- --reemplazar=<plantilla>` y comprobar con esa bajada (en otra
+carpeta con `--en`).
 
 ## Primero: CRO
 Revisar contra `docs/cro.md`. En la revisión del 7-dic la portada salió «Regular (es una ficha chica, sin historia)»
 y la ficha «Regular» (`docs/revision-portada-y-ficha.md` › D).
 
 ## Pendientes
-- **Administrador:** las plantillas de D cambiaron el 8-dic (rediseño completo de `index.d1` y `product.d1`). Hay que
-  recargarlas con el OK del dueño antes de cualquier bajada completa (ver arriba).
 - **Mapa:** las secciones nuevas reciben su número cuando se abre la pestaña Mapa del editor (`/editor`).
-- **Horario de WhatsApp** en «Hable con una persona» («Lunes a viernes de 9 a 6. Sábado de 9 a 1.»): confirmarlo con el dueño.
 - **Piezas que ya no usa ninguna plantilla** (su código sigue en `d/`): d-pila, d-beneficios, d-pagos, d-problema,
   d-resultado, d-pasos, d-usos, d-confianza, d-asistente, d-medir. Moverlas a `_para-borrar/` cuando el dueño apruebe
   la D nueva. d-especificaciones sigue en otras fichas de D y d-premios en Nosotros.
@@ -33,6 +29,37 @@ y la ficha «Regular» (`docs/revision-portada-y-ficha.md` › D).
 `docs/contexto-chat-version-d.md` (solo en esta Mac) · nota vieja `docs/versiones/notas/version-d-propuesta-2026-12-07.md`.
 
 ## Bitácora (la más nueva arriba)
+- **9-dic-2026, revisión de ventas del 8-dic aplicada (aprobada por el dueño).** El botón flotante «¿Dudas? Escríbanos» sale en la portada hasta pasar la primera pantalla (tapaba «Envío gratis»; `hide_until_scroll` en index.d1, BarraDCliente sabe si la página tiene caja de compra). Arriba en el celular, el WhatsApp va con su ícono junto al carrito. «¿Cómo medir?» quedó bajo la pregunta de los tamaños (`measure_text` en d-ficha). Mensajes de WhatsApp: el de «Le ayudamos a medir» pregunta por medir la puerta, el flotante de la ficha es una duda general y el del menú «Le decimos cuál» tiene su propio mensaje para elegir el tamaño (`help_message` en d-encabezado). Ficha más corta (13.3 pantallas, antes 14.2): «Lo que ve es lo que paga» es una sola tarjeta con los meses en un renglón, y las dudas bajaron de 12 a 8 (se juntaron instalación, devolución, meses y cochera con sus parecidas). Reseñas sin la cifra exacta: «más de 200 reseñas» solo si hay 200 o más; con menos, solo las estrellas. La garantía de 1 año para devolver coincide con la tienda en vivo y se quedó igual.
+- 8-dic-2026. Línea de tiempo (D1-I6): el dueño confirmó que no se envía en sábado (así ya funcionaba). Aviso de día
+  festivo aprobado.
+- 8-dic-2026. Línea de tiempo (D1-I6): los 3 a 5 días cuentan desde que sale (dueño). Los días festivos de México (Ley
+  Federal del Trabajo, art. 74) no se saltan; si uno cae el día que sale o mientras va en camino, ese paso lleva el
+  aviso «El viernes 25 es día festivo. Puede haber un pequeño retraso.» Solo sale en esas fechas.
+- 8-dic-2026. Línea de tiempo (D1-I6): decisión del dueño, cada quien ve las fechas con la hora de su propia ciudad
+  (la de su teléfono o computadora, no la de Los Mochis) y el corte para que salga hoy es a las 5:30 PM de esa hora.
+- 8-dic-2026. «Cómo le acompañamos» (D1-I6) con fechas, propuesta B elegida por el dueño. Cada paso lleva su fecha,
+  sacada de la hora de quien visita (`d/FechasAcompanaD.tsx`), arriba la tira «Pídala en las próximas … y sale hoy» y
+  sin textos debajo. El cuarto paso es «Lista para la próxima lluvia». Supuestos hasta que el dueño conteste: envío de
+  lunes a viernes, corte a las 2:00 PM, llega de 3 a 5 días hábiles desde que sale y sin días festivos. Los pasos ya no
+  tienen «Cuándo» ni «Texto» en el administrador (esquema y tipos generados de nuevo). Propuestas movidas a
+  `_para-borrar/2026-12-08/`.
+- 8-dic-2026. Contacto. La duda de la tienda física lleva el horario en dos renglones completos. En el celular las
+  respuestas de DudasD van a 17 px con menos margen, para que no se corte.
+- 8-dic-2026. Portada. Promesas sin sus 4 renglones (Mapa 493, 496, 499, 502); solo ícono y título. El botón «i» de la
+  fuente (524) es chico, del alto de «Total promedio por casa». Mercado Libre y Amazon sin renglón, el nombre grande.
+  «Hable con una persona» con la foto G22 (fuera `oficina.jpg`), sin la frase «¿Tiene una duda? Le contesta… no un
+  robot.» y con el horario en dos renglones completos. Reglas avisadas a Coordinación. Esperan respuesta del dueño la
+  línea de tiempo con fechas (I6) y el cambio de íconos por fotos o videos en «Funciona aunque…» (I7).
+- 8-dic-2026. Sin emojis (regla del dueño): «Reconocimientos y premios» en Nosotros ya no lleva 🏆. Recargada en el
+  administrador.
+- 8-dic-2026. Regla del dueño «el botón responde a lo que va antes». «¿No está su duda?» lleva «Escríbala por
+  WhatsApp», sin el renglón de en medio, en las dudas de 5 páginas. En DudasD ese renglón y, en D, el del blog solo
+  salen si la plantilla los trae. Ficha «¿Dudas con su medida?» lleva «Le ayudamos a medir por WhatsApp». Repuestos
+  «¿Aún no tiene la compuerta?» llevan «Pídala aquí». Recibo «Vea cómo dejarla afuera». Asesor «Escríbanos su duda por
+  WhatsApp». Menú «Le decimos cuál por WhatsApp». Las 10 plantillas recargadas en el administrador; la bajada de d1
+  sale idéntica.
+- 8-dic-2026. Con el OK del dueño, las 13 plantillas de D recargadas en el administrador. Antes se revisó que nadie
+  las hubiera editado ahí (solo diferían en cambios nuevos de los archivos). La bajada de d1 sale idéntica.
 - 8-dic-2026. Fotos del empleado de 40 años aprobadas por el dueño. G22 en Contacto (`page.contact.d1`, primera sección;
   sale en lugar de la foto del equipo) y G21 con lentes en Nosotros (`page.nosotros.d1`, sección 6). Esa sección de
   Nosotros pasa a fondo «marino»: con «gris» su texto blanco quedaba sobre azul claro y no se leía.

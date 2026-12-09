@@ -9,29 +9,17 @@ import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { textoVersion } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { claseFondoC, Etiqueta, IconoC, TITULO_C } from "./comun";
-import { ComparadorC } from "./ComparadorC";
 
-// Fotos más grandes (dueño, 8-dic-2026). Mientras elige, «diseno»: "1" una arriba de otra a todo lo ancho; "2" una
-// sola foto con barra para comparar (ComparadorC); "3" lado a lado de orilla a orilla, más altas. Sin «diseno» (dueño,
-// 8-dic-2026, segunda vuelta): en el mismo lugar, lado a lado, lo más grandes posible y sin recortar los lados. En el
-// celular van de orilla a orilla de la pantalla y la caja tiene la forma de la foto (3 de ancho por 4 de alto).
-const CAJA: Record<string, string> = {
-  "": "aspect-[3/4] md:rounded-3xl",
-  "1": "aspect-[4/5] rounded-3xl",
-  "3": "aspect-[9/16] md:aspect-[3/4] md:rounded-3xl",
-};
-const MEDIDAS: Record<string, string> = { "": "(min-width: 768px) 560px, 50vw", "1": "(min-width: 768px) 560px, 100vw", "3": "(min-width: 768px) 560px, 50vw" };
-
-function Foto({ src, alt, letrero, bueno, marca, estilo, diseno }: { src: string; alt: string; letrero: string; bueno: boolean; marca: Record<string, string>; estilo?: React.CSSProperties; diseno: string }) {
-  const grande = diseno === "1" || diseno === "3";
+// Fotos más grandes (dueño, 8-dic-2026, eligió la opción 3 de tres): lado a lado, de orilla a orilla de la pantalla
+// en el celular, sin márgenes y más altas (9 de ancho por 16 de alto), con su letrero abajo más grande. En la
+// computadora, 3 por 4 con esquinas redondas. Las otras propuestas están en _para-borrar/2026-12-08/propuestas-c-portada-codigo.
+function Foto({ src, alt, letrero, bueno, marca, estilo }: { src: string; alt: string; letrero: string; bueno: boolean; marca: Record<string, string>; estilo?: React.CSSProperties }) {
   return (
     <figure className="m-0">
-      <div className={`relative overflow-hidden ${CAJA[diseno] ?? CAJA[""]}`}>
-        <Image src={src} alt={alt} fill sizes={MEDIDAS[diseno] ?? MEDIDAS[""]} className="object-cover" style={estilo} {...marca} />
+      <div className="relative aspect-[9/16] overflow-hidden md:aspect-[3/4] md:rounded-3xl">
+        <Image src={src} alt={alt} fill sizes="(min-width: 768px) 560px, 50vw" className="object-cover" style={estilo} {...marca} />
         {letrero && (
-          <figcaption
-            className={`absolute rounded-full font-bold text-white ${grande ? "bottom-3 left-3 px-4 py-2 text-[18px] leading-none md:text-[20px]" : "top-2.5 left-2.5 px-3 py-1.5 text-[15px] leading-none md:top-4 md:left-4 md:text-[17px]"} ${bueno ? "bg-[#14632f]" : "bg-[#9b1c1c]"}`}
-          >
+          <figcaption className={`absolute bottom-3 left-3 rounded-full px-4 py-2 text-[18px] leading-none font-bold text-white md:text-[20px] ${bueno ? "bg-[#14632f]" : "bg-[#9b1c1c]"}`}>
             {letrero}
           </figcaption>
         )}
@@ -46,12 +34,6 @@ export function ResultadoC({ seccion }: PropsSeccion) {
   const antes = texto(a, "image_before");
   const despues = texto(a, "image");
   const datos = seccion.bloques.filter((b) => b.tipo === "chip" && texto(b.ajustes, "text"));
-  const diseno = texto(a, "diseno");
-  const rejilla: Record<string, string> = {
-    "": "-mx-(--margen-version) mt-6 grid grid-cols-2 gap-1.5 md:mx-0 md:gap-6",
-    "1": "mt-6 grid gap-4 md:grid-cols-2 md:gap-6",
-    "3": "-mx-(--margen-version) mt-6 grid grid-cols-2 gap-1 md:mx-0 md:gap-6",
-  };
   return (
     <section data-seccion="c-resultado" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoC(fondo)} py-8 md:py-14`}>
       <div className="marco-version max-w-[1000px]">
@@ -60,12 +42,10 @@ export function ResultadoC({ seccion }: PropsSeccion) {
           {formato(textoVersion(a, "heading"))}
         </h2>
         {texto(a, "text") && <p className="m-0 mt-3 text-[19px] leading-[1.6]">{formato(textoVersion(a, "text"))}</p>}
-        {diseno === "2" && antes && despues ? (
-          <ComparadorC antes={antes} despues={despues} altAntes={texto(a, "alt_before")} altDespues={texto(a, "alt")} letreroAntes={texto(a, "label_before")} letreroDespues={texto(a, "label_after")} />
-        ) : (antes || despues) && (
-          <div className={rejilla[diseno] ?? rejilla[""]}>
-            {antes && <Foto src={antes} alt={texto(a, "alt_before")} letrero={texto(a, "label_before")} bueno={false} marca={marcaEditar(seccion.id, "", "image_before")} estilo={estiloFoto(a, "image_before")} diseno={diseno} />}
-            {despues && <Foto src={despues} alt={texto(a, "alt")} letrero={texto(a, "label_after")} bueno marca={marcaEditar(seccion.id, "", "image")} estilo={estiloFoto(a)} diseno={diseno} />}
+        {(antes || despues) && (
+          <div className="-mx-(--margen-version) mt-6 grid grid-cols-2 gap-1 md:mx-0 md:gap-6">
+            {antes && <Foto src={antes} alt={texto(a, "alt_before")} letrero={texto(a, "label_before")} bueno={false} marca={marcaEditar(seccion.id, "", "image_before")} estilo={estiloFoto(a, "image_before")} />}
+            {despues && <Foto src={despues} alt={texto(a, "alt")} letrero={texto(a, "label_after")} bueno marca={marcaEditar(seccion.id, "", "image")} estilo={estiloFoto(a)} />}
           </div>
         )}
         {datos.length > 0 && (

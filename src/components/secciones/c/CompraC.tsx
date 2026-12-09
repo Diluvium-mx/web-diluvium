@@ -144,7 +144,7 @@ export function CompraC({
       </div>
       {entrega}
 
-      <div id="comprar" className="mt-5 scroll-mt-28 rounded-3xl bg-(--c-fondo) p-5">
+      <div id="comprar" className="mt-4 scroll-mt-28 rounded-3xl bg-(--c-fondo) p-4 md:mt-5 md:p-5">
         {tamanos.length > 1 && (
           <div ref={caja} id="tamanos" className="scroll-mt-32">
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
@@ -178,7 +178,7 @@ export function CompraC({
                     aria-pressed={si}
                     onClick={() => elegir(x.id)}
                     data-evento="elige_tamano"
-                    className={`relative flex min-h-[72px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 px-2 py-2 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${solo ? "col-span-2 mx-auto w-[calc(50%-5px)]" : ""} ${si ? "border-boton bg-[#fff6e8]" : "border-(--c-linea-media) bg-white hover:border-(--c-linea-fuerte)"}`}
+                    className={`relative flex min-h-[62px] cursor-pointer md:min-h-[72px] flex-col items-center justify-center rounded-xl border-2 px-2 py-2 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${solo ? "col-span-2 mx-auto w-[calc(50%-5px)]" : ""} ${si ? "border-boton bg-[#fff6e8]" : "border-(--c-linea-media) bg-white hover:border-(--c-linea-fuerte)"}`}
                   >
                     {si && (
                       <span className="absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full bg-boton text-white" aria-hidden="true">

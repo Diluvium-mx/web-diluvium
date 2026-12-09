@@ -19,7 +19,7 @@ export function ResenasF({ seccion }: PropsSeccion) {
   const fondo = texto(a, "fondo");
   return (
     <section data-seccion={seccion.tipo} id={seccion.id} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoF(fondo)} scroll-mt-28 py-14 md:py-20`}>
-      <AdornoF fondo={fondo} palabra={tx(a, "watermark", "4.9")} lado="izquierda" />
+      <AdornoF fondo={fondo} lado="izquierda" />
       <div className="marco-version">
         <TituloF id={`titulo-${seccion.id}`} centrado oscuro={oscuroF(fondo)}>
           {rellenarF(texto(a, "heading"))}

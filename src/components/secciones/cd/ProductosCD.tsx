@@ -65,9 +65,10 @@ export function ProductosCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo
                   <div className={`flex min-w-0 flex-1 flex-col ${d ? "p-4" : "p-5"}`}>
                     <h3 className={`m-0 font-titulo leading-tight font-semibold ${e.fuerte} ${d ? "text-[19px]" : "text-[23px]"}`}>{formato(textoVersion(ba, "heading") || p.titulo)}</h3>
                     {texto(ba, "text") && <p className={`m-0 mt-1.5 leading-[1.45] ${e.suave} ${d ? "line-clamp-3 text-[16px] lg:line-clamp-none" : "text-[17.5px]"}`}>{formato(textoVersion(ba, "text"))}</p>}
+                    {/* Nunca la cifra exacta (dueño, 9-dic-2026). En C solo las estrellas; en D «más de 200 reseñas» si las hay, y si no, solo las estrellas. */}
                     {calif && (
                       <span className="mt-2">
-                        <Calificacion numero={calif.promedio.toFixed(1)} texto={`${calif.total} ${tx(a, "reviews_text", "reseñas")}`} chica={d} />
+                        <Calificacion numero={calif.promedio.toFixed(1)} texto={d && calif.total >= 200 ? tx(a, "reviews_text", "más de 200 reseñas") : ""} chica={d} />
                       </span>
                     )}
                     <p className="m-0 mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-1 pt-3">

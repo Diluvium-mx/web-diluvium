@@ -32,7 +32,7 @@ export function TaponC({ seccion }: PropsSeccion) {
         </div>
         <div className="rounded-3xl bg-white p-5 ring-1 ring-(--c-linea) md:p-6">
           {video ? (
-            <VideoC src={video} poster={foto} alt={texto(a, "video_alt")} texto={tx(a, "play_text", "Ver cómo se pone")} forma="aspect-square max-h-[420px] mx-auto" />
+            <VideoC src={video} poster={foto} alt={texto(a, "video_alt")} texto={tx(a, "play_text", "Ver cómo se coloca")} forma="aspect-square max-h-[420px] mx-auto" />
           ) : (
             foto && (
               <div className="relative mx-auto aspect-square w-full max-w-[200px]">

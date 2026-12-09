@@ -158,7 +158,7 @@ export function GaleriaProductoC({ fotos }: { fotos: FotoProducto[] }) {
           </div>
         </div>
       )}
-      <div className="relative aspect-[4/5] min-w-0 flex-1 overflow-hidden rounded-3xl bg-(--c-fondo)">
+      <div className="relative aspect-square min-w-0 flex-1 lg:aspect-[4/5] overflow-hidden rounded-3xl bg-(--c-fondo)">
         {actual.giro ? (
           <Funda3D key={actual.src} carpeta={actual.giro.carpeta} cuadros={actual.giro.cuadros} alt={actual.alt} marca={actual.marca} />
         ) : (

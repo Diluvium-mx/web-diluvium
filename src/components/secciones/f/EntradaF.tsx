@@ -21,16 +21,13 @@ export function EntradaF({ seccion }: PropsSeccion) {
   const datos = seccion.bloques.filter((b) => b.tipo === "stat" && texto(b.ajustes, "number"));
   return (
     <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className="relative overflow-hidden bg-gradient-to-b from-[#eef5ff] to-white text-[#1f2a37]">
-      {texto(a, "watermark") && (
-        <span aria-hidden="true" className="pointer-events-none absolute top-4 right-[-4%] font-titulo text-[clamp(90px,17vw,260px)] leading-none font-black tracking-[-0.04em] text-[#155eeb]/[0.06] select-none">
-          {t("watermark")}
-        </span>
-      )}
+      <span aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full bg-[#2b8ce6]/20 blur-3xl md:size-[520px]" />
       <div className="marco-version relative grid gap-7 pt-7 pb-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:pt-14 lg:pb-12">
         <div>
           <h1 id={`titulo-${seccion.id}`} className="m-0 font-titulo text-[40px] leading-[1.04] font-black tracking-[-0.015em] text-[#0b2545] md:text-[60px] [&_.text-boton]:text-[#2b8ce6]">
             {formato(t("heading"))}
           </h1>
+          {(texto(a, "chip_price") || texto(a, "chip_months")) && (
           <div className="mt-5 flex flex-wrap gap-2">
             {texto(a, "chip_price") && (
               <span className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#ffd2cc] bg-[#fff3f1] px-3.5 text-[15px] font-bold text-[#c8321f]">
@@ -46,6 +43,7 @@ export function EntradaF({ seccion }: PropsSeccion) {
               </span>
             )}
           </div>
+          )}
           {texto(a, "text") && <p className="m-0 mt-4 max-w-[34em] text-[18px] leading-[1.55] md:text-[19px] [&_strong]:text-[#0b2545]">{formato(t("text"))}</p>}
           <a href={tx(a, "button_link", "/products/compuerta-anti-inundaciones")} data-evento="boton_portada" className={`${BOTON_F} mt-6 w-full sm:w-auto sm:min-w-[340px]`}>
             {tx(a, "button_text", "Elegir mi tamaño")}

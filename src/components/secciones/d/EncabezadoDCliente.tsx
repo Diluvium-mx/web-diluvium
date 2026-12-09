@@ -58,7 +58,7 @@ export function EncabezadoDCliente({
   avisos: { id: string; icono: string; texto: string }[];
   enlaces: Enlace[];
   whatsapp: string;
-  ayuda: { titulo: string; boton: string; foto: string; alt: string };
+  ayuda: { titulo: string; boton: string; foto: string; alt: string; enlace: string };
   textos: { menu: string; cerrar: string; whatsapp: string; whatsappMenu: string; productos: string; ayuda: string; carrito: string };
 }) {
   const [carrito, setCarrito] = useState<{ anadido: boolean } | null>(null);
@@ -131,11 +131,18 @@ export function EncabezadoDCliente({
           <a href="/" className="flex items-center justify-self-center" aria-label="Diluvium, ir al inicio">
             {logo && <Image src={logo} alt="Diluvium" width={1572} height={413} preload sizes="150px" className="h-auto w-[128px] md:w-[150px]" {...logoMarca} />}
           </a>
-          <div className="flex items-center justify-end gap-2">
+          <div className="flex items-center justify-end gap-1 md:gap-2">
             {whatsapp && (
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-evento="toca_whatsapp" className="hidden h-12 items-center gap-2 rounded-xl bg-[#15803d] px-4 font-titulo text-[16px] font-semibold text-white hover:bg-[#116932] md:inline-flex">
-                <IconoWhatsapp className="size-5" />
-                {textos.whatsapp}
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-evento="toca_whatsapp"
+                aria-label={textos.whatsapp}
+                className="flex size-11 items-center justify-center rounded-full bg-[#15803d] text-white hover:bg-[#116932] md:h-12 md:w-auto md:gap-2 md:rounded-xl md:px-4 md:font-titulo md:text-[16px] md:font-semibold"
+              >
+                <IconoWhatsapp className="size-6 md:size-5" />
+                <span className="hidden md:inline">{textos.whatsapp}</span>
               </a>
             )}
             <button type="button" onClick={() => setCarrito({ anadido: false })} aria-label={textos.carrito.replace("{n}", String(piezas))} className="relative flex size-12 cursor-pointer items-center justify-center rounded-full hover:bg-[#f4f6f8]">
@@ -159,7 +166,7 @@ export function EncabezadoDCliente({
               // recuadro, sin círculo, y la franja verde de abajo hace de mostrador: a todo lo ancho, con el ícono
               // alineado al texto y en un renglón en el celular.
               <a
-                href={whatsapp}
+                href={ayuda.enlace || whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-evento="toca_whatsapp"

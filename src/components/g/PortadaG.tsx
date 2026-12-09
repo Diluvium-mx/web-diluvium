@@ -41,7 +41,7 @@ function EntradaSencilla({ fondo }: { fondo: Fondo }) {
             Que el agua se quede <Resalta fondo={fondo} oscuro={oscuro}>afuera</Resalta> de su casa
           </h1>
           <p className={`m-0 mt-3 max-w-[34ch] text-[18px] leading-7 lg:text-[20px] lg:leading-8 ${oscuro ? "text-white/85" : "text-texto-suave"}`}>
-            La compuerta aguanta hasta 50 cm de agua y se pone en 10 minutos, sin perforar.
+            La compuerta aguanta hasta 50 cm de agua y se coloca en 10 minutos, sin perforar.
           </p>
           <Link href={FICHA_G} className={`${CLASE_BOTON} mt-6 w-full sm:w-auto`}>
             Ver la compuerta
@@ -50,7 +50,7 @@ function EntradaSencilla({ fondo }: { fondo: Fondo }) {
         <div className="relative -mx-4 aspect-[4/3] overflow-hidden sm:mx-0 sm:rounded-2xl">
           <Image
             src="/media/arcads/aprobadas/g20b-b1-portada79-despues-compuerta.webp"
-            alt="Entrada de una casa con la compuerta puesta en la puerta"
+            alt="Entrada de una casa con la compuerta colocada en la puerta"
             fill
             priority
             sizes="(min-width: 1024px) 680px, 100vw"
@@ -72,7 +72,7 @@ function Confianza({ fondo }: { fondo: Fondo }) {
           <strong className="text-[20px] font-extrabold">{nota.numero}</strong>
           <Estrellas className="size-5" />
           <span>
-            de 5 en {nota.total} reseñas
+            de 5 en más de 200 reseñas
           </span>
         </p>
         <VentanaSharkTank {...SHARK} etiqueta="Ver a Diluvium en Shark Tank México" className="flex cursor-pointer items-center gap-3 rounded-xl py-1 text-left">
@@ -108,7 +108,7 @@ function ConYSin({ fondo }: { fondo: Fondo }) {
           </figure>
           <figure className="m-0 sm:mt-16">
             <div className="relative aspect-[3/4] overflow-hidden rounded-xl ring-4 ring-boton sm:rounded-2xl">
-              <Image src="/media/arcads/aprobadas/g18b-d1-con-diluvium-real.webp" alt="La misma entrada con la compuerta puesta y el piso seco" fill sizes="(min-width: 1240px) 600px, 50vw" className="object-cover" />
+              <Image src="/media/arcads/aprobadas/g18b-d1-con-diluvium-real.webp" alt="La misma entrada con la compuerta colocada y el piso seco" fill sizes="(min-width: 1240px) 600px, 50vw" className="object-cover" />
             </div>
             <figcaption className="mt-3 text-[16px] leading-6 sm:text-[19px] sm:leading-7">
               <strong className={`block font-titulo text-[19px] font-extrabold sm:text-[24px] ${fuerte}`}>Con la compuerta</strong>
@@ -135,7 +135,7 @@ const PASOS = [
     alt: "Persona llevando la compuerta a su puerta",
   },
   {
-    titulo: "La pone en 10 minutos",
+    titulo: "La coloca en 10 minutos",
     texto: "Va a presión entre los muros. No hay que perforar ni llamar a nadie.",
     foto: "/media/arcads/aprobadas/g04-c1-paso3-agua-afuera-real.webp",
     alt: "Agua detenida afuera por la compuerta",
@@ -180,10 +180,10 @@ function Resenas({ fondo }: { fondo: Fondo }) {
       <Adornos fondo={fondo} parte="resenas" />
       <div className="marco-version">
         <Titulo id="g-resenas" className="max-w-[18ch]">
-          Lo dicen quienes <Resalta fondo={fondo}>ya la pusieron</Resalta>
+          Lo dicen quienes <Resalta fondo={fondo}>ya la usan</Resalta>
         </Titulo>
         <div className={`mt-8 lg:mt-10 ${fondo === "hoy" ? "" : "overflow-hidden rounded-2xl shadow-[0_24px_60px_-34px_rgba(8,62,114,0.55)]"}`}>
-          <ResenasProducto producto={compuerta} />
+          <ResenasProducto producto={compuerta} sinCifras />
         </div>
       </div>
     </section>
@@ -244,7 +244,7 @@ function Historia({ fondo }: { fondo: Fondo }) {
       <Adornos fondo={fondo} parte="historia" />
       <div className="marco-version grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
         <div className="relative aspect-[1551/820] overflow-hidden rounded-2xl">
-          <Image src="/media/files/oficina.jpg" alt="El equipo de Diluvium en su oficina" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
+          <Image src="/media/arcads/aprobadas/g21-nosotros-empleado-lentes-escritorio.webp" alt="Empleado de Diluvium sentado en su escritorio" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" style={{ objectPosition: "50% 35%" }} />
         </div>
         <div>
           <Titulo id="g-historia" className="max-w-[16ch]" oscuro={oscuro}>
@@ -255,7 +255,7 @@ function Historia({ fondo }: { fondo: Fondo }) {
             Así que hicimos la nuestra.
           </p>
           <p className={`m-0 mt-3 max-w-[52ch] text-[18px] leading-8 ${texto}`}>
-            Hoy protege a más de 2,000 familias y le atiende una persona del equipo, no un robot.
+            Hoy protege a más de 2,000 familias.
           </p>
           <VentanaSharkTank {...SHARK} etiqueta="Ver a Diluvium en Shark Tank México" className={`${CLASE_ENLACE} mt-4 ${oscuro ? "text-white" : "text-marino"}`}>
             Vernos en Shark Tank México

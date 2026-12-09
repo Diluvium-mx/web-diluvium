@@ -75,7 +75,7 @@
     "producto": "compuerta-anti-inundaciones",
     "label": "Fotos y reseñas",
     "image": "/media/files/Frame697.jpg",
-    "alt": "Compuerta Diluvium puesta en la entrada de una casa mientras el patio se llena de agua",
+    "alt": "Compuerta Diluvium colocada en la entrada de una casa mientras el patio se llena de agua",
     "focal": "50% 72%",
     "rating_text": "{calificacion} de 5 en {resenas} reseñas",
     "rating_link": "#resenas",
@@ -196,14 +196,14 @@
    "tipo": "f-equipo",
    "ajustes": {
     "producto": "compuerta-anti-inundaciones",
-    "fondo": "blanco",
+    "fondo": "brillo",
     "image": "/media/arcads/aprobadas/recorte-compuerta.png",
     "alt": "La compuerta Diluvium por detrás, con su funda, su gato mecánico y su marco de acero",
     "hint": "Toque los puntos para conocer la compuerta",
     "heading": "Todo lo que necesita, ==en una caja==.",
-    "text": "La compuerta Diluvium es una barrera de acero que se pone en el marco de su puerta cuando va a llover. **Llega lista para colocar, con todo lo que necesita.**",
+    "text": "La compuerta Diluvium es una barrera de acero que se coloca en el marco de su puerta cuando va a llover. **Llega lista para colocar, con todo lo que necesita.**",
     "badge_heading": "1 año de garantía",
-    "badge_text": "Por defectos de fábrica",
+    "badge_text": "",
     "quote": "Se guarda en poco espacio y se usa de 5 a 7 años."
    },
    "bloques": [
@@ -252,7 +252,7 @@
      "tipo": "feature",
      "ajustes": {
       "icon": "herramienta",
-      "heading": "Se pone en 10 minutos",
+      "heading": "Se coloca en 10 minutos",
       "text": "Se ajusta a presión con su gato mecánico. No necesita albañil ni herramientas especiales. Cuando pasa la lluvia, se quita en 5."
      }
     },
@@ -405,6 +405,184 @@
      "tipo": "review",
      "ajustes": {
       "photo": "/media/resenas/3c0d149e-05fa-4451-89b5-5adc8a328004-card-small.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "f_calculadora_ficha",
+   "tipo": "f-calculadora",
+   "ajustes": {
+    "fondo": "cielo",
+    "heading": "¿Cuánto le cuesta ==cada temporada== de lluvias?",
+    "summary_text": "de ahorro estimado en {anos} años",
+    "text": "Ajuste los valores con lo que gasta hoy en costales, limpieza y daños. Y compárelo con su compuerta.",
+    "compare_heading": "Lo que paga",
+    "without_label": "Costales y limpieza",
+    "with_label": "Con Diluvium",
+    "per_year": "al año",
+    "one_time": "una sola vez",
+    "card_heading": "Su gasto de hoy",
+    "card_text": "Comparado con la compuerta Diluvium desde {precio}, un solo pago",
+    "rains_label": "Lluvias fuertes al año",
+    "rains_unit": "lluvias",
+    "bags_label": "Costales que usa cada vez",
+    "bag_price_label": "Precio por costal",
+    "cleanup_label": "Limpieza y daños por lluvia",
+    "year_label": "Gasto al año sin compuerta",
+    "saving_label": "Ahorro en {anos} años",
+    "saving_note": "La compuerta se usa de 5 a 7 años. El cálculo usa {anos}.",
+    "button_text": "Elegir mi tamaño",
+    "button_link": "#contenido",
+    "note": "Cálculo de ejemplo con sus valores. No es una promesa de ahorro.",
+    "years": 5,
+    "rains": 4,
+    "bags": 15,
+    "bag_price": 35,
+    "cleanup": 600
+   },
+   "bloques": []
+  },
+  {
+   "id": "f_preguntas_ficha",
+   "tipo": "f-preguntas",
+   "ajustes": {
+    "fondo": "brillo",
+    "heading": "Preguntas sobre ==la compuerta==",
+    "text": "Las respuestas más comunes sobre la compuerta, el envío y el pago.",
+    "visible": 5,
+    "search_heading": "¿No ve su pregunta? Búsquela aquí",
+    "search_placeholder": "Ej. envío, factura, medida",
+    "all_button": "Ver todas las preguntas",
+    "less_button": "Ver menos preguntas",
+    "empty_text": "No encontramos esa pregunta.",
+    "whatsapp_text": "Escríbala por WhatsApp",
+    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
+    "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
+    "found_text": "{n} preguntas con «{q}»"
+   },
+   "bloques": [
+    {
+     "id": "question_1_ficha",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Me va a quedar en mi puerta?",
+      "description": "<p>Mida el ancho de su entrada de marco a marco o de pared a pared. Si mide de {desde} a {hasta} cm hay un tamaño estándar. Si es más ancha, la hacemos a la medida, hasta 2.5 m. Necesita un marco firme de 4 cm donde la compuerta haga presión. Si tiene dudas, mándenos una foto por WhatsApp y le ayudamos a medir.</p>"
+     }
+    },
+    {
+     "id": "question_2_ficha",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Hay que perforar o hacer obra?",
+      "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puede quitar cuando quiera o dejarla colocada por meses.</p>"
+     }
+    },
+    {
+     "id": "question_3_ficha",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿De verdad no pasa el agua? ¿Hasta qué altura?",
+      "description": "<p>Detiene hasta 50 cm de agua. Lleva una funda de neopreno impermeable y una tira de hule en todo el contorno, y trae plastilina de secado rápido para sellar las esquinas.</p>"
+     }
+    },
+    {
+     "id": "question_8_ficha",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Cómo pago?",
+      "description": "<p>Con tarjeta de crédito o débito a través de Mercado Pago, con hasta 6 meses sin intereses con tarjeta de crédito, o con PayPal. Si prefiere transferencia o depósito, escríbanos por WhatsApp.</p>"
+     }
+    },
+    {
+     "id": "question_6_ficha",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Cuándo llega?",
+      "description": "<p>En 3 a 5 días hábiles a cualquier parte de México, con envío gratis. En zonas extendidas puede tardar un poco más.</p>"
+     }
+    },
+    {
+     "id": "question_7_ficha",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Qué garantía tiene?",
+      "description": "<p>1 año de garantía. Si quiere cambiar de tamaño o pedir un reembolso, le ayudamos. Su vida útil es de 5 a 7 años.</p>"
+     }
+    },
+    {
+     "id": "question_4_ficha",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Cuánto pesa? ¿La puedo colocar yo solo?",
+      "description": "<p>Pesa alrededor de 13 kg y la puede colocar una sola persona. Se carga con las dos manos y se ajusta girando su gato mecánico.</p>"
+     }
+    },
+    {
+     "id": "question_5_ficha",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Y si el marco de mi puerta no es parejo?",
+      "description": "<p>La tira de hule del contorno absorbe pequeñas grietas y ligeros desniveles, y la plastilina sella las esquinas. Si su marco tiene un desnivel grande, mándenos una foto por WhatsApp y le decimos si se puede.</p>"
+     }
+    },
+    {
+     "id": "question_9_ficha",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Ustedes la instalan?",
+      "description": "<p>No hace falta. Está hecha para que usted la coloque en unos 10 minutos cuando va a llover y la quite en 5 cuando pasa la lluvia. El video de esta página le enseña cómo.</p>"
+     }
+    },
+    {
+     "id": "question_10_ficha",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿La puedo dejar colocada toda la temporada?",
+      "description": "<p>Sí. Muchos clientes la dejan colocada de agosto a diciembre y la guardan cuando terminan las lluvias. Es reutilizable y dura de 5 a 7 años.</p>"
+     }
+    },
+    {
+     "id": "question_11_ficha",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Me dan factura?",
+      "description": "<p>Sí. Mándenos sus datos por WhatsApp después de su compra y le facturamos al momento.</p>"
+     }
+    },
+    {
+     "id": "topic_41_ficha",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Pago"
+     }
+    },
+    {
+     "id": "topic_42_ficha",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Envío"
+     }
+    },
+    {
+     "id": "topic_43_ficha",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Garantía"
+     }
+    },
+    {
+     "id": "topic_44_ficha",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Factura"
+     }
+    },
+    {
+     "id": "topic_45_ficha",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Medida"
      }
     }
    ]

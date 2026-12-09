@@ -51,9 +51,7 @@ export function AntesDespuesE({ antes, despues }: { antes: Foto; despues: Foto }
             {...f.marca}
           />
         ))}
-        <span className={`absolute bottom-3 left-3 rounded-full px-3 py-1 text-[14px] font-bold tracking-wide text-white uppercase ${conCompuerta ? "bg-[#15803d]" : "bg-[#b42318]"}`}>
-          {conCompuerta ? despues.etiqueta : antes.etiqueta}
-        </span>
+        {/* Sin la etiqueta sobre la foto (dueño, 8-dic-2026, Mapa 304): ya lo dicen los dos botones. */}
       </div>
     </div>
   );

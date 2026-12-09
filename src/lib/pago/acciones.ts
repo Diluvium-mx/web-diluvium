@@ -7,6 +7,7 @@
 import { randomBytes } from "node:crypto";
 import { getPayload } from "payload";
 import config from "@payload-config";
+import { frenarPedido } from "@/lib/seguridad/freno";
 import { calcularResumen, direccionCompleta, limpiarLineas, type AjustesEnvio, type Descuento } from "./calcular";
 import { ESTADOS, type DatosPago, type Direccion, type ErrorCampo, type LineaPedido, type Resumen, type ResultadoPedido } from "./tipos";
 
@@ -98,6 +99,11 @@ export async function crearPedido(datos: DatosPago): Promise<ResultadoPedido> {
   const limpias = limpiarLineas(datos?.lineas);
   if (!limpias.lineas.length) return { ok: false, errores, mensaje: "Tu carrito está vacío" };
   if (Object.keys(errores).length) return { ok: false, errores };
+
+  // Freno contra robots (docs/seguridad.md §3): Turnstile y límite de intentos por IP y por correo, antes de leer
+  // descuentos o guardar nada. Si no pasa, no se crea el pedido y el cliente ve un aviso.
+  const freno = await frenarPedido(datos.turnstile, correo);
+  if (freno) return { ok: false, errores: {}, mensaje: freno };
 
   const codigo = String(datos.codigoDescuento ?? "").trim();
   const descuento = await buscarDescuento(codigo);

@@ -6,12 +6,12 @@
    "tipo": "f-encabezado",
    "ajustes": {
     "logo": "/media/files/Logo_Diluvium_horizontal_sin_fondo.png",
-    "button_text": "Comprar",
+    "button_text": "Compuerta",
     "button_link": "/products/compuerta-anti-inundaciones",
     "offer_label": "",
-    "offer_text": "Envío gratis a todo México y 6 meses sin intereses",
+    "offer_text": "Envío gratis y hasta 6 meses sin intereses",
     "offer_before": "",
-    "offer_button": "Elegir mi tamaño",
+    "offer_button": "Ver la compuerta",
     "offer_link": "/products/compuerta-anti-inundaciones",
     "menu_text": "Menú",
     "close_text": "Cerrar",
@@ -73,26 +73,26 @@
    "tipo": "f-entrada",
    "ajustes": {
     "heading": "Que el agua se quede ==afuera==.",
-    "chip_price": "Desde {precio}",
-    "chip_before": "{precio_antes}",
-    "chip_months": "6 meses sin intereses de {mensual}",
-    "text": "Compuerta de acero que se ajusta a presión en el marco de su puerta. **Detiene hasta 50 cm de agua** y se pone en 10 minutos, sin perforar nada.",
-    "button_text": "Elegir mi tamaño",
+    "chip_price": "",
+    "chip_before": "",
+    "chip_months": "",
+    "text": "Fabricamos compuertas de acero que se ajustan a presión en el marco de su puerta. **Detienen hasta 50 cm de agua** y se colocan en 10 minutos.",
+    "button_text": "Ver la compuerta",
     "button_link": "/products/compuerta-anti-inundaciones",
     "video": "/media/videos/e0b1071e2bbb46cd99b06fd9e2389483.HD-720p-1.6Mbps-46437998.mp4",
     "video_poster": "/media/videos/asi-se-pone-inicio.jpg",
-    "video_text": "Mire cómo se pone su compuerta",
+    "video_text": "Mire cómo se coloca su compuerta",
     "video_detail": "(menos de 1 min)",
     "close_text": "Cerrar",
-    "secure_text": "Pago protegido por Mercado Pago",
-    "cards_text": "Tarjeta de débito o crédito",
+    "secure_text": "",
+    "cards_text": "",
     "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
-    "alt": "Puerta roja con marco de cantera y la compuerta Diluvium puesta",
+    "alt": "Puerta roja con marco de cantera y la compuerta Diluvium colocada",
     "focal": "50% 60%",
     "image_cutout": "/media/arcads/aprobadas/recorte-compuerta.png",
     "alt_cutout": "La compuerta Diluvium con su funda de neopreno",
     "badge": "Así como lo vio\nen Shark Tank México",
-    "watermark": "diluvium"
+    "watermark": ""
    },
    "bloques": [
     {
@@ -119,7 +119,7 @@
    "id": "f_respaldo",
    "tipo": "f-respaldo",
    "ajustes": {
-    "fondo": "blanco",
+    "fondo": "brillo",
     "text": "Compuerta Diluvium **hecha en México** y presentada en la **temporada 10 de Shark Tank México**. Más de 2,000 familias ya la tienen."
    },
    "bloques": [
@@ -151,7 +151,7 @@
     "heading": "Resuelva sus dudas con ==una persona== de Diluvium.",
     "text": "Díganos cuánto mide su entrada y le decimos qué compuerta le queda.",
     "card_heading": "Le contestamos por WhatsApp",
-    "card_status": "Le atiende una persona del equipo",
+    "card_status": "Lunes a viernes de 9:00 AM a 6:00 PM\nSábado de 9:00 AM a 1:00 PM",
     "name_label": "Su nombre",
     "name_placeholder": "Ej. María López",
     "measure_label": "¿Cuánto mide su entrada?",
@@ -160,7 +160,7 @@
     "city_placeholder": "Ej. Villahermosa",
     "privacy_text": "No guardamos sus datos. Se abre WhatsApp con su mensaje listo.",
     "button_text": "Escribir por WhatsApp",
-    "note": "Sin compromiso de compra.",
+    "note": "",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, soy {nombre}. Mi entrada mide {cm} cm y estoy en {ciudad}. ¿Qué compuerta me recomiendan?"
    },
@@ -192,7 +192,7 @@
    "id": "f_resenas",
    "tipo": "f-resenas",
    "ajustes": {
-    "fondo": "blanco",
+    "fondo": "marino",
     "heading": "Lo que dicen quienes ==ya la tienen==.",
     "rating_text": "de 5 en {resenas} reseñas",
     "min_stars": 5,
@@ -294,13 +294,13 @@
    "id": "f_pasos",
    "tipo": "f-pasos",
    "ajustes": {
-    "fondo": "blanco",
+    "fondo": "brillo",
     "heading": "Así de fácil es ==proteger su casa==.",
     "video": "/media/videos/e0b1071e2bbb46cd99b06fd9e2389483.HD-720p-1.6Mbps-46437998.mp4",
     "video_poster": "/media/videos/asi-se-pone-inicio.jpg",
-    "video_text": "Ver cómo se pone (menos de 1 min)",
+    "video_text": "Ver cómo se coloca (menos de 1 min)",
     "close_text": "Cerrar",
-    "button_text": "Comprar en línea",
+    "button_text": "Ver la compuerta",
     "button_link": "/products/compuerta-anti-inundaciones"
    },
    "bloques": [
@@ -324,52 +324,18 @@
      "id": "step_34",
      "tipo": "step",
      "ajustes": {
-      "heading": "Póngala cuando va a llover",
-      "text": "Se pone en 10 minutos y el agua se queda afuera. Cuando pasa la lluvia, se quita en 5.",
+      "heading": "Colóquela cuando va a llover",
+      "text": "Se coloca en 10 minutos y el agua se queda afuera. Cuando pasa la lluvia, se quita en 5.",
       "video_link": true
      }
     }
    ]
   },
   {
-   "id": "f_calculadora",
-   "tipo": "f-calculadora",
-   "ajustes": {
-    "fondo": "cielo",
-    "heading": "¿Cuánto le cuesta ==cada temporada== de lluvias?",
-    "summary_text": "de ahorro estimado en {anos} años",
-    "text": "Ajuste los valores con lo que gasta hoy en costales, limpieza y daños. Y compárelo con su compuerta.",
-    "compare_heading": "Lo que paga",
-    "without_label": "Costales y limpieza",
-    "with_label": "Con Diluvium",
-    "per_year": "al año",
-    "one_time": "una sola vez",
-    "card_heading": "Su gasto de hoy",
-    "card_text": "Comparado con la compuerta Diluvium desde {precio}, un solo pago",
-    "rains_label": "Lluvias fuertes al año",
-    "rains_unit": "lluvias",
-    "bags_label": "Costales que usa cada vez",
-    "bag_price_label": "Precio por costal",
-    "cleanup_label": "Limpieza y daños por lluvia",
-    "year_label": "Gasto al año sin compuerta",
-    "saving_label": "Ahorro en {anos} años",
-    "saving_note": "La compuerta se usa de 5 a 7 años. El cálculo usa {anos}.",
-    "button_text": "Proteger mi casa",
-    "button_link": "/products/compuerta-anti-inundaciones",
-    "note": "Cálculo de ejemplo con sus valores. No es una promesa de ahorro.",
-    "years": 5,
-    "rains": 4,
-    "bags": 15,
-    "bag_price": 35,
-    "cleanup": 600
-   },
-   "bloques": []
-  },
-  {
    "id": "f_preguntas",
    "tipo": "f-preguntas",
    "ajustes": {
-    "fondo": "blanco",
+    "fondo": "cielo",
     "heading": "Preguntas frecuentes",
     "text": "Las respuestas más comunes sobre la compuerta, el envío y el pago.",
     "visible": 6,
@@ -377,8 +343,8 @@
     "search_placeholder": "Ej. envío, factura, medida",
     "all_button": "Ver todas las preguntas",
     "less_button": "Ver menos preguntas",
-    "empty_text": "No encontramos esa pregunta. Escríbanos y le contesta una persona del equipo.",
-    "whatsapp_text": "Pregúntenos por WhatsApp",
+    "empty_text": "No encontramos esa pregunta.",
+    "whatsapp_text": "Escríbala por WhatsApp",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
     "found_text": "{n} preguntas con «{q}»"
@@ -397,7 +363,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Hay que perforar o hacer obra?",
-      "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puede quitar cuando quiera o dejarla puesta por meses.</p>"
+      "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puede quitar cuando quiera o dejarla colocada por meses.</p>"
      }
     },
     {
@@ -436,8 +402,8 @@
      "id": "question_4",
      "tipo": "question",
      "ajustes": {
-      "heading": "¿Cuánto pesa? ¿La puedo poner yo solo?",
-      "description": "<p>Pesa alrededor de 13 kg y la puede poner una sola persona. Se carga con las dos manos y se ajusta girando su gato mecánico.</p>"
+      "heading": "¿Cuánto pesa? ¿La puedo colocar yo solo?",
+      "description": "<p>Pesa alrededor de 13 kg y la puede colocar una sola persona. Se carga con las dos manos y se ajusta girando su gato mecánico.</p>"
      }
     },
     {
@@ -460,8 +426,8 @@
      "id": "question_10",
      "tipo": "question",
      "ajustes": {
-      "heading": "¿La puedo dejar puesta toda la temporada?",
-      "description": "<p>Sí. Muchos clientes la dejan puesta de agosto a diciembre y la guardan cuando terminan las lluvias. Es reutilizable y dura de 5 a 7 años.</p>"
+      "heading": "¿La puedo dejar colocada toda la temporada?",
+      "description": "<p>Sí. Muchos clientes la dejan colocada de agosto a diciembre y la guardan cuando terminan las lluvias. Es reutilizable y dura de 5 a 7 años.</p>"
      }
     },
     {
@@ -513,11 +479,11 @@
    "id": "f_cierre",
    "tipo": "f-cierre",
    "ajustes": {
-    "fondo": "blanco",
+    "fondo": "brillo",
     "heading": "Su casa protegida antes de la próxima lluvia.",
     "offer_label": "",
     "offer_text": "",
-    "button_text": "Elegir mi tamaño",
+    "button_text": "Ver la compuerta",
     "button_link": "/products/compuerta-anti-inundaciones",
     "whatsapp_text": "Prefiero preguntar por WhatsApp",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
@@ -712,10 +678,10 @@
    "id": "f_barra",
    "tipo": "f-barra",
    "ajustes": {
-    "price_text": "{precio}",
-    "before_text": "{precio_antes}",
-    "text": "Envío gratis y 6 meses sin intereses",
-    "button_text": "Comprar",
+    "price_text": "",
+    "before_text": "",
+    "text": "Envío gratis y hasta 6 meses sin intereses",
+    "button_text": "Ver la compuerta",
     "button_link": "/products/compuerta-anti-inundaciones",
     "close_text": "Cerrar"
    },

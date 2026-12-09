@@ -48,6 +48,65 @@ Mercado Pago puede castigar o cerrar la cuenta. Defensas:
 - Interruptor en el administrador para **pausar los pagos con tarjeta** en un clic si hay un ataque (WhatsApp sigue
   funcionando).
 
+### Hecho: freno al crear pedidos (S1 de la revisión del 8-dic, 9-dic-2026)
+Probado en esta Mac con las llaves de prueba de Cloudflare.
+- **Turnstile antes de guardar el pedido.**
+  - La pantalla de pago pide un token a Cloudflare sin que el cliente haga nada. `crearPedido` lo valida con
+    Cloudflare antes de leer descuentos o guardar nada (`src/lib/seguridad/freno.ts`).
+  - Sin token, con token malo o si Cloudflare no contesta, el pedido no se crea. El cliente ve, en el mismo recuadro
+    rojo de siempre, «No pudimos confirmar su pedido. Espere unos segundos y vuelva a intentarlo…».
+  - El widget no ocupa lugar (`src/components/pago/turnstile.ts`). Solo si Cloudflare duda aparece su casilla
+    «Verifique que es un ser humano» arriba de «Pagar ahora».
+  - Cada token sirve una vez: tras un intento fallido la pantalla pide otro sola.
+- **Límite de intentos.** Cuenta los pedidos que pasaron Turnstile:
+  - 5 por hora y 20 por día por IP (en IPv6, por bloque /64);
+  - 5 por hora por correo (sin mayúsculas ni «+etiqueta»).
+  - Se guarda en la base del administrador (colección oculta «intentos», migración `20261209_162144_freno`), así
+    funciona en Cloudflare Workers, donde la memoria no dura entre peticiones.
+  - No se guarda la IP ni el correo, solo una huella (HMAC con `PAYLOAD_SECRET`).
+  - Al pasarse, el cliente ve «Recibimos varios intentos de pedido seguidos y por seguridad los pausamos un rato…».
+  - Los robots sin token no escriben nada en la base.
+- **IP de confianza.** Publicada, la IP sale de `cf-connecting-ip`, que pone Cloudflare y el visitante no puede
+  falsificar. Si un día faltara, solo se cuenta por correo (no se junta a todos los clientes en un contador).
+- **Sin llave secreta, publicada no crea pedidos** (falla cerrada, con aviso en el registro del Worker). En esta Mac,
+  sin llaves, se usan las de prueba (siempre pasan).
+- **Cómo se probó:**
+  - un pedido normal desde la pantalla, en celular y computadora;
+  - un pedido sin token, que se rechazó;
+  - un pedido con la llave de prueba que siempre rechaza, que no se guardó;
+  - 5 pedidos desde la misma IP y el 6.º frenado, también por correo y con «+etiqueta»;
+  - después de un aviso, el cliente vuelve a pulsar «Pagar ahora» y el pedido entra.
+  - Los pedidos de prueba (#1363 a #1373) quedaron solo en la base de esta Mac.
+- **Ojo con las llaves de prueba:** la llave secreta de prueba «siempre pasa» acepta cualquier token, aunque la
+  documentación de Cloudflare diga que solo el de prueba. El rechazo se prueba con la llave que siempre rechaza
+  (`2x0000000000000000000000000000000AA`).
+
+**Falta (lo hace el dueño al publicar, pasos en `docs/despliegue.md` › Turnstile):**
+1. Crear el widget de Turnstile en Cloudflare.
+2. Poner sus dos llaves.
+3. Poner la regla del firewall de abajo.
+
+**Regla del firewall de Cloudflare (al pasar el dominio a Cloudflare).** Las reglas del firewall son del dominio, no de
+la dirección `workers.dev`.
+- **Dónde:** Seguridad › Reglas de WAF › Reglas de limitación de velocidad (el plan gratis trae una).
+- **Nombre:** «Freno pantalla de pago».
+- **Si coincide:** `(http.request.method eq "POST" and http.request.uri.path eq "/checkout")`. Las acciones de la
+  pantalla de pago (total y crear pedido) mandan POST a `/checkout`.
+- **Contar por:** IP.
+- **Límite:** 20 peticiones en 10 segundos.
+- **Acción:** bloquear 10 segundos. En el plan gratis el periodo y el bloqueo son de 10 segundos; un cliente de verdad
+  no pasa de unas 5 en ese tiempo.
+- **No activar «Bot Fight Mode»:** no se puede exceptuar por dirección y frenaría los avisos de Mercado Pago (webhook)
+  cuando se conecte el pago.
+
+**Pendiente para el paso 3 (cuando se conecte Mercado Pago):**
+- bloquear un rato el origen tras varios rechazos de tarjeta seguidos;
+- la alerta al dueño;
+- el interruptor para pausar pagos.
+
+S2 (códigos de descuento) puede usar el mismo freno (`frenarPedido` sirve de modelo); queda para cuando el dueño lo
+pida.
+
 ## 4. Cuentas y accesos
 
 - **2FA en todo**, de preferencia con app de códigos o llave física (no SMS): GitHub, hosting, base de datos,
@@ -154,7 +213,8 @@ Mercado Pago puede castigar o cerrar la cuenta. Defensas:
 - [ ] 2FA confirmada en todas las cuentas
 - [ ] Llaves de producción cargadas y las de prueba fuera de producción
 - [ ] Encabezados A/A+ y SSL A+
-- [ ] Turnstile, límites y alertas de pago funcionando
+- [ ] Turnstile, límites y alertas de pago funcionando (Turnstile y límites hechos el 9-dic-2026; faltan las llaves
+      reales, la regla del firewall y las alertas, §3)
 - [ ] Pago real de prueba con tarjeta (y reembolso) en producción
 - [ ] Respaldo y restauración probados
 - [ ] Redirecciones 301 de todas las direcciones viejas

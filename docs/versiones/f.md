@@ -61,17 +61,12 @@ solo en la compuerta).
 Otros. En el tapón el paso de tamaños dice «Cada tamaño se abre para varias medidas».
 
 ## Pendientes
-- **Fondos, en pausa (decisión del dueño del 8-dic-2026, esperando su elección).** El dueño deja el diseño de F para
-  después; ahora importan B, C, D y E. No se aplica ninguna opción y F se ve igual que hoy. Propuestas en
-  `localhost:3100/editor/propuestas-f-fondos` (imágenes en `docs/version-f/fondos/`) para las partes que eran texto
-  sobre blanco: portada F1-I3 respaldo, I5 reseñas, I7 pasos e I9 preguntas; ficha F1-P4 caja y P6 reseñas y garantía. A degradado y palabra de fondo, B azul marino, C luces
-  azules y ola. Al elegir, se pone su valor en «fondo» (`degradado`, `marino` o `brillo`) en las plantillas, se quita
-  el código de las otras dos y la carpeta de propuestas se mueve a `_para-borrar/<fecha>/`. F1-P6 (`f-confianza`) no
-  tiene «fondo» en el administrador: la opción elegida se deja fija en su pieza.
-- La portada todavía muestra el precio arriba, la calculadora y la barra de abajo. Preguntarle al dueño con la lista
-  de CRO («¿esto es la empresa o el producto?»).
-- La entrada y el paso «Se gira con la mano» todavía dicen «sin perforar».
-- En el celular la franja ocupa 2 renglones.
+- Página del producto: falta la barra fija de compra y un video en la galería.
+- Portada: las reseñas no llevan fotos de clientes.
+- «No perfora su puerta» (ficha) sigue pendiente de la decisión del dueño. La entrada ya no dice «sin perforar».
+- `npm run typecheck` marca errores solo en `.next/types/` (archivos viejos de una construcción que todavía nombran
+  la página de propuestas). Se quitan solos en la siguiente construcción.
+- El punto «Gato mecánico» de la caja todavía dice «sin perforar» (revisar con el dueño).
 - Faltan Contacto, Nosotros, Blog y Productos de F (hoy sus enlaces van a las páginas de la tienda).
 - Frases nuevas por revisar con el dueño.
 - Falta la migración de la base del administrador para las secciones nuevas de F (nota del 7-dic).
@@ -81,6 +76,27 @@ Otros. En el tapón el paso de tamaños dice «Cada tamaño se abre para varias 
 `docs/versiones/notas/version-c-f-portada-ficha-2026-12-07.md`.
 
 ## Bitácora (la más nueva arriba)
+- 9-dic-2026 (segunda tanda, con el OK del dueño). Ficha: galería de hasta 8 fotos con miniaturas (`GaleriaF.tsx`,
+  la foto de la plantilla primero y luego las del catálogo; sirve para los 7 productos), nombre del producto grande
+  arriba de las estrellas, 3 reseñas más con «Ver más reseñas» (`ConfianzaF`) y preguntas de la compuerta
+  (`f_preguntas_ficha`, solo en la compuerta, 5 a la vista).
+- 9-dic-2026. El dueño sacó a F de la pausa y pidió corregir las reglas y aplicar el diseño recomendado.
+  - **Fondos, sin palabras.** `claseFondoF` queda con «cielo», «brillo» (luces azules, ola y puntos) y «marino» (azul
+    marino con luces). Portada: respaldo brillo, reseñas marino, pasos brillo, preguntas cielo, cierre brillo. Ficha:
+    caja brillo y reseñas con garantía brillo (fijo en `ConfianzaF`). Se quitó la palabra «diluvium» de la entrada y
+    las opciones con palabra. La página de propuestas está en `_para-borrar/2026-12-09/` (con su línea en LISTA.md).
+  - **Portada solo de la empresa.** Sin precio, meses ni pago en la entrada. La calculadora pasó a la ficha de la
+    compuerta (después de las reseñas, `f_calculadora_ficha`; `CalculadoraF` sale solo en la compuerta). La barra de
+    abajo ya no lleva precio. Los botones de la portada dicen «Ver la compuerta» (en el encabezado «Compuerta», para
+    que quepa en el celular).
+  - **Reglas.** Horario en dos renglones en «Le contestamos por WhatsApp» (`card_status`). Sin renglón chico bajo
+    «1 año de garantía» ni «Sin compromiso de compra» repetido. Franja en un renglón («Envío gratis y hasta 6 meses
+    sin intereses»). Preguntas: «No encontramos esa pregunta.» y «Escríbala por WhatsApp». Premios en una fila que se
+    desliza en el celular. Imágenes en `docs/version-f/fondos/*-aplicado-2026-12-09.jpg`.
+- 9-dic-2026. Revisión de F contra las reglas nuevas (pedido del dueño), sin cambios en la página. Fuera de regla:
+  la cifra exacta de reseñas (entrada, F1-I5 y F1-P2, por `{resenas}`), la palabra de fondo «diluvium» de la entrada y
+  las opciones A y B de fondos (llevan palabra de fondo; solo C la cumple), falta el horario, y el renglón chico bajo
+  «Le contestamos por WhatsApp» y «1 año de garantía». Lista entregada al dueño, esperando su OK.
 - 8-dic-2026. El dueño deja los fondos de F en pausa (ahora importan B, C, D y E). No se aplica ninguna opción; la
   página de propuestas se queda como está.
 - 8-dic-2026. Frases corregidas (pedido general del dueño). Shark Tank queda «Así como lo vio en Shark Tank México» en

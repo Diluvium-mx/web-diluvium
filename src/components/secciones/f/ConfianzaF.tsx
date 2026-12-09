@@ -12,6 +12,8 @@ import { resenaPorFoto } from "../e/comun";
 import { AdornoF, claseFondoF, EstrellasF, InsigniaF, oscuroF, RESENAS, TARJETA_F, TituloF, type ResenaPublicada } from "./comun";
 
 const CUANTAS = 3;
+// Las que salen al tocar «Ver más reseñas».
+const MAS = 3;
 
 export function ConfianzaF({ seccion, producto }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -24,20 +26,12 @@ export function ConfianzaF({ seccion, producto }: PropsSeccion) {
   const delProducto = RESENAS.filter(
     (r) => r.producto?.url === `/products/${nombre}` && Number(r.calificacion) === 5 && r.fotos.length > 0 && r.texto.trim().length >= 40 && r.texto.trim().length <= 260,
   ).map((r) => ({ id: `${nombre}-${r.fotos[0]}`, resena: r, foto: r.fotos[0] }));
-  const lista = nombre === (texto(a, "producto") || PRODUCTO_PRINCIPAL) ? elegidas : [...delProducto, ...elegidas];
-  const tres = lista.filter((x, i) => lista.findIndex((y) => y.foto === x.foto) === i).slice(0, CUANTAS);
+  const lista = nombre === (texto(a, "producto") || PRODUCTO_PRINCIPAL) ? [...elegidas, ...delProducto] : [...delProducto, ...elegidas];
+  const todas = lista.filter((x, i) => lista.findIndex((y) => y.foto === x.foto) === i).slice(0, CUANTAS + MAS);
+  const tres = todas.slice(0, CUANTAS);
+  const mas = todas.slice(CUANTAS);
   const garantia = texto(a, "guarantee_heading");
-  const fondo = texto(a, "fondo");
-  return (
-    <section data-seccion={seccion.tipo} id="resenas" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoF(fondo)} scroll-mt-28 py-10 md:py-14`}>
-      <AdornoF fondo={fondo} palabra={tx(a, "watermark", "garantía")} lado="izquierda" />
-      <div className="mx-auto w-full max-w-[1040px] px-4">
-        <TituloF id={`titulo-${seccion.id}`} centrado oscuro={oscuroF(fondo)}>
-          {tx(a, "heading", "Lo que dicen quienes ==ya la tienen==.")}
-        </TituloF>
-        {tres.length > 0 && (
-          <ul className="m-0 mt-7 grid list-none gap-4 p-0 md:grid-cols-3 md:gap-5">
-            {tres.map(({ id, resena, foto }) => (
+  const tarjeta = ({ id, resena, foto }: (typeof todas)[number]) => (
               <li key={id} data-pieza={id} className={`${TARJETA_F} flex overflow-hidden md:flex-col`}>
                 <div className="relative aspect-[3/4] w-[38%] shrink-0 self-start md:aspect-square md:w-full">
                   <Image src={foto} alt={`Foto que mandó ${resena.nombre}`} fill sizes="(min-width: 768px) 340px, 38vw" className="object-cover" />
@@ -49,8 +43,24 @@ export function ConfianzaF({ seccion, producto }: PropsSeccion) {
                   <p className="m-0 text-[15px] text-[#5b6b82]">{tx(a, "source_text", "Reseña en la tienda")}</p>
                 </div>
               </li>
-            ))}
-          </ul>
+  );
+  // Sin «fondo» en el administrador: va fijo con luces azules y ola, salvo que la plantilla traiga otro.
+  const fondo = texto(a, "fondo") || "brillo";
+  return (
+    <section data-seccion={seccion.tipo} id="resenas" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoF(fondo)} scroll-mt-28 py-10 md:py-14`}>
+      <AdornoF fondo={fondo} lado="izquierda" />
+      <div className="mx-auto w-full max-w-[1040px] px-4">
+        <TituloF id={`titulo-${seccion.id}`} centrado oscuro={oscuroF(fondo)}>
+          {tx(a, "heading", "Lo que dicen quienes ==ya la tienen==.")}
+        </TituloF>
+        {tres.length > 0 && <ul className="m-0 mt-7 grid list-none gap-4 p-0 md:grid-cols-3 md:gap-5">{tres.map(tarjeta)}</ul>}
+        {mas.length > 0 && (
+          <details className="group mt-4 md:mt-5">
+            <summary className="mx-auto flex min-h-[52px] w-fit cursor-pointer list-none items-center gap-2 rounded-full border-2 border-[#155eeb] bg-white px-6 font-titulo text-[17px] font-bold text-[#155eeb] group-open:hidden [&::-webkit-details-marker]:hidden">
+              {tx(a, "more_button", "Ver más reseñas")}
+            </summary>
+            <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-3 md:gap-5">{mas.map(tarjeta)}</ul>
+          </details>
         )}
         {garantia && (
           <div className="mx-auto mt-8 flex max-w-[640px] items-start gap-4 rounded-[22px] bg-[#eef5ff] p-5 md:p-6">

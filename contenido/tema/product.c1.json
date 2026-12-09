@@ -11,7 +11,7 @@
     "phone_text": "Llámenos al (668) 241 9579",
     "menu_text": "Menú",
     "offer_text": "Envío gratis a todo México y hasta 6 meses sin intereses",
-    "help_text": "Le contesta una persona del equipo",
+    "help_text": "",
     "help_button": "Escríbanos por WhatsApp",
     "help_image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png"
    },
@@ -153,7 +153,7 @@
    "ajustes": {
     "producto": "compuerta-anti-inundaciones",
     "heading": "",
-    "rating_text": "{total} reseñas",
+    "rating_text": "más de 200 reseñas",
     "rating_link": "#resenas",
     "from_text": "Desde",
     "shipping_text": "Envío gratis, llega en 3 a 5 días hábiles",
@@ -171,14 +171,15 @@
     "bar_button": "Elegir mi tamaño",
     "bar_whatsapp": "Escríbanos por WhatsApp",
     "sold_out": "Agotado",
-    "wider_text": "¿Más de 120cm? Cuéntenos más sobre el ancho de su acceso por WhatsApp.",
+    "wider_text": "¿Mide más de 120 cm? Pídala a su medida por WhatsApp",
     "narrower_message": "Hola, mi entrada mide menos de 69 cm, ¿qué compuerta me recomiendan?",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, estoy viendo la {producto} en su página, ¿me ayudan con una duda antes de comprar?",
     "whatsapp_text": "Pregúntenos por WhatsApp",
     "wider_message": "Hola, mi entrada mide más de 120 cm, ¿qué compuerta me recomiendan?",
     "door_logo": "/media/files/logo-compuerta-blanco.png",
-    "gallery_label": "Fotos de la compuerta"
+    "gallery_label": "Fotos de la compuerta",
+    "steps_button": "Véalo en 3 pasos"
    },
    "bloques": [
     {
@@ -202,7 +203,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/arcads/aprobadas/x3-real-vista-desde-arriba-mosaico.webp",
-      "alt": "La compuerta Diluvium puesta, vista desde arriba",
+      "alt": "La compuerta Diluvium colocada, vista desde arriba",
       "focal": "50% 50%"
      }
     },
@@ -229,7 +230,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
-      "alt": "Puerta roja con marco de cantera y la compuerta Diluvium puesta"
+      "alt": "Puerta roja con marco de cantera y la compuerta Diluvium colocada"
      }
     },
     {
@@ -237,7 +238,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/files/Despues_producto_b1_v2.jpg",
-      "alt": "Compuerta puesta en una puerta de herrería"
+      "alt": "Compuerta colocada en una puerta de herrería"
      }
     },
     {
@@ -245,7 +246,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/arcads/aprobadas/tipoC-real-1-ejemplo32-reja-abierta.webp",
-      "alt": "Reja de herrería abierta hacia afuera y la compuerta Diluvium puesta en el marco de la puerta de madera",
+      "alt": "Reja de herrería abierta hacia afuera y la compuerta Diluvium colocada en el marco de la puerta de madera",
       "focal": "50% 50%"
      }
     },
@@ -254,7 +255,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/arcads/aprobadas/tipoB-1-abierta-sala-comedor.webp",
-      "alt": "Puerta abierta con la compuerta Diluvium puesta y la sala y el comedor secos atrás",
+      "alt": "Puerta abierta con la compuerta Diluvium colocada y la sala y el comedor secos atrás",
       "focal": "50% 50%"
      }
     },
@@ -263,7 +264,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/arcads/aprobadas/tipoA-v2-1-puerta-blanca-cochera.webp",
-      "alt": "Puerta blanca junto a la cochera con la compuerta Diluvium puesta",
+      "alt": "Puerta blanca junto a la cochera con la compuerta Diluvium colocada",
       "focal": "50% 50%"
      }
     },
@@ -281,7 +282,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/arcads/aprobadas/tipoF-nueva2-real-puerta-vidrio-pared-verde.webp",
-      "alt": "Compuerta Diluvium puesta en una puerta de aluminio y vidrio",
+      "alt": "Compuerta Diluvium colocada en una puerta de aluminio y vidrio",
       "focal": "50% 50%"
      }
     },
@@ -405,7 +406,7 @@
      "tipo": "benefit",
      "ajustes": {
       "image": "/media/arcads/aprobadas/g04-c1-paso3-agua-afuera-real.webp",
-      "alt": "La compuerta puesta en la puerta, afuera el patio inundado y adentro el piso seco",
+      "alt": "La compuerta colocada en la puerta, afuera el patio inundado y adentro el piso seco",
       "heading": "Detiene hasta 50 cm de agua",
       "focal": "50% 50%"
      }
@@ -416,7 +417,7 @@
      "ajustes": {
       "image": "/media/arcads/aprobadas/g03-c1-paso2-la-pone-afuera.webp",
       "alt": "Unas manos colocan la compuerta en el marco de cantera de la puerta",
-      "heading": "Se pone en minutos",
+      "heading": "Se coloca en minutos",
       "focal": "51% 18%",
       "zoom": 1.05
      }
@@ -430,59 +431,7 @@
       "heading": "Dura de 5 a 7 años",
       "focal": "50% 50%"
      }
-    }
-   ]
-  },
-  {
-   "id": "c_video_producto",
-   "tipo": "c-video",
-   "ajustes": {
-    "fondo": "claro",
-    "heading": "Mire cómo se pone ==en minutos==",
-    "text": "",
-    "video": "/media/videos/e0b1071e2bbb46cd99b06fd9e2389483.HD-720p-1.6Mbps-46437998.mp4",
-    "video_poster": "/media/videos/asi-se-pone-inicio.jpg",
-    "alt": "Video de cómo se pone la compuerta en una puerta y de la prueba con agua",
-    "play_text": "Ver cómo se pone"
-   },
-   "bloques": [
-    {
-     "id": "step_1",
-     "tipo": "step",
-     "ajustes": {
-      "heading": "Selle las esquinas con la plastilina",
-      "image": "/media/versiones/c-paso-1-plastilina.webp",
-      "alt": "Manos amasando la plastilina para sellar las esquinas"
-     }
     },
-    {
-     "id": "step_2",
-     "tipo": "step",
-     "ajustes": {
-      "heading": "Ponga la compuerta en el marco",
-      "image": "/media/versiones/c-paso-2-compuerta.webp",
-      "alt": "Compuerta Diluvium ya puesta en el marco de la puerta"
-     }
-    },
-    {
-     "id": "step_3",
-     "tipo": "step",
-     "ajustes": {
-      "heading": "Gire el gato hasta que quede firme",
-      "image": "/media/versiones/c-paso-3-gato.webp",
-      "alt": "Mano girando el gato de la compuerta para dejarla firme"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c_shark_producto",
-   "tipo": "c-beneficios",
-   "ajustes": {
-    "fondo": "blanco",
-    "heading": "Así como lo vio ==en Shark Tank México=="
-   },
-   "bloques": [
     {
      "id": "benefit_shark",
      "tipo": "benefit",
@@ -500,17 +449,59 @@
    ]
   },
   {
+   "id": "c_video_producto",
+   "tipo": "c-video",
+   "ajustes": {
+    "fondo": "claro",
+    "heading": "Mire cómo se coloca ==en minutos==",
+    "text": "",
+    "video": "/media/videos/e0b1071e2bbb46cd99b06fd9e2389483.HD-720p-1.6Mbps-46437998.mp4",
+    "video_poster": "/media/videos/asi-se-pone-inicio.jpg",
+    "alt": "Video de cómo se coloca la compuerta en una puerta y de la prueba con agua",
+    "play_text": "Ver cómo se coloca"
+   },
+   "bloques": [
+    {
+     "id": "step_1",
+     "tipo": "step",
+     "ajustes": {
+      "heading": "Selle las esquinas con la plastilina",
+      "image": "/media/versiones/c-paso-1-plastilina.webp",
+      "alt": "Manos amasando la plastilina para sellar las esquinas"
+     }
+    },
+    {
+     "id": "step_2",
+     "tipo": "step",
+     "ajustes": {
+      "heading": "Coloque la compuerta en el marco",
+      "image": "/media/versiones/c-paso-2-compuerta.webp",
+      "alt": "Compuerta Diluvium ya colocada en el marco de la puerta"
+     }
+    },
+    {
+     "id": "step_3",
+     "tipo": "step",
+     "ajustes": {
+      "heading": "Gire el gato hasta que quede firme",
+      "image": "/media/versiones/c-paso-3-gato.webp",
+      "alt": "Mano girando el gato de la compuerta para dejarla firme"
+     }
+    }
+   ]
+  },
+  {
    "id": "c_resenas_producto",
    "tipo": "c-resenas",
    "ajustes": {
     "fondo": "blanco",
     "heading": "Lo que dicen ==quienes ya la usan==",
-    "rating_text": "{total} reseñas publicadas",
+    "rating_text": "más de 200 reseñas",
     "topics_text": "Lo que más dicen",
     "all_text": "Todas",
-    "more_button": "Ver 10 reseñas más de {n}",
+    "more_button": "Ver 10 reseñas más",
     "read_more_text": "Ver más",
-    "viewer_title": "Reseña {n} de {total}",
+    "viewer_title": "Reseña {n}",
     "prev_button": "Anterior",
     "next_button": "Siguiente",
     "close_text": "Cerrar",
@@ -521,7 +512,7 @@
      "id": "tema_1",
      "tipo": "topic",
      "ajustes": {
-      "text": "Fácil de poner",
+      "text": "Fácil de colocar",
       "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
      }
     },
@@ -580,7 +571,7 @@
     "data_2": "13 kg",
     "data_3_label": "Grosor",
     "data_3": "4 cm",
-    "data_4_label": "Se pone en",
+    "data_4_label": "Se coloca en",
     "data_4": "10 minutos",
     "promise_1": "Envío gratis, llega en 3 a 5 días hábiles",
     "promise_2": "1 año para devolverla",
@@ -598,7 +589,7 @@
     "other_text": "",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
-    "whatsapp_text": "Preguntar por WhatsApp"
+    "whatsapp_text": "Escríbala por WhatsApp"
    },
    "bloques": [
     {
@@ -614,7 +605,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Hay que perforar o hacer obra?",
-      "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puede quitar cuando quiera o dejarla puesta por meses.</p>"
+      "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puede quitar cuando quiera o dejarla colocada por meses.</p>"
      }
     },
     {

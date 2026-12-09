@@ -1,11 +1,14 @@
 // Sección «c-resenas» (25-nov-2026, propuesta R2 «Reseñas por tema»; tres a la vez no servía: hay más de 230). La
-// calificación grande arriba con cuántas reseñas hay, botones con lo que más dicen los clientes y cuántos lo dicen
-// («Fácil de poner (48)»), y la lista: al tocar un tema salen esas reseñas, de 10 en 10, con su foto si la mandaron.
+// calificación grande arriba con «más de 200 reseñas», botones con lo que más dicen los clientes («Fácil de
+// poner»), y la lista: al tocar un tema salen esas reseñas, de 10 en 10, con su foto si la mandaron.
 // Los temas son piezas «topic»: su nombre y las palabras que lo cuentan (separadas por comas; sin acentos ni
 // mayúsculas), así se cambian en el editor. Todas las reseñas publicadas de 2 estrellas o más; con «product_filter»,
-// solo las de ese producto (la XXL, las hechas a la medida).
+// solo las de ese producto (la XXL, las hechas a la medida). Las que traen foto van primero (dueño, 9-dic-2026).
 // Con «show_bars» (dueño, 7-dic-2026: ficha de C), junto a la calificación van las barras de cuántas reseñas tiene cada
-// número de estrellas, contando todas las publicadas (también las de 1 estrella); el total es el de todas.
+// número de estrellas, contando todas las publicadas (también las de 1 estrella), sin el número de cada una (dueño,
+// 9-dic-2026: nunca la cifra exacta de reseñas; arriba siempre «más de 200 reseñas»).
+// Con piezas «video» y «logo» (dueño, 9-dic-2026, revisión de ventas: C1-I8 y C1-I9 juntos en la portada), debajo de
+// la calificación corren los videos de clientes (TestimoniosVideosC) y al final los logos de empresas que ya la usan.
 
 import resenas from "@contenido/resenas.json";
 import type { PropsSeccion } from "../registro";
@@ -14,6 +17,8 @@ import { calificacion, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { claseFondoC, EstrellaC, Etiqueta, TITULO_C } from "./comun";
 import { ListaResenasC } from "./ListaResenasC";
+import { LogosC } from "./TestimoniosC";
+import { TestimoniosVideosC } from "./TestimoniosVideosC";
 
 type Resena = { nombre: string; calificacion: number | string; texto: string; fotos: string[]; producto?: { url?: string } | null };
 
@@ -42,8 +47,11 @@ export function ResenasC({ seccion }: PropsSeccion) {
         fotos: r.fotos,
         temas: temas.filter((x) => x.palabras.some((p) => t.includes(p))).map((x) => x.id),
       };
-    });
+    })
+    // Dueño, 9-dic-2026: primero todas las que traen foto y al final las de puro texto (cada grupo en su orden).
+    .sort((x, y) => Number(!x.foto) - Number(!y.foto));
   if (!lista.length) return null;
+  const videos = seccion.bloques.filter((b) => b.tipo === "video" && texto(b.ajustes, "video"));
   return (
     <section data-seccion="c-resenas" id="resenas" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoC(fondo)} py-8 md:py-14`}>
       <div className="marco-version">
@@ -59,14 +67,14 @@ export function ResenasC({ seccion }: PropsSeccion) {
                 <EstrellaC key={i} className="size-7" />
               ))}
             </span>
-            <span className="w-full text-[18px] text-(--c-suave)">{tx(a, "rating_text", "{total} reseñas publicadas").replace("{total}", String(barras ? todas.length : lista.length))}</span>
+            <span className="w-full text-[18px] text-(--c-suave)">{tx(a, "rating_text", "más de 200 reseñas").replace("{total}", String(barras ? todas.length : lista.length))}</span>
           </p>
           {barras && (
             <ul className="m-0 grid list-none gap-2 p-0" aria-label={tx(a, "bars_label", "Reseñas por número de estrellas")}>
               {[5, 4, 3, 2, 1].map((n) => {
                 const cuantas = todas.filter((r) => Math.round(Number(r.calificacion)) === n).length;
                 return (
-                  <li key={n} className="grid grid-cols-[3.2rem_minmax(0,1fr)_2.8rem] items-center gap-3 text-[17px] text-(--c-tinta)">
+                  <li key={n} className="grid grid-cols-[3.2rem_minmax(0,1fr)] items-center gap-3 text-[17px] text-(--c-tinta)">
                     <span className="flex items-center gap-1 font-semibold">
                       {n}
                       <EstrellaC className="size-4.5 text-estrella" />
@@ -74,23 +82,28 @@ export function ResenasC({ seccion }: PropsSeccion) {
                     <span className="h-3 overflow-hidden rounded-full bg-(--c-linea)" aria-hidden="true">
                       <span className="block h-full rounded-full bg-estrella" style={{ width: `${todas.length ? (cuantas / todas.length) * 100 : 0}%` }} />
                     </span>
-                    <span className="text-right text-(--c-suave)">{cuantas}</span>
                   </li>
                 );
               })}
             </ul>
           )}
         </div>
+        {videos.length > 0 && (
+          <TestimoniosVideosC
+            videos={videos.map((b) => ({ id: b.id, video: texto(b.ajustes, "video"), poster: texto(b.ajustes, "poster"), duracion: texto(b.ajustes, "duration") }))}
+          />
+        )}
         <div className="mt-6">
           <ListaResenasC
             resenas={lista}
             temas={temas.map(({ id, nombre }) => ({ id, nombre }))}
+            haciaAbajo
             textos={{
               temas: tx(a, "topics_text", "Lo que más dicen"),
               todas: tx(a, "all_text", "Todas"),
-              verMas: tx(a, "more_button", "Ver 10 reseñas más de {n}"),
+              verMas: tx(a, "more_button", "Ver 10 reseñas más"),
               leer: tx(a, "read_more_text", "Ver más"),
-              resena: tx(a, "viewer_title", "Reseña {n} de {total}"),
+              resena: tx(a, "viewer_title", "Reseña {n}"),
               anterior: tx(a, "prev_button", "Anterior"),
               siguiente: tx(a, "next_button", "Siguiente"),
               cerrar: tx(a, "close_text", "Cerrar"),
@@ -98,6 +111,7 @@ export function ResenasC({ seccion }: PropsSeccion) {
           />
         </div>
       </div>
+      <LogosC seccion={seccion} />
     </section>
   );
 }

@@ -53,3 +53,7 @@ alternativo, y cada uno la pone en su versión. Catálogo: `docs/imagenes/catalo
   La foto de la oficina de G (`PortadaG.tsx`) es la foto real del equipo: no sale el muchacho de Arcads, se queda.
   Plan propuesto: primero G22 con 3 señores distintos de unos 45; el que elija el dueño se usa en G21 y G24.
 - 8-dic-2026. Hoja creada al reordenar los chats.
+
+- **8-dic** P1-P4 (C1-I3 #414 y C1-N1 #4): dos intentos cada una, las dos veces NO PASA en la revisión (el segundo con textura de escamas de IA en toda la foto). Se paró por la regla de dos fallas; falta que el dueño decida.
+- **8-dic** P1-P4: el dueño eligió fotos reales de su carpeta (R06, R17 en lugar de R34, R42, R05). Recortadas a 16:9 (1920x1072), números de casa de R06 tapados a mano. Guardadas en `aprobadas/p1…p4-c-*-real.webp`, rutas y textos mandados a C y a Coordinación.
+- **8-dic** El dueño confirmó que R17 y R05 son suyas: P2 y P4 se quedan.

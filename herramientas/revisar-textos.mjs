@@ -14,17 +14,18 @@
 // Uso: npm run textos            (b1, c1, d1, e1, f1 y g1)
 //      npm run textos -- b1 c1   (solo esas versiones)
 
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const CARPETA = new URL('../contenido/tema/', import.meta.url).pathname;
+const PUBLICO = new URL('../public/', import.meta.url).pathname;
 const versiones = process.argv.slice(2).filter((a) => /^[a-z]\d$/.test(a));
 const VERSIONES = versiones.length ? versiones : ['b1', 'c1', 'd1', 'e1', 'f1', 'g1'];
 
 // Campos que no se ven como texto (enlaces, fotos, ajustes, notas internas) o que
 // son mensajes de WhatsApp con la voz del cliente.
 const CAMPO_NO_VISIBLE =
-  /^(id|tipo|x|y|number|spin|ola|group|layout|fuente|producto|fondo|poster|watermark)$|image|icon|focal|link|url|video|logo|style|sticky_bar|filter|scheme|action|message|^whatsapp_link$/;
+  /^(id|tipo|x|y|number|spin|ola|group|layout|fuente|producto|fondo|poster|watermark|words)$|image|icon|focal|link|url|video|logo|style|sticky_bar|filter|scheme|action|message|^whatsapp_link$/;
 const VALOR_NO_TEXTO = /^(https?:|mailto:|tel:|wa\.me|\/|#[0-9a-f]{3,8}$|shopify:|[\w-]+\.(jpe?g|png|webp|avif|svg|mp4|webm|mov)$)/i;
 
 // Solo imperativos que no se confunden con otra cosa. Los que también son
@@ -59,7 +60,21 @@ const RE_MOCHIS_HECHA = /hech[oa]s?\s+en\s+los\s+mochis/i;
 const RE_VISTA_EN = /(?<![\p{L}])vist[oa]s?\s+en(?![\p{L}])/iu;
 const RE_MOCHIS = /los\s+mochis/gi;
 // «para poner», «para ponerla»… El dueño (8-dic-2026, todas las versiones) prefiere «para colocar».
+// Emojis (👇, 🏆, 🤔…). El dueño (8-dic-2026, todas las versiones) pide íconos dibujados, nunca emojis.
+const RE_EMOJI = /(?![©®™\u2190-\u21FF])\p{Extended_Pictographic}/u; // © ® ™ y las flechas sí se permiten
+// Reglas del dueño del 8-dic-2026 (dadas en D, para todas las versiones).
+// «¿Tiene una duda? Le contesta alguien del equipo de Diluvium, no un robot.» y sus variantes.
+const RE_ROBOT = /no\s+un\s+robot|le\s+(contesta|atiende)\s+(una\s+persona|alguien)(\s+de(l)?\s+(equipo|verdad|carne))?/i;
+// Horario corto o partido («de 9 a 6», «9 de la mañana»). Va completo y en dos renglones
+// «Lunes a viernes de 9:00 AM a 6:00 PM» y «Sábado de 9:00 AM a 1:00 PM».
+const RE_HORARIO_CORTO = /(?<![\d:])9\s+a\s+[61](?![\d:])|9\s+de\s+la\s+mañana|\bL\s*-\s*V\b/iu;
+// La foto del equipo en la oficina ya no se usa en ninguna versión (va el empleado de unos 40 años, G21, G22 o G24).
+const RE_OFICINA = /oficina\.jpg/;
+// Regla del dueño del 9-dic-2026: nunca la cifra exacta de reseñas; «más de 200 reseñas».
+const RE_CIFRA_RESENAS = /(?<!más de )(?<!\+)\b\d{2,4}\s+(reseñas|opiniones|calificaciones)(?!\s+más)|\{(total|n)\}\s*(reseñas|opiniones)(?!\s+más)|reseñas más de \{(total|n)\}/iu;
 const RE_PARA_PONER = /(?<![\p{L}])para\s+poner(?:l[oa]s?|se)?(?![\p{L}])/iu;
+// Regla del dueño del 9-dic-2026 (dada en D, D1-I6.3): toda la familia de «poner» va con «colocar».
+const RE_PONER = /(?<![\p{L}])(p[oó]n(?:e|en|er|emos|go|ga|gan)?(?:l[oa]s?|se|me)?|p[oó]ngal[oa]s?|puestas?)(?![\p{L}])/iu;
 const menciones = {};
 
 const hallazgos = [];
@@ -72,6 +87,12 @@ for (const archivo of readdirSync(CARPETA).sort()) {
 }
 
 function recorrer(valor, ruta, archivo) {
+  if (typeof valor === 'string' && RE_OFICINA.test(valor))
+    hallazgos.push({ archivo, ruta: ruta.join('.'), valor, problemas: ['usa la foto oficina.jpg (va el empleado de unos 40 años)'] });
+  // Un cambio de palabras no debe tocar nombres de archivos (9-dic-2026: «asi-se-pone» quedó «asi-se-coloca»
+  // y la recarga del administrador se cayó para todas las versiones).
+  if (typeof valor === 'string' && /^\/media\//.test(valor) && !existsSync(join(PUBLICO, valor.split(/[?#]/)[0])))
+    hallazgos.push({ archivo, ruta: ruta.join('.'), valor, problemas: ['la foto o el video no existe en public (¿se cambió el nombre del archivo?)'] });
   if (typeof valor === 'string') return revisar(valor, ruta, archivo);
   if (!valor || typeof valor !== 'object') return;
   for (const [clave, hijo] of Object.entries(valor)) recorrer(hijo, [...ruta, clave], archivo);
@@ -79,6 +100,12 @@ function recorrer(valor, ruta, archivo) {
 
 function revisar(valor, ruta, archivo) {
   const campo = [...ruta].reverse().find((r) => !/^\d+$/.test(r)) || '';
+  // Los mensajes de WhatsApp van con la voz del cliente (de «tú» está bien), pero sin «:» (dueño, 9-dic-2026).
+  if (/message/.test(campo) && typeof valor === 'string') {
+    const sinHoras = valor.replace(/\d:\d/g, '').replace(/\b(https?|mailto|tel):\S*/g, '');
+    if (/:/.test(sinHoras)) hallazgos.push({ archivo, ruta: ruta.join('.'), valor, problemas: ['mensaje de WhatsApp con «:»; mejor una pregunta completa'] });
+    return;
+  }
   if (CAMPO_NO_VISIBLE.test(campo)) return;
   const limpio = valor.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').trim();
   if (!limpio || !/\p{L}/u.test(limpio) || VALOR_NO_TEXTO.test(limpio)) return;
@@ -97,12 +124,19 @@ function revisar(valor, ruta, archivo) {
   if (problemas.length) hallazgos.push({ archivo, ruta: ruta.join('.'), valor: limpio, problemas });
 }
 
-function frasesDescartadas(texto) {
+// «ponerEn»: en el código, solo el texto entre comillas o entre etiquetas (no los nombres de variables).
+function frasesDescartadas(texto, ponerEn = texto) {
   const p = [];
   if (RE_OBRAS.test(texto)) p.push('usa «sin obra» o «sin obras ni taladro»');
   if (RE_MOCHIS_HECHA.test(texto)) p.push('dice «hecha en Los Mochis»');
   if (RE_VISTA_EN.test(texto)) p.push('usa «vista en…»');
   if (RE_PARA_PONER.test(texto)) p.push('dice «para poner» (mejor «para colocar»)');
+  else if (RE_PONER.test(ponerEn)) p.push(`dice «${ponerEn.match(RE_PONER)[1]}»; va con «colocar» (la coloca, se coloca, colocada)`);
+  if (RE_EMOJI.test(texto)) p.push('trae un emoji (mejor un ícono dibujado)');
+  if (RE_ROBOT.test(texto)) p.push('frase descartada («le contesta una persona del equipo» o «…no un robot»)');
+  if (RE_HORARIO_CORTO.test(texto)) p.push('horario corto; va completo en dos renglones «Lunes a viernes de 9:00 AM a 6:00 PM» y «Sábado de 9:00 AM a 1:00 PM»');
+  if (RE_OFICINA.test(texto)) p.push('usa la foto oficina.jpg (va el empleado de unos 40 años)');
+  if (RE_CIFRA_RESENAS.test(texto)) p.push('dice cuántas reseñas son; va «más de 200 reseñas», nunca la cifra exacta');
   return p;
 }
 
@@ -128,7 +162,10 @@ for (const v of VERSIONES) {
       .replace(/(^|[^:])\/\/.*$/gm, '$1');
     sinComentarios.split('\n').forEach((linea, i) => {
       // «frases» son las palabras con que la gente busca una pregunta: no se ven.
-      const problemas = /^\s*frases:/.test(linea) ? [] : frasesDescartadas(linea);
+      const literales = (linea.match(/"[^"]*"|'[^']*'|`[^`]*`|>[^<>{}]*</g) || [])
+        .filter((l) => !/^["'`]\/?[\w./-]+\.(jpe?g|png|webp|avif|svg|mp4|webm|mov)["'`]$/i.test(l))
+        .join(' ');
+      const problemas = /^\s*frases:/.test(linea) ? [] : frasesDescartadas(linea, literales);
       const nombre = ruta.replace(COMPONENTES, 'src/components/');
       if (problemas.length) hallazgos.push({ archivo: nombre, ruta: `renglón ${i + 1}`, valor: linea.trim(), problemas });
       const n = (linea.match(RE_MOCHIS) || []).length;

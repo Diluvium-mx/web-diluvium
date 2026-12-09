@@ -14,11 +14,10 @@ Revisar la portada y la ficha contra `docs/cro.md` y enseñarle al dueño lo que
 entonces la ficha ganó beneficios, video con controles, lo que trae la caja y el botón de Shark Tank.
 
 ## Pendientes
+- Portada (9-dic): el dueño elige el centro (M1 a M4) y la división (O1 a O4) en `/editor/propuestas-b-portada`. Foto 292 de Fotos comunes.
 - CRO del 8-dic: el dueño todavía no elige cuáles de las 22 propuestas aplicar, ni contesta 5 preguntas (la tabla de
   tamaños y «Para su medida exacta» en la portada, Amazon y ML arriba, la barra de oferta en G, el horario y el nombre
   del fundador).
-- Quedan emojis en títulos de B (👇🏻 en preguntas, 🤔 en «¿Su entrada mide más de 120 cm?»); la regla del 8-dic pide
-  íconos, no emojis. Esperan a la ronda de CRO.
 
 ## Decisiones del dueño que no se regresan
 - La portada usa el mismo muro de reseñas que la ficha (`dos_columnas`), con 4 elegidas y «Ver más» ahí mismo.
@@ -34,6 +33,27 @@ entonces la ficha ganó beneficios, video con controles, lo que trae la caja y e
 `docs/administrador.md` › Versiones de la página para pruebas · `docs/revision-portada-y-ficha.md` › B.
 
 ## Bitácora (la más nueva arriba)
+- 9-dic-2026. «Colocar», nunca «poner» (regla del dueño para todas): 32 lugares de B (plantillas, textos de fotos y preguntas-banco). Los 3 WhatsApp de repuestos con su propia pregunta, sin «:». La descripción de la funda y la tira (del catálogo) se corrige solo en B («su compuerta», «expandirla», «cambiarla»; Ficha.tsx). «primer lugar para Diluvium» en Nosotros. `npm run textos -- b1` en orden.
+- 9-dic-2026. Portada. La tabla de tamaños de «Cómo funciona» (Mapa 184) ya no lleva a la ficha, al tocar un tamaño se abre abajo la compuerta con «Eligió la Chica», «De 79 a 90 cm.» y el botón «Ver la compuerta Chica», como el resultado de la medida en la ficha (PasosMedir, Sello de CompraFicha). «+200 reseñas» de la ficha se queda así (dueño). Foto 292 (Quiénes somos) encargada a Fotos comunes. Propuestas en `/editor/propuestas-b-portada`. Centro de la primera pantalla en lugar del antes y después, M1 mapa de México, M2 casa tranquila de noche, M3 reseñas que cambian solas, M4 la gente de Diluvium (G24). División entre partes, O1 marea en capas, O2 ola de puntos, O3 loma con filo naranja, O4 corte inclinado (Olas.tsx, «FormaPropuesta»). Imágenes en `docs/version-b/portada-propuestas/`. Falta que el dueño elija.
+- 9-dic-2026. Revisión de ventas del 8-dic (aprobada por el dueño). Ficha con «Envío gratis, llega en 3 a 5 días» junto al
+  precio (nota del precio en renglones). Botón bajo la compra «¿Dudas? Escríbanos por WhatsApp» en todas las fichas de B.
+  Contacto, mensaje de «¿Realizan envíos a todo México?» pregunta si llega a su ciudad. Shark Tank ya estaba en la ficha
+  (7-dic). Reseñas sin cifra exacta, «Más de 200 reseñas» abajo del muro, «Reseña 7» sin total y la hecha a la medida
+  solo con su calificación y estrellas.
+- 8-dic-2026. Horario completo en dos renglones (Contacto pregunta 6 y `landing/preguntas-banco.ts`, que también leen G y
+  llms.txt). Las tarjetas de preguntas de B respetan los renglones de cada respuesta. Amazon y Mercado Libre con el nombre
+  más grande (en la portada solo en computadora, en el celular no cabían en un renglón). «Tira de hule» ya no repite el
+  título («Evita que el agua se cuele por las orillas.»).
+- 8-dic-2026. El dueño pidió un ícono dibujado justo donde estaba cada emoji. Flecha en los títulos de preguntas de
+  portada y ficha (abajo en celular, a la derecha en computadora), globo con «?» después de «¿Su entrada mide más de 120
+  cm?» y trofeo dorado antes de «Reconocimientos y premios». Se ponen con la marca `[icono-abajo]`, `[icono-duda]` o
+  `[icono-trofeo]` en el texto (`landing/formato.tsx`, dibujos en `landing/iconos-dibujados.tsx`).
+- 8-dic-2026. Sin emojis en B (regla «Íconos, no emojis»). Fuera 👇🏻 de los títulos de preguntas, 🤔 de «¿Su entrada mide
+  más de 120 cm?» y 🏆 de «Reconocimientos y premios». `landing/Preguntas.tsx` ya no cambia la mano 👇 por 👉.
+- 8-dic-2026. Regla «el botón responde a lo que va antes». Cierre de las 13 plantillas «¿Otra duda? Escríbala por
+  WhatsApp.». Tarjeta de reseñas «Su reseña ayuda a otras familias», «¿Ya tiene su compuerta Diluvium?» y botón «Cuéntenos
+  cómo le fue». Entrada más angosta que la Mini «¿Quiere que revisemos su caso?» y «Sí, revisar mi caso por WhatsApp».
+  «¿Su entrada mide más de 120 cm?» sin enlace se dejó igual (decisión del dueño del 21-nov).
 - 8-dic-2026. Fotos nuevas del empleado de unos 40 años (aprobadas por el dueño en «Web – Fotos comunes»). G22 en el
   primer bloque de Contacto y G21 en la cita de Nosotros. «Lista para poner» pasó a «lista para colocar» en portada y ficha.
 - 8-dic-2026. El dueño eligió los fondos «Cielo» y quedaron en toda la portada, la ficha y las demás páginas de B.

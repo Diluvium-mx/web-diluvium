@@ -31,10 +31,10 @@
     "fit_text": "Para su entrada de {cm} cm, la {tamano}",
     "wider_text": "Su entrada necesita una compuerta hecha a su medida",
     "wider_link_text": "Ver la hecha a la medida",
-    "narrower_text": "¿Su entrada mide {cm} cm?",
-    "narrower_link_text": "Revisar mi caso por WhatsApp",
+    "narrower_text": "Su entrada de {cm} cm es más angosta que nuestra compuerta más chica",
+    "narrower_link_text": "Sí, revisar mi caso por WhatsApp",
     "sold_out_text": "Agotado",
-    "whatsapp_button_text": "Pregúntenos por WhatsApp",
+    "whatsapp_button_text": "¿Dudas? Escríbanos por WhatsApp",
     "drag_hint": "← Arrastre la línea →",
     "sound_hint": "Toque para oír",
     "video_heading": "¿Cómo medir su entrada?",
@@ -53,7 +53,7 @@
     "mini_text": "Para su entrada, la Mini Compuerta",
     "mini_detail": "Su entrada es más angosta que la estándar. La Mini mide 30 cm de alto.",
     "mini_link_text": "Ver la Mini Compuerta",
-    "narrower_detail": "Es más angosta que nuestra compuerta más chica."
+    "narrower_detail": "¿Quiere que revisemos su caso?"
    },
    "bloques": [
     {
@@ -209,7 +209,7 @@
     "table_size": "Tamaño",
     "table_width": "Ancho de entrada",
     "table_image": "/media/files/tabla-tamanos-mini.png",
-    "table_image_alt": "Tabla de tamaños de la Mini Compuerta: A de 62 a 70 cm, B de 71 a 79, C de 80 a 88, D de 89 a 97, E de 98 a 106, F de 107 a 115 y G de 116 a 124 cm de ancho"
+    "table_image_alt": "Tabla de tamaños de la Mini Compuerta. A de 62 a 70 cm, B de 71 a 79, C de 80 a 88, D de 89 a 97, E de 98 a 106, F de 107 a 115 y G de 116 a 124 cm de ancho"
    },
    "bloques": [
     {
@@ -238,7 +238,7 @@
      "tipo": "step",
      "ajustes": {
       "image": "/media/files/Frame_603.jpg",
-      "alt": "Dibujo de una puerta con la compuerta puesta",
+      "alt": "Dibujo de una puerta con la compuerta colocada",
       "heading": "Recíbala y colóquela",
       "text": "Llega en 3 a 5 días hábiles y la coloca en 10 minutos.",
       "focal": "50% 53%",
@@ -318,7 +318,7 @@
     "rating_text": "",
     "button_text": "Comprar",
     "button_link": "#tamanos",
-    "whatsapp_text": "¿Tiene otra duda? Le contestamos por WhatsApp.",
+    "whatsapp_text": "¿Otra duda? Escríbala por WhatsApp.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20revis%C3%A9%20la%20p%C3%A1gina%20de%20la%20Mini%20Compuerta%20y%20tengo%20una%20duda%2C%20%C2%BFme%20pueden%20ayudar%3F",
     "whatsapp_icon_end": true
    },

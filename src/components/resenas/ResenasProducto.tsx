@@ -58,7 +58,8 @@ function SinResenas() {
   );
 }
 
-export function ResenasProducto({ producto }: { producto: Producto }) {
+/** `sinCifras` (apagada por defecto): sin la cifra exacta de reseñas; solo la enciende la versión G. */
+export function ResenasProducto({ producto, sinCifras = false }: { producto: Producto; sinCifras?: boolean }) {
   const lista = resenasDe(producto);
   // Los botones «Escriba un comentario» de adentro mandan la reseña a este producto.
   const datos = { nombre: producto.nombre, titulo: producto.titulo, imagen: producto.imagenes[0]?.src ?? null };
@@ -73,7 +74,7 @@ export function ResenasProducto({ producto }: { producto: Producto }) {
   const promedio = lista.reduce((s, r) => s + r.calificacion, 0) / lista.length;
   return (
     <ProveedorProductoResena producto={datos}>
-      <ListaResenas resenas={lista} promedio={promedio} conteo={conteo} />
+      <ListaResenas resenas={lista} promedio={promedio} conteo={conteo} sinCifras={sinCifras} />
     </ProveedorProductoResena>
   );
 }

@@ -34,6 +34,35 @@ Prioridad 1 = sin esto se pierde la venta o la confianza. 2 = convence. 3 = puli
 - **Bonos con nombre y valor** y **precio del paquete compuerta y tapón**: esperan la palabra del dueño. No se
   inventan.
 - Textos de **usted**, sin «:» ni «·». Botones de WhatsApp con mensaje completo que termina en pregunta.
+- **El botón responde a lo que va antes** (dueño, 8-dic-2026, en E; todas las versiones). Si una pregunta o un
+  renglón clave va seguido de un botón, enlace u opción, el botón se lee como su respuesta y sigue su intención, sin un
+  renglón de explicación en medio. Ejemplo «¿No está su duda?» → «Escríbala por WhatsApp» (no «Preguntar por WhatsApp»).
+- **Íconos, nunca emojis** (dueño, 8-dic-2026, todas las versiones). Un símbolo (garantía, envío, pago, premios) va
+  dibujado y grande, nunca 👇 🏆 🤔 😉, tampoco en títulos. Nada de sellos redondos con texto girando. `npm run textos` marca
+  los emojis (© y las flechas sí se permiten).
+  - **Si el emoji indicaba algo, en su lugar exacto va un ícono dibujado con la misma intención** (dueño, 8-dic-2026,
+    en B). «Preguntas frecuentes 👇🏻» lleva una flecha en círculo (abajo en celular, a la derecha en computadora, hacia
+    las preguntas); «¿Su entrada mide más de 120 cm? 🤔» un globo con «?»; «🏆 Reconocimientos» un trofeo dorado. En
+    las plantillas se escribe `[icono-abajo]`, `[icono-duda]` o `[icono-trofeo]` y lo dibuja `formato()`
+    (`landing/formato.tsx`, dibujos en `landing/iconos-dibujados.tsx`). Un emoji de adorno (😉) solo se quita.
+- **Reglas del 8-dic-2026 dadas en D, para todas las versiones** (`npm run textos` marca las tres últimas):
+  - **Sin subtextos que repitan el título.** Una tarjeta con ícono y título corto lleva solo eso, sin el renglón de
+    explicación debajo (así quedó «Lo que Diluvium le promete» en D).
+  - **Sin la foto `oficina.jpg`** (el equipo en la oficina) en ninguna versión. Va el empleado de unos 40 años aprobado
+    (G21, G22 o G24).
+  - **Frase descartada** «¿Tiene una duda? Le contesta alguien del equipo de Diluvium, no un robot.» y sus variantes.
+  - **Horario completo y en dos renglones**, sin cortes en el celular. «Lunes a viernes de 9:00 AM a 6:00 PM» y
+    «Sábado de 9:00 AM a 1:00 PM». Nunca «de 9 a 6».
+- **«Colocar», nunca «poner»** (dueño, 9-dic-2026, en D1-I6.3, todas las versiones). Toda la familia va con «colocar».
+  «la pone» → «la coloca», «se pone» → «se coloca», «Ponga» → «Coloque», «puesta» → «colocada», «Fácil de poner» →
+  «Fácil de colocar». También en los textos de las fotos. Solo quedan fuera las reseñas de clientes y las palabras
+  internas de los filtros. Los mensajes de WhatsApp tampoco llevan «:». Cada uno es una pregunta completa.
+  `npm run textos` marca las dos cosas.
+- **Nunca la cifra exacta de reseñas** (dueño, 9-dic-2026, todas las versiones). Se dice «más de 200 reseñas» (hay 238;
+  «más de 250» solo cuando de verdad pasen de 250). Nunca «238 reseñas», «Ver las 238 reseñas», «Viendo 12 de 238» ni
+  números en los filtros: las reseñas se ven de 10 en 10 o según el filtro, y una cifra exacta acaba sin coincidir.
+  Un producto con pocas reseñas propias lleva solo las estrellas, sin el número. La copia de la tienda en vivo no se
+  toca. `npm run textos` marca la cifra si está en una plantilla.
 - **Frases descartadas** (8-dic-2026, todas las versiones, también B): «sin obra» o «sin obras ni taladro»,
   «hecha en Los Mochis» y «vista en…». Los Mochis se menciona lo menos posible. Para Shark Tank, la frase aprobada
   en E es «Así como lo vio en Shark Tank México». Tampoco «para poner» ni «para ponerla»: mejor «para colocar»

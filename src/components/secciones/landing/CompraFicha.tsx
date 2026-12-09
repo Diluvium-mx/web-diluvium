@@ -51,8 +51,9 @@ function rango(medidas: string): [number, number] | null {
   return m ? [Number(m[1]), Number(m[2])] : null;
 }
 
-/** Diseño M4 que eligió el dueño (30-nov-2026): franja de color con la frase y, debajo, la foto con el detalle. */
-function Sello({ color, icono, frase, foto, contenida, children }: { color: string; icono: ReactNode; frase: string; foto: string; contenida: boolean; children: ReactNode }) {
+/** Diseño M4 que eligió el dueño (30-nov-2026): franja de color con la frase y, debajo, la foto con el detalle. También lo
+ *  usa la tabla de tamaños de la Portada de B1 al tocar un tamaño (PasosMedir, dueño 9-dic-2026). */
+export function Sello({ color, icono, frase, foto, contenida, children }: { color: string; icono: ReactNode; frase: string; foto: string; contenida: boolean; children: ReactNode }) {
   return (
     <div className="mt-2.5 overflow-hidden rounded-xl bg-white">
       <p className={`m-0 flex items-center gap-2 px-3 py-2 font-titulo text-[16px] leading-snug font-semibold text-white ${color}`}>
@@ -74,7 +75,7 @@ function Sello({ color, icono, frase, foto, contenida, children }: { color: stri
 const CLASE_BOTON_AZUL =
   "mt-2 flex min-h-12 w-full items-center justify-center rounded-xl bg-marino px-4 text-center font-titulo text-[16px] font-medium text-white hover:bg-marino/90";
 
-const IconoPalomita = () => (
+export const IconoPalomita = () => (
   <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" focusable="false">
     <path d="M5 12.5l4.5 4.5L19 7.5" className="medida-palomita" />
   </svg>

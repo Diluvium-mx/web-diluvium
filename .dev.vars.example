@@ -1,2 +1,7 @@
 # Llaves del Worker en esta Mac (wrangler las lee al probar con npm run cf:probar). Copiar a .dev.vars.
 PAYLOAD_SECRET=
+# Llave secreta de Turnstile. En esta Mac, la de prueba de Cloudflare que siempre pasa (la que siempre rechaza es
+# 2x0000000000000000000000000000000AA). La real se guarda en Cloudflare con npm run cf:turnstile, nunca aquí.
+# En esta Mac: la llave secreta de prueba de Cloudflare que siempre pasa (documentación de Turnstile,
+# sección «Testing»). En producción, la real con npm run cf:turnstile.
+TURNSTILE_SECRET_KEY=

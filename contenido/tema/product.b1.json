@@ -50,11 +50,11 @@
     "sold_text": "+2,000 vendidas",
     "heading": "",
     "subheading": "Evite el paso del agua durante lluvias intensas e inundaciones y proteja su entrada en minutos.",
-    "price_note": "Hasta 6 meses sin intereses con tarjeta de crédito",
+    "price_note": "**Envío gratis**, llega en 3 a 5 días\nHasta 6 meses sin intereses con tarjeta de crédito",
     "size_heading": "Elija su tamaño",
     "measure_text": "¿Cómo medir?",
     "helper_text": "¿Cuánto mide su entrada?",
-    "custom_text": "¿Su entrada mide más de {hasta} cm?🤔",
+    "custom_text": "¿Su entrada mide más de {hasta} cm? [icono-duda]",
     "custom_link_text": "",
     "custom_link": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
     "button_text": "Añadir al carrito",
@@ -71,10 +71,10 @@
     "fit_text": "Para su entrada de {cm} cm, la {tamano}",
     "wider_text": "Su entrada necesita una compuerta hecha a su medida",
     "wider_link_text": "Ver la hecha a la medida",
-    "narrower_text": "¿Su entrada mide {cm} cm?",
-    "narrower_link_text": "Revisar mi caso por WhatsApp",
+    "narrower_text": "Su entrada de {cm} cm es más angosta que nuestra compuerta más chica",
+    "narrower_link_text": "Sí, revisar mi caso por WhatsApp",
     "sold_out_text": "Agotado",
-    "whatsapp_button_text": "Pregúntenos por WhatsApp",
+    "whatsapp_button_text": "¿Dudas? Escríbanos por WhatsApp",
     "drag_hint": "← Arrastre la línea →",
     "sound_hint": "Toque para oír",
     "video_heading": "¿Cómo medir su entrada?",
@@ -93,7 +93,7 @@
     "mini_text": "Para su entrada, la Mini Compuerta",
     "mini_detail": "Su entrada es más angosta que la estándar. La Mini mide 30 cm de alto.",
     "mini_link_text": "Ver la Mini Compuerta",
-    "narrower_detail": "Es más angosta que nuestra compuerta más chica."
+    "narrower_detail": "¿Quiere que revisemos su caso?"
    },
    "bloques": [
     {
@@ -104,7 +104,7 @@
       "alt_before": "Entrada con costales de arena amontonados frente a la puerta",
       "label_before": "Antes con costales",
       "image_after": "/media/files/Despues_producto_b1_v2.jpg",
-      "alt_after": "La misma entrada con la compuerta Diluvium puesta",
+      "alt_after": "La misma entrada con la compuerta Diluvium colocada",
       "label_after": "Después con Diluvium",
       "focal_before": "50% 75%",
       "focal_after": "50% 75%",
@@ -296,12 +296,12 @@
    "ajustes": {
     "fondo": "blanco",
     "ola": "larga",
-    "heading": "Mire cómo se pone ==en minutos==",
+    "heading": "Mire cómo se coloca ==en minutos==",
     "text": "Del empaque a la puerta, y al final la prueba con agua.",
     "video": "/media/videos/e0b1071e2bbb46cd99b06fd9e2389483.HD-720p-1.6Mbps-46437998.mp4",
     "poster": "/media/videos/asi-se-pone-inicio.jpg",
-    "alt": "Video de cómo se pone la compuerta en una puerta y de la prueba con agua",
-    "play_text": "Ver cómo se pone"
+    "alt": "Video de cómo se coloca la compuerta en una puerta y de la prueba con agua",
+    "play_text": "Ver cómo se coloca"
    },
    "bloques": []
   },
@@ -342,7 +342,7 @@
       "image": "/media/arcads/aprobadas/b1-tira-centrada.jpg",
       "alt": "Rollo de tira de hule negra",
       "heading": "Tira de hule para el contorno",
-      "text": "Sella todo el contorno de la compuerta."
+      "text": "Evita que el agua se cuele por las orillas."
      }
     },
     {
@@ -374,19 +374,19 @@
     "fondo": "blanco",
     "ola": "corta",
     "heading": "{calificacion} de 5 {estrellas} Así quedó en casa de nuestros clientes",
-    "subheading": "Fotos reales de compuertas ya puestas. Vea cómo ajusta en entradas como la suya.",
+    "subheading": "Fotos reales de compuertas ya colocadas. Vea cómo ajusta en entradas como la suya.",
     "layout": "dos_columnas",
     "more_button": "Ver más",
-    "count_text": "{n} de {total} reseñas",
+    "count_text": "Más de 200 reseñas",
     "read_more_text": "… Mostrar más",
-    "viewer_title": "Reseña {n} de {total}",
+    "viewer_title": "Reseña {n}",
     "prev_button": "Anterior",
     "next_button": "Siguiente",
     "more_six_button": "Ver 6 más",
     "photo_blur": 35,
-    "invite_heading": "¿Ya tiene su compuerta Diluvium?",
-    "invite_text": "Cuéntenos cómo le fue, su reseña ayuda a otras familias.",
-    "invite_button": "Escribir mi reseña",
+    "invite_heading": "Su reseña ayuda a otras familias",
+    "invite_text": "¿Ya tiene su compuerta Diluvium?",
+    "invite_button": "Cuéntenos cómo le fue",
     "form_heading": "Escriba su reseña",
     "form_rating": "Su calificación",
     "form_comment": "Su comentario",
@@ -460,7 +460,7 @@
    "ajustes": {
     "fondo": "cielo",
     "ola": "capas",
-    "heading": "Preguntas ==frecuentes== 👇🏻",
+    "heading": "Preguntas ==frecuentes== [icono-abajo]",
     "text": "",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20pregunta%20antes%20de%20comprar%20mi%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
     "cards": true
@@ -479,7 +479,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Hay que perforar o hacer obra?",
-      "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puede quitar cuando quiera o dejarla puesta por meses.</p>"
+      "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puede quitar cuando quiera o dejarla colocada por meses.</p>"
      }
     },
     {
@@ -575,7 +575,7 @@
       "producto": "accesorio-plastilina-de-secado-rapido",
       "badge": "Accesorio",
       "heading": "Plastilina de secado rápido",
-      "text": "Sella las esquinas de abajo al poner la compuerta. Alcanza para 2 instalaciones.",
+      "text": "Sella las esquinas de abajo al colocar la compuerta. Alcanza para 2 instalaciones.",
       "image": "/media/arcads/aprobadas/b1-plastilina-centrada.jpg"
      }
     }
@@ -590,7 +590,7 @@
     "rating_text": "más de 200 reseñas",
     "button_text": "Elegir mi tamaño",
     "button_link": "#tamanos",
-    "whatsapp_text": "¿Tiene otra duda? Le contestamos por WhatsApp.",
+    "whatsapp_text": "¿Otra duda? Escríbala por WhatsApp.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20revis%C3%A9%20la%20p%C3%A1gina%20de%20la%20compuerta%20y%20todav%C3%ADa%20tengo%20una%20duda%2C%20%C2%BFme%20pueden%20ayudar%3F",
     "whatsapp_icon_end": true
    },

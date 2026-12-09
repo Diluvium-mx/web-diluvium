@@ -16,7 +16,8 @@
     "pages_heading": "Diluvium",
     "cart_label": "Carrito, {n} artículos",
     "help_title": "¿No sabe cuál necesita?",
-    "help_button": "Le ayudamos por WhatsApp",
+    "help_button": "Le decimos cuál por WhatsApp",
+    "help_message": "Hola, no sé qué tamaño de compuerta necesito para mi entrada, ¿me ayudan a elegirlo?",
     "help_image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png",
     "help_alt": "Empleado de Diluvium con polo azul atendiendo por WhatsApp desde su celular"
    },
@@ -239,8 +240,7 @@
      "tipo": "promise",
      "ajustes": {
       "icon": "reloj",
-      "heading": "Se pone en minutos",
-      "text": "En unos 10 minutos, con la llave que trae la caja."
+      "heading": "Se coloca en minutos"
      }
     },
     {
@@ -248,8 +248,7 @@
      "tipo": "promise",
      "ajustes": {
       "icon": "caja",
-      "heading": "Se quita y se guarda",
-      "text": "Pasa la lluvia, la quita en 5 minutos y la guarda para la próxima."
+      "heading": "Se quita y se guarda"
      }
     },
     {
@@ -257,8 +256,7 @@
      "tipo": "promise",
      "ajustes": {
       "icon": "medida",
-      "heading": "A la medida de su entrada",
-      "text": "Hay un tamaño para su puerta y, si es más ancha, se la hacemos a la medida."
+      "heading": "A la medida de su entrada"
      }
     },
     {
@@ -266,8 +264,7 @@
      "tipo": "promise",
      "ajustes": {
       "icon": "garantia",
-      "heading": "1 año de garantía",
-      "text": "Si algo falla, le ayudamos."
+      "heading": "1 año de garantía"
      }
     }
    ]
@@ -289,7 +286,7 @@
     "source": "Fuente AMIS, la Asociación Mexicana de Instituciones de Seguros. Informe de enero de 2026.",
     "source_label": "Ver de dónde sale este dato",
     "bridge": "¿Y si esta vez el agua se quedara afuera?",
-    "button_text": "Ver tamaños y precios",
+    "button_text": "Vea cómo dejarla afuera",
     "button_link": "/products/compuerta-anti-inundaciones"
    },
    "bloques": [
@@ -342,10 +339,9 @@
     "fondo": "gris",
     "heading": "Lo que dicen quienes ya la tienen",
     "compact": true,
-    "total_text": "{n} reseñas publicadas",
-    "more_button": "Ver más de las {n} reseñas",
+    "total_text": "más de 200 reseñas",
+    "more_button": "Ver más reseñas",
     "next_button": "Ver {n} reseñas más",
-    "viewing_text": "Está viendo {n} de {total}",
     "close_text": "Cerrar las reseñas",
     "read_more_text": "Leer completa",
     "read_less_text": "Leer menos"
@@ -358,7 +354,7 @@
    "ajustes": {
     "fondo": "blanco",
     "heading": "Cómo le acompañamos",
-    "text": "Desde que nos escribe hasta mucho después de que la pone, no está solo.",
+    "text": "Desde que nos escribe hasta mucho después de que la coloca, no está solo.",
     "image": "/media/files/Frame_719.jpg",
     "alt": "Luis, fundador de Diluvium, con una compuerta en la oficina",
     "focal": "62% 45%",
@@ -369,50 +365,40 @@
      "id": "step_escribe",
      "tipo": "step",
      "ajustes": {
-      "when": "Hoy",
       "icon": "mensaje",
-      "heading": "Nos escribe y le ayudamos a medir",
-      "text": "Por WhatsApp le decimos dónde medir y qué tamaño le queda."
+      "heading": "Nos escribe y le ayudamos a medir"
      }
     },
     {
      "id": "step_envia",
      "tipo": "step",
      "ajustes": {
-      "when": "Al confirmar su pedido",
       "icon": "caja",
-      "heading": "La enviamos",
-      "text": "La empacamos con todas sus piezas y sale a su domicilio."
+      "heading": "La enviamos"
      }
     },
     {
      "id": "step_llega",
      "tipo": "step",
      "ajustes": {
-      "when": "De 3 a 5 días hábiles",
       "icon": "envio",
-      "heading": "Le llega a su casa",
-      "text": "El envío es gratis a cualquier parte de México."
+      "heading": "Le llega a su casa"
      }
     },
     {
      "id": "step_pone",
      "tipo": "step",
      "ajustes": {
-      "when": "Cuando va a llover",
-      "icon": "reloj",
-      "heading": "La pone en minutos",
-      "text": "En unos 10 minutos, con la llave que viene en la caja."
+      "icon": "lluvia",
+      "heading": "Lista para la próxima lluvia"
      }
     },
     {
      "id": "step_garantia",
      "tipo": "step",
      "ajustes": {
-      "when": "Después",
       "icon": "garantia",
-      "heading": "1 año de garantía",
-      "text": "Si algo falla, nos escribe y le ayudamos a resolverlo."
+      "heading": "1 año de garantía"
      }
     }
    ]
@@ -422,7 +408,7 @@
    "tipo": "d-objeciones",
    "ajustes": {
     "fondo": "gris",
-    "heading": "Funciona aunque nunca haya puesto algo así"
+    "heading": "Funciona aunque nunca haya colocado algo así"
    },
    "bloques": [
     {
@@ -430,7 +416,7 @@
      "tipo": "objection",
      "ajustes": {
       "icon": "herramienta",
-      "heading": "Se pone fácil, aunque nunca haya instalado nada"
+      "heading": "Se coloca fácil, aunque nunca haya instalado nada"
      }
     },
     {
@@ -503,7 +489,6 @@
      "ajustes": {
       "name": "Mercado Libre",
       "image": "/media/files/idS7VeI30G_1772158270429.jpg",
-      "text": "Con reseñas de compradores reales.",
       "link": "https://articulo.mercadolibre.com.mx/MLM-1966051269-compuerta-anti-inundaciones-defensa-proteccion-contra-agua-_JM"
      }
     },
@@ -513,7 +498,6 @@
      "ajustes": {
       "name": "Amazon",
       "image": "/media/files/Amazon_icon-icons.com_66787.svg",
-      "text": "Si prefiere comprar ahí, también nos encuentra.",
       "link": "https://a.co/d/02c3Uywk"
      }
     },
@@ -588,17 +572,16 @@
    "ajustes": {
     "fondo": "blanco",
     "heading": "Hable con una persona",
-    "text": "¿Tiene una duda? Le contesta alguien del equipo de Diluvium, no un robot.",
-    "image": "/media/files/oficina.jpg",
-    "alt": "El equipo de Diluvium trabajando en su oficina",
+    "image": "/media/arcads/aprobadas/g22-contacto-empleado-lentes-telefono.webp",
+    "alt": "Empleado de Diluvium atendiendo a un cliente por teléfono en la oficina",
     "focal": "50% 50%",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, quiero hablar con una persona de Diluvium, ¿me pueden ayudar con mi compuerta?",
-    "whatsapp_text": "Escribir por WhatsApp",
+    "whatsapp_text": "Escríbanos su duda por WhatsApp",
     "phone_link": "tel:+526682419579",
     "phone_text": "Llamar al (668) 241 9579",
     "hours_heading": "Horario",
-    "hours": "Lunes a viernes de 9 a 6. Sábado de 9 a 1."
+    "hours": "Lunes a viernes de 9:00 AM a 6:00 PM\nSábado de 9:00 AM a 1:00 PM"
    },
    "bloques": [
     {
@@ -634,7 +617,7 @@
     "heading": "Esté listo antes de que empiecen las lluvias",
     "text": "La temporada de lluvias vuelve cada año. Pídala hoy y la tiene en 3 a 5 días.",
     "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
-    "alt": "Puerta roja con marco de cantera y la compuerta Diluvium puesta",
+    "alt": "Puerta roja con marco de cantera y la compuerta Diluvium colocada",
     "button_text": "Proteger ahora",
     "button_link": "/products/compuerta-anti-inundaciones",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
@@ -812,7 +795,8 @@
    "ajustes": {
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, vi su página, ¿me pueden dar información sobre la compuerta anti-inundaciones?",
-    "whatsapp_text": "¿Dudas? Escríbanos"
+    "whatsapp_text": "¿Dudas? Escríbanos",
+    "hide_until_scroll": true
    },
    "bloques": []
   }

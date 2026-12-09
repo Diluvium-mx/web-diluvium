@@ -27,6 +27,7 @@ import { AjustesTema, CarruselResenas, DatosGoogle, Fuentes, Menus } from "./pay
 import { Correos } from "./payload/correos";
 import { AjustesVenta, Descuentos, Pedidos } from "./payload/pedidos";
 import { Mensajes, Suscriptores } from "./payload/formularios";
+import { Intentos } from "./payload/seguridad";
 
 const carpeta = path.dirname(fileURLToPath(import.meta.url));
 
@@ -58,7 +59,7 @@ export default buildConfig({
     },
   },
   i18n: { supportedLanguages: { es }, fallbackLanguage: "es" },
-  collections: [Pedidos, Descuentos, Mensajes, Suscriptores, Correos, Productos, Resenas, Colecciones, Plantillas, Paginas, Politicas, Articulos, FichasSeo, Medios, Usuarios],
+  collections: [Pedidos, Descuentos, Mensajes, Suscriptores, Correos, Productos, Resenas, Colecciones, Plantillas, Paginas, Politicas, Articulos, FichasSeo, Medios, Usuarios, Intentos],
   globals: [AjustesVenta, Menus, CarruselResenas, AjustesTema, DatosGoogle, Fuentes],
   secret: process.env.PAYLOAD_SECRET,
   // D1 no deja que Payload copie la estructura solo («push»): las tablas se crean con migraciones (src/migrations,

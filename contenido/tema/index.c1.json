@@ -11,7 +11,7 @@
     "phone_text": "Llámenos al (668) 241 9579",
     "menu_text": "Menú",
     "offer_text": "Envío gratis a todo México y hasta 6 meses sin intereses",
-    "help_text": "Le contesta una persona del equipo",
+    "help_text": "",
     "help_button": "Escríbanos por WhatsApp",
     "help_image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png"
    },
@@ -178,7 +178,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/arcads/aprobadas/c1-portada-fila1-puerta-herreria-4x5.jpg",
-      "alt": "Puerta de herrería con la compuerta Diluvium puesta en la entrada"
+      "alt": "Puerta de herrería con la compuerta Diluvium colocada en la entrada"
      }
     },
     {
@@ -186,7 +186,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/files/Frame697.jpg",
-      "alt": "Compuerta puesta en una entrada con agua afuera"
+      "alt": "Compuerta colocada en una entrada con agua afuera"
      }
     },
     {
@@ -194,7 +194,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/editor/2026-11-23-whatsapp-image-2025-09-25-at-11-13-16-a-m-7cyk.jpg",
-      "alt": "Compuerta puesta en la entrada de una casa con macetas"
+      "alt": "Compuerta colocada en la entrada de una casa con macetas"
      }
     },
     {
@@ -202,7 +202,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/files/Despues_producto_b1_v2.jpg",
-      "alt": "Compuerta puesta en una puerta de herrería"
+      "alt": "Compuerta colocada en una puerta de herrería"
      }
     },
     {
@@ -210,7 +210,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/files/Frame_629.jpg",
-      "alt": "Compuerta puesta en una puerta de herrería blanca"
+      "alt": "Compuerta colocada en una puerta de herrería blanca"
      }
     },
     {
@@ -218,7 +218,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/files/Frame_734.jpg",
-      "alt": "Compuerta puesta en una puerta de madera con vitrales"
+      "alt": "Compuerta colocada en una puerta de madera con vitrales"
      }
     },
     {
@@ -226,7 +226,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/files/Despues_1.jpg",
-      "alt": "Compuerta puesta en una puerta doble de madera"
+      "alt": "Compuerta colocada en una puerta doble de madera"
      }
     },
     {
@@ -234,7 +234,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/files/Hero_2.jpg",
-      "alt": "Compuerta puesta en una puerta de madera con vidrio"
+      "alt": "Compuerta colocada en una puerta de madera con vidrio"
      }
     },
     {
@@ -242,7 +242,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
-      "alt": "Compuerta puesta en una puerta doble de vidrio"
+      "alt": "Compuerta colocada en una puerta doble de vidrio"
      }
     },
     {
@@ -291,7 +291,7 @@
      "tipo": "image",
      "ajustes": {
       "image": "/media/arcads/aprobadas/c1-portada-fila15-puerta-roja-4x5.jpg",
-      "alt": "Compuerta Diluvium puesta en una puerta roja"
+      "alt": "Compuerta Diluvium colocada en una puerta roja"
      }
     }
    ]
@@ -303,19 +303,35 @@
     "fondo": "blanco",
     "subheading": "",
     "heading": "Una sola lluvia fuerte puede costarle ==años de esfuerzo==",
-    "image": "/media/arcads/aprobadas/g10-nosotros-despues-inundacion.webp",
-    "alt": "Sala y comedor de una casa después de una inundación, con lodo en el piso y los muebles amontonados",
+    "image": "/media/arcads/aprobadas/p1-c-casas-calle-inundada-real.webp",
+    "alt": "Calle de casas blancas inundada, con el agua hasta las puertas",
     "stat": "157 mil pesos",
     "stat_text": "Pagaron en promedio las aseguradoras por cada casa dañada en las lluvias de octubre de 2025.",
     "stat_source": "AMIS (Asociación Mexicana de Instituciones de Seguros), informe de enero de 2026."
    },
    "bloques": [
     {
-     "id": "foto_calle",
+     "id": "foto_2",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/arcads/aprobadas/g11-blog-calle-inundada.webp",
-      "alt": "Calle de casas con el agua de la inundación hasta las banquetas"
+      "image": "/media/arcads/aprobadas/p2-c-lodo-dentro-de-casa-real.webp",
+      "alt": "Lodo dentro de una casa después de la inundación, con los muebles arruinados"
+     }
+    },
+    {
+     "id": "foto_3",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/p3-c-avenida-inundada-real.webp",
+      "alt": "Avenida con palmeras inundada y carros pasando por el agua"
+     }
+    },
+    {
+     "id": "foto_4",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/p4-c-sala-al-dia-siguiente-real.webp",
+      "alt": "Sala al día siguiente de la inundación, con lodo en el piso y los muebles amontonados"
      }
     }
    ]
@@ -385,7 +401,7 @@
      "tipo": "slide",
      "ajustes": {
       "image": "/media/arcads/aprobadas/g03-c1-paso2-gira-gato-adentro.webp",
-      "alt": "Desde adentro, una mano gira el gato de la compuerta puesta en la puerta",
+      "alt": "Desde adentro, una mano gira el gato de la compuerta colocada en la puerta",
       "heading": "La coloca en minutos"
      }
     },
@@ -394,7 +410,7 @@
      "tipo": "slide",
      "ajustes": {
       "image": "/media/arcads/aprobadas/g04-c1-paso3-agua-afuera-real.webp",
-      "alt": "La compuerta puesta en la puerta. Afuera el patio inundado y adentro el piso seco",
+      "alt": "La compuerta colocada en la puerta. Afuera el patio inundado y adentro el piso seco",
       "heading": "El agua se queda afuera"
      }
     },
@@ -449,7 +465,7 @@
      "id": "row_rapida",
      "tipo": "row",
      "ajustes": {
-      "text": "Se pone rápido",
+      "text": "Se coloca rápido",
       "diluvium": "si",
       "op_1": "no",
       "op_2": "no"
@@ -501,7 +517,7 @@
      "tipo": "place",
      "ajustes": {
       "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
-      "alt": "Puerta roja con marco de cantera y la compuerta Diluvium puesta",
+      "alt": "Puerta roja con marco de cantera y la compuerta Diluvium colocada",
       "heading": "",
       "text": "La puerta de la calle o la del patio",
       "focal": "50% 50%"
@@ -512,7 +528,7 @@
      "tipo": "place",
      "ajustes": {
       "image": "/media/resenas/MXNiZTJkAA-card-small.jpeg",
-      "alt": "Cochera de un cliente con la compuerta Diluvium puesta en toda la entrada",
+      "alt": "Cochera de un cliente con la compuerta Diluvium colocada en toda la entrada",
       "heading": "",
       "text": "Cocheras de hasta 2.5 m de ancho",
       "focal": "50% 60%"
@@ -523,7 +539,7 @@
      "tipo": "place",
      "ajustes": {
       "image": "/media/resenas/fGEWjtz7Cm-card-small.jpg",
-      "alt": "Entrada de un negocio con la compuerta Diluvium puesta",
+      "alt": "Entrada de un negocio con la compuerta Diluvium colocada",
       "heading": "",
       "text": "Su mercancía, a salvo del agua",
       "focal": "50% 60%"
@@ -536,24 +552,25 @@
    "tipo": "c-resenas",
    "ajustes": {
     "fondo": "claro",
-    "heading": "Familias que ya ==duermen tranquilas==",
-    "rating_text": "{total} reseñas publicadas",
+    "heading": "No necesita confiar en nosotros. ==Confíe en ellos.==",
+    "rating_text": "más de 200 reseñas",
     "topics_text": "Lo que más dicen",
     "all_text": "Todas",
-    "more_button": "Ver 10 reseñas más de {n}",
+    "more_button": "Ver 10 reseñas más",
     "read_more_text": "Ver más",
-    "viewer_title": "Reseña {n} de {total}",
+    "viewer_title": "Reseña {n}",
     "prev_button": "Anterior",
     "next_button": "Siguiente",
     "close_text": "Cerrar",
-    "subheading": ""
+    "subheading": "",
+    "logos_text": "Empresas que ya la usan"
    },
    "bloques": [
     {
      "id": "tema_1",
      "tipo": "topic",
      "ajustes": {
-      "text": "Fácil de poner",
+      "text": "Fácil de colocar",
       "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
      }
     },
@@ -596,25 +613,14 @@
       "text": "Buen servicio",
       "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
      }
-    }
-   ]
-  },
-  {
-   "id": "c_testimonios_portada",
-   "tipo": "c-testimonios",
-   "ajustes": {
-    "fondo": "claro",
-    "heading": "No necesita confiar en nosotros. ==Confíe en ellos.==",
-    "logos_text": "Empresas que ya la usan",
-    "mano": "3"
-   },
-   "bloques": [
+    },
     {
      "id": "video_46333397",
      "tipo": "video",
      "ajustes": {
       "video": "/media/videos/0f6dc8a163ee49a7880a0d90cfe862be.HD-720p-1.6Mbps-46333397.mp4",
-      "poster": "/media/files/Test_1.jpg"
+      "poster": "/media/files/Test_1.jpg",
+      "duration": "0:19"
      }
     },
     {
@@ -622,7 +628,8 @@
      "tipo": "video",
      "ajustes": {
       "video": "/media/videos/c011eef2f77343ed839a881cc647a8ca.HD-720p-1.6Mbps-46333407.mp4",
-      "poster": "/media/files/Test_2.jpg"
+      "poster": "/media/files/Test_2.jpg",
+      "duration": "0:21"
      }
     },
     {
@@ -630,7 +637,8 @@
      "tipo": "video",
      "ajustes": {
       "video": "/media/videos/72c11467886c4b328a8807c9502702be.HD-720p-1.6Mbps-46333409.mp4",
-      "poster": "/media/files/Test_3.jpg"
+      "poster": "/media/files/Test_3.jpg",
+      "duration": "0:38"
      }
     },
     {
@@ -638,7 +646,71 @@
      "tipo": "video",
      "ajustes": {
       "video": "/media/videos/e361640d2ee54fbdb28ca721aa765879.HD-720p-1.6Mbps-46333749.mp4",
-      "poster": "/media/files/Test_4.jpg"
+      "poster": "/media/files/Test_4.jpg",
+      "duration": "0:15"
+     }
+    },
+    {
+     "id": "video_cliente-5",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/admin/resenas-c/cliente-5.mp4",
+      "poster": "/media/admin/resenas-c/cliente-5.jpg",
+      "duration": "0:41"
+     }
+    },
+    {
+     "id": "video_cliente-6",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/admin/resenas-c/cliente-6.mp4",
+      "poster": "/media/admin/resenas-c/cliente-6.jpg",
+      "duration": "0:08"
+     }
+    },
+    {
+     "id": "video_cliente-7",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/admin/resenas-c/cliente-7.mp4",
+      "poster": "/media/admin/resenas-c/cliente-7.jpg",
+      "duration": "0:13"
+     }
+    },
+    {
+     "id": "video_cliente-8",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/admin/resenas-c/cliente-8.mp4",
+      "poster": "/media/admin/resenas-c/cliente-8.jpg",
+      "duration": "0:13"
+     }
+    },
+    {
+     "id": "video_cliente-9",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/admin/resenas-c/cliente-9.mp4",
+      "poster": "/media/admin/resenas-c/cliente-9.jpg",
+      "duration": "0:11"
+     }
+    },
+    {
+     "id": "video_cliente-10",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/admin/resenas-c/cliente-10.mp4",
+      "poster": "/media/admin/resenas-c/cliente-10.jpg",
+      "duration": "0:23"
+     }
+    },
+    {
+     "id": "video_cliente-11",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/admin/resenas-c/cliente-11.mp4",
+      "poster": "/media/admin/resenas-c/cliente-11.jpg",
+      "duration": "0:17"
      }
     },
     {
@@ -785,7 +857,7 @@
     "other_text": "",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
-    "whatsapp_text": "Escríbanos por WhatsApp"
+    "whatsapp_text": "Escríbala por WhatsApp"
    },
    "bloques": [
     {
@@ -801,7 +873,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Hay que perforar o modificar mi entrada?",
-      "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puede quitar cuando quiera o dejarla puesta por meses.</p>"
+      "description": "<p>No. La entrada se queda tal como está, porque la compuerta se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y la puede quitar cuando quiera o dejarla colocada por meses.</p>"
      }
     },
     {

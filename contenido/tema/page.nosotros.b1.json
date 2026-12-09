@@ -90,7 +90,7 @@
       "heading": "Cada hogar protegido cuenta",
       "text": "Desde el principio, este proyecto significó mucho más que vender un producto. Nos motivaba la idea de ayudar a las personas a protegerse de un problema que afecta miles de hogares y negocios cada año.\n\nLas inundaciones son el desastre natural que más pérdidas económicas genera a nivel mundial, y sabemos que no podemos resolver el problema de la noche a la mañana.\n\nPero cada hogar protegido es una familia que duerme tranquila cuando llueve. Cada negocio que se salva de una inundación es un emprendedor que protege su inversión. **Y eso, para nosotros, ya es hacer una diferencia.**",
       "image": "/media/files/Frame697.jpg",
-      "alt": "Compuerta Diluvium puesta en una entrada mientras el agua sube afuera"
+      "alt": "Compuerta Diluvium colocada en una entrada mientras el agua sube afuera"
      }
     },
     {
@@ -114,7 +114,7 @@
     "ola": "larga",
     "ola_espejo": true,
     "subheading": "También hemos tenido",
-    "heading": "🏆 Reconocimientos y premios",
+    "heading": "[icono-trofeo] Reconocimientos y premios",
     "text": "Nuestro esfuerzo ha sido reconocido en varias ocasiones, lo que nos motiva a seguir creciendo."
    },
    "bloques": [
@@ -145,7 +145,7 @@
      "tipo": "award",
      "ajustes": {
       "image": "/media/files/480881100_1042952801187486_2810394445159684620_n_1.jpg",
-      "alt": "Premio Acelera y Envía 2023, primer lugar: Diluvium",
+      "alt": "Premio Acelera y Envía 2023, primer lugar para Diluvium",
       "heading": "Ganador del premio «Acelera y Envía»",
       "text": "Elaborado por Wortev y Estafeta"
      }
@@ -231,7 +231,7 @@
     "rating_text": "más de 200 reseñas",
     "button_text": "Proteger mi casa",
     "button_link": "/products/compuerta-anti-inundaciones",
-    "whatsapp_text": "¿Tiene otra duda? Le contestamos por WhatsApp.",
+    "whatsapp_text": "¿Otra duda? Escríbala por WhatsApp.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20le%C3%AD%20su%20historia%20en%20la%20p%C3%A1gina%2C%20%C2%BFme%20pueden%20dar%20informaci%C3%B3n%20sobre%20la%20compuerta%3F",
     "whatsapp_icon_end": true
    },

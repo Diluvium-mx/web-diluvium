@@ -19,7 +19,7 @@ const PREGUNTAS = [
   "¿Cómo se instala?",
   "¿Hay que perforar o hacer obra?",
   "¿Y si mi piso o mi marco están chuecos?",
-  "¿Puedo cerrar la puerta con la compuerta puesta?",
+  "¿Puedo cerrar la puerta con la compuerta colocada?",
   "¿Cuánto dura? ¿Se puede usar varias veces?",
   "¿Cuánto tarda en llegar?",
   "¿Tienen meses sin intereses?",
@@ -34,14 +34,14 @@ const BENEFICIOS = [
     alt: "Agua de la calle detenida por la compuerta en la entrada",
   },
   {
-    titulo: "Se pone sin perforar",
-    texto: "Se ajusta a presión con su gato mecánico. Se pone en unos 10 minutos y se quita en 5.",
+    titulo: "Se coloca sin perforar",
+    texto: "Se ajusta a presión con su gato mecánico. Se coloca en unos 10 minutos y se quita en 5.",
     foto: "/media/arcads/aprobadas/tipoD-5-tira-dos-lados-casa-verde.webp",
     alt: "Compuerta ajustada entre los dos lados del marco de la puerta",
   },
   {
     titulo: "La usa de 5 a 7 años",
-    texto: "Se quita cuando pasa la lluvia, se guarda y la vuelve a poner en la siguiente.",
+    texto: "Se quita cuando pasa la lluvia, se guarda y la vuelve a colocar en la siguiente.",
     foto: "/media/arcads/aprobadas/g05-c1-paso4-la-guarda.webp",
     alt: "Compuerta guardada después de la lluvia",
   },
@@ -107,7 +107,7 @@ export function FichaG({ producto, selector, fondo = "hoy" }: { producto: Produc
                 <li key={f.src} className={`relative aspect-square w-[86%] shrink-0 snap-center overflow-hidden rounded-xl bg-niebla lg:w-auto ${i === 0 ? "lg:col-span-2" : ""}`}>
                   <Image
                     src={f.src}
-                    alt={i === 0 ? "Compuerta Anti-Inundaciones puesta en una puerta" : `${f.alt}, foto ${i + 1}`}
+                    alt={i === 0 ? "Compuerta Anti-Inundaciones colocada en una puerta" : `${f.alt}, foto ${i + 1}`}
                     fill
                     priority={i === 0}
                     sizes={i === 0 ? "(min-width: 1024px) 700px, 86vw" : "(min-width: 1024px) 345px, 86vw"}
@@ -127,7 +127,7 @@ export function FichaG({ producto, selector, fondo = "hoy" }: { producto: Produc
               <a href="#resenas" className="flex items-center gap-2 text-[16px] font-semibold text-tinta underline-offset-4 hover:underline">
                 <strong className="font-extrabold">{nota.numero}</strong>
                 <Estrellas className="size-[18px]" />
-                <span>{nota.total} reseñas</span>
+                <span>más de 200 reseñas</span>
               </a>
               <VentanaSharkTank {...SHARK} etiqueta="Ver a Diluvium en Shark Tank México" className="flex cursor-pointer items-center gap-2 py-1">
                 <Image src="/media/files/SHARK_TANK_LOGO.png" alt="" width={74} height={32} className="h-7 w-auto" />
@@ -233,7 +233,7 @@ export function FichaG({ producto, selector, fondo = "hoy" }: { producto: Produc
           <div className="marco-version grid items-center gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
             <div>
               <h2 id="g-video" className="m-0 max-w-[14ch] font-titulo text-[28px] leading-[1.12] font-extrabold text-marino-hondo sm:text-[36px]">
-                Véala puesta en un minuto
+                Véala colocada en un minuto
               </h2>
               <p className="m-0 mt-3 max-w-[36ch] text-[18px] leading-7 text-texto-suave">Así se coloca en una entrada de verdad, sin herramientas especiales.</p>
             </div>
@@ -246,7 +246,7 @@ export function FichaG({ producto, selector, fondo = "hoy" }: { producto: Produc
 
       <section id="resenas" aria-label="Reseñas" className="scroll-mt-20 py-14 lg:py-20">
         <div className="marco-version">
-          <ResenasProducto producto={producto} />
+          <ResenasProducto producto={producto} sinCifras />
         </div>
       </section>
 

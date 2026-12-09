@@ -155,13 +155,13 @@
     "fondo": "blanco",
     "subheading": "",
     "heading": "Lo que dicen quienes la pidieron a su medida",
-    "rating_text": "{total} reseñas publicadas",
+    "rating_text": "más de 200 reseñas",
     "topics_text": "Lo que más dicen",
     "all_text": "Todas",
-    "more_button": "Ver 10 reseñas más de {n}",
+    "more_button": "Ver 10 reseñas más",
     "read_more_text": "Ver más",
     "product_filter": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
-    "viewer_title": "Reseña {n} de {total}",
+    "viewer_title": "Reseña {n}",
     "prev_button": "Anterior",
     "next_button": "Siguiente",
     "close_text": "Cerrar"
@@ -171,7 +171,7 @@
      "id": "tema_1",
      "tipo": "topic",
      "ajustes": {
-      "text": "Fácil de poner",
+      "text": "Fácil de colocar",
       "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
      }
     },
@@ -280,7 +280,7 @@
     "other_text": "",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
-    "whatsapp_text": "Preguntar por WhatsApp"
+    "whatsapp_text": "Escríbala por WhatsApp"
    },
    "bloques": [
     {

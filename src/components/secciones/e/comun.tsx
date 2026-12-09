@@ -38,10 +38,15 @@ export function mensualidad(precio: number, meses = 6): string {
   return Number.isInteger(m) ? pesos(m) : `$${m.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-/** Como «rellenar» de las versiones y además {resenas} (cuántas reseñas hay) y {mensual} (el pago de cada mes). */
+/** Regla del dueño (9-dic-2026): nunca la cifra exacta de reseñas. «más de 200» (238 hoy); sube de 50 en 50 solo cuando
+ *  de verdad pasan (251 → «más de 250»). */
+export const masDeResenas = (n = totalResenas()) => `más de ${Math.max(0, Math.floor((n - 1) / 50) * 50)}`;
+
+/** Como «rellenar» de las versiones y además {resenas} («más de 200», nunca la cifra exacta) y {mensual} (el pago de cada
+ *  mes). */
 export function rellenarE(t: string, venta: DatosVenta | null = datosVenta()): string {
   return rellenar(t, venta)
-    .replaceAll("{resenas}", String(totalResenas()))
+    .replaceAll("{resenas}", masDeResenas())
     .replaceAll("{mensual}", venta ? mensualidad(venta.precio) : "{mensual}");
 }
 

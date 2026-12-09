@@ -72,7 +72,7 @@ export function ResenasCortasDCliente({ resenas, textos, inicio = 3, paso = 10 }
         })}
       </ul>
       <div className="mt-6 flex flex-col items-center gap-3 text-center">
-        {vistas > inicio && <p className="m-0 text-[17px] text-[#4a5568]">{textos.viendo.replace("{n}", String(Math.min(vistas, total))).replace("{total}", String(total))}</p>}
+        {vistas > inicio && textos.viendo && <p className="m-0 text-[17px] text-[#4a5568]">{textos.viendo.replace("{n}", String(Math.min(vistas, total))).replace("{total}", String(total))}</p>}
         {quedan > 0 && (
           <button type="button" onClick={() => setVistas((v) => Math.min(total, v + paso))} data-evento="ver_resenas" className={BOTON_D_MARINO}>
             {vistas === inicio ? textos.verTodas.replace("{n}", String(total)) : textos.verMas.replace("{n}", String(Math.min(paso, quedan)))}

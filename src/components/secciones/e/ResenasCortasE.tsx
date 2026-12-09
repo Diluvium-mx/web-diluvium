@@ -30,7 +30,7 @@ export function ResenasCortasE({ seccion }: PropsSeccion) {
           {lista.map(({ b, r }) => (
             <li key={b.id} data-pieza={b.id} className={`${TARJETA_E} grid grid-cols-[112px_minmax(0,1fr)] overflow-hidden md:flex md:flex-col`}>
               <div className="relative min-h-[150px] bg-[#e6eaef] md:aspect-[4/3] md:min-h-0">
-                <Image src={texto(b.ajustes, "photo")} alt={`Compuerta de ${r!.nombre} puesta en su entrada`} fill sizes="(min-width: 768px) 380px, 112px" className="object-cover" />
+                <Image src={texto(b.ajustes, "photo")} alt={`Compuerta de ${r!.nombre} colocada en su entrada`} fill sizes="(min-width: 768px) 380px, 112px" className="object-cover" />
               </div>
               <figure className="m-0 flex flex-1 flex-col p-3.5 md:p-5">
                 <EstrellasE n={Number(r!.calificacion)} className="size-[18px]" />

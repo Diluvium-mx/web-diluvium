@@ -303,10 +303,6 @@
   1024,
   768
  ],
- "/media/arcads/aprobadas/g21-nosotros-empleado-escritorio.webp": [
-  1920,
-  1072
- ],
  "/media/arcads/aprobadas/g21-nosotros-empleado-lentes-escritorio.webp": [
   1920,
   1072
@@ -323,13 +319,25 @@
   1217,
   941
  ],
- "/media/arcads/aprobadas/g24-empleado-40-c-sin-fondo.png": [
-  1405,
-  1003
- ],
  "/media/arcads/aprobadas/nosotros-prueba-lodo-6736.jpg": [
   1200,
   900
+ ],
+ "/media/arcads/aprobadas/p1-c-casas-calle-inundada-real.webp": [
+  1920,
+  1072
+ ],
+ "/media/arcads/aprobadas/p2-c-lodo-dentro-de-casa-real.webp": [
+  1920,
+  1072
+ ],
+ "/media/arcads/aprobadas/p3-c-avenida-inundada-real.webp": [
+  1920,
+  1072
+ ],
+ "/media/arcads/aprobadas/p4-c-sala-al-dia-siguiente-real.webp": [
+  1920,
+  1072
  ],
  "/media/arcads/aprobadas/recorte-compuerta.png": [
   600,
@@ -2018,6 +2026,10 @@
  "/media/versiones/d-plastilina-sombra.jpg": [
   800,
   800
+ ],
+ "/media/versiones/e/logo-compuerta.png": [
+  2000,
+  561
  ],
  "/media/versiones/portada-a.webp": [
   390,

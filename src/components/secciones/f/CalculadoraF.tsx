@@ -5,12 +5,15 @@
 
 import type { PropsSeccion } from "../registro";
 import { numero, texto } from "@/lib/contenido";
-import { datosVenta, tx } from "../landing/datos";
-import { claseFondoF, rellenarF, TituloF } from "./comun";
+import { datosVenta, PRODUCTO_PRINCIPAL, tx } from "../landing/datos";
+import { claseFondoF, rellenarF, soloOtroProducto, TituloF } from "./comun";
 import { CalculadoraFCliente } from "./CalculadoraFCliente";
 
-export function CalculadoraF({ seccion }: PropsSeccion) {
+export function CalculadoraF({ seccion, producto }: PropsSeccion) {
   const a = seccion.ajustes;
+  // En la ficha (dueño, 9-dic-2026: la portada es la empresa) sale solo en el producto de «producto» o, si la plantilla
+  // no lo trae, en la compuerta.
+  if (soloOtroProducto({ producto: texto(a, "producto") || PRODUCTO_PRINCIPAL }, producto)) return null;
   const t = (clave: string) => rellenarF(texto(a, clave));
   const precio = datosVenta()?.precio ?? 0;
   return (

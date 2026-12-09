@@ -4,7 +4,7 @@
 //   - letra de 18 px para leer y títulos grandes; etiquetas sin mayúsculas forzadas;
 //   - botones de 60 px de alto, a todo lo ancho en el celular;
 //   - nada que se mueva solo ni que haya que arrastrar con precisión;
-//   - WhatsApp y teléfono siempre a la mano (te contesta una persona).
+//   - WhatsApp y teléfono siempre a la mano.
 // Se le habla de «tú» (dueño, 25-nov-2026). Formas de pago: las mismas de B (tarjeta de crédito o débito con hasta 6
 // meses sin intereses, PayPal, y transferencia o depósito por WhatsApp); no hay pago contra entrega.
 

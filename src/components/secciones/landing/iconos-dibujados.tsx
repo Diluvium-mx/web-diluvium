@@ -80,9 +80,31 @@ export const DIBUJOS: Record<string, ReactNode> = {
       <path d="M5.5 9.5s1.5 1.6 1.5 2.6a1.5 1.5 0 0 1-3 0c0-1 1.5-2.6 1.5-2.6zM18.5 9.5s1.5 1.6 1.5 2.6a1.5 1.5 0 0 1-3 0c0-1 1.5-2.6 1.5-2.6z" {...SUAVE} strokeWidth="1.5" />
     </>
   ),
+  // Los tres que van dentro de un texto en lugar de un emoji (dueño, 8-dic-2026; marca [icono-…] en formato.tsx).
+  abajo: (
+    <>
+      <circle cx="12" cy="12" r="10" {...SUAVE} />
+      <path d="M12 6.5v10.5M7.3 12.4l4.7 4.7 4.7-4.7" strokeWidth="2.4" />
+    </>
+  ),
+  duda: (
+    <>
+      <path d="M4.2 4.5h15.6c.94 0 1.7.76 1.7 1.7v9.6c0 .94-.76 1.7-1.7 1.7H10.5L6 21v-3.5H4.2c-.94 0-1.7-.76-1.7-1.7V6.2c0-.94.76-1.7 1.7-1.7z" {...SUAVE} />
+      <path d="M9.5 9.2a2.5 2.5 0 1 1 3.6 2.25c-.66.33-1.1.85-1.1 1.6v.25" strokeWidth="2.2" />
+      <circle cx="12" cy="15.4" r="1.2" fill="currentColor" stroke="none" />
+    </>
+  ),
+  trofeo: (
+    <>
+      <path d="M7 3.5h10v5.5a5 5 0 0 1-10 0z" {...SUAVE} />
+      <path d="M7 5.5H4.2v1.7a3.3 3.3 0 0 0 3.3 3.3M17 5.5h2.8v1.7a3.3 3.3 0 0 1-3.3 3.3M12 14v3.5" />
+      <path d="M8.5 17.5h7v3h-7z" {...SUAVE} fillOpacity={0.45} />
+      <path d="M10.4 7.2l1.6-1.2 1.6 1.2-.6 1.9h-2z" fill="currentColor" stroke="none" />
+    </>
+  ),
 };
 
-/** Uno de los íconos dibujados por su nombre (envio, meses, garantia, pago, reloj, agua, gota o coladera). */
+/** Uno de los íconos dibujados por su nombre (envio, meses, garantia, pago, reloj, agua, gota, coladera, abajo, duda o trofeo). */
 export function IconoDibujado({ nombre, className = "size-6" }: { nombre: string; className?: string }) {
   const dibujo = DIBUJOS[nombre];
   if (!dibujo) return null;

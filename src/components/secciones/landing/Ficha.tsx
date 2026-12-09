@@ -95,7 +95,7 @@ function ResenaCorta({ foto }: { foto: string }) {
   return (
     <figure className="m-0 mt-4 grid grid-cols-[64px_minmax(0,1fr)] gap-3 rounded-xl border border-linea p-3">
       <div className="relative size-16 overflow-hidden rounded-lg bg-niebla">
-        <Image src={foto} alt={`Compuerta de ${r.nombre} puesta en su entrada`} fill sizes="64px" className="object-cover" />
+        <Image src={foto} alt={`Compuerta de ${r.nombre} colocada en su entrada`} fill sizes="64px" className="object-cover" />
       </div>
       <div className="min-w-0">
         <span className="flex items-center gap-2">
@@ -129,6 +129,18 @@ function miniPara(nombre: string): { desde: number; enlace: string } | null {
     ?.variantes.map((v) => v.titulo.match(/\((\d+)\s*cm/)?.[1])
     .find(Boolean);
   return desde ? { desde: Number(desde), enlace: "/products/mini-compuerta" } : null;
+}
+
+/** La descripción del catálogo es la de la tienda de hoy (contenido/productos.json, que la copia de la tienda usa tal
+ *  cual). En B se lee de usted, sin «poner» y bien escrita (dueño, 9-dic-2026), así que se corrige solo aquí. */
+const CORRECCIONES: [string, string][] = [
+  ["Respuesto para tu compuerta", "Repuesto para su compuerta"],
+  ["antes de expanderla", "antes de expandirla"],
+  ["Recomendamos reponerla", "Recomendamos cambiarla"],
+];
+
+function corregirDescripcion(html: string): string {
+  return CORRECCIONES.reduce((h, [mal, bien]) => h.split(mal).join(bien), html);
 }
 
 export function FichaVersion({ seccion, producto }: PropsSeccion) {
@@ -232,7 +244,16 @@ export function FichaVersion({ seccion, producto }: PropsSeccion) {
               </span>
             )}
           </div>
-          {r("price_note") && <p className="m-0 mt-0.5 text-[15px] text-texto-suave">{formato(r("price_note"))}</p>}
+          {/* Cada renglón de la nota en su línea: arriba «Envío gratis, llega en 3 a 5 días» junto al precio, visible en la
+              primera pantalla del celular (revisión de ventas, dueño 9-dic-2026; cro.md P3), y abajo los meses. */}
+          {r("price_note")
+            .split("\n")
+            .filter((l) => l.trim())
+            .map((l, i) => (
+              <p key={i} className={`m-0 text-[15px] ${i === 0 ? "mt-0.5" : ""} ${l.includes("**") ? "text-marino" : "text-texto-suave"}`}>
+                {formato(l.trim())}
+              </p>
+            ))}
 
           {resena && <ResenaCorta foto={texto(resena.ajustes, "image")} />}
 
@@ -337,7 +358,7 @@ export function FichaVersion({ seccion, producto }: PropsSeccion) {
           {a.show_description === true && (buscarProducto(nombre)?.descripcionHtml ?? "").trim() && (
             <div className="mt-5 border-t border-linea pt-4">
               {r("description_heading") && <p className="m-0 mb-2 font-titulo text-[17px] font-medium">{formato(r("description_heading"))}</p>}
-              <div className="descripcion-version" dangerouslySetInnerHTML={{ __html: limpiarHtml(buscarProducto(nombre)?.descripcionHtml ?? "") }} />
+              <div className="descripcion-version" dangerouslySetInnerHTML={{ __html: limpiarHtml(corregirDescripcion(buscarProducto(nombre)?.descripcionHtml ?? "")) }} />
             </div>
           )}
 
@@ -354,7 +375,7 @@ export function FichaVersion({ seccion, producto }: PropsSeccion) {
                       target="_blank"
                       rel="noopener noreferrer"
                       data-evento="toca_marketplace"
-                      className="flex min-h-[68px] items-center justify-center gap-2.5 rounded-xl border-2 border-linea bg-white px-3 text-[16px] font-bold text-tinta hover:border-marino"
+                      className="flex min-h-[68px] items-center justify-center gap-2.5 rounded-xl border-2 border-linea bg-white px-3 text-[19px] font-bold text-tinta hover:border-marino"
                     >
                       {texto(t.ajustes, "image") && (
                         <picture className="block size-12 shrink-0 overflow-hidden">

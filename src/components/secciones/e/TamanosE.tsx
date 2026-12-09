@@ -50,9 +50,7 @@ export function TamanosE({ tamanos, textos }: { tamanos: Tamano[]; textos: { pis
               </a>
             )}
           </div>
-        ) : (
-          <p className="m-0 flex h-full min-h-14 items-center justify-center rounded-xl border-2 border-dashed border-[#9fb3c8] px-3 py-2.5 text-center text-[15px] leading-tight font-semibold text-[#4a5568]">{textos.pista}</p>
-        )}
+        ) : null /* Dueño, 8-dic-2026 (Mapa 316): el recuadro sale solo al tocar un tamaño; antes no dice nada. */}
       </li>
     </ul>
   );

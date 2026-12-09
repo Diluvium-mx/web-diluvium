@@ -5532,7 +5532,7 @@
     },
     {
      "clave": "price_note",
-     "tipo": "texto",
+     "tipo": "textoLargo",
      "etiqueta": "Nota del precio",
      "diseno": false
     },
@@ -7172,6 +7172,12 @@
      "diseno": false
     },
     {
+     "clave": "steps_button",
+     "tipo": "texto",
+     "etiqueta": "Ventana «¿Cómo medir?»: botón de los pasos",
+     "diseno": false
+    },
+    {
      "clave": "gate_height",
      "tipo": "numero",
      "etiqueta": "Alto de la compuerta en cm (para el dibujo)",
@@ -7698,6 +7704,12 @@
      "diseno": false
     },
     {
+     "clave": "logos_text",
+     "tipo": "texto",
+     "etiqueta": "Logos texto",
+     "diseno": false
+    },
+    {
      "clave": "show_bars",
      "tipo": "siNo",
      "etiqueta": "Mostrar las barras de estrellas",
@@ -7728,6 +7740,52 @@
        "tipo": "textoLargo",
        "etiqueta": "Palabras que cuentan para el tema (separadas por comas)",
        "diseno": false
+      }
+     ]
+    },
+    {
+     "tipo": "logo",
+     "slug": "s65-b01",
+     "dbName": "s65b01",
+     "etiqueta": "Logo",
+     "campos": [
+      {
+       "clave": "image",
+       "tipo": "imagen",
+       "etiqueta": "Imagen",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "diseno": false
+      }
+     ]
+    },
+    {
+     "tipo": "video",
+     "slug": "s65-b02",
+     "dbName": "s65b02",
+     "etiqueta": "Video",
+     "campos": [
+      {
+       "clave": "video",
+       "tipo": "video",
+       "etiqueta": "Video",
+       "diseno": false
+      },
+      {
+       "clave": "poster",
+       "tipo": "imagen",
+       "etiqueta": "Foto antes de reproducir",
+       "diseno": false
+      },
+      {
+       "clave": "duration",
+       "tipo": "texto",
+       "etiqueta": "Duration",
+       "diseno": true
       }
      ]
     }
@@ -8554,7 +8612,7 @@
     },
     {
      "clave": "alt",
-     "tipo": "textoLargo",
+     "tipo": "texto",
      "etiqueta": "Texto alternativo (para quien no ve la foto)",
      "diseno": false
     },
@@ -8634,12 +8692,6 @@
      "clave": "help_heading",
      "tipo": "texto",
      "etiqueta": "Recuadro de dudas: título",
-     "diseno": false
-    },
-    {
-     "clave": "help_text",
-     "tipo": "texto",
-     "etiqueta": "Recuadro de dudas: texto",
      "diseno": false
     },
     {
@@ -8758,7 +8810,7 @@
     },
     {
      "clave": "whatsapp_message",
-     "tipo": "textoLargo",
+     "tipo": "texto",
      "etiqueta": "Mensaje de WhatsApp debajo de la respuesta (vacío: sin enlace)",
      "diseno": false
     },
@@ -9129,12 +9181,6 @@
      "diseno": false
     },
     {
-     "clave": "other_text",
-     "tipo": "texto",
-     "etiqueta": "Other texto",
-     "diseno": false
-    },
-    {
      "clave": "whatsapp_link",
      "tipo": "texto",
      "etiqueta": "Enlace de WhatsApp",
@@ -9258,6 +9304,12 @@
      "clave": "help_button",
      "tipo": "texto",
      "etiqueta": "Menú: botón de WhatsApp junto al empleado",
+     "diseno": false
+    },
+    {
+     "clave": "help_message",
+     "tipo": "texto",
+     "etiqueta": "Help mensaje",
      "diseno": false
     },
     {
@@ -9554,6 +9606,12 @@
      "clave": "months_text",
      "tipo": "texto",
      "etiqueta": "Renglón de los meses sin intereses (vacío: no se muestra)",
+     "diseno": false
+    },
+    {
+     "clave": "measure_text",
+     "tipo": "texto",
+     "etiqueta": "Texto del enlace para medir («¿Cómo medir?» o dudas por WhatsApp)",
      "diseno": false
     },
     {
@@ -10261,12 +10319,6 @@
      "diseno": false
     },
     {
-     "clave": "viewing_text",
-     "tipo": "texto",
-     "etiqueta": "Viewing texto",
-     "diseno": false
-    },
-    {
      "clave": "close_text",
      "tipo": "texto",
      "etiqueta": "Galería: botón «Cerrar»",
@@ -10715,7 +10767,7 @@
     },
     {
      "clave": "text",
-     "tipo": "textoLargo",
+     "tipo": "texto",
      "etiqueta": "Texto",
      "diseno": false
     },
@@ -15231,7 +15283,7 @@
     },
     {
      "clave": "alt",
-     "tipo": "textoLargo",
+     "tipo": "texto",
      "etiqueta": "Texto alternativo (para quien no ve la foto)",
      "diseno": false
     },
@@ -16135,80 +16187,6 @@
    ]
   },
   {
-   "tipo": "c-testimonios",
-   "slug": "c-testimonios",
-   "dbName": "s171",
-   "etiqueta": "c-testimonios",
-   "campos": [
-    {
-     "clave": "fondo",
-     "tipo": "texto",
-     "etiqueta": "Fondo (claro, blanco o noche)",
-     "diseno": false
-    },
-    {
-     "clave": "heading",
-     "tipo": "texto",
-     "etiqueta": "Título",
-     "diseno": false
-    },
-    {
-     "clave": "logos_text",
-     "tipo": "texto",
-     "etiqueta": "Logos texto",
-     "diseno": false
-    },
-    {
-     "clave": "mano",
-     "tipo": "texto",
-     "etiqueta": "Mano",
-     "diseno": false
-    }
-   ],
-   "bloques": [
-    {
-     "tipo": "logo",
-     "slug": "s171-b00",
-     "dbName": "s171b00",
-     "etiqueta": "Logo",
-     "campos": [
-      {
-       "clave": "image",
-       "tipo": "imagen",
-       "etiqueta": "Imagen",
-       "diseno": false
-      },
-      {
-       "clave": "alt",
-       "tipo": "texto",
-       "etiqueta": "Texto alternativo (para quien no ve la foto)",
-       "diseno": false
-      }
-     ]
-    },
-    {
-     "tipo": "video",
-     "slug": "s171-b01",
-     "dbName": "s171b01",
-     "etiqueta": "Video",
-     "campos": [
-      {
-       "clave": "video",
-       "tipo": "video",
-       "etiqueta": "Video",
-       "diseno": false
-      },
-      {
-       "clave": "poster",
-       "tipo": "imagen",
-       "etiqueta": "Foto antes de reproducir",
-       "diseno": false
-      }
-     ]
-    }
-   ]
-  },
-  {
    "tipo": "d-acompana",
    "slug": "d-acompana",
    "dbName": "s172",
@@ -16265,12 +16243,6 @@
      "etiqueta": "Paso",
      "campos": [
       {
-       "clave": "when",
-       "tipo": "texto",
-       "etiqueta": "Cuando",
-       "diseno": false
-      },
-      {
        "clave": "icon",
        "tipo": "texto",
        "etiqueta": "Ícono",
@@ -16280,12 +16252,6 @@
        "clave": "heading",
        "tipo": "texto",
        "etiqueta": "Título",
-       "diseno": false
-      },
-      {
-       "clave": "text",
-       "tipo": "texto",
-       "etiqueta": "Texto",
        "diseno": false
       }
      ]
@@ -16308,12 +16274,6 @@
      "clave": "heading",
      "tipo": "texto",
      "etiqueta": "Título",
-     "diseno": false
-    },
-    {
-     "clave": "text",
-     "tipo": "texto",
-     "etiqueta": "Texto",
      "diseno": false
     },
     {
@@ -16372,7 +16332,7 @@
     },
     {
      "clave": "hours",
-     "tipo": "texto",
+     "tipo": "textoLargo",
      "etiqueta": "Hours",
      "diseno": false
     }
@@ -16561,12 +16521,6 @@
        "diseno": false
       },
       {
-       "clave": "text",
-       "tipo": "texto",
-       "etiqueta": "Texto",
-       "diseno": false
-      },
-      {
        "clave": "link",
        "tipo": "textoLargo",
        "etiqueta": "Enlace",
@@ -16730,12 +16684,6 @@
        "clave": "heading",
        "tipo": "texto",
        "etiqueta": "Título",
-       "diseno": false
-      },
-      {
-       "clave": "text",
-       "tipo": "texto",
-       "etiqueta": "Texto",
        "diseno": false
       }
      ]
@@ -16980,39 +16928,9 @@
      "diseno": false
     },
     {
-     "clave": "cash_heading",
-     "tipo": "texto",
-     "etiqueta": "Cash título",
-     "diseno": false
-    },
-    {
-     "clave": "cash_text",
-     "tipo": "texto",
-     "etiqueta": "Cash texto",
-     "diseno": false
-    },
-    {
-     "clave": "months_heading",
-     "tipo": "texto",
-     "etiqueta": "Months título",
-     "diseno": false
-    },
-    {
-     "clave": "months_unit",
-     "tipo": "texto",
-     "etiqueta": "Months unit",
-     "diseno": false
-    },
-    {
      "clave": "months_text",
      "tipo": "texto",
      "etiqueta": "Renglón de los meses sin intereses (vacío: no se muestra)",
-     "diseno": false
-    },
-    {
-     "clave": "accept_text",
-     "tipo": "texto",
-     "etiqueta": "Accept texto",
      "diseno": false
     },
     {

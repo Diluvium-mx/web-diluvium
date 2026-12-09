@@ -6,7 +6,6 @@
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { marcaEditar, estiloFoto } from "@/lib/mapa";
-import { tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { AdornoF, claseFondoF, InsigniaF, oscuroF, rellenarF, soloOtroProducto, TituloF } from "./comun";
 import { EquipoFCliente } from "./EquipoFCliente";
@@ -25,7 +24,7 @@ export function EquipoF({ seccion, producto }: PropsSeccion) {
   const oscuro = oscuroF(fondo);
   return (
     <section data-seccion={seccion.tipo} id={seccion.id} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoF(fondo)} scroll-mt-28 py-14 md:py-20`}>
-      <AdornoF fondo={fondo} palabra={tx(a, "watermark", "caja")} />
+      <AdornoF fondo={fondo} />
       <div className="marco-version grid gap-9 lg:grid-cols-2 lg:items-center lg:gap-14">
         <EquipoFCliente
           foto={texto(a, "image")}
@@ -60,7 +59,7 @@ export function EquipoF({ seccion, producto }: PropsSeccion) {
               <InsigniaF nombre="garantia" className="size-10 bg-white" />
               <span className="leading-tight">
                 <strong className="block font-titulo text-[16px] text-[#0b2545]">{t("badge_heading")}</strong>
-                <span className="text-[15px] text-[#155eeb]">{t("badge_text")}</span>
+                {texto(a, "badge_text") && <span className="text-[15px] text-[#155eeb]">{t("badge_text")}</span>}
               </span>
             </div>
           )}

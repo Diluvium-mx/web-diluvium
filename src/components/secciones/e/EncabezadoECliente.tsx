@@ -63,7 +63,7 @@ export function EncabezadoECliente({
   oferta: string;
   enlaces: Enlace[];
   whatsapp: string;
-  ayuda: { titulo: string; boton: string; foto: string; alt: string };
+  ayuda: { titulo: string; boton: string; foto: string; alt: string; enlace?: string };
   textos: { menu: string; cerrar: string; whatsapp: string; whatsappMenu: string; productos: string; ayuda: string; carrito: string };
 }) {
   const [carrito, setCarrito] = useState<{ anadido: boolean } | null>(null);
@@ -158,7 +158,7 @@ export function EncabezadoECliente({
               // y la pregunta; abajo, el botón verde a todo lo ancho, en un solo renglón, como el mostrador donde se
               // recarga. Así el texto nunca queda pegado a las orillas, ni en 320 px.
               <a
-                href={whatsapp}
+                href={ayuda.enlace || whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-evento="toca_whatsapp"

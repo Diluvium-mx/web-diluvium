@@ -199,9 +199,9 @@
     "product_filter": "/products/tapon-inflable-anti-inundaciones",
     "min_stars": 1,
     "all_text": "Todas",
-    "more_button": "Ver 10 reseñas más de {n}",
+    "more_button": "Ver 10 reseñas más",
     "read_more_text": "Ver más",
-    "viewer_title": "Reseña {n} de {total}",
+    "viewer_title": "Reseña {n}",
     "prev_button": "Anterior",
     "next_button": "Siguiente",
     "close_text": "Cerrar"
@@ -211,7 +211,7 @@
      "id": "tema_1",
      "tipo": "topic",
      "ajustes": {
-      "text": "Fácil de poner",
+      "text": "Fácil de colocar",
       "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
      }
     },
@@ -264,7 +264,7 @@
     "fondo": "blanco",
     "heading": "Las {n} dudas más comunes",
     "other_question": "¿No está su duda?",
-    "other_text": "Escríbanos y le contesta una persona del equipo.",
+    "other_text": "Mándenos su pregunta y le ayudamos a resolverla.",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre el tapón inflable, ¿me pueden ayudar?",
     "whatsapp_text": "Preguntar por WhatsApp"
@@ -274,7 +274,7 @@
      "id": "question_1",
      "tipo": "question",
      "ajustes": {
-      "heading": "¿Cómo se pone?",
+      "heading": "¿Cómo se coloca?",
       "description": "<p>Retire la rejilla o tapadera de la coladera y limpie la tubería. Meta el tapón, conéctele una bomba de aire convencional e ínflelo hasta que selle firme el contorno. Si al moverlo no se desplaza, quedó bien.</p>"
      }
     },
@@ -420,7 +420,7 @@
      "tipo": "chip",
      "ajustes": {
       "icon": "reloj",
-      "text": "Se pone en minutos"
+      "text": "Se coloca en minutos"
      }
     },
     {

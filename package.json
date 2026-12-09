@@ -36,6 +36,7 @@
     "cf:entrar": "wrangler login",
     "cf:crear": "wrangler d1 create diluvium && wrangler r2 bucket create diluvium-medios",
     "cf:llave": "node -e \"process.stdout.write(require('node:crypto').randomBytes(32).toString('hex'))\" | wrangler secret put PAYLOAD_SECRET",
+    "cf:turnstile": "wrangler secret put TURNSTILE_SECRET_KEY",
     "prueba:medir": "node herramientas/publicar-prueba.mjs",
     "prueba:publicar": "node herramientas/publicar-prueba.mjs --publicar"
   },
@@ -49,13 +50,15 @@
     "next": "16.4.6",
     "payload": "3.92.1",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "three": "0.186.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "22.20.2",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
+    "@types/three": "0.186.0",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",

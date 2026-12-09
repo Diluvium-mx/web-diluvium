@@ -17,9 +17,9 @@
     "sold_out": "Agotado",
     "other_text": "¿Aún no tiene la compuerta?",
     "other_link": "/products/compuerta-anti-inundaciones",
-    "other_link_text": "Ver la compuerta",
+    "other_link_text": "Pídala aquí",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
-    "whatsapp_message": "Hola, me interesa este repuesto: {producto}. ¿Me ayudan?",
+    "whatsapp_message": "Hola, me interesa la tira de hule de repuesto, ¿me ayudan con una duda antes de comprarla?",
     "whatsapp_text": "Pregúntenos por WhatsApp"
    },
    "bloques": [
