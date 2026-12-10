@@ -363,3 +363,27 @@ html, body { overflow-x: clip; }
 .fondos-cielo [data-ola] path[fill="var(--color-niebla)"] { fill: #e9f1fa; }
 .fondos-cielo [data-ola] path[fill="#e6f0fb"] { fill: #dcebfa; }
 
+
+/* Franja de logos de la primera pantalla (cd/FranjaLogosCD.tsx, dueño 9-dic-2026, S2): avanza sola de lado a lado y se
+   detiene con el dedo o el ratón encima. */
+.version .franja-logos-cd-cinta { animation: franja-logos-cd 50s linear infinite; }
+.version .franja-logos-cd:is(:hover, :active) .franja-logos-cd-cinta { animation-play-state: paused; }
+@keyframes franja-logos-cd { to { transform: translateX(-50%); } }
+/* A (dueño, 10-dic-2026): esta franja nunca se detiene, ni con el cursor, ni con el dedo, ni con el aviso de menos movimiento. */
+.version .franja-logos-cd-sin-pausa:is(:hover, :active) .franja-logos-cd-cinta { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .version .franja-logos-cd-sin-pausa .franja-logos-cd-cinta { animation: franja-logos-cd 50s linear infinite; } }
+@media (prefers-reduced-motion: reduce) { .version .franja-logos-cd-cinta { animation: none; } }
+
+/* Botón principal con movimiento y brillo (dueño, 10-dic-2026: el «Proteger ahora» de B es el modelo de los botones
+   principales de las tres versiones). Un latido suave y un reflejo de luz que cruza el botón cada pocos segundos. Sin
+   movimiento para quien lo pidió en su teléfono o computadora. Cada versión pone la clase en su botón principal. */
+.boton-brillo { position: relative; overflow: hidden; isolation: isolate; animation: boton-latido 3.6s ease-in-out infinite; }
+.boton-brillo::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
+  transform: translateX(-130%); animation: boton-reflejo 3.6s ease-in-out infinite;
+}
+.boton-brillo:disabled, .boton-brillo:disabled::after { animation: none; }
+@keyframes boton-latido { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.035); } 90% { transform: scale(1); } }
+@keyframes boton-reflejo { 0%, 55% { transform: translateX(-130%); } 85%, 100% { transform: translateX(130%); } }
+@media (prefers-reduced-motion: reduce) { .boton-brillo, .boton-brillo::after { animation: none; } }

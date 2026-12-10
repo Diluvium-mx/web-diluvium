@@ -172,10 +172,123 @@
     "shark_image": "/media/files/Frame_864.jpg",
     "shark_alt": "Luis en el set de Shark Tank México",
     "shark_close": "Seguir viendo la página",
-    "button_text": "Ver la compuerta",
+    "button_text": "Evite inundaciones",
     "button_link": "/products/compuerta-anti-inundaciones"
    },
-   "bloques": []
+   "bloques": [
+    {
+     "id": "logo_1",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Frame_331_df691c71-9707-4263-95c4-e51b32840a0a.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_2",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Frame_334_e926924a-4554-4532-8fe8-64cd67e1d4a7.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_3",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Frame_335_3ec24775-eb5f-4d00-8a1e-a1484926c3a6.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_4",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Frame_336_ffa738e6-488f-483e-adb5-8e684164dcd8.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_5",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Frame_337_9324f69e-88b3-448f-bca7-3236fc133aad.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_6",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_1_9c399247-a8e3-4c7b-a64a-1423338ba43e.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_7",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_6_428476e0-1b07-47f7-a1c1-979214237f3b.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_8",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_2_e3d7fce4-40f2-45a7-b5c7-b1adf06c7324.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_9",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_3_0521982a-6674-4d01-a736-3ac1bdeaa435.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_10",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_4_3bd03a69-6112-44c4-8729-5e106e038718.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_11",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_5_b2f49cc8-be75-4cd8-bcc3-7c5afa48f7a9.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_12",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_7_6ab89a33-7ccc-48b1-9374-1b97cbcaa9b0.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_13",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_8_e0d43bfa-9242-42af-9819-878618d02c0f.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_14",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_9_528a354b-05f3-46c3-a715-ea4beeb42704.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    }
+   ]
   },
   {
    "id": "e_resultado",
@@ -234,44 +347,111 @@
    "bloques": []
   },
   {
-   "id": "e_usos",
-   "tipo": "e-usos",
+   "id": "e_comparacion_portada",
+   "tipo": "e-comparacion",
    "ajustes": {
-    "fondo": "gris",
-    "heading": "En su casa, su cochera o ==su negocio=="
+    "fondo": "blanco",
+    "heading": "¿Por qué ==una compuerta==?",
+    "logo": "/media/files/Logo_Diluvium_horizontal_sin_fondo.png",
+    "logo_alt": "Diluvium"
    },
    "bloques": [
     {
-     "id": "place_casa",
+     "id": "option_sacos",
+     "tipo": "option",
+     "ajustes": {
+      "image": "/media/files/Sacos_arena_480x480.png",
+      "heading": "Sacos de arena"
+     }
+    },
+    {
+     "id": "option_tablas",
+     "tipo": "option",
+     "ajustes": {
+      "image": "/media/files/tabla_madera.png",
+      "heading": "Tablas de madera"
+     }
+    },
+    {
+     "id": "row_reutilizable",
+     "tipo": "row",
+     "ajustes": {
+      "text": "Se usa muchas veces",
+      "diluvium": "si",
+      "op_1": "no",
+      "op_2": "no"
+     }
+    },
+    {
+     "id": "row_rapida",
+     "tipo": "row",
+     "ajustes": {
+      "text": "Se coloca rápido",
+      "diluvium": "si",
+      "op_1": "no",
+      "op_2": "no"
+     }
+    },
+    {
+     "id": "row_agua",
+     "tipo": "row",
+     "ajustes": {
+      "text": "No deja pasar el agua",
+      "diluvium": "si",
+      "op_1": "no",
+      "op_2": "no"
+     }
+    },
+    {
+     "id": "row_anos",
+     "tipo": "row",
+     "ajustes": {
+      "text": "Dura años",
+      "diluvium": "si",
+      "op_1": "no",
+      "op_2": "no"
+     }
+    },
+    {
+     "id": "row_marcas",
+     "tipo": "row",
+     "ajustes": {
+      "text": "No deja marcas en la entrada",
+      "diluvium": "si",
+      "op_1": "si",
+      "op_2": "no"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_categorias",
+   "tipo": "e-usos",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "Una compuerta para cada ==tipo de entrada=="
+   },
+   "bloques": [
+    {
+     "id": "place_estandar",
      "tipo": "place",
      "ajustes": {
-      "image": "/media/arcads/aprobadas/tipoB-2-abierta-sala-casa-azul.webp",
-      "alt": "Casa azul con la puerta abierta y la compuerta Diluvium colocada en la entrada",
-      "heading": "En su casa",
-      "text": "En la puerta de la calle o la del patio, por donde se mete el agua.",
+      "image": "/media/files/bueno_2.jpg",
+      "alt": "Entrada de una casa con una puerta sencilla de ancho estándar",
+      "heading": "Entradas estándar",
+      "text": "De 69 a 120 cm de ancho",
       "focal": "50% 50%"
      }
     },
     {
-     "id": "place_cochera",
+     "id": "place_amplia",
      "tipo": "place",
      "ajustes": {
-      "image": "/media/arcads/aprobadas/tipoE-3-real-cochera-carro-planta.webp",
-      "alt": "Desde adentro, la compuerta Diluvium colocada y afuera la cochera con el carro",
-      "heading": "En su cochera",
-      "text": "Con la compuerta hecha a la medida, hasta 2.5 m de ancho.",
+      "image": "/media/files/bueno_horizontal.jpg",
+      "alt": "Entrada amplia de dos hojas, como la de una cochera o un negocio",
+      "heading": "Entradas amplias",
+      "text": "De 121 a 250 cm de ancho",
       "focal": "50% 50%"
-     }
-    },
-    {
-     "id": "place_negocio",
-     "tipo": "place",
-     "ajustes": {
-      "image": "/media/resenas/fGEWjtz7Cm-card-small.jpg",
-      "alt": "Entrada de un negocio con la compuerta Diluvium colocada",
-      "heading": "En su negocio",
-      "text": "Para que el agua no le eche a perder la mercancía.",
-      "focal": "50% 60%"
      }
     }
    ]
@@ -282,9 +462,6 @@
    "ajustes": {
     "fondo": "blanco",
     "heading": "Lista en ==3 simples pasos==",
-    "table_size": "Tamaño",
-    "table_width": "Ancho de entrada",
-    "table_links": true,
     "video": "/media/videos/e0b1071e2bbb46cd99b06fd9e2389483.HD-720p-1.6Mbps-46437998.mp4",
     "video_poster": "/media/videos/asi-se-pone-inicio.jpg",
     "alt": "Video de cómo se coloca la compuerta en una puerta y de la prueba con agua",
@@ -298,10 +475,10 @@
      "tipo": "step",
      "ajustes": {
       "heading": "Mida el ancho de su entrada",
-      "image": "/media/files/puerta_buena.jpg",
-      "alt": "Puerta con una flecha que marca el ancho, de marco a marco",
+      "image": "/media/arcads/aprobadas/d1b-c-medir-ancho-dibujo.webp",
+      "alt": "Dibujo de una puerta abierta con una cinta métrica de un lado del marco al otro",
       "focal": "50% 50%",
-      "zoom": 1.3
+      "zoom": 1.1
      }
     },
     {
@@ -309,8 +486,8 @@
      "tipo": "step",
      "ajustes": {
       "heading": "Elija su tamaño",
-      "image": "/media/files/Frame_598.jpg",
-      "alt": "Tabla de tamaños de la compuerta",
+      "image": "/media/files/8.jpg",
+      "alt": "La compuerta Diluvium colocada en cuatro puertas de distinto ancho",
       "focal": "50% 50%",
       "zoom": 1
      }
@@ -378,7 +555,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Qué garantía tiene?",
-      "description": "<p>1 año de garantía. Si quiere cambiar de tamaño o pedir un reembolso, le ayudamos. Su vida útil es de 5 a 7 años.</p>"
+      "description": "<p>Garantía en todos los productos. Si quiere cambiar de tamaño o pedir un reembolso, le ayudamos. Su vida útil es de 5 a 7 años.</p>"
      }
     }
    ]
@@ -555,6 +732,161 @@
       "name": "Guadalupe",
       "text": "Mi puerta mide 3.90, no me funciona"
      }
+    },
+    {
+     "id": "video_46333397",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/videos/0f6dc8a163ee49a7880a0d90cfe862be.HD-720p-1.6Mbps-46333397.mp4",
+      "poster": "/media/files/Test_1.jpg",
+      "duration": "0:19"
+     }
+    },
+    {
+     "id": "video_46333407",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/videos/c011eef2f77343ed839a881cc647a8ca.HD-720p-1.6Mbps-46333407.mp4",
+      "poster": "/media/files/Test_2.jpg",
+      "duration": "0:21"
+     }
+    },
+    {
+     "id": "video_46333409",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/videos/72c11467886c4b328a8807c9502702be.HD-720p-1.6Mbps-46333409.mp4",
+      "poster": "/media/files/Test_3.jpg",
+      "duration": "0:38"
+     }
+    },
+    {
+     "id": "video_46333749",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/videos/e361640d2ee54fbdb28ca721aa765879.HD-720p-1.6Mbps-46333749.mp4",
+      "poster": "/media/files/Test_4.jpg",
+      "duration": "0:15"
+     }
+    },
+    {
+     "id": "video_cliente-5",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/admin/resenas-c/cliente-5.mp4",
+      "poster": "/media/admin/resenas-c/cliente-5.jpg",
+      "duration": "0:41"
+     }
+    },
+    {
+     "id": "video_cliente-6",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/admin/resenas-c/cliente-6.mp4",
+      "poster": "/media/admin/resenas-c/cliente-6.jpg",
+      "duration": "0:08"
+     }
+    },
+    {
+     "id": "video_cliente-7",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/admin/resenas-c/cliente-7.mp4",
+      "poster": "/media/admin/resenas-c/cliente-7.jpg",
+      "duration": "0:13"
+     }
+    },
+    {
+     "id": "video_cliente-8",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/admin/resenas-c/cliente-8.mp4",
+      "poster": "/media/admin/resenas-c/cliente-8.jpg",
+      "duration": "0:13"
+     }
+    },
+    {
+     "id": "video_cliente-9",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/admin/resenas-c/cliente-9.mp4",
+      "poster": "/media/admin/resenas-c/cliente-9.jpg",
+      "duration": "0:11"
+     }
+    },
+    {
+     "id": "video_cliente-10",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/admin/resenas-c/cliente-10.mp4",
+      "poster": "/media/admin/resenas-c/cliente-10.jpg",
+      "duration": "0:23"
+     }
+    },
+    {
+     "id": "video_cliente-11",
+     "tipo": "video",
+     "ajustes": {
+      "video": "/media/admin/resenas-c/cliente-11.mp4",
+      "poster": "/media/admin/resenas-c/cliente-11.jpg",
+      "duration": "0:17"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_correo_portada",
+   "tipo": "e-correo",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "¡Hola! Le avisamos antes de que llueva",
+    "text": "Deje su correo y le mandamos gratis una guía para proteger su casa, ofertas de temporada y avisos cuando se acerquen las lluvias.",
+    "image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png",
+    "alt": "Empleado de Diluvium con su teléfono, listo para ayudarle",
+    "email_label": "Su correo electrónico",
+    "email_placeholder": "nombre@correo.com",
+    "button_text": "Quiero mi guía gratis",
+    "unsubscribe_text": "Puede darse de baja cuando quiera.",
+    "privacy_text": "Vea nuestra",
+    "privacy_link_text": "Política de privacidad",
+    "success_message": "¡Gracias! Ya quedó en la lista. Le escribiremos con su guía, las ofertas y los avisos de lluvia.",
+    "popup": true,
+    "popup_heading": "Su regalo de Diluvium",
+    "popup_text": "Deje su correo y se lo mandamos gratis",
+    "close_text": "Cerrar"
+   },
+   "bloques": [
+    {
+     "id": "perk_guia",
+     "tipo": "perk",
+     "ajustes": {
+      "icon": "guia",
+      "text": "Guía de regalo en PDF"
+     }
+    },
+    {
+     "id": "perk_ofertas",
+     "tipo": "perk",
+     "ajustes": {
+      "icon": "oferta",
+      "text": "Descuentos de temporada"
+     }
+    },
+    {
+     "id": "perk_lluvia",
+     "tipo": "perk",
+     "ajustes": {
+      "icon": "lluvia",
+      "text": "Avisos de lluvia"
+     }
+    },
+    {
+     "id": "perk_guias",
+     "tipo": "perk",
+     "ajustes": {
+      "icon": "consejos",
+      "text": "Más guías y consejos"
+     }
     }
    ]
   },
@@ -567,7 +899,7 @@
     "image": "/media/arcads/aprobadas/g14-c1-cierre-tormenta-puerta-ovalo.webp",
     "alt": "Puerta de madera con ventana ovalada, la compuerta Diluvium colocada y el agua afuera durante una tormenta",
     "focal": "50% 50%",
-    "button_text": "Ver la compuerta",
+    "button_text": "Evite inundaciones",
     "button_link": "/products/compuerta-anti-inundaciones",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una duda antes de comprar la compuerta, ¿me pueden ayudar?",
@@ -587,7 +919,7 @@
      "tipo": "chip",
      "ajustes": {
       "icon": "garantia",
-      "text": "1 año de garantía"
+      "text": "Garantía en todos los productos"
      }
     },
     {

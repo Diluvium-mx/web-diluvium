@@ -22,7 +22,6 @@ Revisar contra `docs/cro.md`. En la revisión del 7-dic la portada y la ficha sa
 - Ficha (8-dic): ya ordenada debajo de la foto (precio, meses y envío en un recuadro; compra en 2 pasos con los tamaños en
   lista). Falta ver si al dueño le basta o quiere rehacer también lo de más abajo.
 - Tapón (C1-P8) sin cambio: espera el precio del paquete compuerta y tapón.
-- Garantía y bonos: espera la palabra del dueño (hoy 1 año, sin bonos).
 - Empleado de 40 (G24, 8-dic): en `index.c1` va el de lentes (`g24-empleado-40-b-lentes-sin-fondo.png`) en el menú y en
   «No solo vendemos compuertas». No se usó el C (sin lentes) porque parece otra persona. Falta que el dueño lo confirme.
   El mismo señor sale en Contacto (G22, `page.contact.c1`) y en Nosotros (G21 con lentes, `page.nosotros.c1`).
@@ -75,6 +74,90 @@ Revisar contra `docs/cro.md`. En la revisión del 7-dic la portada y la ficha sa
 `docs/versiones/notas/version-e-entrega-2026-12-01.md`.
 
 ## Bitácora (la más nueva arriba)
+- 10-dic-2026 (dueño, directo en este chat): el paso 2 de la portada ya no lleva la foto de la cuadrícula; lleva la tabla
+  de tamaños que se toca (`e/TablaTamanosE.tsx`). Al elegir un renglón se despliega la compuerta chica a la escala de
+  ese tamaño, con la flecha del ancho como el dibujo del paso 1, y «Ver mi compuerta» lleva a la ficha de C con ese
+  tamaño ya elegido (`?variant=`). «Más de 120 cm» lleva a la hecha a la medida. La caja compartida `cd/CompraCD` ganó la
+  opción `tamanoDesdeEnlace` (sin ella, A y B siguen igual), encendida en `FichaE`. Las variantes del dibujo del paso 3
+  las hace Fotos comunes. Captura 77.
+- 10-dic-2026, paso 1 de la portada con el dibujo D1-B aprobado (`d1b-c-medir-ancho-dibujo.webp`, en lugar de
+  `puerta_buena.jpg`). El tamaño de las fotos de los pasos en `PasosE.tsx` ahora pide la medida real (más nítidas). Captura 76.
+- 10-dic-2026, video de diseño con 3 trucos. (3) Letras más juntas en los títulos de portada y ficha (`fondos-e.css`):
+  h1 y h2 de cada parte en -0.035em; h2 chicos (20 a 24 px), h3 y h4 en -0.015em; nunca texto, botones ni etiquetas.
+  (1) y (2) cambian la entrada: propuestas en `/editor/propuestas-c-portada` (P1 la compuerta recortada delante del
+  título, P2 la puerta de pino con la pared azul alargada). Falta una foto horizontal con pared lisa o cielo para P2.
+  La entrada de la portada no cambia hasta que el dueño elija. Correcciones de la ficha: Mini con «Alto 30 cm» (lo dice
+  el nombre en la tienda) y sin peso en la hecha a la medida (no estaba confirmado). Capturas 73 y 74.
+  Luego, P1 en la computadora (desde 1200 px) va con el título a la izquierda y la compuerta a la derecha, para que el
+  botón se vea sin bajar. Las tarjetas «Entradas estándar» y «Entradas amplias» de la portada llevan un velo oscuro desde
+  la orilla del texto (`UsosE.tsx`), con el texto abajo en el celular. Capturas 75.
+  El dueño se quedó con la entrada de hoy: P1 y P2 no entran y la página de propuestas se movió a
+  `_para-borrar/2026-12-10/propuestas-c-portada`.
+- 10-dic-2026, ficha técnica T1 (la eligió el dueño para las tres versiones). En `e/PlegablesE.tsx` el pliegue «Ficha
+  técnica» ya no se pliega: va arriba de «Descripción, envío…», siempre abierto, como tabla de dos columnas en una tarjeta
+  blanca (ícono y dato a la izquierda, valor a la derecha; en el celular el valor debajo). El ícono sale del nombre del
+  dato, sin campo nuevo. Datos nuevos del dueño (`docs/cro.md` › 10-dic): estándar con 16 renglones en el orden pedido
+  (alto 60 cm, funda y marco negros, caja y peso con caja de 13 a 16 kg; se quitó «Alrededor de 13 kg» y «Hecha en»);
+  Mini detiene 20 cm, caja y peso con caja de 10 a 15 kg, sin alto (se quitó el «30 cm»); hecha a la medida detiene
+  50 cm, alto 60 cm, negra, 30 días, sin caja. Tapón y accesorios sin datos nuevos, solo la tabla nueva. La página de
+  propuestas pasó a `_para-borrar/2026-12-10/`. Capturas 72 en `notas/capturas-e-8dic/`.
+- 10-dic-2026, cambios del dueño para las tres versiones (`docs/cro.md` › 10-dic). (1) **Caja de compra** (C1-P1): pasó a
+  la pieza compartida `cd/CompraCD.tsx`; `e/CompraE.tsx` solo la vuelve a exportar (la copia vieja está en
+  `_para-borrar/2026-12-10/`). C se ve igual porque sin la opción «clases» la pieza usa los colores de C; A y B pasan los
+  suyos con `clases` (botón, botón secundario, número del paso, renglón elegido, punto, enlace, círculo del ícono) y
+  pueden quitar los logos con `pagos={false}`. «Más de 120 cm» ya no sale a otra página: se abre ahí mismo, con
+  movimiento, la misma respuesta que cuando se escribe más de 120 cm (con su botón a la hecha a la medida). Íconos
+  nuevos de garantía, pago y devolución (`IconoCompra`) y, debajo, los logos de pago de `pago/Iconos` (Visa, Mastercard,
+  American Express, Mercado Pago, PayPal). **OXXO falta** en `pago/Iconos`; no se dibujó, se le avisó a Coordinación.
+  La línea del pago es «Pago seguro con tarjeta o PayPal» (la hecha a la medida, «…, PayPal o transferencia»).
+  (2) **Botón de la portada** «Evite inundaciones» (antes «Ver la compuerta», arriba y en el cierre). El latido y el
+  reflejo vienen de la clase compartida `boton-brillo` de B, que ya trae BOTON_D; en C se suma una sombra más honda y
+  que suba al pasar el ratón (`fondos-e.css`). (3) **Letras**: las dos páginas ya usaban Plus Jakarta Sans y Public
+  Sans; en la ficha el precio, los tamaños, «Más de 120 cm», la calificación y la barra iban en 700 o 900 y el precio
+  tachado en la letra de títulos. Ahora 800 como los títulos de la portada, y el tachado en Public Sans (`fondos-e.css`).
+  (4) **Ficha técnica**: 3 propuestas en `/editor/propuestas-c-ficha-tecnica` (C1 tabla siempre abierta, C2 tarjetas y
+  los 5 tamaños, C3 las tres medidas en grande en el azul), solo con datos de la tienda y la lista de los que faltan (peso
+  de 13 kg sin confirmar). (5) **Fondos sin cortes**: se quitó el corte en diagonal y la raya azul. Los fondos claros
+  empiezan y terminan en el mismo azul muy claro, los oscuros se funden arriba y abajo dentro de una orilla
+  transparente, la foto del cierre se desvanece y el pie sale del fondo sin la raya amarilla. Gotas de agua suaves
+  encima. (6) **Garantía**: lo general dice «Garantía en todos los productos»; cada ficha su garantía real (estándar y
+  Mini 1 año, hecha a la medida 30 días, tapón 3 meses). No se tocaron las fotos de los 3 pasos ni el correo. Capturas
+  68 a 70 en `notas/capturas-e-8dic/`.
+- 9-dic-2026, S7 en la portada. Es la tabla «¿Por qué una compuerta?» con el diseño T4 «Noche» que eligió el dueño:
+  la pieza compartida `cd/TablaComparacionCD`, sin tocarla, envuelta en `e/ComparacionE.tsx`, con el tipo nuevo
+  `e-comparacion` y su etiqueta en `esquema-secciones.py`. Va en `e_comparacion_portada`, justo después de «el
+  problema». Ahí ya se ven los costales que dejan pasar el agua, y la tabla responde por qué una compuerta antes de
+  las categorías. Tiene los mismos datos que A. Sacos de arena y tablas de madera llevan foto grande y sin nombre
+  escrito, con lupa chica. Hay 5 renglones en la columna de la izquierda, también en el celular. Fondo blanco con el
+  corte de C. Capturas `notas/capturas-e-8dic/67-*`. Ya están los 10 de S1 a S10.
+- 9-dic-2026, regla del dueño: en cada sección con varias fotos va primero la que más hace sentir el mensaje. En «el
+  problema» (`e/ProblemaE.tsx`) la sala después de la inundación (Mapa 43) sigue primero. Después van el agua entrando
+  por la puerta (ahora Mapa 305), los costales (306) y al final la calle inundada (307), que antes iba segunda. Lo demás
+  ya cumplía y no se movió. La galería de la ficha abre con la compuerta en una puerta y sigue con el video del agua.
+  Los premios abren con Shark Tank. Categorías, pasos, beneficios y lo que trae la caja dicen cada uno algo distinto.
+- 9-dic-2026, S2 y S8 en la portada con las piezas compartidas de A. S2: hasta abajo de la primera pantalla
+  (`e/EntradaE.tsx`), la franja de logos (`cd/FranjaLogosCD`) en azul marino de C con 0.55 de fuerza, sin título ni
+  recuadro. Los 14 logos son piezas «logo» de `e_entrada`, copiadas de A. S8: en las reseñas de la portada
+  (`e/ResenasE.tsx`), debajo de la calificación, los videos de clientes que avanzan solos y se deslizan
+  (`cd/CarruselVideosCD`), con flechas blancas y esquinas como las de C. Los 11 videos son piezas «video» de
+  `e_resenas_portada`, copiadas de A. En la ficha no salen porque su sección no trae videos. Lista de secciones y tipos
+  del administrador al día. Solo falta S7, la tabla, que espera la elección del dueño. Capturas
+  `notas/capturas-e-8dic/66-*`.
+- 9-dic-2026, S9 en la portada. El formulario de correo con su ventana es la pieza compartida de B (`cd/CorreoCD`),
+  registrada como `e-correo` con el estilo de D (`e/registro.tsx`, etiqueta en `herramientas/esquema-secciones.py`,
+  `npm run admin:esquema` y `admin:generar`). Va en `e_correo_portada`, con los mismos textos que en B, antes del
+  cierre. La ventana sale a los 20 segundos o a media página, una vez por persona, y en el celular es tarjeta desde
+  abajo. Capturas `notas/capturas-e-8dic/65-*`.
+- 9-dic-2026, lo que siempre lleva la portada (cro.md › S1 a S10, OK del dueño). S10: los tips del blog hasta abajo
+  de la portada, antes del pie, con la pieza compartida nueva `cd/TipsBlogCD.tsx` (A y B la usan con su estilo). Toma
+  sola las 3 notas más nuevas de `contenido/blog.json`, cada una con foto, título y «Leer el consejo», y «Ver todos los
+  consejos» al blog. En C va dentro de `e/PieE.tsx` con el fondo y el corte de C. S4: «En su casa, su cochera o su
+  negocio» cambia por las categorías (`e_categorias`, tipo `e-usos`, `e/UsosE.tsx`). Lleva el video «¿Tu entrada es
+  estándar o amplia?» (fijo en código, sin sonido) y dos tarjetas. «Entradas estándar» (de 69 a 120 cm) lleva a la
+  compuerta y «Entradas amplias» (de 121 a 250 cm) a la XXL a la medida. Las direcciones van fijas por el nombre de la
+  pieza. La sección vieja está en `_para-borrar/2026-12-09/`. «Lista en 3 pasos» ya no tiene los botones de tamaños:
+  el paso 2 muestra la foto de 4 puertas con la compuerta (8.jpg). Faltan S2, S7 y S8 de A y S9 de B, que se agregan
+  cuando avisen. Capturas `notas/capturas-e-8dic/63-*` y `64-*`.
 - 9-dic-2026, revisión de ventas (dueño aprobó las 5 mejoras). Portada: «Funciona aunque nunca haya puesto algo así» y
   «Lo que más nos preguntan» son una sola parte (`e_dudas_portada`, franja azul marino: título, «Gírela usted» y la
   lista; `e_objeciones` salió de la plantilla, copia en `_para-borrar/2026-12-09/`). Junto al WhatsApp de las dudas,

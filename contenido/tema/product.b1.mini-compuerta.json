@@ -118,16 +118,16 @@
      }
     },
     {
-     "id": "chip_2",
-     "tipo": "chip",
+     "id": "guarantee_1",
+     "tipo": "guarantee",
      "ajustes": {
       "icon": "garantia",
       "text": "1 año de garantía por defectos de fábrica"
      }
     },
     {
-     "id": "chip_3",
-     "tipo": "chip",
+     "id": "guarantee_2",
+     "tipo": "guarantee",
      "ajustes": {
       "icon": "pago",
       "text": "Pago seguro con tarjeta o PayPal"
@@ -185,13 +185,14 @@
    "tipo": "d-especificaciones",
    "ajustes": {
     "fondo": "blanco",
-    "heading": "Medidas y materiales"
+    "heading": "Ficha ==técnica=="
    },
    "bloques": [
     {
      "id": "spec_1",
      "tipo": "spec",
      "ajustes": {
+      "icon": "ancho",
       "label": "Para entradas de",
       "value": "{desde} a {hasta} cm de ancho, en {tamanos} tamaños"
      }
@@ -200,6 +201,16 @@
      "id": "spec_2",
      "tipo": "spec",
      "ajustes": {
+      "icon": "agua",
+      "label": "Detiene",
+      "value": "Hasta 20 cm de agua"
+     }
+    },
+    {
+     "id": "spec_alto",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "medida",
       "label": "Alto",
       "value": "30 cm"
      }
@@ -208,6 +219,7 @@
      "id": "spec_3",
      "tipo": "spec",
      "ajustes": {
+      "icon": "agua",
       "label": "Para qué sirve",
       "value": "Encharcamientos y filtraciones ligeras de agua"
      }
@@ -216,6 +228,7 @@
      "id": "spec_4",
      "tipo": "spec",
      "ajustes": {
+      "icon": "gota",
       "label": "Material",
       "value": "Acero, con funda de neopreno impermeable y tira de hule en el contorno"
      }
@@ -224,22 +237,25 @@
      "id": "spec_5",
      "tipo": "spec",
      "ajustes": {
+      "icon": "casa",
       "label": "Marco que necesita",
-      "value": "De 4 cm; su entrada queda tal como está"
+      "value": "De 4 cm. Su entrada queda tal como está"
      }
     },
     {
      "id": "spec_6",
      "tipo": "spec",
      "ajustes": {
+      "icon": "reloj",
       "label": "Colocación",
-      "value": "En unos 10 minutos; la quita cuando quiera o la deja colocada por meses"
+      "value": "En unos 10 minutos. La quita cuando quiera o la deja colocada por meses"
      }
     },
     {
      "id": "spec_7",
      "tipo": "spec",
      "ajustes": {
+      "icon": "estrella",
       "label": "Vida útil",
       "value": "De 5 a 7 años, reutilizable"
      }
@@ -248,6 +264,7 @@
      "id": "spec_8",
      "tipo": "spec",
      "ajustes": {
+      "icon": "garantia",
       "label": "Garantía",
       "value": "1 año por defectos de fabricación"
      }
@@ -256,8 +273,27 @@
      "id": "spec_9",
      "tipo": "spec",
      "ajustes": {
+      "icon": "caja",
       "label": "Incluye",
       "value": "La Mini Compuerta de acero expandible, su funda hecha a la medida, la tira de hule, una llave y un dado para los tornillos, y plastilina de secado rápido"
+     }
+    },
+    {
+     "id": "spec_10",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "caja",
+      "label": "Caja",
+      "value": "Unos 35 cm de alto y 14 cm de ancho, de 80 a 120 cm de largo según el tamaño"
+     }
+    },
+    {
+     "id": "spec_11",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "caja",
+      "label": "Peso con caja",
+      "value": "De 10 a 15 kg, según el tamaño"
      }
     }
    ]

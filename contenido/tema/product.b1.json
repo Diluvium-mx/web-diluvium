@@ -43,7 +43,7 @@
      "tipo": "notice",
      "ajustes": {
       "icon": "garantia",
-      "text": "1 año de garantía"
+      "text": "Garantía en todos los productos"
      }
     },
     {
@@ -231,20 +231,20 @@
      }
     },
     {
+     "id": "foto_4",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/files/6_61bbe95a-a71d-493a-9e88-6d6ad41c5b39.jpg",
+      "alt": "Compuerta Anti-Inundaciones"
+     }
+    },
+    {
      "id": "foto_3",
      "tipo": "image",
      "ajustes": {
       "image": "/media/arcads/aprobadas/tipoE-1-real-departamento-pasillo.webp",
       "alt": "Desde adentro de un departamento, la compuerta Diluvium colocada en la puerta y el pasillo afuera",
       "focal": "50% 50%"
-     }
-    },
-    {
-     "id": "foto_4",
-     "tipo": "image",
-     "ajustes": {
-      "image": "/media/files/6_61bbe95a-a71d-493a-9e88-6d6ad41c5b39.jpg",
-      "alt": "Compuerta Anti-Inundaciones"
      }
     },
     {
@@ -393,8 +393,7 @@
    "tipo": "d-fuerte",
    "ajustes": {
     "fondo": "marino",
-    "heading": "Lo que la hace fuerte",
-    "specs_button": "Ver todas las medidas y materiales"
+    "heading": "Lo que la hace fuerte"
    },
    "bloques": [
     {
@@ -436,11 +435,22 @@
       "unit": "año de garantía",
       "text": "Por defectos de fábrica."
      }
-    },
+    }
+   ]
+  },
+  {
+   "id": "d_especificaciones_producto",
+   "tipo": "d-especificaciones",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Ficha ==técnica=="
+   },
+   "bloques": [
     {
      "id": "spec_1",
      "tipo": "spec",
      "ajustes": {
+      "icon": "ancho",
       "label": "Para entradas de",
       "value": "{desde} a {hasta} cm de ancho, en {tamanos} tamaños"
      }
@@ -449,88 +459,135 @@
      "id": "spec_2",
      "tipo": "spec",
      "ajustes": {
-      "label": "Detiene",
-      "value": "Hasta 50 cm de agua"
+      "icon": "medida",
+      "label": "Más ancha",
+      "value": "Hecha a la medida, hasta 2.5 m"
      }
     },
     {
      "id": "spec_3",
      "tipo": "spec",
      "ajustes": {
-      "label": "Material",
-      "value": "Acero de alta resistencia, forrado con una funda de neopreno impermeable"
+      "icon": "agua",
+      "label": "Detiene",
+      "value": "Hasta 50 cm de agua"
      }
     },
     {
      "id": "spec_4",
      "tipo": "spec",
      "ajustes": {
-      "label": "Sello",
-      "value": "Tira de hule en todo el contorno y plastilina de secado rápido para las esquinas"
+      "icon": "medida",
+      "label": "Alto",
+      "value": "60 cm"
      }
     },
     {
      "id": "spec_5",
      "tipo": "spec",
      "ajustes": {
-      "label": "Peso",
-      "value": "Alrededor de 13 kg"
+      "icon": "medida",
+      "label": "Grosor",
+      "value": "4 cm"
      }
     },
     {
      "id": "spec_6",
      "tipo": "spec",
      "ajustes": {
-      "label": "Grosor",
-      "value": "4 cm"
+      "icon": "gota",
+      "label": "Color",
+      "value": "Funda y marco negros"
      }
     },
     {
      "id": "spec_7",
      "tipo": "spec",
      "ajustes": {
-      "label": "Marco que necesita",
-      "value": "Firme y plano, de al menos 4 cm"
+      "icon": "herramienta",
+      "label": "Estructura",
+      "value": "Acero de alta resistencia, expandible"
      }
     },
     {
      "id": "spec_8",
      "tipo": "spec",
      "ajustes": {
-      "label": "Colocación",
-      "value": "En unos 10 minutos, a presión contra el marco; se quita en 5"
+      "icon": "gota",
+      "label": "Funda",
+      "value": "Neopreno impermeable, hecha a la medida"
      }
     },
     {
      "id": "spec_9",
      "tipo": "spec",
      "ajustes": {
-      "label": "Vida útil",
-      "value": "De 5 a 7 años, reutilizable"
+      "icon": "palomita",
+      "label": "Sello",
+      "value": "Tira de hule en todo el contorno y plastilina de secado rápido para las esquinas"
      }
     },
     {
      "id": "spec_10",
      "tipo": "spec",
      "ajustes": {
-      "label": "Garantía",
-      "value": "1 año por defectos de fábrica"
+      "icon": "casa",
+      "label": "Marco que necesita",
+      "value": "Firme y plano, con lugar para los 4 cm de grosor"
      }
     },
     {
      "id": "spec_11",
      "tipo": "spec",
      "ajustes": {
-      "label": "Incluye",
-      "value": "La compuerta de acero expandible, su funda hecha a la medida, la tira de hule, una llave para los tornillos y plastilina de secado rápido"
+      "icon": "reloj",
+      "label": "Colocación",
+      "value": "En unos 10 minutos, a presión contra el marco. Se quita en 5."
      }
     },
     {
      "id": "spec_12",
      "tipo": "spec",
      "ajustes": {
-      "label": "Hecha en",
-      "value": "México"
+      "icon": "estrella",
+      "label": "Vida útil",
+      "value": "De 5 a 7 años, se usa una y otra vez"
+     }
+    },
+    {
+     "id": "spec_13",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "garantia",
+      "label": "Garantía",
+      "value": "1 año por defectos de fábrica"
+     }
+    },
+    {
+     "id": "spec_14",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "caja",
+      "label": "Incluye",
+      "value": "La compuerta de acero expandible, su funda, la tira de hule, una llave para los tornillos de abajo y plastilina de secado rápido"
+     }
+    },
+    {
+     "id": "spec_15",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "caja",
+      "label": "Caja",
+      "value": "Unos 66 cm de alto y 14 cm de ancho, de 70 a 114 cm de largo según el tamaño"
+     }
+    },
+    {
+     "id": "spec_16",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "caja",
+      "label": "Peso con caja",
+      "value": "De 13 a 16 kg, según el tamaño"
      }
     }
    ]

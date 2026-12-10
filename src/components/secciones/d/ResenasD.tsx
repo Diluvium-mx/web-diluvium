@@ -15,7 +15,11 @@
 // «compact» salen primero 3 reseñas cortas con foto y el botón abre las demás ahí mismo, de 10 en 10
 // (ResenasCortasDCliente). Arriba, en una sola línea, el número, las estrellas y cuántas hay.
 
+// 9-dic-2026 (dueño, S8 de docs/cro.md): con piezas «video» (video, poster, duration) corren arriba de las reseñas los
+// videos de clientes (pieza compartida cd/CarruselVideosCD), con las flechas y esquinas de B.
+
 import resenas from "@contenido/resenas.json";
+import { CarruselVideosCD } from "../cd/CarruselVideosCD";
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { marcaEditar } from "@/lib/mapa";
@@ -66,6 +70,12 @@ export function ResenasD({ seccion }: PropsSeccion) {
       };
     });
   if (!lista.length) return null;
+  const videos = seccion.bloques
+    .filter((b) => b.tipo === "video" && texto(b.ajustes, "video"))
+    .map((b) => ({ id: b.id, video: texto(b.ajustes, "video"), poster: texto(b.ajustes, "poster"), duracion: texto(b.ajustes, "duration") }));
+  const carrusel = videos.length > 0 && (
+    <CarruselVideosCD videos={videos} claseFlecha="bg-[#0b2545] text-white ring-2 ring-white shadow-[0_8px_20px_-8px_rgba(11,37,69,0.6)]" claseVideo="rounded-xl" />
+  );
   // Las reseñas escogidas (piezas «featured»), en el orden de la plantilla.
   const escogidas = seccion.bloques
     .filter((b) => b.tipo === "featured" && texto(b.ajustes, "photo"))
@@ -101,6 +111,7 @@ export function ResenasD({ seccion }: PropsSeccion) {
             </p>
           </div>
           {texto(a, "text") && <p className="m-0 mt-4 text-[18px] leading-[1.6]">{formato(textoVersion(a, "text"))}</p>}
+          {carrusel}
           <div className="mt-6">
             <ResenasCortasDCliente
               resenas={orden.map(({ id, nombre, texto: t, estrellas, foto }) => ({ id, nombre, texto: t, estrellas, foto }))}

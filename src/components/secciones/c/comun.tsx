@@ -26,9 +26,10 @@ export function conCompuerta<T extends { texto: string; url: string }>(enlaces: 
  *  (preguntas-banco.ts: la Mini y la XXL no tienen). */
 export const TEXTOS_CARRITO_CD: TextosCarrito = { ...TEXTOS_CARRITO, nota: "IVA incluido. Hasta 6 meses sin intereses en las compuertas estándar." };
 
-/** Botón principal (comprar): naranja de la marca, grande, a todo lo ancho en el celular. */
+/** Botón principal (comprar): naranja de la marca, grande, a todo lo ancho en el celular. Lleva el brillo y el
+ *  movimiento de c/fondos-c.css › boton-brillo-c; nunca una flecha escrita en el texto (dueño, 10-dic-2026). */
 export const BOTON_C =
-  "inline-flex min-h-[60px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-boton px-7 text-center font-titulo text-[19px] font-medium text-white shadow-[0_10px_24px_-12px_rgba(248,160,29,0.9)] transition-colors hover:bg-boton-encima active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto";
+  "boton-brillo-c inline-flex min-h-[60px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-boton px-7 text-center font-titulo text-[19px] font-medium text-white shadow-[0_10px_24px_-12px_rgba(248,160,29,0.9)] transition-colors hover:bg-boton-encima active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto";
 
 /** Botón de contorno azul marino. */
 export const BOTON_C_SEC =

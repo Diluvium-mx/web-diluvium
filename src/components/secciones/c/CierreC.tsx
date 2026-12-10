@@ -16,7 +16,7 @@ import { BOTON_C } from "./comun";
 
 export function CierreC({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
-  const sello = tx(a, "seal_title", "1 año de garantía");
+  const sello = tx(a, "seal_title", "Garantía en todos los productos");
   const whatsapp = texto(a, "whatsapp_link");
   const foto = texto(a, "image");
   return (
@@ -47,7 +47,7 @@ export function CierreC({ seccion }: PropsSeccion) {
           {texto(a, "text") && <p className="m-0 mt-3 text-[19px] leading-[1.6] text-white">{formato(textoVersion(a, "text"))}</p>}
           <div className="mt-7 grid gap-3 md:flex md:items-center md:gap-6">
             <a href={tx(a, "button_link", "/products/compuerta-anti-inundaciones")} data-evento="boton_cierre" className={BOTON_C}>
-              {tx(a, "button_text", "Proteger mi casa")} →
+              {tx(a, "button_text", "Proteger mi casa")}
             </a>
             {whatsapp && (
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-evento="toca_whatsapp" className="inline-flex min-h-11 items-center justify-center gap-2 min-h-12 text-[18px] font-semibold text-white underline underline-offset-4">

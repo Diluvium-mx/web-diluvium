@@ -10,6 +10,7 @@ import { marcaEditar } from "@/lib/mapa";
 import { IconoFacebook, IconoInstagram, IconoLinkedin, IconoYoutube } from "@/components/comunes/Iconos";
 import { textoVersion, tx } from "../landing/datos";
 import { formatoE as formato } from "./formatoE";
+import { TipsBlogCD } from "../cd/TipsBlogCD";
 
 const REDES: Record<string, { nombre: string; Icono: typeof IconoFacebook }> = {
   facebook: { nombre: "Facebook", Icono: IconoFacebook },
@@ -28,8 +29,18 @@ export function PieE({ seccion }: PropsSeccion) {
   ].filter((g) => g.lista.length);
   const politicas = menus.pie.enlaces.filter((e) => e.url !== "/search");
   const columna = "m-0 font-titulo text-[15px] font-bold tracking-[0.06em] text-[#ffc83d] uppercase";
+  // Hasta abajo de la portada, antes del pie, los tips del blog (dueño, 9-dic-2026, docs/cro.md › S10; pieza compartida
+  // de cd/). Lleva el fondo de C (diseno-e-fondo).
+  const tips = seccion.id === "e_pie_portada" && (
+    <div className="diseno-e-fondo contents">
+      <TipsBlogCD estilo="d" fondo="blanco" raya={false} titulo={formato("Consejos para ==proteger su casa== de las inundaciones")} />
+    </div>
+  );
   return (
-    <footer data-seccion={seccion.tipo} className="border-t-4 border-[#ffc83d] bg-[#071a33] pt-12 pb-24 text-white lg:pb-12">
+    <>
+    {tips}
+    {/* Sin raya amarilla ni corte: el pie sale del fondo de arriba con un degradado (dueño, 10-dic-2026, fondos-e.css › e-pie). */}
+    <footer data-seccion={seccion.tipo} className="pie-e bg-[#071a33] pt-12 pb-24 text-white lg:pb-12">
       <div className="marco-version grid gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           {texto(a, "logo") && (
@@ -98,5 +109,6 @@ export function PieE({ seccion }: PropsSeccion) {
         </ul>
       </div>
     </footer>
+    </>
   );
 }

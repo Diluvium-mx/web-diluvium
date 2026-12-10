@@ -125,6 +125,7 @@ export function FichaE({ seccion, producto }: PropsSeccion) {
           {venta && (
             <div className="mt-5 rounded-2xl bg-white p-4 shadow-[0_18px_40px_-28px_rgba(11,37,69,0.55)] ring-1 ring-[#c9d1db] md:p-5">
               <CompraE
+                tamanoDesdeEnlace
                 tamanos={venta.tamanos}
                 enlaceMasAncha={texto(a, "wider_link") || undefined}
                 whatsapp={whatsapp ? conMensaje(whatsapp, tx(a, "whatsapp_message", "Hola, estoy viendo la {producto} en su página, ¿me ayudan con una duda antes de comprar?").replace("{producto}", venta.nombre)) : ""}

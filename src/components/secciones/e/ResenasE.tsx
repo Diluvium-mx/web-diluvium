@@ -11,7 +11,8 @@
 // entero, sin mandar a la ficha, y termina con la pregunta para la parte siguiente («bridge»). Desde el 7-dic-2026
 // (dueño) la portada abre con 3 («open_count») y el botón «Ver más reseñas» («first_button»); al tocarlo siguen
 // apareciendo ahí mismo de 10 en 10. Regla del dueño (9-dic-2026): nunca la cifra exacta de reseñas, ni en botones ni
-// en el visor ni en los filtros; si hace falta, «más de 200 reseñas».
+// en el visor ni en los filtros; si hace falta, «más de 200 reseñas». Desde el 9-dic-2026 (dueño, S8 de docs/cro.md),
+// si la sección trae piezas «video», debajo de la calificación corren los videos de clientes (cd/CarruselVideosCD).
 
 import type { CSSProperties } from "react";
 import type { PropsSeccion } from "../registro";
@@ -19,6 +20,7 @@ import { texto } from "@/lib/contenido";
 import { calificacion, textoVersion, tx } from "../landing/datos";
 import { formatoE as formato } from "./formatoE";
 import { ListaResenasC } from "../c/ListaResenasC";
+import { CarruselVideosCD } from "../cd/CarruselVideosCD";
 import { claseFondoE, EstrellasE, Puente, RESENAS, rellenarE, TituloE } from "./comun";
 
 /** Los colores de E (los de D) para las piezas de C, que leen sus variables --c-…. */
@@ -65,6 +67,9 @@ export function ResenasE({ seccion }: PropsSeccion) {
       };
     });
   const numero = filtro ? (Math.round((todas.reduce((s, r) => s + Number(r.calificacion), 0) / todas.length) * 10) / 10).toFixed(1) : calificacion();
+  const videos = seccion.bloques
+    .filter((b) => b.tipo === "video" && texto(b.ajustes, "video"))
+    .map((b) => ({ id: b.id, video: texto(b.ajustes, "video"), poster: texto(b.ajustes, "poster"), duracion: texto(b.ajustes, "duration") }));
   return (
     <section data-seccion={seccion.tipo} id="resenas" aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoE(texto(a, "fondo") || "blanco")} py-12 md:py-20`}>
       <div className="marco-version max-w-[1040px]">
@@ -81,6 +86,11 @@ export function ResenasE({ seccion }: PropsSeccion) {
             <p className="m-0 mt-3 text-[19px] leading-snug font-semibold text-[#0b2545]">{formato(rellenarE(texto(a, "summary_text").replace("{n}", String(todas.length))))}</p>
           )}
         </div>
+        {videos.length > 0 && (
+          <div className="mt-8">
+            <CarruselVideosCD videos={videos} claseFlecha="bg-white text-[#0b2545] ring-2 ring-[#dde2e8]" claseVideo="rounded-xl" />
+          </div>
+        )}
         {lista.length > 0 && (
           <div className="mt-6" style={PALETA_E}>
             <ListaResenasC

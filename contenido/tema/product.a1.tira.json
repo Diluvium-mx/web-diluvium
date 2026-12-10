@@ -62,6 +62,43 @@
    ]
   },
   {
+   "id": "c_ficha_tecnica",
+   "tipo": "c-ficha-tecnica",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Ficha ==técnica=="
+   },
+   "bloques": [
+    {
+     "id": "spec_1",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "medida",
+      "title": "Medidas",
+      "value": "1 1/2 x 1/2 pulgadas, 2.3 m de largo"
+     }
+    },
+    {
+     "id": "spec_2",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "palomita",
+      "title": "Dónde va",
+      "value": "En el contorno de la compuerta, antes de expandirla"
+     }
+    },
+    {
+     "id": "spec_3",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "agua",
+      "title": "Para qué sirve",
+      "value": "Se aprieta contra el marco y hace un sello que no deja pasar el agua"
+     }
+    }
+   ]
+  },
+  {
    "id": "c_ayuda_tira",
    "tipo": "c-ayuda",
    "ajustes": {

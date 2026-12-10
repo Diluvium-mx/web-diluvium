@@ -43,10 +43,12 @@ export const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export const CONGELAR_VIDEOS = `(async()=>{const vs=[...document.querySelectorAll('video')];await Promise.all(vs.map(v=>new Promise(r=>{v.pause();v.autoplay=false;if(v.readyState===0){r();return}if(v.currentTime===0){r();return}v.addEventListener('seeked',()=>r(),{once:true});v.currentTime=0;setTimeout(r,3000)})));await new Promise(r=>setTimeout(r,500))})()`;
 
-export async function abrirChrome() {
+// webgl: true usa el dibujo por software de Chrome (SwiftShader) en lugar de apagar la tarjeta de video, para páginas
+// que dibujan en 3D (p. ej. herramientas/render-hero-b.mjs). Sin él, WebGL no arranca.
+export async function abrirChrome({ webgl = false } = {}) {
   const perfil = mkdtempSync(join(tmpdir(), "chrome-diluvium-"));
   const chrome = spawn(CHROME, [
-    "--headless=new", "--disable-gpu", "--hide-scrollbars", "--mute-audio", "--no-first-run",
+    "--headless=new", ...(webgl ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] : ["--disable-gpu"]), "--hide-scrollbars", "--mute-audio", "--no-first-run",
     "--autoplay-policy=no-user-gesture-required", `--user-data-dir=${perfil}`, "--remote-debugging-port=0",
     "about:blank",
   ], { stdio: ["ignore", "ignore", "pipe"] });

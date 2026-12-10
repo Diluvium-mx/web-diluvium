@@ -75,6 +75,52 @@
    ]
   },
   {
+   "id": "c_ficha_tecnica",
+   "tipo": "c-ficha-tecnica",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Ficha ==técnica=="
+   },
+   "bloques": [
+    {
+     "id": "spec_1",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "ancho",
+      "title": "Para compuertas",
+      "value": "Extra Chica, Chica, Mediana, Grande y Extra Grande"
+     }
+    },
+    {
+     "id": "spec_2",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "gota",
+      "title": "Material",
+      "value": "Elástica e impermeable, se estira junto con la compuerta"
+     }
+    },
+    {
+     "id": "spec_3",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "reloj",
+      "title": "Cada cuánto cambiarla",
+      "value": "Cada 4 a 5 años, según el uso"
+     }
+    },
+    {
+     "id": "spec_4",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "caja",
+      "title": "Incluye",
+      "value": "Solo la funda, no la compuerta"
+     }
+    }
+   ]
+  },
+  {
    "id": "c_ayuda_funda",
    "tipo": "c-ayuda",
    "ajustes": {

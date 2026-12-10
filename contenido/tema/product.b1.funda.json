@@ -58,8 +58,8 @@
      }
     },
     {
-     "id": "chip_2",
-     "tipo": "chip",
+     "id": "guarantee_1",
+     "tipo": "guarantee",
      "ajustes": {
       "icon": "pago",
       "text": "Pago seguro con tarjeta o PayPal"

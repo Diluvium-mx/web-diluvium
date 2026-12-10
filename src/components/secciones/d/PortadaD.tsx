@@ -14,14 +14,23 @@ import { formato } from "../landing/formato";
 import { BOTON_D, BOTON_D_MARINO, CalificacionD, ChipsD, DatosGrandesD } from "./comun";
 import { PrecioD } from "./ElegirTamanoD";
 import { VentanaSharkTank } from "../landing/VentanaSharkTank";
+import { FranjaLogosCD } from "../cd/FranjaLogosCD";
 import { AdornoD, fondoD } from "./fondos";
+import { HeroAnimadoD } from "./HeroAnimadoD";
 
 export function PortadaD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
+  // «diseno: animada» (dueño, 10-dic-2026): el título enorme con la compuerta en video encima (HeroAnimadoD).
+  if (texto(a, "diseno") === "animada") return <HeroAnimadoD seccion={seccion} />;
   const venta = datosVenta(texto(a, "producto") || undefined);
   const foto = texto(a, "image");
   const antes = texto(a, "image_before");
   const chips = seccion.bloques.filter((b) => b.tipo === "chip").map((b) => ({ id: b.id, icono: texto(b.ajustes, "icon"), texto: textoVersion(b.ajustes, "text") }));
+  // Franja de logos de las empresas con las que ha trabajado Diluvium hasta abajo de la primera pantalla (dueño,
+  // 9-dic-2026, S2 de docs/cro.md; pieza compartida cd/FranjaLogosCD), en el azul marino de B.
+  const logos = seccion.bloques
+    .filter((b) => b.tipo === "logo" && texto(b.ajustes, "image"))
+    .map((b) => ({ id: b.id, src: texto(b.ajustes, "image"), alt: texto(b.ajustes, "alt") }));
   const datos = seccion.bloques.filter((b) => b.tipo === "fact").map((b) => ({ id: b.id, valor: textoVersion(b.ajustes, "value"), texto: textoVersion(b.ajustes, "text") }));
   return (
     <section data-seccion="d-portada" aria-labelledby="titulo-portada-d" className={fondoD(texto(a, "fondo") || "blanco")}>
@@ -100,6 +109,7 @@ export function PortadaD({ seccion }: PropsSeccion) {
           <DatosGrandesD datos={datos} />
         </div>
       )}
+      <FranjaLogosCD logos={logos} color={texto(a, "logos_color") || "#0b2545"} opacidad={0.55} sinPausa className="-mt-2 pb-6 lg:-mt-4 lg:pb-10" />
     </section>
   );
 }

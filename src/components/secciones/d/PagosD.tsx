@@ -4,7 +4,7 @@
 
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
-import { LogoMastercard, LogoMercadoPago, LogoPaypal, LogoVisa } from "@/components/pago/Iconos";
+import { LogoMastercard, LogoMercadoPago, LogoOxxo, LogoPaypal, LogoVisa } from "@/components/pago/Iconos";
 import { conMensaje, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { IconoWhatsapp } from "../landing/piezas";
@@ -24,10 +24,11 @@ export function PagosD({ seccion }: PropsSeccion) {
             su palomita amarilla. */}
         <div className="mt-6 max-w-[640px] rounded-xl bg-[#0b2545] p-5 text-white md:p-7">
           <p className="m-0 font-titulo text-[22px] font-semibold">{tx(a, "accept_text", "Aceptamos")}</p>
-          <div className="mt-3 flex flex-wrap items-center gap-3 rounded-lg bg-white px-3 py-2.5" aria-label="Visa, Mastercard, Mercado Pago y PayPal">
+          <div className="mt-3 flex flex-wrap items-center gap-3 rounded-lg bg-white px-3 py-2.5" aria-label="Visa, Mastercard, Mercado Pago, OXXO y PayPal">
             <LogoVisa className="h-9 w-14" />
             <LogoMastercard className="h-9 w-14" />
             <LogoMercadoPago className="h-9 w-14" />
+            <LogoOxxo className="h-9 w-14" />
             <LogoPaypal className="text-[20px]" />
           </div>
           <ul className="m-0 mt-4 grid list-none gap-3 p-0 text-[19px]">

@@ -170,23 +170,41 @@
     "whatsapp_link": "",
     "whatsapp_message": "Hola, vi su página, ¿me pueden dar información sobre la compuerta anti-inundaciones?",
     "whatsapp_text": "Pregúntenos por WhatsApp",
-    "gallery_label": "Fotos de la compuerta"
+    "gallery_label": "Fotos de la compuerta",
+    "logos_color": "#06182f"
    },
    "bloques": [
-    {
-     "id": "foto_1",
-     "tipo": "image",
-     "ajustes": {
-      "image": "/media/arcads/aprobadas/c1-portada-fila1-puerta-herreria-4x5.jpg",
-      "alt": "Puerta de herrería con la compuerta Diluvium colocada en la entrada"
-     }
-    },
     {
      "id": "foto_2",
      "tipo": "image",
      "ajustes": {
       "image": "/media/files/Frame697.jpg",
       "alt": "Compuerta colocada en una entrada con agua afuera"
+     }
+    },
+    {
+     "id": "foto_11",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/files/Frame_643.jpg",
+      "alt": "Un hombre junto a la compuerta con el agua afuera"
+     }
+    },
+    {
+     "id": "foto_13",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/g07-galeria-un-pie-real.webp",
+      "alt": "Vista desde arriba, un pie en seco y el otro en el agua, con la compuerta en medio deteniéndola",
+      "zoom": 1.2
+     }
+    },
+    {
+     "id": "foto_1",
+     "tipo": "image",
+     "ajustes": {
+      "image": "/media/arcads/aprobadas/c1-portada-fila1-puerta-herreria-4x5.jpg",
+      "alt": "Puerta de herrería con la compuerta Diluvium colocada en la entrada"
      }
     },
     {
@@ -254,28 +272,11 @@
      }
     },
     {
-     "id": "foto_11",
-     "tipo": "image",
-     "ajustes": {
-      "image": "/media/files/Frame_643.jpg",
-      "alt": "Un hombre junto a la compuerta con el agua afuera"
-     }
-    },
-    {
      "id": "foto_12",
      "tipo": "image",
      "ajustes": {
       "image": "/media/arcads/aprobadas/c1-portada-fila12-g2-atras-4x5.jpg",
       "alt": "Un hombre lleva la compuerta hacia su puerta, vista por detrás"
-     }
-    },
-    {
-     "id": "foto_13",
-     "tipo": "image",
-     "ajustes": {
-      "image": "/media/arcads/aprobadas/g07-galeria-un-pie-real.webp",
-      "alt": "Vista desde arriba, un pie en seco y el otro en el agua, con la compuerta en medio deteniéndola",
-      "zoom": 1.2
      }
     },
     {
@@ -293,6 +294,118 @@
       "image": "/media/arcads/aprobadas/c1-portada-fila15-puerta-roja-4x5.jpg",
       "alt": "Compuerta Diluvium colocada en una puerta roja"
      }
+    },
+    {
+     "id": "logo_1",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Frame_331_df691c71-9707-4263-95c4-e51b32840a0a.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_2",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Frame_334_e926924a-4554-4532-8fe8-64cd67e1d4a7.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_3",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Frame_335_3ec24775-eb5f-4d00-8a1e-a1484926c3a6.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_4",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Frame_336_ffa738e6-488f-483e-adb5-8e684164dcd8.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_5",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Frame_337_9324f69e-88b3-448f-bca7-3236fc133aad.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_6",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_1_9c399247-a8e3-4c7b-a64a-1423338ba43e.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_7",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_6_428476e0-1b07-47f7-a1c1-979214237f3b.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_8",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_2_e3d7fce4-40f2-45a7-b5c7-b1adf06c7324.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_9",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_3_0521982a-6674-4d01-a736-3ac1bdeaa435.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_10",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_4_3bd03a69-6112-44c4-8729-5e106e038718.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_11",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_5_b2f49cc8-be75-4cd8-bcc3-7c5afa48f7a9.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_12",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_7_6ab89a33-7ccc-48b1-9374-1b97cbcaa9b0.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_13",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_8_e0d43bfa-9242-42af-9819-878618d02c0f.png",
+      "alt": "Logo de una empresa cliente"
+     }
+    },
+    {
+     "id": "logo_14",
+     "tipo": "logo",
+     "ajustes": {
+      "image": "/media/files/Marca_9_528a354b-05f3-46c3-a715-ea4beeb42704.png",
+      "alt": "Logo de una empresa cliente"
+     }
     }
    ]
   },
@@ -303,8 +416,8 @@
     "fondo": "blanco",
     "subheading": "",
     "heading": "Una sola lluvia fuerte puede costarle ==años de esfuerzo==",
-    "image": "/media/arcads/aprobadas/p1-c-casas-calle-inundada-real.webp",
-    "alt": "Calle de casas blancas inundada, con el agua hasta las puertas",
+    "image": "/media/arcads/aprobadas/p4-c-sala-al-dia-siguiente-real.webp",
+    "alt": "Sala al día siguiente de la inundación, con lodo en el piso y los muebles amontonados",
     "stat": "157 mil pesos",
     "stat_text": "Pagaron en promedio las aseguradoras por cada casa dañada en las lluvias de octubre de 2025.",
     "stat_source": "AMIS (Asociación Mexicana de Instituciones de Seguros), informe de enero de 2026."
@@ -330,8 +443,8 @@
      "id": "foto_4",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/arcads/aprobadas/p4-c-sala-al-dia-siguiente-real.webp",
-      "alt": "Sala al día siguiente de la inundación, con lodo en el piso y los muebles amontonados"
+      "image": "/media/arcads/aprobadas/p1-c-casas-calle-inundada-real.webp",
+      "alt": "Calle de casas blancas inundada, con el agua hasta las puertas"
      }
     }
    ]
@@ -382,8 +495,9 @@
    "tipo": "c-historias",
    "ajustes": {
     "fondo": "claro",
+    "diseno": "fila",
     "subheading": "",
-    "heading": "Proteja su casa en ==4 pasos sencillos==",
+    "heading": "Cómo se coloca su compuerta, ==en 4 pasos==",
     "text": ""
    },
    "bloques": [
@@ -391,9 +505,9 @@
      "id": "slide_1",
      "tipo": "slide",
      "ajustes": {
-      "image": "/media/arcads/aprobadas/g02-c1-paso1-lleva-frente.webp",
-      "alt": "Un hombre lleva la compuerta hacia la puerta de su casa",
-      "heading": "Anuncian lluvia fuerte"
+      "image": "/media/arcads/aprobadas/g26-a1-paso1-manos-midiendo-entrada.webp",
+      "alt": "Manos midiendo con cinta métrica el ancho de una entrada, de marco a marco, sobre el umbral",
+      "heading": "Mida el ancho de su entrada y pídala"
      }
     },
     {
@@ -402,7 +516,7 @@
      "ajustes": {
       "image": "/media/arcads/aprobadas/g03-c1-paso2-gira-gato-adentro.webp",
       "alt": "Desde adentro, una mano gira el gato de la compuerta colocada en la puerta",
-      "heading": "La coloca en minutos"
+      "heading": "Colóquela cuando llueva"
      }
     },
     {
@@ -411,7 +525,7 @@
      "ajustes": {
       "image": "/media/arcads/aprobadas/g04-c1-paso3-agua-afuera-real.webp",
       "alt": "La compuerta colocada en la puerta. Afuera el patio inundado y adentro el piso seco",
-      "heading": "El agua se queda afuera"
+      "heading": "Retiene el agua"
      }
     },
     {
@@ -420,7 +534,7 @@
      "ajustes": {
       "image": "/media/arcads/aprobadas/g05-c1-paso4-la-guarda.webp",
       "alt": "La compuerta guardada, recargada en la pared",
-      "heading": "Pasa la lluvia y la guarda"
+      "heading": "Guárdela en un lugar seguro"
      }
     }
    ]
@@ -504,45 +618,44 @@
    ]
   },
   {
-   "id": "c_usos_portada",
-   "tipo": "c-usos",
+   "id": "c_categorias_portada",
+   "tipo": "c-categorias",
    "ajustes": {
     "fondo": "blanco",
     "subheading": "",
-    "heading": "En su casa, su cochera o ==su negocio=="
+    "heading": "Compuertas para cada ==tipo de entrada==",
+    "text": "Conozca nuestros dos modelos según el tamaño de su entrada, estándar o amplia."
    },
    "bloques": [
     {
-     "id": "place_casa",
-     "tipo": "place",
+     "id": "video_tipos",
+     "tipo": "video",
      "ajustes": {
-      "image": "/media/arcads/aprobadas/g06-d1-cierre-puerta-roja-real.webp",
-      "alt": "Puerta roja con marco de cantera y la compuerta Diluvium colocada",
-      "heading": "",
-      "text": "La puerta de la calle o la del patio",
-      "focal": "50% 50%"
+      "video_hosted": "/media/videos/1a729650f70648fc8472e67884478410.HD-720p-1.6Mbps-47678359.mp4",
+      "poster": "/media/files/tipos-de-entrada-poster.jpg",
+      "alt": "Video que explica cómo saber si su entrada es estándar o amplia"
      }
     },
     {
-     "id": "place_cochera",
-     "tipo": "place",
+     "id": "categoria_estandar",
+     "tipo": "category",
      "ajustes": {
-      "image": "/media/resenas/MXNiZTJkAA-card-small.jpeg",
-      "alt": "Cochera de un cliente con la compuerta Diluvium colocada en toda la entrada",
-      "heading": "",
-      "text": "Cocheras de hasta 2.5 m de ancho",
-      "focal": "50% 60%"
+      "heading": "Entradas estándar",
+      "desktop_image": "/media/files/bueno_2.jpg",
+      "mobile_image": "/media/files/Frame_623.jpg",
+      "button_label": "Ver la compuerta",
+      "button_link": "/products/compuerta-anti-inundaciones"
      }
     },
     {
-     "id": "place_negocio",
-     "tipo": "place",
+     "id": "categoria_amplia",
+     "tipo": "category",
      "ajustes": {
-      "image": "/media/resenas/fGEWjtz7Cm-card-small.jpg",
-      "alt": "Entrada de un negocio con la compuerta Diluvium colocada",
-      "heading": "",
-      "text": "Su mercancía, a salvo del agua",
-      "focal": "50% 60%"
+      "heading": "Entradas amplias",
+      "desktop_image": "/media/files/bueno_horizontal.jpg",
+      "mobile_image": "/media/files/Frame_624.jpg",
+      "button_label": "Ver la XXL a la medida",
+      "button_link": "/products/compuerta-anti-inundaciones-hecha-a-la-medida"
      }
     }
    ]
@@ -562,8 +675,7 @@
     "prev_button": "Anterior",
     "next_button": "Siguiente",
     "close_text": "Cerrar",
-    "subheading": "",
-    "logos_text": "Empresas que ya la usan"
+    "subheading": ""
    },
    "bloques": [
     {
@@ -712,139 +824,64 @@
       "poster": "/media/admin/resenas-c/cliente-11.jpg",
       "duration": "0:17"
      }
-    },
-    {
-     "id": "logo_1",
-     "tipo": "logo",
-     "ajustes": {
-      "image": "/media/files/Frame_331_df691c71-9707-4263-95c4-e51b32840a0a.png",
-      "alt": "Logo de una empresa cliente"
-     }
-    },
-    {
-     "id": "logo_2",
-     "tipo": "logo",
-     "ajustes": {
-      "image": "/media/files/Frame_334_e926924a-4554-4532-8fe8-64cd67e1d4a7.png",
-      "alt": "Logo de una empresa cliente"
-     }
-    },
-    {
-     "id": "logo_3",
-     "tipo": "logo",
-     "ajustes": {
-      "image": "/media/files/Frame_335_3ec24775-eb5f-4d00-8a1e-a1484926c3a6.png",
-      "alt": "Logo de una empresa cliente"
-     }
-    },
-    {
-     "id": "logo_4",
-     "tipo": "logo",
-     "ajustes": {
-      "image": "/media/files/Frame_336_ffa738e6-488f-483e-adb5-8e684164dcd8.png",
-      "alt": "Logo de una empresa cliente"
-     }
-    },
-    {
-     "id": "logo_5",
-     "tipo": "logo",
-     "ajustes": {
-      "image": "/media/files/Frame_337_9324f69e-88b3-448f-bca7-3236fc133aad.png",
-      "alt": "Logo de una empresa cliente"
-     }
-    },
-    {
-     "id": "logo_6",
-     "tipo": "logo",
-     "ajustes": {
-      "image": "/media/files/Marca_1_9c399247-a8e3-4c7b-a64a-1423338ba43e.png",
-      "alt": "Logo de una empresa cliente"
-     }
-    },
-    {
-     "id": "logo_7",
-     "tipo": "logo",
-     "ajustes": {
-      "image": "/media/files/Marca_6_428476e0-1b07-47f7-a1c1-979214237f3b.png",
-      "alt": "Logo de una empresa cliente"
-     }
-    },
-    {
-     "id": "logo_8",
-     "tipo": "logo",
-     "ajustes": {
-      "image": "/media/files/Marca_2_e3d7fce4-40f2-45a7-b5c7-b1adf06c7324.png",
-      "alt": "Logo de una empresa cliente"
-     }
-    },
-    {
-     "id": "logo_9",
-     "tipo": "logo",
-     "ajustes": {
-      "image": "/media/files/Marca_3_0521982a-6674-4d01-a736-3ac1bdeaa435.png",
-      "alt": "Logo de una empresa cliente"
-     }
-    },
-    {
-     "id": "logo_10",
-     "tipo": "logo",
-     "ajustes": {
-      "image": "/media/files/Marca_4_3bd03a69-6112-44c4-8729-5e106e038718.png",
-      "alt": "Logo de una empresa cliente"
-     }
-    },
-    {
-     "id": "logo_11",
-     "tipo": "logo",
-     "ajustes": {
-      "image": "/media/files/Marca_5_b2f49cc8-be75-4cd8-bcc3-7c5afa48f7a9.png",
-      "alt": "Logo de una empresa cliente"
-     }
-    },
-    {
-     "id": "logo_12",
-     "tipo": "logo",
-     "ajustes": {
-      "image": "/media/files/Marca_7_6ab89a33-7ccc-48b1-9374-1b97cbcaa9b0.png",
-      "alt": "Logo de una empresa cliente"
-     }
-    },
-    {
-     "id": "logo_13",
-     "tipo": "logo",
-     "ajustes": {
-      "image": "/media/files/Marca_8_e0d43bfa-9242-42af-9819-878618d02c0f.png",
-      "alt": "Logo de una empresa cliente"
-     }
-    },
-    {
-     "id": "logo_14",
-     "tipo": "logo",
-     "ajustes": {
-      "image": "/media/files/Marca_9_528a354b-05f3-46c3-a715-ea4beeb42704.png",
-      "alt": "Logo de una empresa cliente"
-     }
     }
    ]
   },
   {
-   "id": "c_ayuda_portada",
-   "tipo": "c-ayuda",
+   "id": "c_correo_portada",
+   "tipo": "c-correo",
    "ajustes": {
     "fondo": "claro",
+    "heading": "¡Hola! Le avisamos antes de que llueva",
+    "text": "Deje su correo y le escribimos antes de que empiecen las lluvias en su zona.",
     "image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png",
-    "image_cutout": true,
     "alt": "Empleado de Diluvium con polo azul atendiendo por WhatsApp desde su celular",
-    "subheading": "",
-    "heading": "Diluvium es una ==empresa mexicana==",
-    "text": "Cada año veíamos a familias perder lo que les costó años. Por eso hicimos una compuerta pensada para las casas de México, y hoy protege a miles de familias.",
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
-    "whatsapp_message": "Hola, quiero hablar con alguien de Diluvium, ¿me pueden atender?",
-    "whatsapp_text": "Escríbanos por WhatsApp",
-    "phone_link": "tel:+526682419579",
-    "phone_text": "Llámenos al (668) 241 9579"
+    "email_label": "Su correo electrónico",
+    "email_placeholder": "nombre@correo.com",
+    "button_text": "Avísenme",
+    "success_message": "¡Gracias! Ya quedó en la lista. Le escribiremos con su guía, las ofertas y los avisos de lluvia.",
+    "popup": true,
+    "popup_on_arrival": true,
+    "nota": false,
+    "popup_heading": "Su regalo de Diluvium",
+    "popup_text": "Deje su correo y se lo mandamos gratis",
+    "popup_button_text": "Quiero mi regalo",
+    "close_text": "Cerrar"
    },
-   "bloques": []
+   "bloques": [
+    {
+     "id": "perk_guia",
+     "tipo": "perk",
+     "ajustes": {
+      "icon": "guia",
+      "text": "Guía de regalo en PDF"
+     }
+    },
+    {
+     "id": "perk_ofertas",
+     "tipo": "perk",
+     "ajustes": {
+      "icon": "oferta",
+      "text": "Descuentos de temporada"
+     }
+    },
+    {
+     "id": "perk_lluvia",
+     "tipo": "perk",
+     "ajustes": {
+      "icon": "lluvia",
+      "text": "Avisos de lluvia"
+     }
+    },
+    {
+     "id": "perk_guias",
+     "tipo": "perk",
+     "ajustes": {
+      "icon": "consejos",
+      "text": "Más guías y consejos"
+     }
+    }
+   ]
   },
   {
    "id": "c_preguntas_portada",
@@ -897,7 +934,7 @@
      "tipo": "question",
      "ajustes": {
       "heading": "¿Qué garantía tiene?",
-      "description": "<p>Tiene 1 año de garantía. Si quiere cambiar de tamaño o pedir un reembolso, le ayudamos. Su vida útil es de 5 a 7 años.</p>"
+      "description": "<p>Hay garantía en todos los productos. Si quiere cambiar de tamaño o pedir un reembolso, le ayudamos. Su vida útil es de 5 a 7 años.</p>"
      }
     }
    ]
@@ -912,7 +949,7 @@
     "button_link": "/products/compuerta-anti-inundaciones",
     "whatsapp_link": "",
     "whatsapp_text": "Pregúntenos por WhatsApp",
-    "seal_title": "1 año de garantía"
+    "seal_title": "Garantía en todos los productos"
    },
    "bloques": []
   },
@@ -949,18 +986,6 @@
      }
     }
    ]
-  },
-  {
-   "id": "c_barra_portada",
-   "tipo": "c-barra",
-   "ajustes": {
-    "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
-    "whatsapp_message": "Hola, vi su página, ¿me pueden dar información sobre la compuerta anti-inundaciones?",
-    "whatsapp_text": "WhatsApp",
-    "phone_link": "tel:+526682419579",
-    "phone_text": "Llamar"
-   },
-   "bloques": []
   }
  ]
 }

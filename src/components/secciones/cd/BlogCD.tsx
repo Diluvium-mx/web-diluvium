@@ -10,7 +10,7 @@ import Image from "next/image";
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
-import { articuloBlog, articulosBlog, limpiarCuerpo } from "../Articulo";
+import { actualizacion, articuloBlog, articulosBlog, limpiarCuerpo } from "../Articulo";
 import { conMensaje, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { IconoWhatsapp } from "../landing/piezas";
@@ -21,6 +21,15 @@ function IconoCalendario() {
   return (
     <svg viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
       <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />
+    </svg>
+  );
+}
+
+/** Dos flechas en círculo: la fecha de actualización del artículo. */
+function IconoActualizado() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4" />
     </svg>
   );
 }
@@ -105,6 +114,7 @@ export function ArticuloCD({ seccion, slugArticulo, estilo }: PropsSeccion & { e
   const otros = articulosBlog().filter((x) => x.slug !== art.slug);
   const foto = fotoDe(art, seccion.bloques);
   const piezaArticulo = seccion.bloques.find((b) => b.tipo === "article_photos" && b.id === art.slug);
+  const actualizado = actualizacion(art);
   const whatsapp = texto(a, "whatsapp_link");
   return (
     <article data-seccion={seccion.tipo} aria-labelledby="titulo-articulo" className="bg-white py-8 md:py-14">
@@ -128,6 +138,15 @@ export function ArticuloCD({ seccion, slugArticulo, estilo }: PropsSeccion & { e
             <span className="flex items-center gap-2">
               <IconoPersona />
               {tx(a, "author_prefix", "Por")} {art.autor}
+            </span>
+          )}
+          {/* Solo en los artículos que se actualizaron de verdad (docs/blog.md). */}
+          {actualizado && (
+            <span className="flex items-center gap-2">
+              <IconoActualizado />
+              <span>
+                {tx(a, "updated_prefix", "Actualizado el")} <time dateTime={actualizado.iso}>{actualizado.texto}</time>
+              </span>
             </span>
           )}
         </p>

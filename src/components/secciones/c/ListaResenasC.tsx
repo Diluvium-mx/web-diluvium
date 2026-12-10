@@ -43,6 +43,7 @@ export function ListaResenasC({
   alAbrir = AL_ABRIR,
   primerBoton,
   haciaAbajo = false,
+  botonFino = false,
 }: {
   resenas: R[];
   temas: { id: string; nombre: string }[];
@@ -53,6 +54,8 @@ export function ListaResenasC({
   primerBoton?: string;
   /** La página no sigue al botón al abrir más: las nuevas salen hacia abajo (C, dueño 9-dic-2026). */
   haciaAbajo?: boolean;
+  /** Botón de «ver más» chico y fino, con una flecha (A, dueño 9-dic-2026, Mapa 528: el grande se veía tosco). */
+  botonFino?: boolean;
 }) {
   const [tema, setTema] = useState<string | null>(null);
   const [cuantas, setCuantas] = useState(alAbrir);
@@ -179,9 +182,18 @@ export function ListaResenasC({
             type="button"
             onClick={verMas}
             data-evento="ver_mas_resenas"
-            className="inline-flex min-h-[60px] w-full cursor-pointer flex-wrap items-center justify-center gap-x-2 rounded-2xl border-[2.5px] border-(--c-tinta) bg-white px-7 font-titulo text-[18px] font-medium text-(--c-tinta) hover:bg-(--c-tinta) hover:text-white sm:w-auto"
+            className={
+              botonFino
+                ? "inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full border-[1.5px] border-(--c-tinta)/35 bg-white px-5 font-titulo text-[16px] font-medium text-(--c-tinta) shadow-[0_6px_16px_-10px_rgba(15,39,71,0.5)] transition-colors hover:border-(--c-tinta) hover:bg-(--c-tinta) hover:text-white"
+                : "inline-flex min-h-[60px] w-full cursor-pointer flex-wrap items-center justify-center gap-x-2 rounded-2xl border-[2.5px] border-(--c-tinta) bg-white px-7 font-titulo text-[18px] font-medium text-(--c-tinta) hover:bg-(--c-tinta) hover:text-white sm:w-auto"
+            }
           >
             {primerBoton && cuantas <= alAbrir ? primerBoton.replace("{n}", String(lista.length)) : textos.verMas.replace("{n}", String(lista.length - cuantas))}
+            {botonFino && (
+              <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            )}
           </button>
         </div>
       )}

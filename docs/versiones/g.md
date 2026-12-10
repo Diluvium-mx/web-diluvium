@@ -3,6 +3,15 @@
 > **Letras nuevas (dueño, 9-dic-2026).** **En pausa:** no se trabaja hasta que el dueño la reactive. Esta versión antes se llamaba **F**. Lo escrito en esta hoja
 > antes del 9-dic-2026 usa las letras viejas: B = hoy F, C = hoy A, D = hoy B, E = hoy C, F = hoy G, G = hoy H, y
 > la «A» de antes (la tienda de hoy) es la 0. Tabla completa en `docs/sesiones.md` › Las versiones.
+>
+> **Portada, lo que siempre lleva (dueño, 9-dic-2026).** Al retomar esta versión, su portada debe tener las 10 partes de
+> `docs/cro.md` › «Lo que siempre lleva la portada» (S1 a S10). Mientras siga en pausa no se toca nada.
+
+> **La foto más fuerte va primero (dueño, 9-dic-2026).** Al retomar esta versión, en cada parte con varias fotos la primera es la que hace sentir el mensaje con más fuerza (`docs/cro.md` › «Decisiones del dueño»).
+>
+> **Tablas de comparación con fotos grandes (dueño, 9-dic-2026).** Al retomar esta versión, las fotos de las otras opciones (sacos, tablas) van a todo lo ancho de su columna, sin el nombre escrito y sin la lupa grande. Lo que se compara va en su columna de la izquierda, como en la tabla de hoy, nunca como píldoras (`docs/cro.md` › «Decisiones del dueño»).
+>
+> **Cambios del dueño del 10-dic-2026.** Al retomar esta versión, aplicar la lista de ese día en `docs/cro.md` › «Decisiones del dueño». Incluye caja de compra de C, logos de pago, botones con movimiento, ficha técnica, fondos sin cortes con gotas y garantía en todos los productos.
 
 **Qué es.** Replica cómo vende bebbia.com, contada con la compuerta. La ficha es un configurador (una sola plantilla
 para los 7 productos).

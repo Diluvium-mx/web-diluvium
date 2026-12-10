@@ -565,19 +565,165 @@
     "fondo": "claro",
     "heading": "==Medidas== y materiales",
     "parts_image": "/media/files/1.Compuertarecta.jpg",
-    "data_1_label": "Detiene",
-    "data_1": "50 cm de agua",
-    "data_2_label": "Peso",
-    "data_2": "13 kg",
-    "data_3_label": "Grosor",
-    "data_3": "4 cm",
-    "data_4_label": "Se coloca en",
-    "data_4": "10 minutos",
     "promise_1": "Envío gratis, llega en 3 a 5 días hábiles",
     "promise_2": "1 año para devolverla",
     "promise_3": "1 año de garantía"
    },
    "bloques": []
+  },
+  {
+   "id": "c_ficha_tecnica",
+   "tipo": "c-ficha-tecnica",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Ficha ==técnica=="
+   },
+   "bloques": [
+    {
+     "id": "spec_1",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "ancho",
+      "title": "Para entradas de",
+      "value": "69 a 120 cm de ancho, en 5 tamaños"
+     }
+    },
+    {
+     "id": "spec_2",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "medida",
+      "title": "Más ancha",
+      "value": "Hecha a la medida, hasta 2.5 m"
+     }
+    },
+    {
+     "id": "spec_3",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "agua",
+      "title": "Detiene",
+      "value": "Hasta 50 cm de agua"
+     }
+    },
+    {
+     "id": "spec_4",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "medida",
+      "title": "Alto",
+      "value": "60 cm"
+     }
+    },
+    {
+     "id": "spec_5",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "medida",
+      "title": "Grosor",
+      "value": "4 cm"
+     }
+    },
+    {
+     "id": "spec_6",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "gota",
+      "title": "Color",
+      "value": "Funda y marco negros"
+     }
+    },
+    {
+     "id": "spec_7",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "herramienta",
+      "title": "Estructura",
+      "value": "Acero de alta resistencia, expandible"
+     }
+    },
+    {
+     "id": "spec_8",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "gota",
+      "title": "Funda",
+      "value": "Neopreno impermeable, hecha a la medida"
+     }
+    },
+    {
+     "id": "spec_9",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "palomita",
+      "title": "Sello",
+      "value": "Tira de hule en todo el contorno y plastilina de secado rápido para las esquinas"
+     }
+    },
+    {
+     "id": "spec_10",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "casa",
+      "title": "Marco que necesita",
+      "value": "Firme y plano, con lugar para los 4 cm de grosor"
+     }
+    },
+    {
+     "id": "spec_11",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "reloj",
+      "title": "Colocación",
+      "value": "En unos 10 minutos, a presión contra el marco"
+     }
+    },
+    {
+     "id": "spec_12",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "estrella",
+      "title": "Vida útil",
+      "value": "De 5 a 7 años, se usa una y otra vez"
+     }
+    },
+    {
+     "id": "spec_13",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "garantia",
+      "title": "Garantía",
+      "value": "1 año por defectos de fábrica"
+     }
+    },
+    {
+     "id": "spec_14",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "caja",
+      "title": "Incluye",
+      "value": "La compuerta de acero expandible, su funda, la tira de hule, una llave para los tornillos de abajo y plastilina de secado rápido"
+     }
+    },
+    {
+     "id": "spec_15",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "caja",
+      "title": "Caja",
+      "value": "Unos 66 cm de alto y 14 cm de ancho, de 70 a 114 cm de largo según el tamaño"
+     }
+    },
+    {
+     "id": "spec_16",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "envio",
+      "title": "Peso con caja",
+      "value": "De 13 a 16 kg, según el tamaño"
+     }
+    }
+   ]
   },
   {
    "id": "c_preguntas_producto",
@@ -689,12 +835,12 @@
     "image": "/media/arcads/aprobadas/g14-c1-cierre-tormenta-puerta-ovalo.webp",
     "alt": "La compuerta Diluvium detiene el agua en la puerta de una casa durante una lluvia fuerte",
     "heading": "Elija su tamaño y ==proteja su casa hoy==",
-    "text": "Envío gratis a todo México, pago seguro y 1 año de garantía.",
+    "text": "Envío gratis a todo México, pago seguro y garantía en todos los productos.",
     "button_text": "Elegir mi tamaño",
     "button_link": "#tamanos",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20duda%20antes%20de%20comprar%20la%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
     "whatsapp_text": "Pregúntenos por WhatsApp",
-    "seal_text": "1 AÑO DE GARANTÍA • ENVÍO GRATIS • PAGO SEGURO • "
+    "seal_text": "GARANTÍA EN TODOS LOS PRODUCTOS • ENVÍO GRATIS • PAGO SEGURO • "
    },
    "bloques": []
   },

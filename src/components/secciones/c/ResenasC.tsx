@@ -7,8 +7,8 @@
 // Con «show_bars» (dueño, 7-dic-2026: ficha de C), junto a la calificación van las barras de cuántas reseñas tiene cada
 // número de estrellas, contando todas las publicadas (también las de 1 estrella), sin el número de cada una (dueño,
 // 9-dic-2026: nunca la cifra exacta de reseñas; arriba siempre «más de 200 reseñas»).
-// Con piezas «video» y «logo» (dueño, 9-dic-2026, revisión de ventas: A1-I8 y A1-I9 juntos en la portada), debajo de
-// la calificación corren los videos de clientes (TestimoniosVideosC) y al final los logos de empresas que ya la usan.
+// Con piezas «video» (dueño, 9-dic-2026, revisión de ventas: A1-I8 y A1-I9 juntos en la portada), debajo de
+// la calificación corren los videos de clientes (TestimoniosVideosC). Los logos pasaron a la primera pantalla (9-dic-2026).
 
 import resenas from "@contenido/resenas.json";
 import type { PropsSeccion } from "../registro";
@@ -17,7 +17,6 @@ import { calificacion, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { claseFondoC, EstrellaC, Etiqueta, TITULO_C } from "./comun";
 import { ListaResenasC } from "./ListaResenasC";
-import { LogosC } from "./TestimoniosC";
 import { TestimoniosVideosC } from "./TestimoniosVideosC";
 
 type Resena = { nombre: string; calificacion: number | string; texto: string; fotos: string[]; producto?: { url?: string } | null };
@@ -98,6 +97,7 @@ export function ResenasC({ seccion }: PropsSeccion) {
             resenas={lista}
             temas={temas.map(({ id, nombre }) => ({ id, nombre }))}
             haciaAbajo
+            botonFino
             textos={{
               temas: tx(a, "topics_text", "Lo que más dicen"),
               todas: tx(a, "all_text", "Todas"),
@@ -111,7 +111,6 @@ export function ResenasC({ seccion }: PropsSeccion) {
           />
         </div>
       </div>
-      <LogosC seccion={seccion} />
     </section>
   );
 }

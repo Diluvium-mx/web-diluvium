@@ -149,6 +149,115 @@
    ]
   },
   {
+   "id": "c_ficha_tecnica",
+   "tipo": "c-ficha-tecnica",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Ficha ==técnica=="
+   },
+   "bloques": [
+    {
+     "id": "spec_1",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "ancho",
+      "title": "Para entradas de",
+      "value": "Más de 120 cm, hasta 2.5 m de ancho"
+     }
+    },
+    {
+     "id": "spec_2",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "agua",
+      "title": "Detiene",
+      "value": "Hasta 50 cm de agua"
+     }
+    },
+    {
+     "id": "spec_3",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "medida",
+      "title": "Alto",
+      "value": "60 cm"
+     }
+    },
+    {
+     "id": "spec_4",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "gota",
+      "title": "Color",
+      "value": "Negra"
+     }
+    },
+    {
+     "id": "spec_5",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "herramienta",
+      "title": "Estructura",
+      "value": "Acero, resiste golpes de olas y alta presión de agua"
+     }
+    },
+    {
+     "id": "spec_6",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "gota",
+      "title": "Funda",
+      "value": "Neopreno 100 % impermeable"
+     }
+    },
+    {
+     "id": "spec_7",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "palomita",
+      "title": "Sello",
+      "value": "En todo el contorno de la entrada"
+     }
+    },
+    {
+     "id": "spec_8",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "reloj",
+      "title": "Colocación",
+      "value": "En 10 minutos, y se retira en 5"
+     }
+    },
+    {
+     "id": "spec_9",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "herramienta",
+      "title": "Se fabrica en",
+      "value": "Unas 3 semanas, con 50 % de anticipo"
+     }
+    },
+    {
+     "id": "spec_10",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "estrella",
+      "title": "Vida útil",
+      "value": "De 5 a 7 años"
+     }
+    },
+    {
+     "id": "spec_11",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "garantia",
+      "title": "Garantía",
+      "value": "30 días por defectos de fabricación, por ser hecha a la medida"
+     }
+    }
+   ]
+  },
+  {
    "id": "c_resenas_medida-especial",
    "tipo": "c-resenas",
    "ajustes": {

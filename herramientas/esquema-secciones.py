@@ -113,8 +113,8 @@ SECCIONES = {
     "c-pagos": "A: formas de pago", "c-barra": "A: barra de WhatsApp y teléfono (celular)",
     # Revisión de portada y ficha de C (7-dic-2026).
     "c-caja": "A: qué viene en la caja", "c-beneficios": "A: beneficios", "c-video": "A: video de cómo se coloca",
-    "c-detalles": "A: detalles plegables", "c-tapon": "A: tapón para la coladera", "c-problema": "A: el problema (lo que está en juego)",
-    "c-resultado": "A: antes y después", "c-objeciones": "A: dudas resueltas", "c-usos": "A: dónde se coloca",
+    "c-detalles": "A: medidas y materiales", "c-ficha-tecnica": "A: ficha técnica", "c-tapon": "A: tapón para la coladera", "c-problema": "A: el problema (lo que está en juego)",
+    "c-resultado": "A: antes y después", "c-objeciones": "A: dudas resueltas", "c-usos": "A: dónde se coloca", "c-categorias": "A: categorías de compuertas",
     "c-resenas-cortas": "A: tres reseñas con foto", "c-familia": "A: nuestros productos",
     # Páginas secundarias de C y D (25-nov-2026): la misma pieza con el aspecto de cada versión.
     "c-titulo": "A: título de la página", "c-productos": "A: productos en tarjetas",
@@ -143,6 +143,10 @@ SECCIONES = {
     "d-asesor": "B: hable con una persona", "d-total": "B: lo que ve es lo que paga",
     "d-tamano": "B: le ayudamos a elegir su tamaño", "d-caja": "B: qué trae la caja (foto numerada)",
     "d-fuerte": "B: lo que la hace fuerte (números grandes y medidas)",
+    # Lo que siempre lleva la portada (dueño, 9-dic-2026; docs/cro.md › S4 y S9). «correo» es compartida (cd/).
+    "d-categorias": "B: compuertas para cada tipo de entrada", "d-comparacion": "B: tabla contra sacos de arena y tablas", "d-correo": "B: formulario de correo y ventana",
+    "c-correo": "A: formulario de correo y ventana", "e-correo": "C: formulario de correo y ventana",
+    "e-comparacion": "C: tabla contra sacos de arena y tablas de madera",
     # Versión C (1-dic-2026): docs/investigacion-portada-y-producto.md.
     "e-encabezado": "C: barra de la oferta y encabezado", "e-entrada": "C: primera pantalla (promesa y video real)",
     "e-problema": "C: lo que está en juego", "e-resultado": "C: el resultado", "e-pasos": "C: plan en 3 pasos",
@@ -383,6 +387,8 @@ FIJAS = {
     "sticky_text": "Texto de la barra si no han elegido tamaño", "poster": "Foto antes de reproducir",
     "icon": "Ícono", "focal": "Encuadre de la foto (x% y%)", "focal_before": "Encuadre de la foto de antes (x% y%)",
     "focal_after": "Encuadre de la foto de después (x% y%)", "video": "Video", "poster": "Foto antes de reproducir",
+    # B (10-dic-2026): «animada» = la primera pantalla con la compuerta en video (d/HeroAnimadoD.tsx).
+    "diseno": "Primera pantalla (animada: la compuerta en video; vacío: la pareja Sin y Con)",
     # Textos que estaban fijos en el código y ahora se editan (21-nov-2026). {n}, {total}, {tamano} y {medidas} se
     # llenan solos.
     "layout": "Diseño", "whatsapp_icon_end": "Logo de WhatsApp al final del texto",

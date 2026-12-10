@@ -63,6 +63,7 @@ oficial de Payload para Cloudflare (`templates/with-cloudflare-d1`, versión 3.9
 | Borrar la base local y cargar todo de nuevo | `npm run admin:sembrar -- --desde-cero` |
 | Pasar lo del administrador a `contenido/` | `npm run admin:exportar` |
 | Exportar a otra carpeta (para comparar) | `npm run admin:exportar -- --en <carpeta>` |
+| Blog: bajar solo `contenido/blog.json` · revisarlo sin cambiar nada · cargar sus artículos (`docs/blog.md` § 7) | `npm run admin:blog -- --bajar` · `npm run admin:blog` · `npm run admin:blog -- --cargar` |
 | Volver a generar campos si cambian las secciones del tema | `npm run admin:esquema`, `npm run admin:generar` y una migración nueva |
 | Generar el mapa del administrador y los tipos (después de cambiar colecciones) | `npm run admin:generar` |
 
@@ -200,6 +201,22 @@ negocio).
      `npm run admin:agregar-plantillas` (agrega solo las que falten). Si se retoca el archivo de una versión que
      nadie ha editado en el administrador: `npm run admin:agregar-plantillas -- --reemplazar=product.b7`.
   5. `npm run admin:exportar -- --en <carpeta>` debe dar los mismos archivos.
+
+## Blog (9-dic-2026)
+- **Un solo camino:** los artículos nuevos se escriben en `contenido/blog.json` y se cargan con
+  `npm run admin:blog -- --cargar` (`docs/blog.md` § 7). Antes de escribir, `npm run admin:blog -- --bajar` trae lo que
+  haya en el administrador. Sin nada más, `npm run admin:blog` revisa el archivo y dice qué cambiaría, sin cambiar nada.
+- El cargador compara por la dirección (slug), crea o actualiza, sube la foto principal si todavía no está en «Fotos y
+  videos», nunca borra y al final comprueba que el administrador diga lo mismo que el archivo. Si el archivo trae un
+  error (fecha mal escrita, foto sin texto alternativo, una clave que el administrador no tiene), no carga nada.
+- La bajada completa (`exportar.ts`), la carga inicial (`sembrar.ts`) y el cargador (`blog.ts`) usan la misma
+  conversión (`src/payload/scripts/blog-comun.ts`), así los tres escriben igual, byte por byte.
+- Campo nuevo en Contenido › Blog: **Fecha de actualización (ISO)** (`actualizado`, migración
+  `20261209_224214_blog_actualizado`). La página muestra «Actualizado el …».
+- El título y la descripción para Google, los datos «Article», las preguntas frecuentes y las migas de cada artículo
+  salen del propio artículo (`src/lib/seo.tsx`). Las fichas de `/blogs/blog/<artículo>` en «Fichas para Google» y los
+  «artículos» de «Datos de Google» **ya no los usa** la página del artículo. Se quedan en la base y en `seo.json`, pero
+  un artículo nuevo no necesita ficha.
 
 ## Lo que pasó de código a datos (ahora se edita)
 Las piezas en existencia, los códigos de barras, los videos de la galería y el proveedor de cada producto estaban

@@ -13,6 +13,7 @@ import { getPayload, type Payload } from "payload";
 import config from "../../payload.config";
 import { ESQUEMA, type CampoEsquema } from "../secciones";
 import { CONTENIDO, PLANTILLAS, RAIZ, escribir, esMedio, seccionPorSlug, tituloResena } from "./comun";
+import { articuloParaArchivo } from "./blog-comun";
 
 type Dic = Record<string, unknown>;
 type Doc = Dic & { id: number | string };
@@ -129,28 +130,10 @@ escribirComun("resenas.json", {
 });
 
 // --- Blog, páginas y políticas ---------------------------------------------------------------------------------------
+// El blog también se baja solo, sin lo demás, con npm run admin:blog -- --bajar (blog.ts; docs/blog.md § 7).
 escribirComun("blog.json", {
   fuente: fuentes["blog.json"],
-  articulos: (await todos("articulos")).map((a) => {
-    const img = (a.imagen ?? {}) as Dic;
-    return {
-      titulo: a.titulo,
-      url: `/blogs/blog/${a.slug as string}`,
-      fecha: txt(a.fecha),
-      resumen: txt(a.resumen),
-      imagen: img.foto
-        ? { src: ruta(img.foto), alt: txt(img.alt), ancho: num(img.ancho) ?? medios.get(img.foto as number)?.ancho, alto: num(img.alto) ?? medios.get(img.foto as number)?.alto }
-        : null,
-      slug: a.slug,
-      autor: txt(a.autor),
-      publicado: txt(a.publicado),
-      etiquetas: a.etiquetas ?? [],
-      anterior: (a.anterior as string) || null,
-      siguiente: (a.siguiente as string) || null,
-      seo: { titulo: txt((a.seo as Dic)?.titulo), descripcion: txt((a.seo as Dic)?.descripcion) },
-      cuerpo: txt(a.cuerpo),
-    };
-  }),
+  articulos: (await todos("articulos")).map((a) => articuloParaArchivo(a, (id) => medios.get(id as number))),
 });
 for (const [archivo, coleccion, prefijo] of [["paginas.json", "paginas", "/pages/"], ["politicas.json", "politicas", "/policies/"]] as const) {
   escribirComun(archivo, {

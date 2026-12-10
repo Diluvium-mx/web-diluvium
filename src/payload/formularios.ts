@@ -45,6 +45,8 @@ export const Suscriptores: CollectionConfig = {
       options: [
         { label: "Pie de página", value: "pie" },
         { label: "Pantalla de pago", value: "pago" },
+        { label: "Formulario de la portada", value: "portada" },
+        { label: "Ventana que invita a dejar el correo", value: "ventana" },
       ],
     },
     { name: "activo", label: "Suscrito", type: "checkbox", defaultValue: true, admin: { position: "sidebar" } },

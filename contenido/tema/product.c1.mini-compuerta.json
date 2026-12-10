@@ -190,6 +190,14 @@
      }
     },
     {
+     "id": "spec_9",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Detiene",
+      "value": "Hasta 20 cm de agua"
+     }
+    },
+    {
      "id": "spec_2",
      "tipo": "spec",
      "ajustes": {
@@ -206,11 +214,27 @@
      }
     },
     {
-     "id": "spec_4",
+     "id": "spec_10",
      "tipo": "spec",
      "ajustes": {
-      "label": "Material",
-      "value": "Acero, con funda de neopreno impermeable y tira de hule en el contorno"
+      "label": "Estructura",
+      "value": "Acero expandible"
+     }
+    },
+    {
+     "id": "spec_11",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Funda",
+      "value": "Neopreno impermeable, hecha a la medida"
+     }
+    },
+    {
+     "id": "spec_12",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Sello",
+      "value": "Tira de hule en el contorno"
      }
     },
     {
@@ -243,6 +267,22 @@
      "ajustes": {
       "label": "Garantía",
       "value": "1 año por defectos de fabricación"
+     }
+    },
+    {
+     "id": "spec_13",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Caja",
+      "value": "Unos 35 cm de alto y 14 cm de ancho, de 80 a 120 cm de largo según el tamaño"
+     }
+    },
+    {
+     "id": "spec_14",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Peso con caja",
+      "value": "De 10 a 15 kg, según el tamaño"
      }
     }
    ]

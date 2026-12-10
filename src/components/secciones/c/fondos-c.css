@@ -17,6 +17,16 @@
   letter-spacing: -0.005em;
   line-height: 1.05;
 }
+/* Letras más juntas en los títulos (dueño, 10-dic-2026, truco 3 del video: los títulos sueltos se ven desordenados).
+   Grandes (h1 y el título de cada parte) a -0.02em, porque Barlow Semi Condensed ya es angosta; los títulos chicos de
+   tarjetas a -0.01em. Nunca el texto, los botones ni las etiquetas chicas (lectores de 40 a 60 años). Portada y ficha. */
+.diseno-c :is(h1, h2),
+.diseno-c .titulo-version {
+  letter-spacing: -0.02em;
+}
+.diseno-c :is(h3, h4):not(.titulo-version) {
+  letter-spacing: -0.01em;
+}
 .diseno-c .titulo-version .text-boton { color: #1663a8; }
 /* «inundaciones» en naranja (dueño, 8-dic). Un poco más hondo que el del botón para que se lea sobre el fondo claro. */
 .diseno-c [data-seccion="c-portada"] .titulo-version .text-boton { color: #d97706; }
@@ -43,9 +53,29 @@
     linear-gradient(180deg, transparent 39px, #d6eafc 39px, #bcdaf7 100%);
 }
 
+/* Portada de A en el celular y la tableta (dueño, 10-dic-2026): el agua sube hasta la mitad del botón de Shark Tank, así su
+   orilla en olas no cruza «La coloca en su puerta…». La dibuja .ola-portada-c (PortadaC), pegada a ese botón; el agua de
+   siempre se queda solo en la computadora. */
+@media (max-width: 1023.98px) {
+  .diseno-c > section[data-seccion="c-portada"]::after { display: none; }
+}
+.diseno-c .ola-portada-c {
+  position: absolute;
+  top: calc(50% - 13px);
+  left: -100vw;
+  right: -100vw;
+  height: 3000px;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 C75 4 150 4 225 22 S375 40 450 22 S525 4 600 22 V40 H0Z' fill='%23d6eafc'/%3E%3C/svg%3E") top left / 600px 40px repeat-x,
+    linear-gradient(180deg, transparent 39px, #d6eafc 39px, #bcdaf7 600px);
+}
+
 /* ───────────── Agua honda: azul marino de arriba abajo, con olas arriba del color del agua de la parte de antes ───────────── */
 .diseno-c > section:is([data-seccion="c-problema"], [data-seccion="c-historias"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-testimonios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"]) {
-  background: linear-gradient(180deg, #0d3466 0%, #06182f 100%);
+  /* Gotas de agua muy suaves (dueño, 10-dic-2026: gotas, nunca burbujas). */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220' viewBox='0 0 260 220'%3E%3Cg fill='%23ffffff' fill-opacity='0.07'%3E%3Cpath transform='translate(30 24) scale(1)' d='M10 0C10 0 2 10 2 15a8 8 0 0 0 16 0C18 10 10 0 10 0Z'/%3E%3Cpath transform='translate(150 70) scale(0.6)' d='M10 0C10 0 2 10 2 15a8 8 0 0 0 16 0C18 10 10 0 10 0Z'/%3E%3Cpath transform='translate(210 150) scale(1.3)' d='M10 0C10 0 2 10 2 15a8 8 0 0 0 16 0C18 10 10 0 10 0Z'/%3E%3Cpath transform='translate(70 160) scale(0.7)' d='M10 0C10 0 2 10 2 15a8 8 0 0 0 16 0C18 10 10 0 10 0Z'/%3E%3C/g%3E%3C/svg%3E") top left / 260px 220px repeat, linear-gradient(180deg, #0d3466 0%, #06182f 100%);
   color: #dfe9f5;
   --c-titulo: #ffffff;
   --c-acento: #9fd2fb;
@@ -112,3 +142,35 @@
 .diseno-c .c-mano { animation: c-mano 1.6s ease-in-out infinite; }
 @keyframes c-mano { 50% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .diseno-c :is(.c-videos, .c-mano) { animation: none; } }
+
+/* Pasos en fila de A (c-historias con «diseno: fila», dueño 9-dic-2026): una luz recorre la línea del paso 1 al 4 y cada
+   número se enciende en naranja al llegar, para que se vea que son 4 pasos seguidos. Vuelta de 6 s; sin movimiento si
+   la persona lo pide en su equipo. */
+@keyframes c-pasos-linea { 0% { stroke-dashoffset: 1; opacity: 1; } 70% { stroke-dashoffset: 0; opacity: 1; } 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes c-paso-1 { 0%, 8.6% { background-color: var(--c-tinta); transform: scale(1); } 12.8% { background-color: #e07b0c; transform: scale(1.18); } 17.8%, 90% { background-color: #e07b0c; transform: scale(1); } 100% { background-color: var(--c-tinta); transform: scale(1); } }
+@keyframes c-paso-2 { 0%, 26.2% { background-color: var(--c-tinta); transform: scale(1); } 30.2% { background-color: #e07b0c; transform: scale(1.18); } 35.2%, 90% { background-color: #e07b0c; transform: scale(1); } 100% { background-color: var(--c-tinta); transform: scale(1); } }
+@keyframes c-paso-3 { 0%, 43.6% { background-color: var(--c-tinta); transform: scale(1); } 47.8% { background-color: #e07b0c; transform: scale(1.18); } 52.8%, 90% { background-color: #e07b0c; transform: scale(1); } 100% { background-color: var(--c-tinta); transform: scale(1); } }
+@keyframes c-paso-4 { 0%, 61.2% { background-color: var(--c-tinta); transform: scale(1); } 65.3% { background-color: #e07b0c; transform: scale(1.18); } 70.2%, 90% { background-color: #e07b0c; transform: scale(1); } 100% { background-color: var(--c-tinta); transform: scale(1); } }
+@keyframes c-paso-1-cel { 0%, 0.0% { background-color: var(--c-tinta); transform: scale(1); } 4.0% { background-color: #e07b0c; transform: scale(1.18); } 9.0%, 90% { background-color: #e07b0c; transform: scale(1); } 100% { background-color: var(--c-tinta); transform: scale(1); } }
+@keyframes c-paso-2-cel { 0%, 23.2% { background-color: var(--c-tinta); transform: scale(1); } 27.3% { background-color: #e07b0c; transform: scale(1.18); } 32.3%, 90% { background-color: #e07b0c; transform: scale(1); } 100% { background-color: var(--c-tinta); transform: scale(1); } }
+@keyframes c-paso-3-cel { 0%, 46.6% { background-color: var(--c-tinta); transform: scale(1); } 50.7% { background-color: #e07b0c; transform: scale(1.18); } 55.7%, 90% { background-color: #e07b0c; transform: scale(1); } 100% { background-color: var(--c-tinta); transform: scale(1); } }
+@keyframes c-paso-4-cel { 0%, 69.9% { background-color: var(--c-tinta); transform: scale(1); } 74.0% { background-color: #e07b0c; transform: scale(1.18); } 79.0%, 90% { background-color: #e07b0c; transform: scale(1); } 100% { background-color: var(--c-tinta); transform: scale(1); } }
+@keyframes c-tramo-1 { 0%, 0.0% { transform: scaleY(0); opacity: 1; } 23.3%, 90% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+@keyframes c-tramo-2 { 0%, 23.3% { transform: scaleY(0); opacity: 1; } 46.7%, 90% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+@keyframes c-tramo-3 { 0%, 46.7% { transform: scaleY(0); opacity: 1; } 70.0%, 90% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* Botón principal de A (BOTON_C), dueño 10-dic-2026: sin flecha escrita, con el movimiento y el brillo de más que pidió
+   (como el botón de la portada de B). Una franja de luz cruza el botón cada 4 s y el botón se levanta un poco al
+   pasarle encima. Sin movimiento si la persona lo pide en su equipo. */
+.boton-brillo-c { position: relative; isolation: isolate; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.boton-brillo-c::after {
+  content: ""; position: absolute; inset: -2px auto -2px -60%; width: 45%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,.55) 50%, transparent 100%);
+  transform: skewX(-18deg); animation: c-boton-brillo 4s ease-in-out infinite;
+}
+.boton-brillo-c:not(:disabled) { animation: c-boton-latido 4s ease-in-out infinite; }
+.boton-brillo-c:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(248,160,29,.95); animation: none; }
+.boton-brillo-c:disabled::after { display: none; }
+@keyframes c-boton-brillo { 0%, 55% { left: -60%; } 85%, 100% { left: 120%; } }
+@keyframes c-boton-latido { 0%, 50%, 100% { transform: scale(1); } 62% { transform: scale(1.03); } 74% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .boton-brillo-c, .boton-brillo-c::after { animation: none !important; } .boton-brillo-c::after { display: none; } }

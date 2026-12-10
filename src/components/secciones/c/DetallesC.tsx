@@ -20,16 +20,16 @@ export function DetallesC({ seccion }: PropsSeccion) {
           {formato(textoVersion(a, "heading"))}
         </h2>
         <PartesC
-          datos={[
-            { label: tx(a, "data_1_label", "Detiene"), value: tx(a, "data_1", "50 cm de agua") },
-            { label: tx(a, "data_2_label", "Peso"), value: tx(a, "data_2", "13 kg") },
-            { label: tx(a, "data_3_label", "Grosor"), value: tx(a, "data_3", "4 cm") },
-            { label: tx(a, "data_4_label", "Se coloca en"), value: tx(a, "data_4", "10 minutos") },
-          ]}
+          // Los datos cortos solo si la plantilla los trae. Desde el 10-dic-2026 la ficha técnica (c-ficha-tecnica) tiene
+          // todos los datos, así que la compuerta ya no los repite aquí. Nunca un peso por defecto: el de la compuerta
+          // sola no está confirmado (dueño, 10-dic-2026).
+          datos={[1, 2, 3, 4]
+            .filter((n) => texto(a, `data_${n}`))
+            .map((n) => ({ label: textoVersion(a, `data_${n}_label`), value: textoVersion(a, `data_${n}`) }))}
           promesas={[
             tx(a, "promise_1", "Envío gratis, llega en 3 a 5 días hábiles"),
             tx(a, "promise_2", "1 año para devolverla"),
-            tx(a, "promise_3", "1 año de garantía"),
+            tx(a, "promise_3", "Garantía en todos los productos"),
           ]}
           foto={tx(a, "parts_image", "/media/files/1.Compuertarecta.jpg")}
         />

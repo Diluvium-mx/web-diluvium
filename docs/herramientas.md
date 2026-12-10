@@ -22,6 +22,7 @@ Los comandos se corren desde la raíz del proyecto.
 | Comparar eso mismo contra el sitio en vivo | `node herramientas/comparar-seo.mjs [paginas]` | pantalla |
 | **Revisar los textos de las versiones** (sin «:» ni «·», de «usted», sin «sin obras ni taladro»; corre solo dentro de `npm run check`) | `npm run textos [-- b1 c1]` | pantalla |
 | **Comparar la réplica contra el sitio en vivo** | `npm run comparar -- <pagina> <ruta> [vistas] [indices]` | `comparaciones/` |
+| Grabar el video de la primera pantalla de B (fotos + escena 3D, con transparencia) | `npm run render:hero-b [puerto]` | `public/media/hero-b/` |
 | Capturas y medidas del carrito **con productos** en vivo (agrega como visitante, sin analítica) | `node herramientas/capturar-carrito.mjs [vistas]` | `docs/sitio-actual/capturas/2026-11-04/`, `docs/sitio-actual/medidas/carrito-*` |
 | Comparar el carrito lateral y /cart con productos | `node herramientas/comparar-carrito.mjs [vistas]` | `comparaciones/carrito/` |
 | Capturas y medidas de la pantalla de pago en vivo (solo mira; no escribe datos ni paga) | `node herramientas/capturar-pago.mjs [vistas]` | `docs/sitio-actual/capturas/2026-11-06/`, `docs/sitio-actual/medidas/pago-*` |

@@ -14,8 +14,10 @@ import { DIBUJOS } from "../landing/iconos-dibujados";
 export const MARINO_D = "#0b2545";
 
 /** Botón para comprar: naranja de la marca, grande, a todo lo ancho en el celular. */
+// Con movimiento y brillo (dueño, 10-dic-2026: «boton-brillo», versiones.css). Es el modelo de los botones principales
+// de las tres versiones.
 export const BOTON_D =
-  "inline-flex min-h-[58px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-boton px-7 text-center font-titulo text-[19px] font-semibold text-white shadow-[0_8px_20px_-10px_rgba(248,160,29,0.9)] transition-colors hover:bg-boton-encima active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto";
+  "inline-flex min-h-[58px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-boton px-7 text-center font-titulo text-[19px] font-semibold text-white shadow-[0_8px_20px_-10px_rgba(248,160,29,0.9)] boton-brillo transition-colors hover:bg-boton-encima active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto";
 
 /** Botón azul marino lleno (la otra acción importante). */
 export const BOTON_D_MARINO =
@@ -101,6 +103,7 @@ const TRAZOS: Record<string, string> = {
   persona: "M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
   estrella: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z",
   lluvia: "M7 15a4 4 0 1 1 .9-7.9A5 5 0 0 1 17.5 9a3.5 3.5 0 0 1-.5 6H7zM8 18l-1 3M12 18l-1 3M16 18l-1 3",
+  siguiente: "M9 5l7 7-7 7",
   info: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.5",
 };
 

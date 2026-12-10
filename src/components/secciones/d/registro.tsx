@@ -21,7 +21,8 @@ import { PieD } from "./PieD";
 import { BarraD } from "./BarraD";
 import { ObjecionesD, PasosD, ProblemaD, ResultadoD, UsosD } from "./HistoriaD";
 import { BeneficiosD, DespuesD, PilaD, VideoD } from "./FichaExtrasD";
-import { AcompanaD, AsesorD, ConfiarD, PromesasD, ReciboD } from "./PortadaPartesD";
+import { AcompanaD, AsesorD, CategoriasD, ConfiarD, PromesasD, ReciboD } from "./PortadaPartesD";
+import { ComparacionD } from "./ComparacionD";
 import { CajaD, FuerteD, TamanoD, TotalD } from "./FichaPartesD";
 import { PIEZAS_CD } from "../cd/registro";
 import { conDisenoD } from "./DisenoD";
@@ -55,6 +56,8 @@ const PROPIAS: Record<string, ComponentType<PropsSeccion>> = {
   "d-acompana": AcompanaD,
   "d-confiar": ConfiarD,
   "d-asesor": AsesorD,
+  "d-categorias": CategoriasD,
+  "d-comparacion": ComparacionD,
   "d-total": TotalD,
   "d-tamano": TamanoD,
   "d-caja": CajaD,

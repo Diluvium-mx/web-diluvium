@@ -162,6 +162,133 @@
    ]
   },
   {
+   "id": "c_ficha_tecnica",
+   "tipo": "c-ficha-tecnica",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Ficha ==técnica=="
+   },
+   "bloques": [
+    {
+     "id": "spec_1",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "ancho",
+      "title": "Para entradas de",
+      "value": "62 a 124 cm de ancho, en 7 tamaños"
+     }
+    },
+    {
+     "id": "spec_2",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "agua",
+      "title": "Detiene",
+      "value": "Hasta 20 cm de agua"
+     }
+    },
+    {
+     "id": "spec_alto",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "medida",
+      "title": "Alto",
+      "value": "30 cm"
+     }
+    },
+    {
+     "id": "spec_3",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "herramienta",
+      "title": "Estructura",
+      "value": "Acero expandible"
+     }
+    },
+    {
+     "id": "spec_4",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "gota",
+      "title": "Funda",
+      "value": "Neopreno impermeable, hecha a la medida"
+     }
+    },
+    {
+     "id": "spec_5",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "palomita",
+      "title": "Sello",
+      "value": "Tira de hule en todo el contorno y plastilina de secado rápido para las esquinas"
+     }
+    },
+    {
+     "id": "spec_6",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "casa",
+      "title": "Marco que necesita",
+      "value": "De madera, metal o concreto, o dos paredes, con lugar para 4 cm"
+     }
+    },
+    {
+     "id": "spec_7",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "reloj",
+      "title": "Colocación",
+      "value": "En unos 10 minutos"
+     }
+    },
+    {
+     "id": "spec_8",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "estrella",
+      "title": "Vida útil",
+      "value": "De 5 a 7 años, se usa una y otra vez"
+     }
+    },
+    {
+     "id": "spec_9",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "garantia",
+      "title": "Garantía",
+      "value": "1 año por defectos de fabricación"
+     }
+    },
+    {
+     "id": "spec_10",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "caja",
+      "title": "Incluye",
+      "value": "La mini compuerta de acero expandible, su funda, la tira de hule, una llave y un dado para los tornillos y plastilina de secado rápido"
+     }
+    },
+    {
+     "id": "spec_11",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "caja",
+      "title": "Caja",
+      "value": "Unos 35 cm de alto y 14 cm de ancho, de 80 a 120 cm de largo según el tamaño"
+     }
+    },
+    {
+     "id": "spec_12",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "envio",
+      "title": "Peso con caja",
+      "value": "De 10 a 15 kg, según el tamaño"
+     }
+    }
+   ]
+  },
+  {
    "id": "c_historias_mini-compuerta",
    "tipo": "c-historias",
    "ajustes": {
@@ -325,12 +452,12 @@
    "tipo": "c-cierre",
    "ajustes": {
     "heading": "Que la próxima lluvia no le tome por sorpresa",
-    "text": "Envío gratis a todo México, pago seguro y 1 año de garantía.",
+    "text": "Envío gratis a todo México, pago seguro y garantía en todos los productos.",
     "button_text": "Proteger mi casa",
     "button_link": "/products/compuerta-anti-inundaciones",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20tengo%20una%20duda%20antes%20de%20comprar%20la%20compuerta%2C%20%C2%BFme%20pueden%20ayudar%3F",
     "whatsapp_text": "Pregúntenos por WhatsApp",
-    "seal_text": "1 AÑO DE GARANTÍA • ENVÍO GRATIS • PAGO SEGURO • "
+    "seal_text": "GARANTÍA EN TODOS LOS PRODUCTOS • ENVÍO GRATIS • PAGO SEGURO • "
    },
    "bloques": []
   }

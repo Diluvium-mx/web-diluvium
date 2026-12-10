@@ -61,8 +61,15 @@ export async function enviarMensaje(
   return { ok: true };
 }
 
-/** Boletín del pie (y la casilla de novedades de la pantalla de pago). Si ya estaba, solo se reactiva. */
-export async function suscribir(correoBruto: string, origen: "pie" | "pago" = "pie", trampa?: Trampa): Promise<RespuestaFormulario> {
+/** Dónde dejó su correo la persona (columna «Dónde se suscribió» del administrador). */
+export type OrigenSuscripcion = "pie" | "pago" | "portada" | "ventana";
+const ORIGENES = new Set<OrigenSuscripcion>(["pie", "pago", "portada", "ventana"]);
+
+/**
+ * Boletín del pie, la casilla de novedades de la pantalla de pago y, desde el 9-dic-2026, el formulario de correo de
+ * la portada y su ventana (S9 de docs/cro.md). Si ya estaba, solo se reactiva.
+ */
+export async function suscribir(correoBruto: string, origen: OrigenSuscripcion = "pie", trampa?: Trampa): Promise<RespuestaFormulario> {
   if (esRobot(trampa)) return { ok: true };
   const correo = limpio(correoBruto, 160).toLowerCase();
   if (!correo) return { ok: false, error: "Correo electrónico no puede estar en blanco." };
@@ -70,7 +77,7 @@ export async function suscribir(correoBruto: string, origen: "pie" | "pago" = "p
   const payload = await getPayload({ config });
   const { docs } = await payload.find({ collection: "suscriptores", depth: 0, limit: 1, where: { correo: { equals: correo } } });
   if (docs[0]) await payload.update({ collection: "suscriptores", id: docs[0].id, data: { activo: true } });
-  else await payload.create({ collection: "suscriptores", data: { correo, origen, activo: true } });
+  else await payload.create({ collection: "suscriptores", data: { correo, origen: ORIGENES.has(origen) ? origen : "pie", activo: true } });
   return { ok: true };
 }
 

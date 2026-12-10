@@ -13,11 +13,13 @@ import { CitaResena, rellenarE, resenaPorFoto, TituloE } from "./comun";
 import { FotosProblemaE } from "./FotosProblemaE";
 import { FuenteE } from "./FuenteE";
 
-// Fotos que siguen a «image» (dueño, 8-dic-2026, Mapa 43): otras ya aprobadas de lo que hace el agua.
+// Fotos que siguen a «image» (dueño, 8-dic-2026, Mapa 43): otras ya aprobadas de lo que hace el agua. Orden (regla del
+// dueño, 9-dic-2026: primero la que más se siente): el agua entrando a la casa, los costales que no la detienen y al
+// final la calle inundada, que es la más genérica.
 const MAS_FOTOS = [
-  { src: "/media/arcads/aprobadas/g11-blog-calle-inundada.webp", alt: "Calle inundada frente a unas casas después de una lluvia fuerte" },
   { src: "/media/arcads/aprobadas/g18a-d1-sin-compuerta.webp", alt: "Agua de la calle entrando por la puerta de una casa sin compuerta" },
   { src: "/media/arcads/aprobadas/g13-blog-costales.webp", alt: "Costales en la entrada de una casa que dejan pasar el agua" },
+  { src: "/media/arcads/aprobadas/g11-blog-calle-inundada.webp", alt: "Calle inundada frente a unas casas después de una lluvia fuerte" },
 ];
 
 export function ProblemaE({ seccion }: PropsSeccion) {

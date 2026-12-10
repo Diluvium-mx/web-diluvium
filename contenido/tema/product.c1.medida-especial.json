@@ -106,7 +106,7 @@
      "tipo": "guarantee",
      "ajustes": {
       "icon": "pago",
-      "text": "Pago seguro con tarjeta, PayPal o transferencia"
+      "text": "Pague seguro con tarjeta, PayPal o transferencia"
      }
     }
    ]
@@ -154,6 +154,14 @@
      }
     },
     {
+     "id": "spec_9",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Detiene",
+      "value": "Hasta 50 cm de agua"
+     }
+    },
+    {
      "id": "spec_2",
      "tipo": "spec",
      "ajustes": {
@@ -162,19 +170,27 @@
      }
     },
     {
-     "id": "spec_3",
+     "id": "spec_10",
      "tipo": "spec",
      "ajustes": {
-      "label": "Material",
-      "value": "Acero, forrado con una funda de neopreno 100 % impermeable"
+      "label": "Color",
+      "value": "Funda y marco negros"
      }
     },
     {
-     "id": "spec_4",
+     "id": "spec_11",
      "tipo": "spec",
      "ajustes": {
-      "label": "Peso",
-      "value": "De 16 a 17 kg, según qué tan ancha sea"
+      "label": "Estructura",
+      "value": "Acero"
+     }
+    },
+    {
+     "id": "spec_12",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Funda",
+      "value": "Neopreno 100 % impermeable, hecha a la medida"
      }
     },
     {

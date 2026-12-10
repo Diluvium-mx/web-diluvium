@@ -1,0 +1,270 @@
+/* Ventana del regalo (cd/regalo/VentanaRegalo.tsx, dueño 10-dic-2026): colores de cada versión, el aviso chico, la
+   tarjeta y la pantalla animada. Todo vive dentro de .regalo (la raíz de la ventana, en <body>) y no toca nada más de
+   la página. El estado normal de cada pieza es el final de su animación: con «menos movimiento» se ve quieta y completa.
+   Para no cansar la vista, lo que se mueve sin parar es poco y chico (gotas, sol, el brillo del botón); el resto se mueve
+   solo al entrar cada parte y unas cuantas veces. */
+
+/* ───────────── Colores y letras de cada versión ───────────── */
+.regalo {
+  --r-boton: #f8a01d;
+  --r-boton-encima: #ec9310;
+  font-family: var(--font-texto, ui-sans-serif, system-ui, sans-serif);
+  color: var(--r-texto);
+  -webkit-font-smoothing: antialiased;
+}
+/* A: azul marino y azul agua, el nivel del agua abajo de la tarjeta. */
+.regalo[data-tema="a"] {
+  --r-oscuro: #1663a8;
+  --r-oscuro-2: #06182f;
+  --r-titulo: #123f77;
+  --r-acento: #1663a8;
+  --r-luz: #9fd2fb;
+  --r-claro: #eaf4fd;
+  --r-claro-2: #f3f8fd;
+  --r-cinta: #f8a01d;
+  --r-cinta-2: #c96f06;
+  --r-texto: #1f2f45;
+  --r-suave: #44566c;
+  --r-linea: #cfe0f1;
+  --r-radio: 24px;
+  --r-radio-chico: 16px;
+}
+/* B: azul marino con amarillo, tarjeta de borde fino y franja amarilla arriba. */
+.regalo[data-tema="b"] {
+  --r-oscuro: #1b4a80;
+  --r-oscuro-2: #0b2545;
+  --r-titulo: #0b2545;
+  --r-acento: #0b2545;
+  --r-luz: #ffc83d;
+  --r-claro: #fff4d1;
+  --r-claro-2: #f4f6f8;
+  --r-cinta: #ffc83d;
+  --r-cinta-2: #d9a21a;
+  --r-texto: #1f2a37;
+  --r-suave: #4a5568;
+  --r-linea: #dde2e8;
+  --r-radio: 14px;
+  --r-radio-chico: 10px;
+}
+/* C: azul acero con amarillo en lo oscuro, placa en diagonal. */
+.regalo[data-tema="c"] {
+  --r-oscuro: #1f5a96;
+  --r-oscuro-2: #0b2545;
+  --r-titulo: #0b2545;
+  --r-acento: #1d6fbf;
+  --r-luz: #ffc83d;
+  --r-claro: #e7eef7;
+  --r-claro-2: #f8fbfe;
+  --r-cinta: #ffc83d;
+  --r-cinta-2: #d9a21a;
+  --r-texto: #1f2a37;
+  --r-suave: #475569;
+  --r-linea: #d3e0ee;
+  --r-radio: 18px;
+  --r-radio-chico: 12px;
+}
+
+.regalo .r-titulo {
+  font-family: var(--font-titulo, ui-sans-serif, system-ui, sans-serif);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  color: var(--r-titulo);
+  text-wrap: balance;
+}
+.regalo[data-tema="a"] .r-titulo { letter-spacing: -0.005em; line-height: 1.04; }
+.regalo .r-marca { color: var(--r-acento); }
+/* El título de la tarjeta en un renglón en el celular (las letras de B y C son más anchas). */
+.regalo .r-titulo-ventana { font-size: 24px; }
+.regalo[data-tema="b"] .r-titulo-ventana, .regalo[data-tema="c"] .r-titulo-ventana { font-size: 22px; letter-spacing: -0.025em; }
+@media (min-width: 768px) {
+  .regalo .r-titulo-ventana { font-size: 29px; }
+  .regalo[data-tema="b"] .r-titulo-ventana, .regalo[data-tema="c"] .r-titulo-ventana { font-size: 27px; }
+}
+
+/* La tarjeta. */
+.regalo .r-claro { background: linear-gradient(180deg, #ffffff 0%, var(--r-claro-2) 100%); color: var(--r-texto); }
+.regalo[data-tema="c"] .r-claro {
+  background: radial-gradient(120% 70% at 100% 0%, #d6e5f5 0%, rgba(214, 229, 245, 0) 58%), linear-gradient(180deg, #f8fbfe 0%, #e7eef7 100%);
+}
+.regalo .r-sombra { box-shadow: 0 22px 50px -18px rgba(6, 24, 47, 0.55), 0 2px 8px -2px rgba(6, 24, 47, 0.18); }
+.regalo .r-redondo { border-radius: var(--r-radio); }
+.regalo[data-tema="b"] .r-claro.r-borde { border: 1px solid var(--r-linea); }
+
+/* El adorno de cada versión al fondo de la tarjeta. */
+.regalo .r-deco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; z-index: 0; }
+.regalo .r-deco > * { display: none; }
+.regalo[data-tema="a"] .r-deco .r-deco-agua { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 34px; }
+.regalo[data-tema="a"] .r-deco .r-deco-agua svg { position: absolute; bottom: 0; left: 0; width: 200%; height: 100%; animation: r-ola 9s linear infinite; }
+.regalo[data-tema="b"] .r-deco .r-deco-franja { display: block; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: #ffc83d; }
+.regalo[data-tema="c"] .r-deco .r-deco-corte {
+  display: block; position: absolute; top: 0; right: 0; width: 46%; height: 64px;
+  background: linear-gradient(135deg, rgba(29, 111, 191, 0.16), rgba(29, 111, 191, 0.04));
+  clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+}
+@keyframes r-ola { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ───────────── Botón principal: naranja, con brillo y latido (como el «Proteger ahora» de B) ───────────── */
+.regalo .r-boton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  min-height: 54px;
+  width: 100%;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--r-radio-chico);
+  background: var(--r-boton);
+  padding: 0 22px;
+  font-family: var(--font-titulo, ui-sans-serif, system-ui, sans-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 10px 22px -10px rgba(248, 160, 29, 0.95), inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.regalo .r-boton::after {
+  content: "";
+  position: absolute;
+  inset: -2px auto -2px -60%;
+  width: 42%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.6) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  animation: r-brillo 3.6s ease-in-out infinite;
+}
+.regalo .r-boton:not(:disabled) { animation: r-latido 3.6s ease-in-out infinite; }
+.regalo .r-boton:not(:disabled):hover { background: var(--r-boton-encima); transform: translateY(-2px); animation: none; }
+.regalo .r-boton:disabled { cursor: wait; opacity: 0.7; }
+.regalo .r-boton:disabled::after { display: none; }
+@keyframes r-brillo { 0%, 55% { left: -60%; } 85%, 100% { left: 120%; } }
+@keyframes r-latido { 0%, 50%, 100% { transform: scale(1); } 62% { transform: scale(1.035); } 74% { transform: scale(1); } }
+
+/* La X de la tarjeta (44 px). */
+.regalo .r-cerrar {
+  display: inline-flex; width: 44px; height: 44px; flex-shrink: 0; cursor: pointer; align-items: center; justify-content: center;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: var(--r-titulo);
+  box-shadow: 0 2px 10px -4px rgba(6, 24, 47, 0.5);
+}
+.regalo .r-cerrar:hover { background: #fff; }
+
+/* Campo del correo. */
+.regalo .r-campo {
+  display: block; width: 100%; min-height: 54px; border-radius: var(--r-radio-chico); border: 2px solid #9aa8b8;
+  background: #fff; padding: 0 16px; font-size: 18px; color: #0b2545;
+}
+.regalo .r-campo::placeholder { color: #5b6b7d; }
+.regalo .r-campo:focus { border-color: var(--r-acento); outline: 3px solid color-mix(in srgb, var(--r-acento) 35%, transparent); outline-offset: 1px; }
+/* La tarjeta toma el foco al abrir (tabindex -1): sin aro alrededor de toda la tarjeta. */
+.regalo :focus-visible:not([tabindex="-1"]) { outline: 3px solid var(--r-acento); outline-offset: 2px; }
+.regalo .v-pantalla :focus-visible { outline-color: var(--r-luz); }
+
+/* Lo de abajo sube o baja con suavidad cuando aparece el botón fijo de WhatsApp (B). */
+.regalo > * { transition: bottom 0.35s ease; }
+
+/* ───────────── El aviso chico y la tarjeta ───────────── */
+/* El aviso se esconde mientras el formulario de correo de la portada está a la vista. */
+.regalo .r-aviso { transition: bottom 0.35s ease, opacity 0.3s ease, transform 0.3s ease; }
+.regalo .r-aviso[data-tapado="true"] { opacity: 0; transform: translateY(18px); pointer-events: none; }
+.regalo .r-sale { animation: r-sale 0.28s ease-in forwards !important; }
+@keyframes r-sale { to { opacity: 0; transform: translateY(24px) scale(0.97); } }
+
+/* Entra desde la izquierda, se sacude, y al tocarlo la tapa sale y crece la tarjeta. */
+.regalo .r2-entra { animation: r-entra-izq 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+.regalo .r2-sacude { transform-origin: 50% 90%; animation: r-sacude 0.9s ease-in-out 1.1s 1 both; }
+.regalo .r2-sacude-otra { animation: r-sacude 0.9s ease-in-out both; }
+.regalo .r2-crece { animation: r-crece 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; transform-origin: 0% 100%; }
+.regalo .r-tapa { transform-box: fill-box; transform-origin: 50% 100%; }
+.regalo .r-tapa-sale .r-tapa { animation: r-tapa-sale 0.7s cubic-bezier(0.3, 0.7, 0.4, 1) forwards; }
+.regalo .r-tapa-abierta .r-tapa { animation: r-tapa-abre 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.1s both; }
+@keyframes r-entra-izq { from { opacity: 0; transform: translateX(-120%); } to { opacity: 1; transform: translateX(0); } }
+@keyframes r-sacude { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-14deg); } 30% { transform: rotate(12deg); } 45% { transform: rotate(-9deg); } 60% { transform: rotate(6deg); } 75% { transform: rotate(-3deg); } }
+@keyframes r-crece { from { opacity: 0; transform: scale(0.35); } to { opacity: 1; transform: scale(1); } }
+@keyframes r-tapa-abre { from { transform: translateY(0) rotate(0); } to { transform: translate(-4px, -9px) rotate(-20deg); } }
+@keyframes r-tapa-sale { 0% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-14px) rotate(-16deg); } 100% { transform: translateY(-34px) rotate(-38deg); opacity: 0; } }
+
+/* ───────────── La pantalla animada (Vitrina.tsx) ─────────────
+   Las animaciones de cada parte van con [data-pos="ahora"]: vuelven a empezar cada vez que esa parte sale, y las partes
+   que no se ven no se mueven. */
+.regalo .v-pantalla {
+  border-radius: var(--r-radio-chico);
+  color: #fff;
+  background:
+    radial-gradient(110% 80% at 100% 0%, color-mix(in srgb, var(--r-luz) 18%, transparent), transparent 62%),
+    linear-gradient(160deg, color-mix(in srgb, var(--r-oscuro) 80%, var(--r-oscuro-2)) 0%, var(--r-oscuro-2) 92%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 22px -14px rgb(6 24 47 / 0.7);
+}
+.regalo .v-panel { transition: transform 0.55s cubic-bezier(0.3, 0.8, 0.3, 1), opacity 0.45s ease; }
+.regalo .v-panel:not([data-pos="ahora"]) { opacity: 0; }
+/* A: aparecen suavemente. */
+.regalo .v-funde:not([data-pos="ahora"]) { transform: scale(0.97); }
+/* B y C: salen de la cajita que se abre. */
+.regalo .v-asoma:not([data-pos="ahora"]) { transform: translateX(-14px) scale(0.94); }
+.regalo .v-asoma[data-pos="ahora"] { transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 0.15s, opacity 0.35s ease 0.15s; }
+
+.regalo .v-panel[data-pos="ahora"] .v-recuadro { animation: v-sube 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+.regalo .v-panel[data-pos="ahora"] .v-portada-entra { animation: v-vuela 0.55s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+.regalo .v-panel[data-pos="ahora"] .v-oferta-grande { animation: v-salta 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.regalo .v-texto-entra { animation: v-texto 0.4s ease both; }
+@keyframes v-sube { from { opacity: 0; transform: translateY(14px) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes v-vuela { from { opacity: 0; transform: translate(36px, 10px) rotate(8deg); } to { opacity: 1; transform: none; } }
+@keyframes v-salta { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
+@keyframes v-texto { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Nubes, gotas y sol (solo en la parte que se ve). */
+.regalo .v-panel[data-pos="ahora"] .v-gota { animation: v-cae 1.1s linear infinite; }
+.regalo .v-panel[data-pos="ahora"] .v-gota-2 { animation-delay: 0.37s; }
+.regalo .v-panel[data-pos="ahora"] .v-gota-3 { animation-delay: 0.74s; }
+.regalo .v-sol { transform-box: fill-box; transform-origin: 50% 50%; }
+.regalo .v-panel[data-pos="ahora"] .v-sol { animation: v-gira 14s linear infinite; }
+@keyframes v-cae { 0% { transform: translateY(-3px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(4px); opacity: 0; } }
+@keyframes v-gira { to { transform: rotate(360deg); } }
+
+/* La temporada: el mar que le toca a su estado se marca. */
+.regalo .v-mar[data-suyo="true"] { box-shadow: 0 0 0 2px var(--r-luz); }
+
+/* Portadas de las guías: la que se está leyendo sube y se marca. */
+.regalo .v-portada { box-shadow: 0 5px 10px -5px rgb(0 0 0 / 0.55); transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1), box-shadow 0.35s ease; }
+.regalo .v-portada[data-activa="true"] { transform: translateY(-5px) scale(1.12); box-shadow: 0 0 0 3px var(--r-luz), 0 12px 18px -8px rgb(0 0 0 / 0.65); }
+
+/* La oferta que viene: al salir, el regalo se mece, brillan dos estrellitas y pasa un reflejo, unas cuantas veces. */
+.regalo .v-panel[data-pos="ahora"] .v-mece { animation: v-mece 1.8s ease-in-out 0.4s 2; }
+.regalo .v-oferta-grande::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.5) 50%, transparent 65%);
+  transform: translateX(-100%);
+}
+.regalo .v-panel[data-pos="ahora"] .v-oferta-grande::after { animation: v-barre 2.8s ease-in-out 0.7s 2; }
+.regalo .v-brillo {
+  position: absolute; width: 10px; height: 10px; background: #fff; pointer-events: none; opacity: 0;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+.regalo .v-panel[data-pos="ahora"] .v-brillo { animation: v-brilla 1.8s ease-in-out 3; }
+.regalo .v-brillo-1 { top: 7px; right: 12px; }
+.regalo .v-brillo-2 { bottom: 8px; right: 34px; width: 7px; height: 7px; }
+.regalo .v-panel[data-pos="ahora"] .v-brillo-2 { animation-delay: 0.9s; }
+@keyframes v-mece { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-10deg); } 40% { transform: rotate(8deg); } 60% { transform: rotate(-4deg); } 75% { transform: rotate(0); } }
+@keyframes v-barre { 0% { transform: translateX(-100%); } 45%, 100% { transform: translateX(100%); } }
+@keyframes v-brilla { 0%, 100% { transform: scale(0.3); opacity: 0; } 50% { transform: scale(1); opacity: 1; } }
+
+/* A: rayitas como los estados de WhatsApp. */
+.regalo .v-barra { position: relative; flex: 1; height: 4px; overflow: hidden; border-radius: 4px; background: rgb(255 255 255 / 0.3); }
+.regalo .v-barra > span { position: absolute; inset-block: 0; left: 0; width: var(--hasta); border-radius: inherit; background: #fff; }
+.regalo .v-barra > .v-llena { animation: v-llena var(--ms) linear both; }
+.regalo .v-pausa .v-llena { animation-play-state: paused; }
+@keyframes v-llena { from { width: var(--desde); } to { width: var(--hasta); } }
+
+/* B y C: las tres cajitas. */
+.regalo .v-caja { background: rgb(255 255 255 / 0.1); transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; }
+.regalo .v-caja-abierta { background: rgb(255 255 255 / 0.2); transform: scale(1.06); box-shadow: 0 0 0 2px var(--r-luz); }
+
+@media (prefers-reduced-motion: reduce) {
+  .regalo, .regalo *, .regalo *::after { animation: none !important; transition: none !important; }
+  .regalo .v-brillo { display: none; }
+}

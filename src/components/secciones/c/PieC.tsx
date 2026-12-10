@@ -1,5 +1,6 @@
 // Sección «c-pie»: pie compacto de C, todo centrado sobre el azul de noche: logo, una frase, los enlaces en un solo
 // renglón que se acomoda, el WhatsApp, el teléfono y el correo como botones redondos, y las redes.
+// En la portada de A, justo antes del pie, los tips del blog (dueño, 9-dic-2026, S10 de docs/cro.md; cd/TipsBlogCD).
 
 import Image from "next/image";
 import menus from "@contenido/menus.json";
@@ -10,6 +11,7 @@ import { IconoFacebook, IconoInstagram, IconoLinkedin, IconoYoutube } from "@/co
 import { textoVersion, tx } from "../landing/datos";
 import { conCompuerta } from "./comun";
 import { formato } from "../landing/formato";
+import { TipsBlogCD } from "../cd/TipsBlogCD";
 
 const REDES: Record<string, { nombre: string; Icono: typeof IconoFacebook }> = {
   facebook: { nombre: "Facebook", Icono: IconoFacebook },
@@ -22,7 +24,10 @@ export function PieC({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
   const enlaces = conCompuerta([...menus.principal.enlaces, ...menus.pie.enlaces.filter((e) => e.url !== "/search")], tx(seccion.ajustes, "product_menu_text", "La compuerta"));
   const contacto = seccion.bloques.filter((b) => b.tipo === "contact" && texto(b.ajustes, "link"));
+  const tips = seccion.id === "c_pie_portada" && <TipsBlogCD estilo="c" fondo="blanco" raya={false} botonFino titulo={formato("Consejos para ==proteger su casa== de las inundaciones")} />;
   return (
+    <>
+    {tips}
     <footer data-seccion="c-pie" className="bg-(--c-pie) pt-10 pb-28 text-center lg:pb-10 text-white">
       <div className="marco-version">
         {texto(a, "logo") && (
@@ -69,5 +74,6 @@ export function PieC({ seccion }: PropsSeccion) {
         <p className="m-0 mt-6 border-t border-white/10 pt-6 text-[15px] text-white/70">© {new Date().getFullYear()} Diluvium</p>
       </div>
     </footer>
+    </>
   );
 }

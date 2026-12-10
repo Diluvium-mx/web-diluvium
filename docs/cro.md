@@ -73,8 +73,114 @@ Prioridad 1 = sin esto se pierde la venta o la confianza. 2 = convence. 3 = puli
   letras por unas profesionales y que vayan con el producto. B conserva sus letras y recibe propuestas de fondo.
   Primero se proponen 2 o 3 opciones en una página `/editor/propuestas-<v>-<tema>` y se aplica la que elija el dueño.
   Orden del dueño (8-dic-2026): primero B, C, D y E. El diseño de F y G queda en pausa hasta que él lo pida.
+- **La foto más fuerte va primero** (dueño, 9-dic-2026, todas las versiones). En cada parte con varias fotos, la
+  primera es la que hace sentir el mensaje con más fuerza. Las que dicen lo mismo con menos fuerza van en 3.º o 4.º
+  lugar, nunca primero. Ejemplo en A, «el problema»: la sala al día siguiente de la inundación (Mapa 613) va primero
+  y la calle inundada (Mapa 414) pasa al 3.º o 4.º lugar, porque una calle cualquiera no pega como el daño dentro de
+  una casa como la del cliente.
+- **Tablas de comparación con fotos grandes** (dueño, 9-dic-2026, todas las versiones). En toda tabla que compara
+  la compuerta con otras opciones (sacos de arena, tablas de madera), la foto de cada opción va grande, a todo lo ancho
+  de su columna, como el logo de Diluvium. El nombre de la opción no se escribe, porque la foto ya se entiende, y no
+  lleva la lupa grande. La foto sigue abriéndose en grande al tocarla.
+  Lo que se compara (Se usa muchas veces, Se coloca rápido…) va siempre como en la tabla de hoy, en su columna de
+  la izquierda, también en el celular, nunca como píldoras encima de los renglones. Solo cambian las fotos y el color.
+- **Cambios del dueño del 10-dic-2026 (todas las versiones, cada una con su estilo).**
+  - **Caja de compra de la ficha.** La de C (Mapa C1-P1, de «¿Cuánto mide su entrada?» al botón de WhatsApp) va en
+    las tres fichas. «Más de 120 cm» (344) ya no lleva a otra página. Al tocarlo se abre ahí mismo la respuesta,
+    con movimiento, como cuando se escribe una medida de más de 120 cm. Los íconos y textos de la garantía y del
+    pago (45, 46) se rehacen.
+  - **Logos de pago** en las tres fichas, solo los que se aceptan hoy (Visa, Mastercard, American Express, Mercado
+    Pago, OXXO por Mercado Pago y PayPal; `docs/sitio-actual/inventario.md`).
+  - **Botones principales** como el de B (295), con movimiento y brillo, sin flechas escritas como texto. Textos de la
+    portada: A «Proteja su entrada», B «Proteger ahora», C «Evite inundaciones». La portada habla de la empresa, así
+    que el botón se entiende sin conocer la marca.
+  - **Letras.** Dos por versión, una para títulos y otra para textos, las mismas en la portada y en la ficha. Solo
+    cambian negrita y tamaño.
+  - **Ficha técnica** siempre en la ficha de producto. Primero 2 o 3 propuestas por versión para que el dueño elija.
+    **Elegida T1** (dueño, 10-dic): la tabla clara de dos columnas, siempre abierta, de B. Va en las tres versiones, cada
+    una con sus letras y colores. Datos que dio el dueño ese día:
+    - La compuerta estándar mide 60 cm de alto. La hecha a la medida también dice 60 cm en la tienda.
+    - La funda y el marco son negros.
+    - La estándar y la hecha a la medida detienen hasta 50 cm de agua. La Mini detiene hasta 20 cm y mide 30 cm de alto
+      (título de la Mini en la tienda).
+    - Caja de la estándar (los 5 tamaños de la tienda, de Envia). Unos 66 cm de alto y 14 cm de ancho, de 70 a 114 cm de
+      largo según el tamaño. Pesa de 13 a 16 kg con la caja.
+    - Caja de la Mini. Unos 35 cm de alto y 14 cm de ancho, de 80 a 120 cm de largo según el tamaño. Pesa de 10 a 15 kg
+      con la caja.
+    - El dueño pidió la caja en general, no tamaño por tamaño. La hecha a la medida no lleva caja (cambia en cada pedido).
+    - El «alrededor de 13 kg» de la compuerta sola no está confirmado. Se quita y se dice el peso con la caja. Igual el
+      «de 16 a 17 kg» de la hecha a la medida, que no sale de la tienda.
+  - **Video de diseño del dueño** (10-dic, tres trucos para la portada, en A, B y C).
+    - Letras de los títulos más juntas (títulos grandes y de sección, en portada y ficha). Nunca el texto normal, los
+      botones ni las etiquetas chicas.
+    - Algo encima del título (el recorte real de la compuerta delante de las letras grandes, sin tapar palabras).
+    - Fotos con aire (cielo, pared lisa o degradado), con el texto sobre la parte tranquila y nunca sobre una parte
+      llena de cosas.
+    - Las letras se aplican directo. Los otros dos cambian la parte de arriba de la portada y van primero en una página
+      de propuestas de cada versión (`/editor/propuestas-a-portada`, `-b-`, `-c-`), hasta que el dueño elija.
+    - **Elección del dueño (10-dic).** A y C se quedan con su primera pantalla de hoy (las letras juntas sí se quedan).
+      B cambia a su P1 «Encima del título», pero con una animación que corre sola al
+      cargar, como video, hecha con la compuerta 3D de C1-I8 («Gírela usted», `e/escena-compuerta.ts`). Empieza con la
+      foto recortada, pasa a 3D, gira para verse de lado y se desliza hasta un piso imaginario sobre el fondo de B.
+      Una ola llega por la izquierda y la compuerta la detiene. Al final la compuerta gira hacia la derecha y enseña la
+      funda, va al lugar y tamaño del recorte de P1 y se desvanece en dos fotos reales encimadas: la funda sola atrás y
+      la compuerta vista por detrás adelante (como `recorte-compuerta.png`), para que se sientan dos piezas distintas.
+      Fotos separadas en la Mac del dueño: «Compuerta sin fondo.png» (compuerta por detrás, ya sin fondo) en Escritorio ›
+      Diluvium › 2. Imágenes compuerta, y la funda sola de la tienda (`media/products/6.Funda1.1_…png`, fondo blanco que
+      se quita en la Mac, sin IA). El dueño confirmó la idea el 10-dic y **aprobó la animación** el mismo día («Me
+      gusta, síguele»). En la portada de B va como video con fondo transparente (WebM y HEVC), sin cargar three, con la
+      foto quieta primero y al final. **Colocado en `/v/b1` el 10-dic** (`d/HeroAnimadoD.tsx`, `d/VideoHeroD.tsx`, ajuste
+      `diseno: animada`). Si cambian las dos fotos, se vuelve a sacar con `npm run render:hero-b` (fuente
+      `d/escena-ola.ts` y `d/escena-ola-medidas.ts`). La página de propuestas se movió a `_para-borrar`.
+  - **Fondos sin cortes.** Donde termina una parte y empieza otra, el fondo sigue su movimiento, sin líneas rectas ni
+    saltos de color. Gotas de agua en lugar de burbujas.
+  - **Garantía** (corregido por el dueño el mismo día). Lo general (franjas, sellos, portada, preguntas de la tienda)
+    dice «Garantía en todos los productos», sin decir cuánto tiempo. La página de cada producto dice su garantía real
+    de hoy. La compuerta estándar da 1 año, la hecha a la medida 30 días y el tapón inflable 3 meses. Nunca se sube una
+    garantía sin el OK del dueño.
+  - **Ventana del correo.** Se trabaja aparte con muchas propuestas, y la que elija el dueño va en las tres.
 - Cliente ideal de 40 a 60 años, casi todos en el celular: letra de 16 px o más, botones de 44 px o más de alto,
   nada que dependa de pasar el ratón por encima.
+
+## Lo que siempre lleva la portada (dueño, 9-dic-2026)
+
+Vale para todas las versiones, también las que están en pausa (F, G y H la aplican cuando se retomen). El orden y el
+estilo los decide cada versión, pero ninguna portada puede quedarse sin estas partes. Si la versión ya tiene una, se
+queda. Si le falta, se agrega. Si una parte que ya tiene repite una de estas, **no se quita**: el chat se la enseña al
+dueño y él decide. Estas partes las pidió el dueño en la portada, así que aquí mandan sobre «Portada = la empresa».
+
+**Al día (9-dic-2026, noche):** A, B y C ya tienen las 10 partes, revisadas en celular y computadora. F, G y H las
+agregan cuando se retomen. Falta la guía de regalo en PDF antes de que la ventana del correo salga al público.
+
+| # | Qué lleva siempre | Cómo |
+|---|---|---|
+| S1 | Primera pantalla que impacte | Texto, foto o video fuerte desde el primer vistazo. |
+| S2 | Logos de las empresas con las que ha trabajado Diluvium | Franja que avanza sola de lado a lado con todos los logos de la tienda de hoy (los de A1-I8), parte de la primera pantalla. **Sin título ni texto**: en A se quita «Empresas que ya la usan» (Mapa 900). Solo el logo, **sin recuadro blanco**, y todos del mismo tono sobre el fondo para que se vea ordenado. Las imágenes ya vienen sin fondo. **Nunca se detiene** (dueño, 10-dic): ni al pasar el ratón, ni al tocarla, ni con «Reducir movimiento» (`sinPausa` en `cd/FranjaLogosCD.tsx`, en las tres versiones). |
+| S3 | Video de Shark Tank | Se abre en su ventana (`landing/VentanaSharkTank`). |
+| S4 | Categorías de compuertas | Como la tienda de hoy (portada 0, «Compuertas para cada tipo de entrada»): el video «¿Tu entrada es estándar o amplia?», «Entradas estándar» lleva a la compuerta y «Entradas amplias» a la XXL a la medida. Con el estilo de cada versión y textos de usted. |
+| S5 | Partes con íconos | Como ya las hay, sin abusar. |
+| S6 | Foto de antes y después de la compuerta | Real, en la misma entrada. |
+| S7 | Tabla de comparación | La de A1-I6 (compuerta contra sacos de arena y tablas de madera), **rediseñada** con todos sus datos: las fotos de los sacos y de las tablas se amplían al tocarlas, color nuevo y el logo de Diluvium bien visible dentro de la tabla. **Elegida por el dueño el 9-dic-2026: T4 «Noche»**, ya en A. Fondo azul marino, la columna de Diluvium como tarjeta blanca con el logo, las fotos de los sacos y de las tablas grandes, sin nombre escrito y con lupa chica, y lo que se compara en su columna de la izquierda. La base es la pieza compartida `cd/TablaComparacionCD.tsx`. B y C la toman con su estilo. |
+| S8 | Videos de reseñas de clientes | Como en A (debajo del Mapa 487). Avanzan solos y además se deslizan con el dedo, con flechas de atrás y adelante siempre a la vista. |
+| S9 | Formulario para correos y ventana que lo invita | El formulario de la tienda de hoy («¡Hola!», casi al final de la portada 0), con la foto del empleado de unos 40 años aprobado (G21, G22 o G24), nunca la de hoy. En A va en la parte de la foto del Mapa 78 (A1-I9). Sirve para el email marketing. Además, una ventana que aparece con animación e invita a dejar el correo para recibir una guía de regalo en PDF, descuentos y ofertas de temporada, avisos de lluvia y más guías. Al enviar dice que puede darse de baja cuando quiera y enlaza la Política de privacidad. Los correos se guardan en el administrador. Mandarlos necesita un servicio de correo (paso 3, con OK del dueño). **Elegida el 10-dic:** R2 «Toque y ábralo», aviso chico sin tache y tira animada de regalos (A historias, B y C cajas), con la temporada de lluvias de su estado, «¿No es su estado? Cámbielo» con los 32 estados y versión general si no se sabe dónde está. Código en `cd/regalo/` y `CorreoCD.tsx`. Falta para publicar: encabezados de ubicación de Cloudflare, las 5 guías en PDF, las ofertas y el pronóstico del SMN (paso 3). Los números de lluvia de ejemplo solo se ven en esta Mac. |
+| S10 | Tips de prevención del blog, hasta abajo | Las notas del blog (hoy 3; si hay más, las 3 más nuevas) con foto, título y botón al artículo, sin más texto, y «Ver todos» al blog. Sirven para Google y para los chats de IA (eso se llama GEO, `docs/seo-y-chats-ia.md`). |
+
+Respuestas del dueño (9-dic-2026):
+- **Logos** todos del mismo tono, que combine con el fondo de cada versión.
+- **Se quitan al entrar las partes nuevas** «En su casa, su cochera o su negocio» en A y en C (la cubren las
+  categorías), «Hable con una persona» en B (ahí va el formulario con la foto del empleado) y los tamaños de «Lista en
+  3 pasos» en C. **Cambio del 10-dic (dueño):** el paso 2 de «Lista en 3 pasos» de C lleva una tabla de tamaños que se
+  toca, despliega la compuerta y lleva a la ficha con ese tamaño ya elegido (`e/TablaTamanosE.tsx`). **Va solo en C**;
+  A y B no la llevan.
+- **Ventana del correo** a los 20 segundos o a media página, lo que pase primero, una sola vez por persona. En el
+  celular sale como tarjeta desde abajo, sin tapar la página (Google castiga en celular las ventanas que tapan todo).
+- **La guía de regalo en PDF** se hará después, ya con la página en vivo. Por ahora la ventana la menciona y queda
+  pendiente hacerla antes de que la ventana salga al público.
+- **Piezas compartidas** (en `secciones/cd/`, cada versión las usa con su estilo). A hace la franja de logos (S2), la
+  tabla (S7) y los videos de reseñas que se deslizan (S8). B hace el formulario y la ventana del correo (S9, con
+  `suscribir()` de `src/lib/formularios/acciones.ts`, que ya guarda correos en el administrador). C hace los tips del
+  blog (S10, desde `contenido/blog.json`). Las categorías (S4) las hace cada versión con su estilo, con el video y las
+  fotos de la portada 0 (`index.json`, sección `content-collage`).
 
 ## Portada (trabajo: que confíe en Diluvium y toque «Ver la compuerta»)
 

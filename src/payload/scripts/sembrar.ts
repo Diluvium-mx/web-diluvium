@@ -11,6 +11,7 @@ import { getPayload, type Payload } from "payload";
 import { ESQUEMA, type CampoEsquema } from "../secciones";
 import { CONTENIDO, PLANTILLAS, RAIZ, leer } from "./comun";
 import { ajustesAdmin, seccionesAdmin, type Dic, type SeccionTema } from "./plantillas";
+import { articuloParaAdmin, type ArticuloArchivo } from "./blog-comun";
 
 const desdeCero = process.argv.includes("--desde-cero");
 // Desde cero solo en esta Mac: borra las copias locales de D1 y R2 que guarda wrangler. Nunca toca la cuenta de Cloudflare.
@@ -110,19 +111,10 @@ await payload.updateGlobal({
 console.log(`${resenas.pagina.length} reseñas`);
 
 // --- Blog, páginas y políticas ---------------------------------------------------------------------------------------
-type Articulo = { titulo: string; url: string; fecha: string; resumen: string; imagen: { src: string; alt: string; ancho: number; alto: number } | null;
-  slug: string; autor: string; publicado: string; etiquetas: unknown[]; anterior: string | null; siguiente: string | null;
-  seo: { titulo: string; descripcion: string }; cuerpo: string };
-const blog = leer<{ fuente: string; articulos: Articulo[] }>("blog.json");
+const blog = leer<{ fuente: string; articulos: ArticuloArchivo[] }>("blog.json");
 for (const [i, a] of blog.articulos.entries()) {
-  await payload.create({
-    collection: "articulos",
-    data: {
-      titulo: a.titulo, slug: a.slug, resumen: a.resumen, cuerpo: a.cuerpo, autor: a.autor, fecha: a.fecha, publicado: a.publicado,
-      etiquetas: a.etiquetas, anterior: a.anterior, siguiente: a.siguiente, seo: a.seo, orden: i,
-      imagen: a.imagen ? { foto: await medio(a.imagen.src, a.imagen.alt), alt: a.imagen.alt, ancho: a.imagen.ancho, alto: a.imagen.alto } : {},
-    },
-  });
+  const foto = a.imagen ? await medio(a.imagen.src, a.imagen.alt) : null;
+  await payload.create({ collection: "articulos", data: articuloParaAdmin(a, i, foto) as never });
 }
 type PaginaSimple = { ruta: string; titulo: string; nombre: string; tituloVisible: string; cuerpo: string };
 for (const [archivo, coleccion, clave] of [["paginas.json", "paginas", "paginas"], ["politicas.json", "politicas", "politicas"]] as const) {

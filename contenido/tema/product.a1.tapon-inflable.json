@@ -150,6 +150,70 @@
    ]
   },
   {
+   "id": "c_ficha_tecnica",
+   "tipo": "c-ficha-tecnica",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Ficha ==técnica=="
+   },
+   "bloques": [
+    {
+     "id": "spec_1",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "coladera",
+      "title": "Para tuberías de",
+      "value": "2, 3 o 4 pulgadas (5, 7.5 o 10 cm)"
+     }
+    },
+    {
+     "id": "spec_2",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "casa",
+      "title": "Dónde se usa",
+      "value": "Coladeras de regaderas o inodoros"
+     }
+    },
+    {
+     "id": "spec_3",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "herramienta",
+      "title": "Material",
+      "value": "Goma de alta resistencia"
+     }
+    },
+    {
+     "id": "spec_4",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "reloj",
+      "title": "Colocación",
+      "value": "Se mete en la tubería y se infla hasta sellar el contorno"
+     }
+    },
+    {
+     "id": "spec_5",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "estrella",
+      "title": "Uso",
+      "value": "Se usa una y otra vez"
+     }
+    },
+    {
+     "id": "spec_6",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "garantia",
+      "title": "Garantía",
+      "value": "3 meses por defecto de fábrica"
+     }
+    }
+   ]
+  },
+  {
    "id": "c_ayuda_tapon-inflable",
    "tipo": "c-ayuda",
    "ajustes": {

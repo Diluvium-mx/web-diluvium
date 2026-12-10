@@ -97,16 +97,16 @@
      }
     },
     {
-     "id": "chip_3",
-     "tipo": "chip",
+     "id": "guarantee_1",
+     "tipo": "guarantee",
      "ajustes": {
-      "icon": "devolucion",
+      "icon": "garantia",
       "text": "30 días de garantía por defectos de fábrica"
      }
     },
     {
-     "id": "chip_4",
-     "tipo": "chip",
+     "id": "guarantee_2",
+     "tipo": "guarantee",
      "ajustes": {
       "icon": "pago",
       "text": "Pago seguro con tarjeta, PayPal o transferencia"
@@ -164,7 +164,7 @@
    "tipo": "d-especificaciones",
    "ajustes": {
     "fondo": "blanco",
-    "heading": "Medidas y materiales",
+    "heading": "Ficha ==técnica==",
     "note": "Para pedirla, mándenos por WhatsApp una foto de su entrada por dentro y por fuera y la medida exacta de ancho, de marco a marco."
    },
    "bloques": [
@@ -172,6 +172,7 @@
      "id": "spec_1",
      "tipo": "spec",
      "ajustes": {
+      "icon": "ancho",
       "label": "Ancho",
       "value": "Hasta 2.5 m, a la medida de su entrada"
      }
@@ -180,62 +181,79 @@
      "id": "spec_2",
      "tipo": "spec",
      "ajustes": {
-      "label": "Alto",
-      "value": "60 cm"
+      "icon": "agua",
+      "label": "Detiene",
+      "value": "Hasta 50 cm de agua"
      }
     },
     {
      "id": "spec_3",
      "tipo": "spec",
      "ajustes": {
-      "label": "Material",
-      "value": "Acero, forrado con una funda de neopreno 100 % impermeable"
+      "icon": "medida",
+      "label": "Alto",
+      "value": "60 cm"
      }
     },
     {
      "id": "spec_4",
      "tipo": "spec",
      "ajustes": {
-      "label": "Peso",
-      "value": "De 16 a 17 kg, según qué tan ancha sea"
+      "icon": "gota",
+      "label": "Color",
+      "value": "Funda y marco negros"
      }
     },
     {
      "id": "spec_5",
      "tipo": "spec",
      "ajustes": {
-      "label": "Colocación",
-      "value": "En unos 10 minutos; se retira en 5"
-     }
-    },
-    {
-     "id": "spec_6",
-     "tipo": "spec",
-     "ajustes": {
-      "label": "Tiempo para hacerla",
-      "value": "Unas 3 semanas, con 50 % de anticipo"
+      "icon": "gota",
+      "label": "Material",
+      "value": "Acero, forrado con una funda de neopreno 100 % impermeable"
      }
     },
     {
      "id": "spec_7",
      "tipo": "spec",
      "ajustes": {
-      "label": "Vida útil",
-      "value": "De 5 a 7 años, reutilizable"
+      "icon": "reloj",
+      "label": "Colocación",
+      "value": "En unos 10 minutos. Se retira en 5"
      }
     },
     {
      "id": "spec_8",
      "tipo": "spec",
      "ajustes": {
-      "label": "Garantía",
-      "value": "30 días por defectos de fabricación"
+      "icon": "reloj",
+      "label": "Tiempo para hacerla",
+      "value": "Unas 3 semanas, con 50 % de anticipo"
      }
     },
     {
      "id": "spec_9",
      "tipo": "spec",
      "ajustes": {
+      "icon": "estrella",
+      "label": "Vida útil",
+      "value": "De 5 a 7 años, reutilizable"
+     }
+    },
+    {
+     "id": "spec_10",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "garantia",
+      "label": "Garantía",
+      "value": "30 días por defectos de fabricación"
+     }
+    },
+    {
+     "id": "spec_11",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "caja",
       "label": "Incluye",
       "value": "La compuerta de acero expandible, su funda hecha a la medida, la tira de hule, una llave para los tornillos y plastilina de secado rápido"
      }

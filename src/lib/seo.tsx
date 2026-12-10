@@ -10,6 +10,7 @@ import type { Seccion } from "@/lib/contenido";
 import { resumenPrecio, type Producto } from "@/components/producto/catalogo";
 import { disponible } from "@/components/producto/ficha/datos";
 import { calificacionProducto, redondear } from "@/components/resenas/calificaciones";
+import { actualizacion, limpiarCuerpo, type ArticuloBlog } from "@/components/secciones/Articulo";
 
 export const SITIO = "https://www.diluvium.com.mx";
 
@@ -22,7 +23,6 @@ type Ficha = {
 };
 
 const FICHAS = seo.paginas as Record<string, Ficha>;
-const ARTICULOS = seo.articulos as Record<string, object>;
 
 export function fichaSeo(ruta: string): Ficha | undefined {
   return FICHAS[ruta];
@@ -97,8 +97,104 @@ export function datosSitioWeb(): object {
   return seo.sitioWeb;
 }
 
-export function datosArticulo(ruta: string): object | undefined {
-  return ARTICULOS[ruta];
+// --- Artículos del blog ----------------------------------------------------------------------------------------------
+// Todo sale del artículo en contenido/blog.json (Contenido › Blog en el administrador), así un artículo nuevo nunca
+// sale sin título ni descripción (docs/blog.md § 9, 9-dic-2026). Las fichas de seo.json ya no se usan en los artículos.
+
+/** Descripción para Google: la de «Google» del artículo; si no tiene, el resumen; si tampoco, el principio del texto. */
+export function descripcionArticulo(a: ArticuloBlog): string {
+  const propia = (a.seo?.descripcion || a.resumen || "").replace(/\s+/g, " ").trim();
+  if (propia) return propia;
+  const texto = textoPlano(limpiarCuerpo(a.cuerpo)).replace(/\s+/g, " ");
+  return texto.length > 155 ? `${texto.slice(0, 154).replace(/\s+\S*$/, "")}…` : texto;
+}
+
+/** Título, descripción, canónica, Open Graph y Twitter de un artículo. El título de Google es el de «Google» (o el del
+ *  artículo) con « – Diluvium», como lo arma Shopify; el de las redes, el título visible. */
+export function metadatosArticulo(a: ArticuloBlog): Metadata {
+  const ruta = `/blogs/blog/${a.slug}`;
+  const descripcion = descripcionArticulo(a);
+  const publicado = a.publicado || undefined;
+  return {
+    title: { absolute: `${(a.seo?.titulo || a.titulo).trim()} – Diluvium` },
+    description: descripcion || undefined,
+    alternates: { canonical: ruta },
+    openGraph: {
+      siteName: "Diluvium",
+      url: ruta,
+      title: a.titulo,
+      description: descripcion || undefined,
+      type: "article",
+      publishedTime: publicado,
+      modifiedTime: actualizacion(a)?.iso ?? publicado,
+      images: a.imagen
+        ? [{ url: a.imagen.src, secureUrl: SITIO + a.imagen.src, width: a.imagen.ancho, height: a.imagen.alto, alt: a.imagen.alt || undefined }]
+        : undefined,
+    },
+    twitter: { card: "summary_large_image", title: a.titulo, description: descripcion || undefined },
+  };
+}
+
+/** Datos «Article» para Google y los chats de IA: la dirección del artículo, fechas de publicación y de actualización,
+ *  el autor con enlace a «Nosotros» y Diluvium como editor con su logo. */
+export function datosArticuloBlog(a: ArticuloBlog): object {
+  const url = `${SITIO}/blogs/blog/${a.slug}`;
+  const logo = (seo.organizacion as { logo?: string }).logo;
+  const editor = { "@type": "Organization", name: "Diluvium", url: SITIO, ...(logo ? { logo: { "@type": "ImageObject", url: logo } } : {}) };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
+    headline: a.titulo,
+    description: descripcionArticulo(a),
+    ...(a.imagen ? { image: [SITIO + a.imagen.src] } : {}),
+    ...(a.publicado ? { datePublished: a.publicado, dateModified: actualizacion(a)?.iso ?? a.publicado } : {}),
+    inLanguage: "es-MX",
+    author: a.autor ? { "@type": "Person", name: a.autor, url: `${SITIO}/pages/nosotros` } : editor,
+    publisher: editor,
+    articleBody: textoPlano(limpiarCuerpo(a.cuerpo)),
+  };
+}
+
+/** Las preguntas frecuentes del artículo como preguntas y respuestas (FAQPage): las que van después del subtítulo
+ *  «Preguntas frecuentes» hasta el siguiente <h2>. Cada <h3> es una pregunta; su respuesta, lo que sigue hasta el
+ *  siguiente subtítulo, sin los párrafos que van todos en cursiva (la firma del autor). Sin preguntas, nada. */
+export function datosPreguntasArticulo(a: ArticuloBlog): object | undefined {
+  const html = limpiarCuerpo(a.cuerpo);
+  const titulo = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].find((m) =>
+    /^preguntas frecuentes$/i.test(textoPlano(m[1]).replace(/[¿?.]/g, "").replace(/\s+/g, " ").trim()),
+  );
+  if (!titulo) return undefined;
+  let tramo = html.slice((titulo.index ?? 0) + titulo[0].length);
+  const fin = tramo.search(/<h2\b/i);
+  if (fin >= 0) tramo = tramo.slice(0, fin);
+  const preguntas = tramo
+    .split(/(?=<h3\b)/i)
+    .map((parte) => /^\s*<h3\b[^>]*>([\s\S]*?)<\/h3>([\s\S]*)$/i.exec(parte))
+    .filter((m): m is RegExpExecArray => Boolean(m))
+    .map((m) => {
+      const respuesta = m[2]
+        .split(/<h[1-6]\b/i)[0]
+        .replace(/<p\b[^>]*>\s*<(em|i)\b[^>]*>((?:(?!<\/\1>)[\s\S])*)<\/\1>\s*<\/p>/gi, "");
+      return { pregunta: textoPlano(m[1]).replace(/\s+/g, " ").trim(), respuesta: textoPlano(respuesta).replace(/\n{2,}/g, "\n") };
+    })
+    .filter((x) => x.pregunta && x.respuesta);
+  if (!preguntas.length) return undefined;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: preguntas.map((x) => ({ "@type": "Question", name: x.pregunta, acceptedAnswer: { "@type": "Answer", text: x.respuesta } })),
+  };
+}
+
+/** Migas de pan de un artículo: «Inicio › Blog › artículo». */
+export function datosMigasArticulo(a: ArticuloBlog): object {
+  return datosMigas([
+    { nombre: "Inicio", ruta: "/" },
+    { nombre: "Blog", ruta: "/blogs/blog" },
+    { nombre: a.titulo, ruta: `/blogs/blog/${a.slug}` },
+  ]);
 }
 
 /** Texto de la descripción del producto sin etiquetas, con saltos de línea donde había bloques (como en vivo). */

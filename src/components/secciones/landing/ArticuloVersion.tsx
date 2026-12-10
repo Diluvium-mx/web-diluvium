@@ -11,7 +11,7 @@ import type { PropsSeccion } from "../registro";
 import { texto, type Bloque } from "@/lib/contenido";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { medidasImagen } from "../ImagenBanner";
-import { articuloBlog, articulosBlog, limpiarCuerpo, type ArticuloBlog } from "../Articulo";
+import { actualizacion, articuloBlog, articulosBlog, limpiarCuerpo, type ArticuloBlog } from "../Articulo";
 import { tx } from "./datos";
 import { claseFondo, fondoPropio } from "./Olas";
 import { IconoFlecha } from "./piezas";
@@ -96,6 +96,7 @@ export function ArticuloVersion({ seccion, slugArticulo }: PropsSeccion) {
   const otros = articulosBlog().filter((x) => x.slug !== art.slug);
   const foto = fotoDe(art, seccion.bloques);
   const piezaArticulo = seccion.bloques.find((b) => b.tipo === "article_photos" && b.id === art.slug);
+  const actualizado = actualizacion(art);
   return (
     <article data-seccion="landing-articulo" aria-labelledby="titulo-articulo" className={`${claseFondo(fondo)} py-8 md:py-14`}>
       <div className="marco-version max-w-[50rem]">
@@ -112,6 +113,12 @@ export function ArticuloVersion({ seccion, slugArticulo }: PropsSeccion) {
               {/* Sin «·» (regla del dueño): fecha y autor separados con punto. */}
               {". "}
               {tx(a, "author_prefix", "Por")} {art.autor}
+            </>
+          )}
+          {actualizado && (
+            <>
+              {". "}
+              {tx(a, "updated_prefix", "Actualizado el")} <time dateTime={actualizado.iso}>{actualizado.texto}</time>
             </>
           )}
         </p>

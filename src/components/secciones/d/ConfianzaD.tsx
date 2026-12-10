@@ -74,9 +74,7 @@ export function ConfianzaD({ seccion }: PropsSeccion) {
                       {texto(b.ajustes, "text") && <span className="mt-1 block text-[17px] leading-snug text-[#4a5568]">{textoVersion(b.ajustes, "text")}</span>}
                     </span>
                     {enlace && (
-                      <span aria-hidden="true" className="text-[26px] text-[#9a6700]">
-                        ›
-                      </span>
+                      <IconoD nombre="siguiente" className="size-7 text-[#9a6700]" />
                     )}
                   </>
                 );

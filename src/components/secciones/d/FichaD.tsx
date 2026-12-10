@@ -1,14 +1,15 @@
 // Sección «d-ficha»: la ficha del producto de D, como la de una tienda grande (Andafacil): galería con flechas, «Foto 1
 // de 5» y «Ampliar»; la calificación (si trae texto), el nombre enorme, el texto, el precio enorme con el de antes
-// tachado y el descuento, los datos con su ícono (piezas «chip»), los tamaños en botones grandes con su medida
-// (ElegirTamanoD; sin escribir la medida), «Añadir al carrito», WhatsApp, un enlace a otro producto si hace falta
+// tachado y el descuento, los datos con su ícono (piezas «chip»), el recuadro de compra (desde el 10-dic-2026 el común
+// de las tres fichas, cd/CompraCD, con los colores de B: la medida, los tamaños, «Más de 120 cm» que se abre ahí mismo,
+// «Añadir al carrito», la garantía real del producto, el pago seguro y los logos de los pagos), WhatsApp, un enlace a otro producto si hace falta
 // («other_text» y «other_link»), la franja de 3 datos grandes (piezas «fact») y los puntos fuertes (piezas «point»).
 // Fotos: piezas «image» de la plantilla cuando el producto de la página es el de la plantilla (se cambian en el
 // editor); si no, las del catálogo de ese producto.
 // Precio arriba (dueño, 27-nov-2026, como en el video de la página de producto): enseguida del nombre, junto a la foto,
 // el precio enorme con el de antes tachado y el %, «Desde» si los tamaños cuestan distinto, y abajo los meses sin
 // intereses con lo que se paga cada mes («months_text» con {mensual}; solo la compuerta estándar los tiene). Y la barra
-// de compra fija abajo en el celular (ElegirTamanoD).
+// de compra fija abajo en el celular (la del recuadro común).
 // Revisión del 7-dic-2026 (la ficha ayuda a decidir y comprar hoy): con «shark_badge» la etiqueta de Shark Tank (abre
 // su ventana con el video) va arriba del título en lugar de la amarilla; con «rating_link» las estrellas llevan a las
 // reseñas; y bajo el botón de añadir, dentro de la caja, el aviso de garantía completo («guarantee_text») y el pago
@@ -17,17 +18,49 @@
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
-import { calificacion, conMensaje, datosVenta, textoVersion, tx } from "../landing/datos";
+import { calificacion, conMensaje, datosVenta, PRODUCTO_PRINCIPAL, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { IconoWhatsapp } from "../landing/piezas";
-import { LogoMastercard, LogoMercadoPago, LogoPaypal, LogoVisa } from "@/components/pago/Iconos";
-import { BOTON_D_WHATSAPP, CalificacionD, ChipsD, DatosGrandesD, IconoD } from "./comun";
+import { BOTON_D, BOTON_D_MARINO, BOTON_D_WHATSAPP, CalificacionD, ChipsD, DatosGrandesD, IconoD } from "./comun";
 import { EtiquetaSharkD } from "./PortadaD";
 import { GaleriaD } from "./GaleriaD";
-import { ElegirTamanoD, PrecioD } from "./ElegirTamanoD";
-import { ComoMedir } from "../landing/ComoMedir";
-import { TEXTOS_COMO_MEDIR } from "../landing/textos";
+import { PrecioD } from "./ElegirTamanoD";
+import { TEXTOS_COMO_MEDIR, TEXTOS_COMPRA } from "../landing/textos";
+import { producto as buscarProducto } from "@/components/producto/catalogo";
+import { CompraCD, type ClasesCompra } from "../cd/CompraCD";
 import { AdornoD, fondoD } from "./fondos";
+
+/** Los colores de B en el recuadro de compra común (cd/CompraCD): marino con amarillo, el botón naranja con brillo. */
+const CLASES_B: Partial<ClasesCompra> = {
+  boton: BOTON_D,
+  botonSecundario: `${BOTON_D_MARINO} mt-2 sm:w-full`,
+  numero: "bg-[#ffc83d] text-[#0b2545]",
+  elegido: "bg-[#0b2545] text-white",
+  punto: "border-[#ffc83d] bg-[#ffc83d]",
+  enlace: "text-[#0b2545] decoration-[#ffc83d] decoration-[3px]",
+  icono: "bg-[#0b2545] text-[#ffc83d]",
+};
+
+/** Fotos del resultado de «¿Cuánto mide su entrada?» (las mismas de C). */
+function fotosMedida(nombre: string) {
+  const primera = (n: string) => buscarProducto(n)?.imagenes[0]?.src ?? "";
+  const estandar = nombre === PRODUCTO_PRINCIPAL;
+  return {
+    tamano: estandar ? "/media/arcads/aprobadas/recorte-compuerta.png" : primera(nombre),
+    tamanoRecorte: estandar,
+    medida: "/media/files/2_4f413d03-91a1-40c5-b618-e2b3a9a01200.jpg",
+    mini: primera("mini-compuerta"),
+  };
+}
+
+/** La Mini como opción para entradas más angostas (no en su propia página). */
+function miniPara(nombre: string): { desde: number; enlace: string } | null {
+  if (nombre === "mini-compuerta") return null;
+  const desde = buscarProducto("mini-compuerta")
+    ?.variantes.map((v) => v.titulo.match(/\((\d+)\s*cm/)?.[1])
+    .find(Boolean);
+  return desde ? { desde: Number(desde), enlace: "/products/mini-compuerta" } : null;
+}
 
 export function FichaD({ seccion, producto }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -52,6 +85,14 @@ export function FichaD({ seccion, producto }: PropsSeccion) {
   const puntos = seccion.bloques.filter((b) => b.tipo === "point" && texto(b.ajustes, "text"));
   const titulo = esPropio && texto(a, "heading") ? textoVersion(a, "heading", venta) : (producto?.titulo ?? venta?.nombre ?? "");
   const whatsapp = texto(a, "whatsapp_link");
+  // Junto al botón: la garantía real de cada producto y el pago seguro (piezas «guarantee»; la ficha de la compuerta
+  // usa además «guarantee_text» y «secure_text»).
+  const garantias = [
+    ...(texto(a, "guarantee_text") ? [{ id: "guarantee_text", icono: "garantia", texto: textoVersion(a, "guarantee_text", venta) }] : []),
+    ...seccion.bloques.filter((b) => b.tipo === "guarantee" && texto(b.ajustes, "text")).map((b) => ({ id: b.id, icono: texto(b.ajustes, "icon"), texto: textoVersion(b.ajustes, "text", venta) })),
+    ...(texto(a, "secure_text") ? [{ id: "secure_text", icono: "pago", texto: textoVersion(a, "secure_text") }] : []),
+  ];
+  const tc = (clave: keyof typeof TEXTOS_COMPRA, ajuste: string) => tx(a, ajuste, TEXTOS_COMPRA[clave]);
   const variosPrecios = !!venta && new Set(venta.tamanos.map((t) => t.precio)).size > 1;
   const desde = variosPrecios ? tx(a, "from_text", "Desde") : undefined;
   // Meses sin intereses con lo de cada mes (redondeado hacia arriba al peso), solo si la plantilla trae el texto.
@@ -98,66 +139,61 @@ export function FichaD({ seccion, producto }: PropsSeccion) {
           )}
           {esPropio && texto(a, "text") && <p className="m-0 mt-3 text-[19px] leading-[1.55]">{formato(textoVersion(a, "text", venta))}</p>}
           <ChipsD className="mt-4" datos={chips} />
-          <div className="mt-6 rounded-xl border-2 border-[#0b2545] p-5">
-            {venta && (
-              <ElegirTamanoD
+          {venta && (
+            // Recuadro de compra común de las tres fichas (dueño, 10-dic-2026: el de C, cd/CompraCD) con los colores de B.
+            <div className="mt-6 rounded-xl border-2 border-[#0b2545] bg-white p-4 md:p-5">
+              <CompraCD
                 tamanos={venta.tamanos}
+                clases={CLASES_B}
                 enlaceMasAncha={texto(a, "wider_link") || undefined}
-                medir={
-                  venta.tamanos.length > 1 && texto(a, "measure_text") ? (
-                    <ComoMedir
-                      texto={textoVersion(a, "measure_text")}
-                      tamanos={venta.tamanos.map((x) => ({ nombre: x.nombre, medidas: x.medidas }))}
-                      textos={{ ...TEXTOS_COMO_MEDIR, tituloVideo: tx(a, "video_heading", TEXTOS_COMO_MEDIR.tituloVideo), botonPasos: tx(a, "steps_button", "Véalo en 3 pasos") }}
-                      iconoVideo
-                      className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[18px] font-semibold text-[#0b2545] underline decoration-[#ffc83d] decoration-[3px] underline-offset-4"
-                    />
-                  ) : undefined
-                }
-                barra={{ elegir: tx(a, "bar_button", "Elegir mi tamaño"), desde: tx(a, "from_text", "Desde"), antes: tx(a, "bar_before", "antes") }}
+                whatsapp=""
+                garantias={garantias}
+                enlacePolitica={texto(a, "policy_link") || undefined}
+                fotos={fotosMedida(nombre)}
+                mini={miniPara(nombre)}
                 textos={{
-                  pregunta: tx(a, "size_question", "¿Qué tan ancha es su entrada?"),
-                  ayuda: tx(a, "size_help", "Mídala de marco a marco y toque la que corresponda."),
+                  tamano: tx(a, "size_heading", "Elija su tamaño"),
+                  comoMedir: tx(a, "measure_text", "¿Cómo medir?"),
+                  medida: venta.tamanos.length > 1 ? tx(a, "helper_text", "¿Cuánto mide su entrada?") : "",
                   masAncha: tx(a, "wider_text", "Más de {hasta} cm"),
                   masAnchaTexto: tx(a, "wider_subtext", "Se la hacemos a la medida"),
                   elegiste: tx(a, "chosen_text", "Eligió la"),
                   anadir: tx(a, "add_button", "Añadir al carrito"),
                   agotado: tx(a, "sold_out", "Agotado"),
                   falta: tx(a, "missing_text", "Primero elija su tamaño."),
+                  whatsapp: "",
+                  politica: tx(a, "policy_text", "Ver la política de devoluciones"),
+                  barraElegir: tx(a, "bar_button", "Elegir mi tamaño"),
+                  barraDesde: tx(a, "from_text", "Desde"),
+                  barraAntes: tx(a, "bar_before", "antes"),
+                  medidaResultado: {
+                    placeholder: tc("placeholder", "measure_placeholder"),
+                    teQueda: tc("teQueda", "fit_text"),
+                    teQuedaDetalle: tc("teQuedaDetalle", "fit_detail"),
+                    masAncha: tc("masAncha", "wider_result"),
+                    masAnchaDetalle: tc("masAnchaDetalle", "wider_detail"),
+                    masAnchaEnlace: tc("masAnchaEnlace", "wider_link_text"),
+                    mini: tc("mini", "mini_text"),
+                    miniDetalle: tc("miniDetalle", "mini_detail"),
+                    miniEnlace: tc("miniEnlace", "mini_link_text"),
+                    masAngosta: tc("masAngosta", "narrower_text"),
+                    masAngostaDetalle: tc("masAngostaDetalle", "narrower_detail"),
+                    masAngostaEnlace: tc("masAngostaEnlace", "narrower_link_text"),
+                    agotado: tc("agotado", "sold_out"),
+                    whatsapp: tc("whatsapp", "whatsapp_text"),
+                    mensajeAngosta: tc("mensajeAngosta", "narrow_message"),
+                  },
+                  comoMedirVentana: {
+                    ...TEXTOS_COMO_MEDIR,
+                    tituloVideo: tx(a, "video_heading", TEXTOS_COMO_MEDIR.tituloVideo),
+                    botonPasos: tx(a, "steps_button", "Véalo en 3 pasos"),
+                    tituloPasos: tx(a, "steps_heading", TEXTOS_COMO_MEDIR.tituloPasos),
+                    botonVolver: tx(a, "back_button", TEXTOS_COMO_MEDIR.botonVolver),
+                  },
                 }}
               />
-            )}
-            {texto(a, "guarantee_text") && (
-              <p className="m-0 mt-5 flex items-start gap-3 border-t border-[#dde2e8] pt-4 text-[17px] leading-[1.5]">
-                <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-[#0b2545] text-[#ffc83d]">
-                  <IconoD nombre="garantia" className="size-5" />
-                </span>
-                <span>{formato(textoVersion(a, "guarantee_text", venta))}</span>
-              </p>
-            )}
-            {texto(a, "secure_text") && (
-              <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span className="flex items-center gap-2 text-[17px] font-semibold text-[#0b2545]">
-                  <IconoD nombre="pago" className="size-5" />
-                  {textoVersion(a, "secure_text")}
-                </span>
-                <span className="flex gap-1.5" role="list" aria-label={tx(a, "secure_label", "Formas de pago")}>
-                  <span role="listitem">
-                    <LogoVisa className="h-7 w-11" />
-                  </span>
-                  <span role="listitem">
-                    <LogoMastercard className="h-7 w-11" />
-                  </span>
-                  <span role="listitem">
-                    <LogoMercadoPago className="h-7 w-11" />
-                  </span>
-                  <span role="listitem" className="flex h-7 w-11 items-center justify-center rounded-[3px] border border-[#dde2e8] bg-white">
-                    <LogoPaypal className="text-[10.5px]" />
-                  </span>
-                </span>
-              </div>
-            )}
-          </div>
+            </div>
+          )}
           {whatsapp && texto(a, "whatsapp_heading") && (
             // Arriba del botón de WhatsApp (dueño, 28-nov-2026): una raya delgada y «¿Dudas con tu medida?».
             <p className="m-0 mt-5 border-t border-[#dde2e8] pt-4 text-[18px] font-semibold text-[#0b2545]">{textoVersion(a, "whatsapp_heading")}</p>

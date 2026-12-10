@@ -11,8 +11,12 @@
 // porque G y algunas partes de las otras traen sus textos ahí.
 // Los mensajes de WhatsApp (van con la voz del cliente), enlaces, fotos, notas
 // internas («fuente») y horas no cuentan.
-// Uso: npm run textos            (b1, c1, d1, e1, f1 y g1)
-//      npm run textos -- b1 c1   (solo esas versiones)
+// También revisa el blog (contenido/blog.json; docs/blog.md › Reglas de textos): las
+// mismas reglas salvo el «usted», porque el blog va de «tú» (dueño, 9-dic-2026), y sin
+// precios. Solo los artículos nuevos o actualizados desde el 9-dic-2026.
+// Uso: npm run textos              (las versiones y el blog)
+//      npm run textos -- b1 c1     (solo esas versiones)
+//      npm run textos -- blog      (solo el blog)
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -20,7 +24,10 @@ import { join } from 'node:path';
 const CARPETA = new URL('../contenido/tema/', import.meta.url).pathname;
 const PUBLICO = new URL('../public/', import.meta.url).pathname;
 const versiones = process.argv.slice(2).filter((a) => /^[a-z]\d$/.test(a));
-const VERSIONES = versiones.length ? versiones : ['f1', 'a1', 'b1', 'c1', 'g1', 'h1'];
+const soloBlog = process.argv.slice(2).includes('blog');
+const VERSIONES = versiones.length ? versiones : soloBlog ? [] : ['f1', 'a1', 'b1', 'c1', 'g1', 'h1'];
+const CON_BLOG = soloBlog || !versiones.length;
+const REVISADO = [...VERSIONES, ...(CON_BLOG ? ['blog'] : [])].join(', ');
 
 // Campos que no se ven como texto (enlaces, fotos, ajustes, notas internas) o que
 // son mensajes de WhatsApp con la voz del cliente.
@@ -174,13 +181,85 @@ for (const v of VERSIONES) {
   }
 }
 
+// --- Blog (contenido/blog.json) ---------------------------------------------------------------
+// Se revisan el título, el resumen, lo de Google, los textos alternativos y el cuerpo sin
+// etiquetas, parte por parte. Los 3 artículos que vinieron de Shopify se quedan como están
+// (solo se revisa que sus fotos existan); cuenta todo artículo publicado desde el 9-dic-2026
+// o con fecha de actualización.
+const BLOG_DESDE = '2026-12-09';
+const RE_PRECIO = /\$\s?\d|(?<![\p{L}\d])\d[\d,.]*\s?(pesos|mxn)(?![\p{L}])/iu;
+const RE_BLOQUE = /<\/?(?:p|h[1-6]|li|ul|ol|blockquote|figure|figcaption|div|table|thead|tbody|tr|td|th|br|hr)\b[^>]*>/gi;
+const ENTIDADES = { nbsp: ' ', amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', laquo: '«', raquo: '»', iquest: '¿', iexcl: '¡' };
+const textoPlano = (html) =>
+  html
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (e, n) =>
+      n[0] === '#' ? String.fromCodePoint(n[1].toLowerCase() === 'x' ? parseInt(n.slice(2), 16) : Number(n.slice(1))) : (ENTIDADES[n.toLowerCase()] ?? e))
+    .replace(/\s+/g, ' ')
+    .trim();
+const avisosBlog = [];
+if (CON_BLOG) {
+  const archivo = 'contenido/blog.json';
+  const { articulos } = JSON.parse(readFileSync(new URL('../contenido/blog.json', import.meta.url), 'utf8'));
+  for (const a of articulos) {
+    const quien = `«${a.slug}»`;
+    const cuerpo = a.cuerpo ?? '';
+    const imagenes = [...cuerpo.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
+    const atributo = (tag, nombre) => (tag.match(new RegExp(`\\b${nombre}=["']([^"']*)["']`, 'i')) || [])[1];
+    for (const src of [a.imagen?.src, ...imagenes.map((t) => atributo(t, 'src'))]) {
+      if (src?.startsWith('/') && !src.startsWith('/api/') && !existsSync(join(PUBLICO, decodeURIComponent(src.split(/[?#]/)[0]))))
+        hallazgos.push({ archivo, ruta: `${quien} foto`, valor: src, problemas: ['la foto no existe en public (¿se cambió el nombre del archivo?)'] });
+    }
+    if (!((a.publicado ?? '') >= BLOG_DESDE || a.actualizado)) continue;
+
+    const textos = [
+      ['titulo', a.titulo],
+      ['resumen', a.resumen],
+      ['seo.titulo', a.seo?.titulo],
+      ['seo.descripcion', a.seo?.descripcion],
+      ['imagen.alt', a.imagen?.alt],
+      ...imagenes.map((t, i) => [`cuerpo, foto ${i + 1} (alt)`, atributo(t, 'alt')]),
+      ...cuerpo
+        .replace(/<img\b[^>]*>/gi, ' ')
+        .split(RE_BLOQUE)
+        .map(textoPlano)
+        .filter(Boolean)
+        .map((t, i) => [`cuerpo, parte ${i + 1}`, t]),
+    ];
+    for (const [campo, valor] of textos) {
+      const esAlt = campo.endsWith('alt') || campo.endsWith('(alt)');
+      if (esAlt && (a.imagen || campo !== 'imagen.alt') && !valor?.trim()) {
+        hallazgos.push({ archivo, ruta: `${quien} ${campo}`, valor: '', problemas: ['foto sin texto alternativo'] });
+        continue;
+      }
+      const limpio = textoPlano(valor ?? '');
+      if (!limpio) continue;
+      const problemas = [];
+      const sinHoras = limpio.replace(/\d:\d/g, '').replace(/\b(https?|mailto|tel):\S*/g, '');
+      if (!esAlt && /[:·]/.test(sinHoras)) problemas.push('trae «:» o «·»');
+      if (RE_PRECIO.test(limpio)) problemas.push('trae un precio (mejor el enlace a la ficha)');
+      problemas.push(...frasesDescartadas(limpio));
+      contarMochis(limpio, 'blog');
+      if (problemas.length) hallazgos.push({ archivo, ruta: `${quien} ${campo}`, valor: limpio, problemas });
+    }
+
+    // Medidas para Google (docs/blog.md § 7): avisos, no errores.
+    const tituloGoogle = `${(a.seo?.titulo || a.titulo || '').trim()} – Diluvium`;
+    const descripcion = (a.seo?.descripcion || a.resumen || '').replace(/\s+/g, ' ').trim();
+    if (tituloGoogle.length > 60) avisosBlog.push(`${quien}: el título de Google mide ${tituloGoogle.length} (60 o menos, con « – Diluvium»)`);
+    if (descripcion.length < 120 || descripcion.length > 155) avisosBlog.push(`${quien}: la descripción de Google mide ${descripcion.length} (de 120 a 155)`);
+    if ((a.resumen ?? '').length > 160) avisosBlog.push(`${quien}: el resumen mide ${a.resumen.length} (160 o menos)`);
+  }
+}
+
 const avisoMochis = () => {
   const lista = Object.entries(menciones).map(([v, n]) => `${v} ${n}`).join(', ');
   if (lista) console.log(`\nAviso (no es error): «Los Mochis» sale así (${lista}). El dueño pide mencionarlo lo menos posible.`);
+  for (const a of avisosBlog) console.log(`Aviso del blog (no es error): ${a}`);
 };
 
 if (!hallazgos.length) {
-  console.log(`Textos en orden (${VERSIONES.join(', ')}).`);
+  console.log(`Textos en orden (${REVISADO}).`);
   avisoMochis();
   process.exit(0);
 }
@@ -192,6 +271,6 @@ for (const h of hallazgos) {
   const corto = h.valor.length > 110 ? h.valor.slice(0, 107) + '…' : h.valor;
   console.log(`  - ${h.problemas.join(', ')}\n    ${h.ruta}\n    «${corto}»`);
 }
-console.log(`\n${hallazgos.length} texto(s) por corregir en ${VERSIONES.join(', ')}.`);
+console.log(`\n${hallazgos.length} texto(s) por corregir en ${REVISADO}.`);
 avisoMochis();
 process.exit(1);

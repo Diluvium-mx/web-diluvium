@@ -103,16 +103,16 @@
      }
     },
     {
-     "id": "chip_2",
-     "tipo": "chip",
+     "id": "guarantee_1",
+     "tipo": "guarantee",
      "ajustes": {
       "icon": "garantia",
       "text": "3 meses de garantía por defecto de fábrica"
      }
     },
     {
-     "id": "chip_3",
-     "tipo": "chip",
+     "id": "guarantee_2",
+     "tipo": "guarantee",
      "ajustes": {
       "icon": "pago",
       "text": "Pago seguro con tarjeta o PayPal"

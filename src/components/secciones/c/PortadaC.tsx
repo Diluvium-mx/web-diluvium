@@ -7,6 +7,8 @@
 // final de «Compra con confianza» (ConfianzaC).
 // Revisión del 7-dic-2026 (A1-I2): «Ver la compuerta» sube arriba de envío y meses, para que en el celular no lo tape la
 // barra de abajo, y junto a las estrellas va el sello de Shark Tank («shark_video»: abre su ventana).
+// Dueño, 9-dic-2026 (S2 de docs/cro.md): hasta abajo de la primera pantalla, la franja de logos de las empresas con las
+// que ha trabajado Diluvium (piezas «logo»; cd/FranjaLogosCD), sin título, en el azul marino de A.
 
 import Image from "next/image";
 import type { PropsSeccion } from "../registro";
@@ -18,6 +20,7 @@ import { IconoWhatsapp } from "../landing/piezas";
 import { BOTON_C, BOTON_WHATSAPP_C, CalificacionC, DatosConIcono, PalomitaC } from "./comun";
 import { CarruselGiratorioC } from "./CarruselGiratorioC";
 import { SelloSharkC } from "./SelloSharkC";
+import { FranjaLogosCD } from "../cd/FranjaLogosCD";
 
 export function PortadaC({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -28,12 +31,15 @@ export function PortadaC({ seccion }: PropsSeccion) {
     .filter((b) => b.tipo === "image" && texto(b.ajustes, "image"))
     .map((b) => ({ src: texto(b.ajustes, "image"), alt: texto(b.ajustes, "alt"), estilo: estiloFoto(b.ajustes), marca: marcaEditar(seccion.id, b.id, "image") }));
   const whatsapp = texto(a, "whatsapp_link");
+  const logos = seccion.bloques
+    .filter((b) => b.tipo === "logo" && texto(b.ajustes, "image"))
+    .map((b) => ({ id: b.id, src: texto(b.ajustes, "image"), alt: texto(b.ajustes, "alt") }));
   const producto = texto(a, "button_text") ? texto(a, "button_link") || "/products/compuerta-anti-inundaciones" : "";
   return (
     <section data-seccion="c-portada" aria-labelledby="titulo-portada-c" className="bg-(--c-fondo) text-(--c-texto)">
       {/* Cada pieza va suelta y .portada-c (versiones.css) les da su orden. En la computadora: el texto a la izquierda y
           la vitrina a la derecha. */}
-      <div className="portada-c marco-version flex flex-col gap-2 pt-6 pb-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-14 lg:gap-y-3 lg:pt-12 lg:pb-12">
+      <div className={`portada-c marco-version flex flex-col gap-2 pt-6 lg:grid ${logos.length ? "pb-3" : "pb-8"} lg:grid-cols-2 lg:items-center lg:gap-x-14 lg:gap-y-3 lg:pt-12 lg:pb-12`}>
         {texto(a, "subheading") && (
           <p className="pc-etiqueta m-0 font-titulo text-[16px] font-semibold text-(--c-acento)">
             <span>{formato(textoVersion(a, "subheading"))}</span>
@@ -44,7 +50,13 @@ export function PortadaC({ seccion }: PropsSeccion) {
         </h1>
         <div className="pc-calif flex flex-wrap items-center gap-x-4 gap-y-0">
           <CalificacionC numero={calificacion()} texto={tx(a, "rating_text", "más de 200 reseñas")} />
-          <SelloSharkC a={a} className="min-h-10!" />
+          {/* En el celular y la tableta el agua de abajo empieza a media altura de «Así como lo vio en Shark Tank», para que su
+              orilla nunca cruce el texto de abajo (dueño, 10-dic-2026). La ola va pegada a este botón y no a la altura de la parte,
+              así sigue en su lugar aunque cambien el título o las fotos. */}
+          <span className="relative inline-flex">
+            <span aria-hidden="true" className="ola-portada-c lg:hidden" />
+            <SelloSharkC a={a} className="min-h-10!" />
+          </span>
         </div>
         {texto(a, "text") && <p className="pc-texto m-0 text-[19px] leading-[1.55]">{formato(textoVersion(a, "text"))}</p>}
         {fotos.length > 0 ? (
@@ -83,7 +95,7 @@ export function PortadaC({ seccion }: PropsSeccion) {
           <div className="pc-boton mt-1 grid gap-3 lg:mt-3" style={{ order: 5 }}>
             {producto && (
               <a href={producto} data-evento="boton_portada" className={BOTON_C}>
-                {textoVersion(a, "button_text")} →
+                {textoVersion(a, "button_text")}
               </a>
             )}
             {whatsapp && (
@@ -95,6 +107,7 @@ export function PortadaC({ seccion }: PropsSeccion) {
           </div>
         )}
       </div>
+      <FranjaLogosCD logos={logos} color={texto(a, "logos_color") || "#06182f"} className="pb-5 lg:pb-10" sinPausa intercalado />
     </section>
   );
 }

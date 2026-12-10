@@ -25,6 +25,17 @@
   font-weight: 800;
   letter-spacing: -0.02em;
 }
+/* Letras más juntas en los títulos (dueño, 10-dic-2026: un título apretado se ve ordenado, uno suelto se ve
+   desordenado). Títulos grandes (h1 y el h2 de cada parte) en -0.035em; títulos chicos (h3, h4) en -0.015em. Nunca el
+   texto (Public Sans), los botones ni las etiquetas chicas: quien lee tiene de 40 a 60 años. */
+.diseno-e :is(h1, h2).titulo-version:not([class*="tracking-"]) {
+  letter-spacing: -0.035em;
+}
+/* Los h2 chicos de 20 a 24 px que no crecen en la computadora (¿Cómo medir?, el premio de Shark Tank) cuentan como chicos. */
+.diseno-e h2.titulo-version:is([class~="text-[20px]"], [class~="text-[22px]"], [class~="text-[23px]"], [class~="text-[24px]"]):not([class*="md:text-"]):not([class*="lg:text-"]),
+.diseno-e :is(h2.font-titulo:not(.titulo-version), h3.font-titulo, h3.titulo-version, h4.font-titulo, h4.titulo-version):not([class*="tracking-"]) {
+  letter-spacing: -0.015em;
+}
 .diseno-e .titulo-version .text-boton {
   color: var(--e-acento);
   text-decoration: underline;
@@ -37,45 +48,51 @@
   text-decoration-color: var(--e-acento-oscuro);
 }
 
-/* Fondos. «clip» y no «hidden»: así lo fijo de adentro (la galería de la ficha) sigue fijo al bajar. */
+/* Fondos. «clip» y no «hidden»: así lo fijo de adentro (la galería de la ficha) sigue fijo al bajar.
+   Dueño, 10-dic-2026: sin cortes duros entre partes, en la portada y en la ficha; el fondo pasa de una parte a la otra.
+   Por eso cada fondo claro empieza y termina en el mismo azul muy claro (--e-orilla) y cambia solo por en medio, y las
+   partes oscuras se funden con la de arriba y la de abajo por una franja degradada. Ya no lleva el corte en diagonal ni
+   la raya azul. Encima, gotas de agua sueltas y suaves con la punta larga y afilada, para que se lean como gotas y nunca como
+   burbujas (Coordinación, 10-dic-2026: en el celular las grandes parecían burbujas). */
+.diseno-e {
+  --e-orilla: #edf3f9;
+  --e-gotas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='%231d6fbf'%3E%3Cpath opacity='.11' d='M40 23.4C43.15 34.2 49 38.25 49 45A9 9 0 0 1 31 45C31 38.25 36.85 34.2 40 23.4z'/%3E%3Cpath opacity='.085' d='M190 75.6C192.1 82.8 196 85.5 196 90A6 6 0 0 1 184 90C184 85.5 187.9 82.8 190 75.6z'/%3E%3Cpath opacity='.1' d='M120 163.6C123.85 176.8 131 181.75 131 190A11 11 0 0 1 109 190C109 181.75 116.15 176.8 120 163.6z'/%3E%3Cpath opacity='.075' d='M225 213C226.75 219 230 221.25 230 225A5 5 0 0 1 220 225C220 221.25 223.25 219 225 213z'/%3E%3C/g%3E%3C/svg%3E");
+  --e-gotas-oscuro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='%238ec5ff'%3E%3Cpath opacity='.11' d='M40 23.4C43.15 34.2 49 38.25 49 45A9 9 0 0 1 31 45C31 38.25 36.85 34.2 40 23.4z'/%3E%3Cpath opacity='.085' d='M190 75.6C192.1 82.8 196 85.5 196 90A6 6 0 0 1 184 90C184 85.5 187.9 82.8 190 75.6z'/%3E%3Cpath opacity='.1' d='M120 163.6C123.85 176.8 131 181.75 131 190A11 11 0 0 1 109 190C109 181.75 116.15 176.8 120 163.6z'/%3E%3Cpath opacity='.075' d='M225 213C226.75 219 230 221.25 230 225A5 5 0 0 1 220 225C220 221.25 223.25 219 225 213z'/%3E%3C/g%3E%3C/svg%3E");
+  --e-funde: clamp(36px, 6vw, 72px);
+}
 .diseno-e-fondo section[data-seccion] {
   position: relative;
   isolation: isolate;
   overflow: clip;
 }
 .diseno-e-fondo section[data-seccion].bg-white {
-  background: var(--e-fondo-1);
+  background:
+    var(--e-gotas) 0 0 / 260px 260px repeat,
+    radial-gradient(55% 38% at 100% 50%, #d6e5f5 0%, rgba(214, 229, 245, 0) 100%),
+    linear-gradient(180deg, var(--e-orilla) 0%, #f8fbfe 28%, #f4f8fc 72%, var(--e-orilla) 100%);
 }
 .diseno-e-fondo section[data-seccion][class*="bg-[#f4f6f8]"] {
-  background: var(--e-fondo-2);
+  background:
+    var(--e-gotas) 130px 60px / 260px 260px repeat,
+    radial-gradient(55% 38% at 0% 50%, #c3d6eb 0%, rgba(195, 214, 235, 0) 100%),
+    linear-gradient(180deg, var(--e-orilla) 0%, #e0eaf5 30%, #dae6f2 70%, var(--e-orilla) 100%);
 }
+/* La primera parte de la portada y de la ficha sale del encabezado blanco. */
+.diseno-e-fondo section[data-seccion="e-entrada"].bg-white,
+.diseno-e-fondo section[data-seccion="e-ficha"].bg-white {
+  background:
+    var(--e-gotas) 0 0 / 260px 260px repeat,
+    radial-gradient(55% 38% at 100% 50%, #d6e5f5 0%, rgba(214, 229, 245, 0) 100%),
+    linear-gradient(180deg, #ffffff 0%, #f8fbfe 28%, #f4f8fc 72%, var(--e-orilla) 100%);
+}
+/* Las oscuras se funden con lo claro de arriba y de abajo dentro de una orilla transparente del alto de --e-funde (el
+   borde empuja el contenido, así nada queda sobre el degradado). */
 .diseno-e-fondo section[data-seccion][class*="bg-[#0b2545]"] {
-  background: var(--e-fondo-oscuro);
-}
-
-/* El corte en diagonal. La primera pantalla de la portada y de la ficha entran rectas; la ficha técnica también, porque
-   su botón fijo de «Ir a lo que sigue» se cortaría. Una parte baja de izquierda a derecha y la siguiente al revés. */
-.diseno-e-fondo section[data-seccion]:not([data-seccion="e-entrada"], [data-seccion="e-ficha"], [data-seccion="e-plegables"]) {
-  margin-top: calc(-1 * var(--e-corte));
-  clip-path: polygon(0 var(--e-corte), 100% 0, 100% 100%, 0 100%);
-}
-.diseno-e-fondo:nth-child(even) section[data-seccion]:not([data-seccion="e-entrada"], [data-seccion="e-ficha"], [data-seccion="e-plegables"]) {
-  clip-path: polygon(0 0, 100% var(--e-corte), 100% 100%, 0 100%);
-}
-
-/* Franja azul arriba de las partes oscuras, siguiendo el corte. */
-.diseno-e-fondo section[data-seccion][class*="bg-[#0b2545]"]::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: calc(var(--e-corte) + 6px);
-  background: linear-gradient(90deg, #1d6fbf, #8ec5ff);
-  clip-path: polygon(0 var(--e-corte), 100% 0, 100% 6px, 0 calc(var(--e-corte) + 6px));
-  pointer-events: none;
-}
-.diseno-e-fondo:nth-child(even) section[data-seccion][class*="bg-[#0b2545]"]::before {
-  background: linear-gradient(270deg, #1d6fbf, #8ec5ff);
-  clip-path: polygon(0 0, 100% var(--e-corte), 100% calc(var(--e-corte) + 6px), 0 6px);
+  border-block: var(--e-funde) solid transparent;
+  background:
+    var(--e-gotas-oscuro) 40px 20px / 260px 260px repeat padding-box,
+    radial-gradient(90% 70% at 12% 0%, #1f5a96 0%, rgba(31, 90, 150, 0) 62%) padding-box,
+    linear-gradient(180deg, var(--e-orilla) 0%, #0b2545 var(--e-funde), #06172d calc(100% - var(--e-funde)), var(--e-orilla) 100%) border-box;
 }
 
 /* Palabras con letras que bajan de la línea (g, j, p, q, y). Dueño, 8-dic-2026 (Mapa 50): la raya derecha se corta con
@@ -95,3 +112,40 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23ffc83d' stroke-linecap='round'%3E%3Cpath d='M4 13c30-6 58 2 92-3s72-4 100 1' stroke-width='6' opacity='.9'/%3E%3Cpath d='M10 18c38-4 70 1 108-2s56-1 76 0' stroke-width='3.5' opacity='.65'/%3E%3C/g%3E%3C/svg%3E");
 }
 
+
+/* Botones principales con movimiento y brillo (dueño, 10-dic-2026: como el «Proteger ahora» de B, Mapa 295). El latido y
+   el reflejo vienen de la clase compartida «boton-brillo» (versiones.css), que ya trae BOTON_D. En el estilo de C solo se
+   agrega una sombra más honda con un filo abajo y que suba un poco al pasar el ratón. Sin flechas escritas. */
+.diseno-e .boton-brillo.bg-boton {
+  box-shadow: 0 10px 24px -10px rgba(248, 160, 29, 0.95), inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.diseno-e .boton-brillo.bg-boton:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 32px -14px rgba(248, 160, 29, 1), inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+  animation: none;
+}
+
+/* Letras de la ficha iguales a las de la portada (dueño, 10-dic-2026: veía otra letra en la ficha). Las dos usan Plus
+   Jakarta Sans en títulos y Public Sans en el texto; lo que cambiaba era el grueso. En la portada los títulos y las
+   cifras grandes van en 800 y el texto en Public Sans; en la ficha el precio, los tamaños, «Más de 120 cm», la
+   calificación y la barra de compra iban en 700 o 900, y el precio tachado en la letra de títulos delgada. Solo cambia
+   el grueso y, en el tachado, la letra de texto. */
+.diseno-e [data-seccion="e-ficha"] .font-titulo.font-bold,
+.diseno-e [data-seccion="e-ficha"] .font-titulo .font-bold,
+.diseno-e [data-seccion="e-ficha"] strong.font-titulo {
+  font-weight: 800;
+}
+.diseno-e [data-seccion="e-ficha"] s {
+  font-family: var(--font-texto);
+  font-weight: 400;
+}
+
+/* El pie también sale del fondo de arriba sin corte (dueño, 10-dic-2026). En la portada lo de arriba son los consejos
+   del blog, claros; en las demás páginas, el cierre oscuro, que ya termina en --e-orilla. */
+.diseno-e .pie-e {
+  border-top: var(--e-funde) solid transparent;
+  background:
+    var(--e-gotas-oscuro) 0 30px / 260px 260px repeat padding-box,
+    linear-gradient(180deg, var(--e-orilla) 0%, #071a33 var(--e-funde), #071a33 100%) border-box;
+}

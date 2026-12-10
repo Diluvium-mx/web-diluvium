@@ -2,6 +2,8 @@
 // con su rayita amarilla, el texto, los datos con su ícono (piezas «chip») y dos botones: comprar y WhatsApp.
 // Rediseño del 8-dic-2026: con «months» (los meses de lluvia, p. ej. «6,7,8,9,10») va un calendario del año con esos
 // meses marcados en lugar de la foto, para cerrar la portada con la temporada de lluvias.
+// 9-dic-2026 (CRO I6): con «phone_link» y «hours» va abajo de los botones el teléfono y el horario de atención, cada
+// renglón del horario sin partirse (dueño, 8-dic).
 
 import Image from "next/image";
 import type { PropsSeccion } from "../registro";
@@ -17,6 +19,8 @@ export function CierreD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
   const foto = texto(a, "image");
   const whatsapp = texto(a, "whatsapp_link");
+  const telefono = texto(a, "phone_link");
+  const horario = textoVersion(a, "hours").split("\n").map((r) => r.trim()).filter(Boolean);
   const chips = seccion.bloques.filter((b) => b.tipo === "chip").map((b) => ({ id: b.id, icono: texto(b.ajustes, "icon"), texto: textoVersion(b.ajustes, "text") }));
   const lluvia = texto(a, "months")
     .split(",")
@@ -73,6 +77,31 @@ export function CierreD({ seccion }: PropsSeccion) {
               </a>
             )}
           </div>
+          {(telefono || horario.length > 0) && (
+            <div className="mt-7 grid gap-5 border-t border-white/15 pt-6">
+              {telefono && (
+                <a href={telefono} data-evento="toca_telefono" className="flex items-center gap-3 self-start whitespace-nowrap font-titulo text-[19px] font-bold text-white underline decoration-[#ffc83d] decoration-2 underline-offset-[6px] hover:text-[#ffc83d]">
+                  <IconoD nombre="telefono" className="size-7 shrink-0 text-[#ffc83d]" />
+                  {tx(a, "phone_text", "Llamar al (668) 241 9579")}
+                </a>
+              )}
+              {horario.length > 0 && (
+                <div>
+                  <p className="m-0 flex items-center gap-2.5 font-titulo text-[19px] font-bold text-white">
+                    <IconoD nombre="reloj" className="size-7 shrink-0 text-[#ffc83d]" />
+                    {tx(a, "hours_heading", "Horario de atención")}
+                  </p>
+                  <p className="m-0 mt-2 text-[16px] leading-[1.6] text-white/90 sm:text-[17px]">
+                    {horario.map((renglon) => (
+                      <span key={renglon} className="block whitespace-nowrap">
+                        {renglon}
+                      </span>
+                    ))}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </section>

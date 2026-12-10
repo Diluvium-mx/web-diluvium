@@ -15,6 +15,8 @@ import { medidasImagen } from "../ImagenBanner";
 import { BOTON_D, BOTON_D_CONTORNO, BOTON_D_WHATSAPP, IconoD, TARJETA_D, TituloD } from "./comun";
 import { AdornoD, fondoD, tipoFondoD } from "./fondos";
 import { AvisoFestivo, FechaPaso, TiraSaleHoy } from "./FechasAcompanaD";
+import { tieneSonido } from "@/lib/videos";
+import { VideoAutomatico } from "../landing/VideoAutomatico";
 
 type Seccion = PropsSeccion["seccion"];
 
@@ -275,9 +277,7 @@ export function ConfiarD({ seccion }: PropsSeccion) {
                         <span className={`block font-titulo leading-tight font-bold ${texto(b.ajustes, "text") ? "text-[20px]" : "text-[26px] md:text-[28px]"}`}>{textoVersion(b.ajustes, "name")}</span>
                         {texto(b.ajustes, "text") && <span className="mt-0.5 block text-[16px] leading-snug text-[#4a5568]">{textoVersion(b.ajustes, "text")}</span>}
                       </span>
-                      <span aria-hidden="true" className="text-[28px] leading-none text-[#9a6700]">
-                        ›
-                      </span>
+                      <IconoD nombre="siguiente" className="size-7 text-[#9a6700]" />
                     </a>
                   </li>
                 );
@@ -391,6 +391,79 @@ export function AsesorD({ seccion }: PropsSeccion) {
                   ))}
               </div>
             )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * «d-categorias»: compuertas para cada tipo de entrada (S4 de docs/cro.md, dueño 9-dic-2026), como en la portada de hoy
+ * (index.json › content-collage): el video «¿Tu entrada es estándar o amplia?» y una tarjeta por modelo (piezas
+ * «category»: título, foto de computadora, foto de celular, botón y enlace). Entradas estándar lleva a la compuerta y
+ * entradas amplias a la XXL a la medida. Celular: el video y debajo las dos tarjetas lado a lado, con las fotos
+ * cuadradas. Computadora: el video a la izquierda y las tarjetas una sobre otra a la derecha, con las fotos anchas.
+ */
+export function CategoriasD({ seccion }: PropsSeccion) {
+  const a = seccion.ajustes;
+  const video = texto(a, "video");
+  const tarjetas = seccion.bloques.filter((b) => b.tipo === "category" && texto(b.ajustes, "heading") && texto(b.ajustes, "link"));
+  return (
+    <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "blanco")} py-10 md:py-14`}>
+      <AdornoD a={a} lado="izquierda" />
+      <div className="marco-version">
+        <Encabezado seccion={seccion} centrado />
+        <div className="mt-7 grid gap-4 md:mt-9 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-6">
+          {video && (
+            <div className="relative mx-auto aspect-square w-full max-w-[520px] overflow-hidden rounded-xl bg-[#0b2545] md:max-w-none">
+              <VideoAutomatico
+                src={video}
+                poster={texto(a, "video_poster")}
+                alt={tx(a, "video_alt", "Video de una entrada estándar y una entrada amplia con su compuerta")}
+                estilo={estiloFoto(a, "video")}
+                tocaParaOir={tx(a, "sound_hint", "Toque para oír")}
+                sinSonido={!tieneSonido(video)}
+                marca={marcaEditar(seccion.id, "", "video")}
+                tamanos="(min-width: 768px) 560px, calc(100vw - 32px)"
+              />
+            </div>
+          )}
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-1 md:gap-6">
+            {tarjetas.map((b) => {
+              const t = b.ajustes;
+              const compu = texto(t, "image");
+              const celular = texto(t, "mobile_image") || compu;
+              return (
+                <a
+                  key={b.id}
+                  href={texto(t, "link")}
+                  data-pieza={b.id}
+                  data-evento="toca_categoria"
+                  className={`${TARJETA_D} group flex flex-col overflow-hidden transition-shadow hover:shadow-[0_16px_34px_-18px_rgba(11,37,69,0.6)] md:flex-row md:items-stretch`}
+                >
+                  <span className="relative block aspect-square overflow-hidden bg-[#dde2e8] md:aspect-auto md:min-h-[200px] md:w-[58%] md:shrink-0">
+                    {celular && (
+                      <Image src={celular} alt={texto(t, "alt")} fill sizes="calc(50vw - 24px)" className="object-cover transition-transform duration-500 group-hover:scale-[1.03] md:hidden" style={estiloFoto(t)} {...marcaEditar(seccion.id, b.id, "mobile_image")} />
+                    )}
+                    {compu && (
+                      <Image src={compu} alt={texto(t, "alt")} fill sizes="380px" className="hidden object-cover transition-transform duration-500 group-hover:scale-[1.03] md:block" style={estiloFoto(t)} {...marcaEditar(seccion.id, b.id, "image")} />
+                    )}
+                  </span>
+                  <span className="flex flex-1 flex-col justify-center gap-3 p-3.5 md:p-6">
+                    <span className="titulo-version block text-[21px] leading-[1.15] text-[#0b2545] md:text-[28px]">{formato(textoVersion(t, "heading"))}</span>
+                    {texto(t, "button_text") && (
+                      <span className="inline-flex min-h-12 items-center gap-1.5 text-[17px] font-bold text-[#0b2545] underline decoration-[#ffc83d] decoration-[3px] underline-offset-4 md:text-[19px]">
+                        {formato(textoVersion(t, "button_text"))}
+                        <svg viewBox="0 0 24 24" className="size-5 shrink-0 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                          <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                      </span>
+                    )}
+                  </span>
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>

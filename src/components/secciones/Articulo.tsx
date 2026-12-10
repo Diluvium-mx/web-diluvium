@@ -15,6 +15,8 @@ export type ArticuloBlog = {
   slug: string;
   fecha: string;
   publicado: string;
+  /** Fecha y hora completa de la última actualización de verdad («2027-03-01T16:00:00Z»). Solo si cambió algo. */
+  actualizado?: string;
   resumen: string;
   autor: string;
   imagen?: { src: string; alt: string; ancho: number; alto: number };
@@ -35,6 +37,27 @@ export function articulosBlog(): ArticuloBlog[] {
 /** Artículo por su nombre en la dirección (/blogs/blog/<nombre>). */
 export function articuloBlog(slug: string): ArticuloBlog | undefined {
   return ARTICULOS.find((a) => a.slug === slug);
+}
+
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+/** Fecha completa («2027-03-01T16:00:00Z») como se ve en la página, igual que «fecha» («1 mar 2027»), con el día de la
+ *  Ciudad de México. Vacía si la fecha no es válida. */
+export function fechaVisible(iso: string): string {
+  const d = new Date(iso);
+  if (!iso || Number.isNaN(d.getTime())) return "";
+  const partes = new Intl.DateTimeFormat("en-US", { timeZone: "America/Mexico_City", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(d);
+  const valor = (tipo: string) => Number(partes.find((p) => p.type === tipo)?.value);
+  return `${valor("day")} ${MESES[valor("month") - 1]} ${valor("year")}`;
+}
+
+/** La actualización del artículo («Actualizado el 1 mar 2027»), solo si su fecha es válida y posterior a la de
+ *  publicación (docs/blog.md § 4: solo cuando de verdad cambió algo). */
+export function actualizacion(a: ArticuloBlog): { iso: string; texto: string } | null {
+  const iso = a.actualizado?.trim() ?? "";
+  const texto = fechaVisible(iso);
+  if (!texto || (a.publicado && new Date(iso) <= new Date(a.publicado))) return null;
+  return { iso, texto };
 }
 
 // --- Cuerpo del artículo: HTML del contenido, limpio ---------------------------------------------------------------
@@ -168,6 +191,7 @@ export function Articulo({ seccion, articulo }: PropsSeccion & { articulo?: Arti
   const conEtiquetas = contenido ? siNo(contenido.ajustes, "show_blog_tags") : false;
   const letra = contenido ? numero(contenido.ajustes, "font_size", 18) : 18;
   const navegacion = articulo.anterior && articulo.siguiente ? "justify-between" : articulo.anterior ? "justify-start" : "justify-end";
+  const actualizado = conFecha ? actualizacion(articulo) : null;
 
   return (
     <div className={`${esquema(seccion.ajustes)} my-[var(--aire)]`} data-seccion="main-article">
@@ -198,6 +222,15 @@ export function Articulo({ seccion, articulo }: PropsSeccion & { articulo?: Arti
                   {conFecha && <time dateTime={articulo.publicado || undefined}>{articulo.fecha}</time>}
                   {conFecha && conAutor && " • "}
                   {conAutor && <span className="inline-block">Por {articulo.autor}</span>}
+                  {/* Solo en los artículos que se actualizaron (docs/blog.md); los de Shopify no lo traen. */}
+                  {actualizado && (
+                    <>
+                      {" • "}
+                      <span className="inline-block">
+                        Actualizado el <time dateTime={actualizado.iso}>{actualizado.texto}</time>
+                      </span>
+                    </>
+                  )}
                 </div>
               )}
             </div>

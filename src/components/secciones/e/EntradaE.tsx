@@ -1,8 +1,10 @@
 // Sección «e-entrada»: la primera pantalla de la portada de E (investigación, portada › 2). El título con la promesa,
 // una línea de cómo se cumple y un video real de la compuerta deteniendo agua («video», video automático; si no hay,
 // la foto «image»). Debajo, «4.9 de 5 en 238 reseñas» (lleva a las reseñas de la portada). El sello de Shark Tank ya no
-// va aquí (dueño, 8-dic-2026, Mapa 33): vive en grande en «e-fundador». Un solo botón, «Ver la compuerta», sin precio: la portada cuenta la historia y el
+// va aquí (dueño, 8-dic-2026, Mapa 33): vive en grande en «e-fundador». Un solo botón, «Evite inundaciones» (dueño, 10-dic-2026), sin precio: la portada cuenta la historia y el
 // precio vive en la ficha. Es corta a propósito para que la siguiente parte se asome (NN/g, «pisos falsos»).
+// Dueño, 9-dic-2026 (S2 de docs/cro.md): hasta abajo, la franja de logos de las empresas con las que ha trabajado
+// Diluvium (piezas «logo»; cd/FranjaLogosCD), sin título ni recuadro, en el azul marino de C.
 
 import Image from "next/image";
 import type { PropsSeccion } from "../registro";
@@ -14,6 +16,7 @@ import { formatoE as formato } from "./formatoE";
 import { VideoAutomatico } from "../landing/VideoAutomatico";
 import { BOTON_E, RESENAS, rellenarE } from "./comun";
 import { EstrellaD } from "../d/comun";
+import { FranjaLogosCD } from "../cd/FranjaLogosCD";
 
 /** Tres fotos de clientes con 5 estrellas (reseñas publicadas) para el renglón de la calificación. */
 const FOTOS_CLIENTES = RESENAS.filter((r) => Number(r.calificacion) === 5 && r.fotos?.length).slice(0, 3).map((r) => r.fotos[0]);
@@ -23,9 +26,12 @@ export function EntradaE({ seccion }: PropsSeccion) {
   const t = (clave: string) => rellenarE(texto(a, clave));
   const video = texto(a, "video");
   const foto = texto(a, "image");
+  const logos = seccion.bloques
+    .filter((b) => b.tipo === "logo" && texto(b.ajustes, "image"))
+    .map((b) => ({ id: b.id, src: texto(b.ajustes, "image"), alt: texto(b.ajustes, "alt") || "Logo de una empresa cliente" }));
   return (
     <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className="bg-white text-[#1f2a37]">
-      <div className="marco-version grid gap-3.5 pt-4 pb-5 lg:grid-cols-2 lg:items-center lg:gap-x-14 lg:gap-y-5 lg:pt-12 lg:pb-14">
+      <div className={`marco-version grid gap-3.5 pt-4 ${logos.length ? "pb-3" : "pb-5"} lg:grid-cols-2 lg:items-center lg:gap-x-14 lg:gap-y-5 lg:pt-12 ${logos.length ? "lg:pb-8" : "lg:pb-14"}`}>
         {/* En la computadora el texto y las estrellas se juntan al centro, junto al video, sin hueco entre ellos (revisión
             de ventas, 9-dic-2026: la prueba social en la primera pantalla). */}
         <div className="lg:self-end">
@@ -79,10 +85,11 @@ export function EntradaE({ seccion }: PropsSeccion) {
             </a>
           )}
           <a href={tx(a, "button_link", "/products/compuerta-anti-inundaciones")} data-evento="boton_portada" className={`${BOTON_E} mt-4 sm:min-w-[320px]`}>
-            {tx(a, "button_text", "Ver la compuerta")}
+            {tx(a, "button_text", "Evite inundaciones")}
           </a>
         </div>
       </div>
+      <FranjaLogosCD logos={logos} color="#0b2545" opacidad={0.55} sinPausa className="pb-5 lg:pb-10" />
     </section>
   );
 }

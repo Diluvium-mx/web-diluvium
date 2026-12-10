@@ -210,6 +210,14 @@ export const Articulos: CollectionConfig = {
         { name: "autor", label: "Autor", type: "text" },
         { name: "fecha", label: "Fecha como se muestra", type: "text" },
         { name: "publicado", label: "Fecha de publicación (ISO)", type: "text" },
+        {
+          name: "actualizado",
+          label: "Fecha de actualización (ISO)",
+          type: "text",
+          admin: { description: "Solo si de verdad cambió algo (datos o pasos nuevos). Ej. 2027-03-01T16:00:00Z. La página muestra «Actualizado el …»." },
+          validate: (v: unknown) =>
+            !v || (typeof v === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?Z$/.test(v.trim())) || "La fecha va así, 2027-03-01T16:00:00Z",
+        },
       ],
     },
     { name: "etiquetas", label: "Etiquetas", type: "json" },

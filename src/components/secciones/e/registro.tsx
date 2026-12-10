@@ -10,6 +10,8 @@ import { ProductosCD } from "../cd/ProductosCD";
 import { ContactoCD } from "../cd/ContactoCD";
 import { CitaCD, HistoriaCD } from "../cd/NosotrosCD";
 import { ArticuloCD, BlogCD } from "../cd/BlogCD";
+import { CorreoCD } from "../cd/CorreoCD";
+import { ComparacionE } from "./ComparacionE";
 import type { Estilo } from "../cd/estilo";
 import { EncabezadoE } from "./EncabezadoE";
 import { EntradaE } from "./EntradaE";
@@ -66,6 +68,11 @@ const PIEZAS: Record<string, ComponentType<PropsSeccion>> = {
   "e-dudas": DudasE,
   "e-cierre": CierreE,
   "e-pie": PieE,
+  // Formulario de correo con su ventana (dueño, 9-dic-2026, docs/cro.md › S9): la pieza compartida de B (cd/CorreoCD) con
+  // el estilo de D, que es el de C.
+  "e-correo": estiloE(CorreoCD),
+  // Tabla contra sacos de arena y tablas de madera (dueño, 9-dic-2026, docs/cro.md › S7), diseño T4 compartido.
+  "e-comparacion": ComparacionE,
   // Ficha de producto.
   "e-ficha": FichaE,
   "e-pila": PilaE,

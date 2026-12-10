@@ -138,7 +138,7 @@
      "tipo": "guarantee",
      "ajustes": {
       "icon": "pago",
-      "text": "Pago seguro con tarjeta en Mercado Pago, o con PayPal"
+      "text": "Pago seguro con tarjeta o PayPal"
      }
     }
    ]
@@ -426,6 +426,14 @@
      }
     },
     {
+     "id": "spec_13",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Más ancha",
+      "value": "Hecha a la medida, hasta 2.5 m"
+     }
+    },
+    {
      "id": "spec_2",
      "tipo": "spec",
      "ajustes": {
@@ -434,27 +442,11 @@
      }
     },
     {
-     "id": "spec_3",
+     "id": "spec_14",
      "tipo": "spec",
      "ajustes": {
-      "label": "Material",
-      "value": "Acero de alta resistencia, forrado con una funda de neopreno impermeable"
-     }
-    },
-    {
-     "id": "spec_4",
-     "tipo": "spec",
-     "ajustes": {
-      "label": "Sello",
-      "value": "Tira de hule en todo el contorno y plastilina de secado rápido para las esquinas"
-     }
-    },
-    {
-     "id": "spec_5",
-     "tipo": "spec",
-     "ajustes": {
-      "label": "Peso",
-      "value": "Alrededor de 13 kg",
+      "label": "Alto",
+      "value": "60 cm",
       "jump": true
      }
     },
@@ -464,6 +456,42 @@
      "ajustes": {
       "label": "Grosor",
       "value": "4 cm",
+      "jump": true
+     }
+    },
+    {
+     "id": "spec_15",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Color",
+      "value": "Funda y marco negros",
+      "jump": true
+     }
+    },
+    {
+     "id": "spec_16",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Estructura",
+      "value": "Acero de alta resistencia, expandible",
+      "jump": true
+     }
+    },
+    {
+     "id": "spec_17",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Funda",
+      "value": "Neopreno impermeable, hecha a la medida",
+      "jump": true
+     }
+    },
+    {
+     "id": "spec_4",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Sello",
+      "value": "Tira de hule en todo el contorno y plastilina de secado rápido para las esquinas",
       "jump": true
      }
     },
@@ -501,11 +529,27 @@
      }
     },
     {
-     "id": "spec_12",
+     "id": "spec_18",
      "tipo": "spec",
      "ajustes": {
-      "label": "Hecha en",
-      "value": "México"
+      "label": "Incluye",
+      "value": "La compuerta de acero expandible, su funda, la tira de hule, una llave para los tornillos de abajo y plastilina de secado rápido"
+     }
+    },
+    {
+     "id": "spec_19",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Caja",
+      "value": "Unos 66 cm de alto y 14 cm de ancho, de 70 a 114 cm de largo según el tamaño"
+     }
+    },
+    {
+     "id": "spec_20",
+     "tipo": "spec",
+     "ajustes": {
+      "label": "Peso con caja",
+      "value": "De 13 a 16 kg, según el tamaño"
      }
     }
    ]
@@ -627,7 +671,7 @@
      "tipo": "chip",
      "ajustes": {
       "icon": "pago",
-      "text": "Pago seguro con Mercado Pago"
+      "text": "Pago seguro"
      }
     }
    ]

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import paginas from "@contenido/paginas.json";
 import productos from "@contenido/productos.json";
-import { articulosBlog } from "@/components/secciones/Articulo";
+import { actualizacion, articulosBlog } from "@/components/secciones/Articulo";
 import { SITIO } from "@/lib/seo";
 
 // Mapa del sitio para Google (/sitemap.xml, la misma dirección que en Shopify): las mismas direcciones que lista hoy la
@@ -23,10 +23,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...paginas.paginas.map((p) => ({ url: url(`/pages/${p.nombre}`), changeFrequency: "weekly" as const })),
     ...COLECCIONES.map((c) => ({ url: url(`/collections/${c}`), changeFrequency: "daily" as const })),
     { url: url("/blogs/blog"), changeFrequency: "weekly" },
-    ...articulosBlog().map((a) => ({
-      url: url(`/blogs/blog/${a.slug}`),
-      changeFrequency: "weekly" as const,
-      ...(a.publicado ? { lastModified: a.publicado } : {}),
-    })),
+    ...articulosBlog().map((a) => {
+      // La fecha de actualización cuenta solo si es válida y posterior a la de publicación (como en la página).
+      const fecha = actualizacion(a)?.iso ?? a.publicado;
+      return { url: url(`/blogs/blog/${a.slug}`), changeFrequency: "weekly" as const, ...(fecha ? { lastModified: fecha } : {}) };
+    }),
   ];
 }

@@ -72,6 +72,52 @@
    ]
   },
   {
+   "id": "c_ficha_tecnica",
+   "tipo": "c-ficha-tecnica",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Ficha ==técnica=="
+   },
+   "bloques": [
+    {
+     "id": "spec_1",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "palomita",
+      "title": "Dónde va",
+      "value": "En las esquinas de abajo, antes de colocar la compuerta"
+     }
+    },
+    {
+     "id": "spec_2",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "reloj",
+      "title": "Secado",
+      "value": "Unos 15 minutos"
+     }
+    },
+    {
+     "id": "spec_3",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "caja",
+      "title": "Rinde",
+      "value": "Para 2 instalaciones"
+     }
+    },
+    {
+     "id": "spec_4",
+     "tipo": "spec",
+     "ajustes": {
+      "icon": "info",
+      "title": "Uso",
+      "value": "Se usa una sola vez"
+     }
+    }
+   ]
+  },
+  {
    "id": "c_ayuda_plastilina",
    "tipo": "c-ayuda",
    "ajustes": {

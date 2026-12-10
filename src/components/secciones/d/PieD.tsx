@@ -10,6 +10,8 @@ import { marcaEditar } from "@/lib/mapa";
 import { IconoFacebook, IconoInstagram, IconoLinkedin, IconoYoutube } from "@/components/comunes/Iconos";
 import { textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
+import { TipsBlogCD } from "../cd/TipsBlogCD";
+import { fondoDesdeAfueraD } from "./fondos";
 
 const REDES: Record<string, { nombre: string; Icono: typeof IconoFacebook }> = {
   facebook: { nombre: "Facebook", Icono: IconoFacebook },
@@ -28,8 +30,18 @@ export function PieD({ seccion }: PropsSeccion) {
   ].filter((g) => g.lista.length);
   const politicas = menus.pie.enlaces.filter((e) => e.url !== "/search");
   const columna = "m-0 font-titulo text-[15px] font-bold tracking-[0.06em] text-[#ffc83d] uppercase";
+  // Tips de prevención del blog hasta abajo de la portada, antes del pie (dueño, 9-dic-2026, docs/cro.md › S10). Pieza
+  // compartida de C (cd/TipsBlogCD), con el fondo con diseño de D puesto desde afuera y sin raya bajo el título.
+  const tips = seccion.id === "d_pie_portada" && (
+    <div className={`contents ${fondoDesdeAfueraD("blanco")}`}>
+      <TipsBlogCD estilo="d" fondo="blanco" raya={false} />
+    </div>
+  );
   return (
-    <footer data-seccion="d-pie" className="border-t-4 border-[#ffc83d] bg-[#071a33] pt-12 pb-28 text-white lg:pb-12">
+    <>
+    {tips}
+    {/* Sin raya ni corte arriba (dueño, 10-dic-2026): el azul del pie sale del azul claro de la parte de arriba. */}
+    <footer data-seccion="d-pie" className="bg-[linear-gradient(180deg,#eaf4fc_0px,#0d5a8f_70px,#071a33_150px,#071a33_100%)] pt-32 pb-28 text-white lg:pb-12">
       <div className="marco-version grid gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           {texto(a, "logo") && (
@@ -98,5 +110,6 @@ export function PieD({ seccion }: PropsSeccion) {
         </ul>
       </div>
     </footer>
+    </>
   );
 }

@@ -6,7 +6,7 @@
 // oferta va arriba y WhatsApp y el carrito siempre a la vista. Las otras opciones están en _para-borrar/2026-12-08.
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { alAbrirCarrito, useCarrito } from "@/components/carrito/estado";
 import { IconoBolsa } from "@/components/comunes/Iconos";
@@ -51,6 +51,9 @@ function Icono({ nombre, className = "size-6" }: { nombre?: string; className?: 
     </svg>
   );
 }
+
+const RENGLON = "flex min-h-16 items-center gap-3.5 rounded-2xl bg-[#f1f6fc] px-3 font-titulo text-[21px] font-bold text-[#0d3466] hover:bg-[#e3eef9]";
+const CIRCULO = "flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-[#1663a8]";
 
 function Flechita({ className = "" }: { className?: string }) {
   return (
@@ -131,63 +134,79 @@ export function EncabezadoCNuevo(p: Props) {
               </button>
             </div>
             <div className="flex-1 overflow-y-auto px-4 pt-4 pb-10">
-              {paginas.length > 0 && (
-                <ul className="m-0 grid list-none gap-2 p-0">
-                  {paginas.map((e) => (
-                    <li key={e.id}>
-                      <a href={e.url} onClick={cerrar} className="flex min-h-16 items-center gap-3.5 rounded-2xl bg-[#f1f6fc] px-3 font-titulo text-[21px] font-bold text-[#0d3466] hover:bg-[#e3eef9]">
-                        <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-[#1663a8]">
+              {/* Dueño, 9-dic-2026 (Mapa 584 y 588): «Productos» es un renglón más, igual que los otros y justo debajo de
+                  «Inicio»; al tocarlo se abren o cierran las fotos de los productos (salen abiertas). */}
+              <ul className="m-0 grid list-none gap-2 p-0">
+                {paginas.map((e, i) => (
+                  <Fragment key={e.id}>
+                    <li>
+                      <a href={e.url} onClick={cerrar} className={RENGLON}>
+                        <span className={CIRCULO}>
                           <Icono nombre={e.icono} />
                         </span>
                         <span className="flex-1">{e.texto}</span>
                         <Flechita className="text-[#1663a8]" />
                       </a>
                     </li>
-                  ))}
-                </ul>
-              )}
-              {productos.length > 0 && (
-                <>
-                  <p className="m-0 mt-6 font-titulo text-[16px] font-bold tracking-[0.06em] text-[#9a6700] uppercase">{p.textos.productos}</p>
-                  <ul className="m-0 mt-2.5 grid list-none grid-cols-2 gap-2.5 p-0">
-                    {productos.map((e) => (
-                      <li key={e.id}>
-                        <a href={e.url} onClick={cerrar} className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#d5e3f1] bg-white text-[#0d3466] hover:border-[#0d3466]">
-                          {e.foto && (
-                            <span className="relative block aspect-[4/3] bg-[#eef4fb]">
-                              <Image src={e.foto} alt="" loading="eager" fill sizes="(min-width: 1024px) 200px, 45vw" className="object-cover" />
+                    {i === 0 && (productos.length > 0 || repuestos) && (
+                      <li>
+                        <details open className="group/productos">
+                          <summary className={`${RENGLON} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+                            <span className={CIRCULO}>
+                              <Icono nombre="tienda" />
                             </span>
-                          )}
-                          <span className="flex flex-1 items-center justify-between gap-1 px-3 py-2.5 text-[16px] leading-tight font-bold">
-                            {e.texto}
-                            <Flechita className="size-5 text-[#1663a8]" />
-                          </span>
-                        </a>
+                            <span className="flex-1">{p.textos.productos}</span>
+                            <Flechita className="rotate-90 text-[#1663a8] transition-transform group-open/productos:-rotate-90" />
+                          </summary>
+                          <div className="mt-2 rounded-2xl bg-[#f1f6fc] p-2.5">
+                            {productos.length > 0 && (
+                              <ul className="m-0 grid list-none grid-cols-2 gap-2.5 p-0">
+                                {productos.map((e) => (
+                                  <li key={e.id}>
+                                    <a href={e.url} onClick={cerrar} className="flex h-full flex-col overflow-hidden rounded-xl border border-[#d5e3f1] bg-white text-[#0d3466] hover:border-[#0d3466]">
+                                      {e.foto && (
+                                        <span className="relative block aspect-[4/3] bg-[#eef4fb]">
+                                          <Image src={e.foto} alt="" loading="eager" fill quality={85} sizes="(min-width: 1024px) 420px, 90vw" className="object-cover" />
+                                        </span>
+                                      )}
+                                      <span className="flex flex-1 items-center justify-between gap-1 px-3 py-2.5 text-[16px] leading-tight font-bold">
+                                        {e.texto}
+                                        <Flechita className="size-5 text-[#1663a8]" />
+                                      </span>
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                            {repuestos && (
+                              <a href={repuestos.url} onClick={cerrar} className="mt-2.5 flex min-h-16 items-center justify-between gap-3 rounded-xl border border-[#d5e3f1] bg-white px-4 text-[17px] font-semibold hover:border-[#0d3466]">
+                                {repuestos.texto}
+                                <span className="flex items-center gap-2">
+                                  <span className="flex -space-x-2" aria-hidden="true">
+                                    {fotosRepuesto.map((r) => (
+                                      <span key={r.id} className="relative size-10 overflow-hidden rounded-full border-2 border-white bg-white">
+                                        <Image src={r.foto!} alt="" loading="eager" fill sizes="120px" className="object-cover" />
+                                      </span>
+                                    ))}
+                                  </span>
+                                  <Flechita className="text-[#1663a8]" />
+                                </span>
+                              </a>
+                            )}
+                          </div>
+                        </details>
                       </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-              {repuestos && (
-                <a href={repuestos.url} onClick={cerrar} className="mt-2.5 flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-[#d5e3f1] bg-white px-4 text-[17px] font-semibold hover:border-[#0d3466]">
-                  {repuestos.texto}
-                  <span className="flex items-center gap-2">
-                    <span className="flex -space-x-2" aria-hidden="true">
-                      {fotosRepuesto.map((r) => (
-                        <span key={r.id} className="relative size-10 overflow-hidden rounded-full border-2 border-white bg-white">
-                          <Image src={r.foto!} alt="" loading="eager" fill sizes="40px" className="object-cover" />
-                        </span>
-                      ))}
-                    </span>
-                    <Flechita className="text-[#1663a8]" />
-                  </span>
-                </a>
-              )}
+                    )}
+                  </Fragment>
+                ))}
+              </ul>
               {p.whatsapp && (
                 <a href={p.whatsapp} target="_blank" rel="noopener noreferrer" data-evento="toca_whatsapp" className="mt-6 flex items-center gap-3 rounded-2xl bg-[#15803d] p-2 pr-4 text-white hover:bg-[#116932]">
                   {p.ayuda.foto && (
                     <span className="relative size-14 shrink-0 overflow-hidden rounded-full bg-[#dff3e6]">
-                      <Image src={p.ayuda.foto} alt="" fill sizes="56px" className="object-cover object-top" />
+                      {/* Dueño, 9-dic-2026 (Mapa 583): se veía de mala calidad. Se pide al triple de su tamaño y sin
+                          comprimir de más, y se acerca a la cara. */}
+                      <Image src={p.ayuda.foto} alt="" fill quality={90} sizes="168px" className="scale-[1.6] object-cover object-[50%_8%] [transform-origin:50%_0%]" />
                     </span>
                   )}
                   <span className="min-w-0 flex-1">

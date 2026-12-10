@@ -2,8 +2,10 @@
 // 8-dic-2026 (dueño: la portada de E, nueva y distinta de C y D) es una línea de tiempo. Cada paso lleva su número en
 // un círculo unido al siguiente por una línea (de arriba abajo en el celular, de lado en la computadora), su título y
 // su dibujo (piezas «step», «image» con su encuadre). El paso 2 muestra los tamaños del catálogo como botones con su
-// medida (TamanosE: al tocar uno se marca y en el hueco de abajo sale cuál eligió, con el botón a la ficha con ese
-// tamaño, si «table_links»). Debajo, el video corto de cómo se pone
+// medida (TamanosE...). Dueño, 9-dic-2026: ya no; los tamaños salen de la portada (la cubren las categorías,
+// docs/cro.md › S4) y el paso 2 muestra su foto como los otros. Dueño, 10-dic-2026: el paso 2 vuelve a llevar los tamaños,
+// ahora como tabla que se toca (TablaTamanosE): al elegir uno se despliega la compuerta chica de ese tamaño y el botón a
+// la ficha con ese tamaño ya elegido. Debajo, el video corto de cómo se pone
 // («video», video automático) con su pie («caption»).
 
 import Image from "next/image";
@@ -15,17 +17,28 @@ import { datosVenta, tx } from "../landing/datos";
 import { formatoE as formato } from "./formatoE";
 import { VideoAutomatico } from "../landing/VideoAutomatico";
 import { claseFondoE, rellenarE, TituloE } from "./comun";
-import { TamanosE } from "./TamanosE";
+import { TablaTamanosE, type FilaTamano } from "./TablaTamanosE";
+
+/** La compuerta hecha a la medida, para «Más de 120 cm». */
+const A_LA_MEDIDA = "/products/compuerta-anti-inundaciones-hecha-a-la-medida";
 
 export function PasosE({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
   const t = (clave: string) => rellenarE(texto(a, clave));
   const pasos = seccion.bloques.filter((b) => b.tipo === "step" && texto(b.ajustes, "heading"));
   const video = texto(a, "video");
-  const venta = datosVenta(texto(a, "producto") || undefined);
-  const tamanos = (venta?.tamanos ?? [])
-    .filter((m) => m.medidas)
-    .map((m) => ({ id: m.id, nombre: m.nombre, medidas: m.medidas, enlace: a.table_links === true && venta ? `${venta.enlace}?variant=${m.id}` : "" }));
+  const venta = datosVenta();
+  const filas: FilaTamano[] = venta
+    ? [
+        ...venta.tamanos
+          .filter((m) => m.medidas)
+          .map((m) => {
+            const [desde, hasta] = m.medidas.match(/\d+/g)?.map(Number) ?? [];
+            return { id: String(m.id), nombre: m.nombre, desde: desde ?? null, hasta: hasta ?? null, enlace: `${venta.enlace}?variant=${m.id}` };
+          }),
+        { id: "a-la-medida", nombre: "Hecha a la medida", desde: null, hasta: null, enlace: A_LA_MEDIDA },
+      ]
+    : [];
   return (
     <section data-seccion={seccion.tipo} id={seccion.id} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoE(texto(a, "fondo") || "gris")} py-12 md:py-20`}>
       <div className="marco-version">
@@ -41,22 +54,13 @@ export function PasosE({ seccion }: PropsSeccion) {
                 <span className="relative z-10 flex size-14 items-center justify-center rounded-full bg-[#0b2545] font-titulo text-[24px] font-extrabold text-[#ffc83d] ring-[6px] ring-[#ffc83d]/35">{i + 1}</span>
                 <div className="lg:mt-5">
                   <h3 className="titulo-version m-0 pt-3 text-[22px] leading-[1.25] text-[#0b2545] lg:pt-0 lg:text-[24px]">{formato(rellenarE(texto(p.ajustes, "heading")))}</h3>
-                  {i === 1 && tamanos.length > 0 ? (
-                    <TamanosE
-                      tamanos={tamanos}
-                      textos={{
-                        pista: tx(a, "size_hint", "Toque el tamaño que le salió al medir"),
-                        eligio: tx(a, "size_selected", "Eligió la compuerta"),
-                        boton: tx(a, "size_button", "Ver mi compuerta"),
-                      }}
-                    />
-                  ) : (
-                    foto && (
+                  {i === 1 && filas.length > 1 ? (
+                    <TablaTamanosE filas={filas} />
+                  ) : foto && (
                       <div className="relative mt-4 aspect-[4/3] overflow-hidden rounded-2xl bg-white ring-1 ring-[#dde2e8]">
-                        <Image src={foto} alt={texto(p.ajustes, "alt")} fill sizes="(min-width: 1024px) 380px, calc(100vw - 104px)" className="object-contain" style={estiloFoto(p.ajustes)} {...marcaEditar(seccion.id, p.id, "image")} />
+                        <Image src={foto} alt={texto(p.ajustes, "alt")} fill sizes="(min-width: 1024px) 520px, calc(100vw - 24px)" className="object-contain" style={estiloFoto(p.ajustes)} {...marcaEditar(seccion.id, p.id, "image")} />
                       </div>
-                    )
-                  )}
+                    )}
                 </div>
               </li>
             );

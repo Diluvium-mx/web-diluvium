@@ -216,9 +216,7 @@ export function EncabezadoDCliente({
                       </span>
                     ))}
                   </span>
-                  <span aria-hidden="true" className="text-[24px] text-[#0b2545]">
-                    ›
-                  </span>
+                  <IconoD nombre="siguiente" className="size-6 text-[#0b2545]" />
                 </span>
               </a>
             )}

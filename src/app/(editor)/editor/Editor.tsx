@@ -414,9 +414,10 @@ export function Editor({ version, plantillas, esquema, biblioteca }: Props) {
   // ── La página de en medio sabe en qué modo está el editor (data-editor-modo en <html>): la galería que avanza sola
   //    del Producto de C (F2, «estados») se detiene en «Fotos» y muestra flechas, para elegir y ajustar cada foto. ──
   useEffect(() => {
-    const d = doc();
-    if (!d) return;
-    d.documentElement.dataset.editorModo = fuera ? "" : modo;
+    // Mientras la página de en medio cambia de dirección, su documento existe pero todavía sin <html> (9-dic-2026).
+    const raiz = doc()?.documentElement;
+    if (!raiz) return;
+    raiz.dataset.editorModo = fuera ? "" : modo;
   }, [cargada, modo, fuera]);
 
   // ── Tocar una foto en la página la elige. Los botones y enlaces chicos encima de una foto (flechas de la galería,

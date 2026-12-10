@@ -31,6 +31,7 @@ viejos (`docs/versiones/notas/`, catálogos de fotos y códigos de foto como E1,
 | **Web – Coordinación** | Guarda en git y sube a GitHub cuando el dueño lo pide, publica la copia de prueba, baja todo el administrador, pasa a todos los chats las reglas nuevas del dueño y abre o archiva chats. | Los archivos que se generan solos, `docs/sesiones.md`, `docs/cro.md` y las reglas. |
 | **Web A – Diseño**, **Web B – Diseño** y **Web C – Diseño** | Una versión cada uno (las de las pruebas). Los de F, G y H están en pausa. Empieza por la revisión de CRO (`docs/cro.md`) de su portada y su ficha, luego las demás páginas. | Solo los archivos de su versión (abajo). |
 | **Web X – Fotos** | Lo abre su chat de diseño cuando hacen falta fotos, con `start_session`, debajo de él. Hace, retoca o elige fotos con la skill `fotos-arcads`. | Solo `docs/imagenes/` y las fotos nuevas en `public/media/arcads/aprobadas/`. Nunca la página. |
+| **Web – Blog** (desde el 9-dic-2026) | Los artículos de tips de prevención para Google y los chats de IA, con las reglas de `docs/blog.md`. Las portadas muestran los 3 más nuevos (`docs/cro.md` › S10). | `docs/blog.md`, `contenido/blog.json` y las fotos del blog. |
 | **Web – Fotos comunes** | Las fotos que usan varias versiones (el empleado de unos 40 años en Nosotros y Contacto, el kit de evacuación, el recorte del empleado). | Igual que un chat de fotos. |
 
 Cada chat tiene su hoja: `docs/versiones/<v>.md` (a, b, c; en pausa f, g, h; y `comunes`). Ahí está su estado, sus pendientes
