@@ -48,7 +48,7 @@ export function textosCorreo(a: Record<string, unknown>): TextosCorreo {
     baja: tx(a, "unsubscribe_text", "Puede darse de baja cuando quiera."),
     privacidad: tx(a, "privacy_text", "Vea nuestra"),
     privacidadEnlace: tx(a, "privacy_link_text", "Política de privacidad"),
-    gracias: tx(a, "success_message", "¡Gracias! Ya quedó en la lista. Le escribiremos con su guía, las ofertas y los avisos de lluvia."),
+    gracias: tx(a, "success_message", "¡Gracias! Le mandamos un correo. Ábralo y toque «Confirmar suscripción» para recibir sus 5 guías."),
     prueba: tx(a, "test_message", "Esta es la copia de prueba de la página y aquí los correos no se guardan. Escríbanos por WhatsApp."),
   };
 }

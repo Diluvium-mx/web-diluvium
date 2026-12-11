@@ -858,7 +858,7 @@
     "email_label": "Su correo electrónico",
     "email_placeholder": "nombre@correo.com",
     "button_text": "Avísenme",
-    "success_message": "¡Gracias! Ya quedó en la lista. Le escribiremos con su guía, las ofertas y los avisos de lluvia.",
+    "success_message": "¡Gracias! Le mandamos un correo. Ábralo y toque «Confirmar suscripción» para recibir sus 5 guías.",
     "popup": true,
     "popup_on_arrival": true,
     "nota": false,

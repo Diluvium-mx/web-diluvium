@@ -10,7 +10,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import { avisoMensajeNuevo } from "@/lib/correos/avisos";
 import { EXTENSION, tipoDeArchivo } from "@/lib/seguridad/tipo-archivo";
-import { mandarConfirmacion } from "./boletin";
+import { ORIGEN_CON_GUIAS, mandarConfirmacion } from "./boletin";
 
 const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_MS = 2500;
@@ -83,6 +83,9 @@ export async function suscribir(correoBruto: string, origen: OrigenSuscripcion =
   const { docs } = await payload.find({ collection: "suscriptores", depth: 0, limit: 1, where: { correo: { equals: correo } } });
   const ya = docs[0];
   if (ya?.activo && ya.confirmado) return { ok: true };
+  // Si ya estaba (p. ej. desde el pie) y ahora pide las guías, se le anota el formulario nuevo para que le lleguen.
+  if (ya && ORIGEN_CON_GUIAS.has(origen) && !ORIGEN_CON_GUIAS.has(ya.origen ?? ""))
+    ya.origen = (await payload.update({ collection: "suscriptores", id: ya.id, data: { origen } })).origen;
   const suscriptor =
     ya ?? (await payload.create({ collection: "suscriptores", data: { correo, origen: ORIGENES.has(origen) ? origen : "pie", activo: false, confirmado: false } }));
   await mandarConfirmacion(payload, suscriptor);

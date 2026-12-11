@@ -1,5 +1,5 @@
 // «Pedido entregado» para el cliente, con la invitación a dejar su reseña: cada producto lleva a la sección de reseñas
-// de su página (/products/<nombre>#resenas-producto). Como «Tu pedido fue entregado» de Shopify.
+// de su página (/products/<nombre>#resenas-producto). Como «Su pedido fue entregado» de Shopify.
 
 import { documento } from "./html";
 import {
@@ -28,8 +28,8 @@ export function enlaceResena(l: LineaCorreo, sitio = SITIO): string | null {
 }
 
 export function pedidoEntregado(p: PedidoCorreo, sitio = SITIO): Correo {
-  const asunto = `Tu pedido #${p.numero} fue entregado`;
-  const intro = `${p.nombre ? `Hola ${p.nombre}, tu` : "Tu"} pedido fue entregado. ¿No lo recibiste? Responde este correo y lo revisamos.`;
+  const asunto = `Su pedido #${p.numero} fue entregado`;
+  const intro = `${p.nombre ? `Hola ${p.nombre}, su` : "Su"} pedido fue entregado. ¿No lo recibió? Responda este correo y lo revisamos.`;
   // Sin repetir productos (dos tamaños del mismo producto van a la misma página).
   const conPagina = p.lineas.filter((l, i, todas) => l.producto && todas.findIndex((x) => x.producto === l.producto) === i);
   const primera = conPagina[0] ? enlaceResena(conPagina[0], sitio) : null;
@@ -37,13 +37,13 @@ export function pedidoEntregado(p: PedidoCorreo, sitio = SITIO): Correo {
   const html = documento(
     <Marco etiqueta={`Pedido #${p.numero}`} sitio={sitio}>
       <Bloque>
-        <Titulo>Tu pedido fue entregado</Titulo>
+        <Titulo>Su pedido fue entregado</Titulo>
         <Parrafo>{intro}</Parrafo>
       </Bloque>
       <Bloque separador>
-        <Subtitulo>¿Qué te pareció?</Subtitulo>
+        <Subtitulo>¿Qué le pareció?</Subtitulo>
         <Parrafo>
-          Tu opinión ayuda a otras familias a proteger su casa de las inundaciones. Cuéntanos cómo te fue: solo toma un minuto.
+          Su opinión ayuda a otras familias a proteger su casa de las inundaciones. Cuéntenos cómo le fue, solo toma un minuto.
         </Parrafo>
         {primera && <Boton href={primera}>Dejar mi reseña</Boton>}
         {conPagina.length > 1 &&
@@ -60,18 +60,18 @@ export function pedidoEntregado(p: PedidoCorreo, sitio = SITIO): Correo {
         <Articulos lineas={p.lineas} sitio={sitio} conPrecio={false} />
       </Bloque>
     </Marco>,
-    { titulo: asunto, preencabezado: "Tu pedido fue entregado. ¿Qué te pareció? Deja tu reseña." },
+    { titulo: asunto, preencabezado: "Su pedido fue entregado. ¿Qué le pareció? Deje su reseña." },
   );
 
   const texto = [
     `PEDIDO #${p.numero}`,
     "",
-    "Tu pedido fue entregado",
-    intro.replace("Responde este correo", `Responde este correo o escribe a ${correoTienda()}`),
+    "Su pedido fue entregado",
+    intro.replace("Responda este correo", `Responda este correo o escriba a ${correoTienda()}`),
     "",
     LINEA_TEXTO,
-    "¿Qué te pareció?",
-    "Tu opinión ayuda a otras familias a proteger su casa de las inundaciones. Cuéntanos cómo te fue: solo toma un minuto.",
+    "¿Qué le pareció?",
+    "Su opinión ayuda a otras familias a proteger su casa de las inundaciones. Cuéntenos cómo le fue, solo toma un minuto.",
     "",
     ...conPagina.map((l) => `Reseña de ${l.titulo}: ${enlaceResena(l, sitio)}`),
     "",

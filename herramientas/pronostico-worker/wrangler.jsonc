@@ -1,0 +1,9 @@
+// Solo para la prueba local del pronóstico (npm run cf:pronostico). Mismas fechas y banderas que wrangler.jsonc.
+{
+  "name": "prueba-pronostico",
+  "main": "worker.ts",
+  "compatibility_date": "2026-10-15",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "alias": { "@": "../../src" },
+  "limits": { "cpu_ms": 30000 }
+}

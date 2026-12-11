@@ -23,17 +23,17 @@ import {
 export type PagoAbandonado = { nombre: string; lineas: LineaCorreo[] };
 
 export function pagoAbandonado(d: PagoAbandonado, sitio = SITIO): Correo {
-  const asunto = "Tu compra te está esperando";
-  const intro = `${d.nombre ? `Hola ${d.nombre}, ¿aún` : "¿Aún"} te interesa? Tus artículos siguen apartados en tu carrito. Completa tu compra antes de que se agoten.`;
+  const asunto = "Su compra lo está esperando";
+  const intro = `${d.nombre ? `Hola ${d.nombre}, ¿aún` : "¿Aún"} le interesa? Sus artículos siguen apartados en su carrito. Complete su compra antes de que se agoten.`;
   const enlace = `${sitio}/checkout`;
   const subtotal = d.lineas.reduce((s, l) => s + l.precio * l.cantidad, 0);
 
   const html = documento(
     <Marco sitio={sitio}>
       <Bloque>
-        <Titulo>Olvidaste algo en tu carrito</Titulo>
+        <Titulo>Olvidó algo en su carrito</Titulo>
         <Parrafo>{intro}</Parrafo>
-        <Boton href={enlace} secundario={{ href: sitio, texto: "Visita nuestra tienda" }}>
+        <Boton href={enlace} secundario={{ href: sitio, texto: "Visite nuestra tienda" }}>
           Completar compra
         </Boton>
       </Bloque>
@@ -51,7 +51,7 @@ export function pagoAbandonado(d: PagoAbandonado, sitio = SITIO): Correo {
   );
 
   const texto = [
-    "Olvidaste algo en tu carrito",
+    "Olvidó algo en su carrito",
     intro,
     "",
     `Completar compra: ${enlace}`,

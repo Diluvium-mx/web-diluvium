@@ -1,5 +1,5 @@
 // «Confirmación de pedido» para el cliente, cuando el pago queda confirmado. Igual que la notificación en español de
-// Shopify: «¡Gracias por tu compra!», «Ver tu pedido», resumen con totales e «Información del cliente».
+// Shopify: «¡Gracias por su compra!», «Ver su pedido», resumen con totales e «Información del cliente».
 
 import { documento } from "./html";
 import {
@@ -27,20 +27,20 @@ import {
 export function confirmacionPedido(p: PedidoCorreo, sitio = SITIO): Correo {
   const asunto = `Pedido #${p.numero} confirmado`;
   const saludo = p.nombre ? `Hola ${p.nombre}, estamos` : "Estamos";
-  const intro = `${saludo} preparando tu pedido para el envío. Te avisaremos cuando esté en camino.`;
+  const intro = `${saludo} preparando su pedido para el envío. Le avisaremos cuando esté en camino.`;
   const ver = enlacePedido(p, sitio);
 
   const html = documento(
     <Marco etiqueta={`Pedido #${p.numero}`} sitio={sitio}>
       <Bloque>
-        <Titulo>¡Gracias por tu compra!</Titulo>
+        <Titulo>¡Gracias por su compra!</Titulo>
         <Parrafo>{intro}</Parrafo>
         {ver ? (
-          <Boton href={ver} secundario={{ href: sitio, texto: "Visita nuestra tienda" }}>
-            Ver tu pedido
+          <Boton href={ver} secundario={{ href: sitio, texto: "Visite nuestra tienda" }}>
+            Ver su pedido
           </Boton>
         ) : (
-          <Boton href={sitio}>Visita nuestra tienda</Boton>
+          <Boton href={sitio}>Visite nuestra tienda</Boton>
         )}
       </Bloque>
       <Bloque separador>
@@ -59,9 +59,9 @@ export function confirmacionPedido(p: PedidoCorreo, sitio = SITIO): Correo {
   const texto = [
     `PEDIDO #${p.numero}`,
     "",
-    "¡Gracias por tu compra!",
+    "¡Gracias por su compra!",
     intro,
-    ver ? `\nVer tu pedido: ${ver}` : "",
+    ver ? `\nVer su pedido: ${ver}` : "",
     "",
     LINEA_TEXTO,
     "Resumen del pedido",

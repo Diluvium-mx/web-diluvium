@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getPayload } from "payload";
 import config from "@payload-config";
-import { firmaValida } from "@/lib/formularios/boletin";
+import { ORIGEN_CON_GUIAS, firmaValida, mandarGuias } from "@/lib/formularios/boletin";
 import { BOTON_GRANDE, BOTON_ICONO, BOTON_PRIMARIO } from "@/components/producto/estilos";
 
 // Página del enlace que llega por correo para confirmar el boletín (doble confirmación, revisión de seguridad del
@@ -36,6 +36,7 @@ async function confirmar(datos: FormData) {
       id: doc.id,
       data: { activo: true, confirmado: true, confirmadoEl: new Date().toISOString() },
     });
+    if (!doc.confirmado) await mandarGuias(payload, doc);
   }
   redirect(`/boletin/confirmar?s=${encodeURIComponent(s)}&f=${encodeURIComponent(f)}`);
 }
@@ -47,12 +48,17 @@ export default async function ConfirmarBoletin({ searchParams }: Props) {
   const encontrado = await suscriptorDelEnlace(s, f);
   const listo = Boolean(encontrado?.doc.activo && encontrado.doc.confirmado);
 
+  const guias = ORIGEN_CON_GUIAS.has(encontrado?.doc.origen ?? "");
   const titulo = !encontrado ? "Este enlace no es válido" : listo ? "¡Listo! Su correo quedó confirmado" : "Confirme su correo";
   const texto = !encontrado
     ? "Revise que el enlace esté completo. También puede dejar su correo otra vez al final de la página y le llegará uno nuevo."
     : listo
-      ? "Desde hoy le llegarán las novedades y ofertas de Diluvium."
-      : "Toque el botón para empezar a recibir las novedades y ofertas de Diluvium.";
+      ? guias
+        ? "Le mandamos sus 5 guías gratuitas a su correo. Si no las ve en unos minutos, revise la carpeta de spam."
+        : "Desde hoy le llegarán las novedades y ofertas de Diluvium."
+      : guias
+        ? "Toque el botón y le mandamos sus 5 guías gratuitas a su correo."
+        : "Toque el botón para empezar a recibir las novedades y ofertas de Diluvium.";
 
   return (
     <section className="esquema-1" data-seccion="confirmar-boletin" aria-labelledby="titulo-boletin">

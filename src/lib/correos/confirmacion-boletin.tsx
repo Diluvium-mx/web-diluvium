@@ -4,9 +4,12 @@
 import { documento } from "./html";
 import { Bloque, Boton, Marco, Parrafo, SITIO, Titulo, textoPie, type Correo } from "./comun";
 
-export function confirmacionBoletin(enlace: string, sitio = SITIO): Correo {
-  const asunto = "Confirme su suscripción a Diluvium";
-  const intro = "Toque el botón para confirmar su correo y empezar a recibir las novedades y ofertas de Diluvium.";
+/** conGuias: la persona dejó su correo en la ventana del regalo o el formulario de las portadas A, B y C (11-dic-2026). */
+export function confirmacionBoletin(enlace: string, sitio = SITIO, conGuias = false): Correo {
+  const asunto = conGuias ? "Confirme su correo y reciba sus 5 guías" : "Confirme su suscripción a Diluvium";
+  const intro = conGuias
+    ? "Toque el botón para confirmar su correo. Enseguida le llegan sus 5 guías gratuitas."
+    : "Toque el botón para confirmar su correo y empezar a recibir las novedades y ofertas de Diluvium.";
   const aviso = "Si usted no lo pidió, ignore este mensaje y no recibirá nada más.";
 
   const html = documento(

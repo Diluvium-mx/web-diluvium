@@ -394,6 +394,7 @@ export interface Correo {
         | 'pedido-nuevo'
         | 'mensaje-nuevo'
         | 'confirmacion-boletin'
+        | 'guias-regalo'
       )
     | null;
   asunto: string;

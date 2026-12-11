@@ -17,6 +17,7 @@
 // Uso: npm run textos              (las versiones y el blog)
 //      npm run textos -- b1 c1     (solo esas versiones)
 //      npm run textos -- blog      (solo el blog)
+//      npm run textos -- guias     (solo las 5 guías del regalo, contenido/guias.json, de usted)
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -25,9 +26,11 @@ const CARPETA = new URL('../contenido/tema/', import.meta.url).pathname;
 const PUBLICO = new URL('../public/', import.meta.url).pathname;
 const versiones = process.argv.slice(2).filter((a) => /^[a-z]\d$/.test(a));
 const soloBlog = process.argv.slice(2).includes('blog');
-const VERSIONES = versiones.length ? versiones : soloBlog ? [] : ['f1', 'a1', 'b1', 'c1', 'g1', 'h1'];
-const CON_BLOG = soloBlog || !versiones.length;
-const REVISADO = [...VERSIONES, ...(CON_BLOG ? ['blog'] : [])].join(', ');
+const soloGuias = process.argv.slice(2).includes('guias');
+const VERSIONES = versiones.length ? versiones : soloBlog || soloGuias ? [] : ['f1', 'a1', 'b1', 'c1', 'g1', 'h1'];
+const CON_BLOG = soloBlog || (!versiones.length && !soloGuias);
+const CON_GUIAS = soloGuias || (!versiones.length && !soloBlog);
+const REVISADO = [...VERSIONES, ...(CON_BLOG ? ['blog'] : []), ...(CON_GUIAS ? ['guías'] : [])].join(', ');
 
 // Campos que no se ven como texto (enlaces, fotos, ajustes, notas internas) o que
 // son mensajes de WhatsApp con la voz del cliente.
@@ -91,6 +94,12 @@ for (const archivo of readdirSync(CARPETA).sort()) {
   if (!m || !VERSIONES.includes(m[1]) || !archivo.endsWith('.json')) continue;
   const datos = JSON.parse(readFileSync(join(CARPETA, archivo), 'utf8'));
   recorrer(datos, [], archivo);
+}
+
+// Las 5 guías del regalo (contenido/guias.json, 11-dic-2026): de usted, con las mismas reglas que las versiones.
+if (CON_GUIAS) {
+  const { guias } = JSON.parse(readFileSync(new URL('../contenido/guias.json', import.meta.url), 'utf8'));
+  recorrer(guias, [], 'contenido/guias.json');
 }
 
 function recorrer(valor, ruta, archivo) {

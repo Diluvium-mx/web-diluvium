@@ -35,6 +35,7 @@ export const Correos: CollectionConfig = {
             { label: "Pedido nuevo (tienda)", value: "pedido-nuevo" },
             { label: "Mensaje nuevo (tienda)", value: "mensaje-nuevo" },
             { label: "Confirmar boletín", value: "confirmacion-boletin" },
+            { label: "Guías del regalo", value: "guias-regalo" },
           ],
         },
       ],

@@ -119,6 +119,13 @@ secreta. Qué hace el freno: `docs/seguridad.md` §3.
   y la ventana muestra «Lluvias en México» con la lista de estados. Se revisa en la página publicada abriendo
   `/ubicacion` (debe decir `"prueba": false` y el estado real).
 - **Pronóstico de lluvia (ventana del correo, 11-dic-2026):** `/pronostico` lee el pronóstico diario por municipio del
-  SMN/Conagua (público, sin llave, guardado 1 hora). Antes de publicar: revisar que el Worker alcance
-  `smn.conagua.gob.mx` y que el tiempo de CPU aguante el archivo (5 MB ya abierto). Si falla, la ventana muestra la
-  temporada de lluvias.
+  SMN/Conagua (público, sin llave, guardado 1 hora). Si falla, la ventana muestra la temporada de lluvias.
+  - **Probado en esta Mac el 11-dic-2026** con `npm run cf:pronostico`, que corre la ruta real dentro de workerd (el
+    motor de Cloudflare) en `http://127.0.0.1:8799/pronostico?estado=SIN&ciudad=Culiacan`, sin construir toda la
+    página ni tocar el puerto 3100. Funciona igual que con `npm run dev`. La primera visita (bajar y abrir el archivo)
+    tardó unos 0.8 segundos y las demás 0 ms, porque se reusa por 1 hora. Abrir el archivo (9,852 renglones) gasta de
+    20 a 40 ms de CPU, muy por debajo del límite del plan de pago (30 segundos). En el plan gratis (10 ms) no
+    alcanzaría.
+  - **Falta al publicar:** desde la Mac no se puede saber si `smn.conagua.gob.mx` deja entrar a los servidores de
+    Cloudflare. En la copia de prueba publicada, abrir `/pronostico?estado=SIN&ciudad=Culiacan`; debe traer
+    `"dias"`. Si responde 503, la ventana sigue funcionando con la temporada de lluvias.

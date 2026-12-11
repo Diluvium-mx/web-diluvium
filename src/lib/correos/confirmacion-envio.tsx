@@ -1,5 +1,5 @@
 // «Confirmación de envío» para el cliente, cuando en el pedido se agrega un número de guía con «Notificar al cliente».
-// Como la de Shopify: «Tu pedido está en camino», el número de seguimiento con su enlace y los artículos enviados.
+// Como la de Shopify: «Su pedido está en camino», el número de seguimiento con su enlace y los artículos enviados.
 // Las guías se hacen en Envía: el enlace de seguimiento es el de Envía para cualquier paquetería, salvo «Otro».
 
 import type { CSSProperties } from "react";
@@ -35,8 +35,8 @@ export function enlaceSeguimiento(g: Guia): string | null {
 const nombrePaqueteria = (g: Guia) => (g.paqueteria && g.paqueteria !== "Otro" ? g.paqueteria : "la paquetería");
 
 export function confirmacionEnvio(p: PedidoCorreo, guias: Guia[], sitio = SITIO): Correo {
-  const asunto = `Tu pedido #${p.numero} está en camino`;
-  const intro = "Tu pedido está en camino. Sigue tu envío para ver el estado de la entrega.";
+  const asunto = `Su pedido #${p.numero} está en camino`;
+  const intro = "Su pedido está en camino. Siga su envío para ver cómo va la entrega.";
   const principal = guias.map(enlaceSeguimiento).find(Boolean) ?? null;
   const ver = enlacePedido(p, sitio);
   const letra: CSSProperties = { fontFamily: FUENTE, fontSize: 16, lineHeight: "24px", color: "#333333", margin: "16px 0 0" };
@@ -44,14 +44,14 @@ export function confirmacionEnvio(p: PedidoCorreo, guias: Guia[], sitio = SITIO)
   const html = documento(
     <Marco etiqueta={`Pedido #${p.numero}`} sitio={sitio}>
       <Bloque>
-        <Titulo>Tu pedido está en camino</Titulo>
+        <Titulo>Su pedido está en camino</Titulo>
         <Parrafo>{intro}</Parrafo>
         {principal ? (
-          <Boton href={principal} secundario={ver ? { href: ver, texto: "Ver tu pedido" } : { href: sitio, texto: "Visita nuestra tienda" }}>
-            Rastrear tu envío
+          <Boton href={principal} secundario={ver ? { href: ver, texto: "Ver su pedido" } : { href: sitio, texto: "Visite nuestra tienda" }}>
+            Rastrear su envío
           </Boton>
         ) : (
-          ver && <Boton href={ver}>Ver tu pedido</Boton>
+          ver && <Boton href={ver}>Ver su pedido</Boton>
         )}
         {guias.map((g, i) => {
           const enlace = enlaceSeguimiento(g);
@@ -92,14 +92,14 @@ export function confirmacionEnvio(p: PedidoCorreo, guias: Guia[], sitio = SITIO)
   const texto = [
     `PEDIDO #${p.numero}`,
     "",
-    "Tu pedido está en camino",
+    "Su pedido está en camino",
     intro,
     "",
     ...guias.map((g) => {
       const enlace = enlaceSeguimiento(g);
       return `Número de seguimiento de ${nombrePaqueteria(g)}: ${g.guia}${enlace ? `\nRastrear: ${enlace}` : ""}`;
     }),
-    ver ? `\nVer tu pedido: ${ver}` : "",
+    ver ? `\nVer su pedido: ${ver}` : "",
     "",
     LINEA_TEXTO,
     "Artículos en este envío",

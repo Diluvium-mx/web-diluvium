@@ -46,7 +46,7 @@ export type LineaCorreo = {
 
 export type PedidoCorreo = {
   numero: number;
-  /** Clave de la página de «gracias» (estado del pedido); sin ella no hay botón «Ver tu pedido». */
+  /** Clave de la página de «gracias» (estado del pedido); sin ella no hay botón «Ver su pedido». */
   clave: string | null;
   nombre: string;
   correo: string;
@@ -189,7 +189,7 @@ export function Marco({ etiqueta, sitio = SITIO, pie = true, children }: { etiqu
                 {pie && (
                 <tr>
                   <td style={{ ...base, borderTop: `1px solid ${LINEA}`, padding: "24px 0 40px", fontSize: 14, lineHeight: "21px", color: TENUE }}>
-                    Si tienes alguna pregunta, responde este correo electrónico o escríbenos a{" "}
+                    Si tiene alguna pregunta, responda este correo o escríbanos a{" "}
                     <a href={`mailto:${correoTienda()}`} style={{ color: AZUL }}>
                       {correoTienda()}
                     </a>
@@ -227,7 +227,7 @@ export function Parrafo({ children, tenue = true }: { children: ReactNode; tenue
   return <p style={{ ...base, margin: "0 0 16px", fontSize: 16, lineHeight: "24px", color: tenue ? TENUE : TEXTO }}>{children}</p>;
 }
 
-/** Botón principal (naranja) y, si se da, el enlace secundario «o Visita nuestra tienda». */
+/** Botón principal (naranja) y, si se da, el enlace secundario «o Visite nuestra tienda». */
 export function Boton({ href, children, secundario }: { href: string; children: ReactNode; secundario?: { href: string; texto: string } }) {
   return (
     <table {...tabla} style={{ marginTop: 8 }}>
@@ -403,5 +403,5 @@ export function textoTotales(p: PedidoCorreo): string {
 }
 
 export function textoPie(): string {
-  return `${LINEA_TEXTO}\nSi tienes alguna pregunta, responde este correo electrónico o escríbenos a ${correoTienda()}.\nDiluvium · ${SITIO}`;
+  return `${LINEA_TEXTO}\nSi tiene alguna pregunta, responda este correo o escríbanos a ${correoTienda()}.\nDiluvium · ${SITIO}`;
 }

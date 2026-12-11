@@ -1,0 +1,250 @@
+{
+  "nota": "Las 5 guías gratuitas que llegan por correo al confirmar la suscripción (ventana del regalo, 11-dic-2026). De usted. Cifras de Diluvium iguales a la ficha; las demás con su fuente. Los PDF se hacen con npm run guias:pdf (docs/cro.md › S9).",
+  "guias": [
+    {
+      "numero": 1,
+      "slug": "antes-de-que-llueva",
+      "titulo": "Antes de que llueva",
+      "tema": "Cómo preparar su casa y su entrada",
+      "portada": "/media/regalo/guia-1-portada.jpg",
+      "intro": "La mejor protección contra una inundación se prepara con tiempo. Según el Servicio Meteorológico Nacional, la temporada de lluvias va de mayo a octubre en casi todo el país. La temporada de huracanes va del 15 de mayo al 30 de noviembre en el Pacífico y del 1 de junio al 30 de noviembre en el Atlántico. Estos pasos le ayudan a tener su casa lista antes de la primera tormenta.",
+      "secciones": [
+        {
+          "titulo": "Revise por dónde le puede entrar el agua",
+          "texto": "En las casas de nuestros clientes el agua entra casi siempre por cuatro lugares. Conocerlos le ayuda a decidir qué arreglar primero.",
+          "pasos": [
+            "El techo, cuando el impermeabilizante ya está gastado.",
+            "La puerta principal, la cochera o una ventana baja, cuando el agua sube en la calle.",
+            "Las coladeras, la regadera y el escusado, cuando el drenaje de la calle se llena y el agua regresa.",
+            "Las paredes, cuando la humedad se filtra desde abajo."
+          ]
+        },
+        {
+          "titulo": "Empiece por la azotea",
+          "pasos": [
+            "Busque pintura que se cae, manchas de humedad y grietas en techos y paredes. Son señales de que el impermeabilizante necesita mantenimiento.",
+            "Pida a un especialista que revise cada lugar donde gotea. Por experiencia recomendamos impermeabilizar más o menos cada 7 años, y cada 4 si en su zona llueve mucho.",
+            "Limpie canaletas y bajantes para que el agua de la azotea baje sin atorarse. La guía «Coladeras y desagües» le explica cómo."
+          ]
+        },
+        {
+          "titulo": "Proteja la entrada",
+          "texto": "Si el agua llega por la calle hasta su puerta, hay varias formas de detenerla. Todas ayudan. Elija la que mejor le quede.",
+          "pasos": [
+            "Compuerta anti-inundaciones. Se coloca en el marco de la entrada y se expande hasta ajustarse al contorno. Detiene hasta 50 cm de agua, se coloca en 10 minutos y se retira en 5. Hay tamaños para entradas de 69 a 120 cm, y para entradas más grandes se hace a la medida.",
+            "Costales de arena. Son el método más conocido y ayudan a frenar mucha agua. Pesan, se trasmina parte del agua entre ellos y casi nunca se pueden volver a usar.",
+            "Tabla de madera con sellador. Es económica, pero una vez colocada cuesta trabajo quitarla y hay que pasar por encima de ella."
+          ]
+        },
+        {
+          "titulo": "Cuide las coladeras de adentro",
+          "texto": "La compuerta no detiene el agua que sube por el drenaje. Para eso hay dos opciones.",
+          "pasos": [
+            "Tapón inflable. Se mete en la coladera y se infla hasta sellarla. Hay tamaños de 2, 3 y 4 pulgadas.",
+            "Válvula check. Es una pieza que deja salir el agua del drenaje pero no la deja regresar. La coloca un plomero con experiencia."
+          ]
+        },
+        {
+          "titulo": "Prepare a su familia",
+          "pasos": [
+            "Guarde sus documentos y objetos de valor en bolsas que no dejen pasar el agua y en un lugar alto.",
+            "Ubique los lugares altos cerca de su casa y la ruta para salir de la zona si hace falta.",
+            "Acuerden un punto de encuentro y cómo se van a comunicar si se separan.",
+            "Arme su mochila de emergencia. La guía «Mochila de emergencia» trae la lista completa.",
+            "Siga los avisos del Servicio Meteorológico Nacional y de Protección Civil de su estado."
+          ]
+        }
+      ],
+      "fuentes": [
+        { "nombre": "Servicio Meteorológico Nacional, CONAGUA", "enlace": "https://smn.conagua.gob.mx" },
+        { "nombre": "IMSS, En caso de inundación", "enlace": "https://cvoed.imss.gob.mx/wp-content/uploads/2017/06/26-EN-CASO-DE-INUNDACI%C3%93N.pdf" },
+        { "nombre": "Diluvium, ficha de la Compuerta Anti-Inundaciones", "enlace": "https://diluvium.com.mx/products/compuerta-anti-inundaciones" }
+      ]
+    },
+    {
+      "numero": 2,
+      "slug": "durante-la-inundacion",
+      "titulo": "Durante la inundación",
+      "tema": "Qué hacer paso a paso",
+      "portada": "/media/regalo/guia-2-portada.jpg",
+      "intro": "Cuando el agua ya está subiendo, lo más importante es usted y su familia. Lo que haya en la casa se puede reponer. Si su vida corre peligro, llame al 911.",
+      "secciones": [
+        {
+          "titulo": "Lo primero",
+          "pasos": [
+            "Conserve la calma y siga los avisos de Protección Civil por radio, televisión o sus redes oficiales.",
+            "Si Protección Civil pide salir, salga. Tome su mochila de emergencia y vaya a un lugar alto o a un refugio.",
+            "Avise a su familia dónde está y cómo se encuentra."
+          ]
+        },
+        {
+          "titulo": "Si todavía está en casa y es seguro",
+          "pasos": [
+            "Coloque la compuerta en la entrada y el tapón en las coladeras, solo si tiene tiempo y no hay agua alrededor.",
+            "Cierre la llave del gas.",
+            "Desconecte los aparatos eléctricos. Si el agua se acerca a los contactos, baje el interruptor principal, siempre con las manos secas y parado en un lugar seco.",
+            "Suba a un lugar alto los documentos, medicinas y aparatos que alcance.",
+            "Si el agua sigue subiendo, suba usted también a un piso alto o a la azotea y espere ayuda."
+          ]
+        },
+        {
+          "titulo": "Fuera de casa",
+          "pasos": [
+            "No camine por calles inundadas. El agua puede esconder coladeras abiertas, hoyos y objetos que arrastra la corriente.",
+            "Aléjese de cables caídos y de postes de luz.",
+            "No cruce en auto por calles inundadas. Si el agua sube dentro del auto, salga y suba al techo.",
+            "No se acerque a ríos, arroyos ni canales, aunque el agua se vea tranquila."
+          ]
+        }
+      ],
+      "fuentes": [
+        { "nombre": "CENAPRED y CONAGUA, Qué hacer en caso de inundación", "enlace": "https://pcivil.michoacan.gob.mx/wp-content/uploads/2025/04/259-INFOGRAFAENCASODEINUNDACIN.pdf" },
+        { "nombre": "IMSS, En caso de inundación", "enlace": "https://cvoed.imss.gob.mx/wp-content/uploads/2017/06/26-EN-CASO-DE-INUNDACI%C3%93N.pdf" },
+        { "nombre": "CENAPRED, Fascículo Inundaciones", "enlace": "https://www.gob.mx/cms/uploads/attachment/file/112861/3-FASCCULOINUNDACIONES-ilovepdf-compressed.pdf" }
+      ]
+    },
+    {
+      "numero": 3,
+      "slug": "despues-del-agua",
+      "titulo": "Después del agua",
+      "tema": "Cómo limpiar y revisar sin riesgos",
+      "portada": "/media/regalo/guia-3-portada.jpg",
+      "intro": "Cuando el agua baja, todavía hay riesgos. El agua de una inundación casi siempre trae drenaje, y la casa puede tener daños que no se ven. Revise primero y limpie después.",
+      "secciones": [
+        {
+          "titulo": "Antes de entrar",
+          "pasos": [
+            "Si tuvo que salir, regrese solo cuando Protección Civil diga que ya es seguro.",
+            "Revise desde afuera que no haya grietas grandes, paredes inclinadas ni olor a gas.",
+            "No conecte la luz hasta que un electricista revise la instalación, si el agua llegó a los contactos."
+          ]
+        },
+        {
+          "titulo": "Para limpiar",
+          "pasos": [
+            "Use botas de hule y guantes. Evite tocar el agua y el lodo con la piel.",
+            "Tome fotos de los daños antes de limpiar. Le sirven si tiene seguro.",
+            "Saque el agua que se quedó encharcada para que no se crien mosquitos.",
+            "Abra puertas y ventanas para que la casa se seque. Saque al sol lo que se pueda secar.",
+            "Lave y desinfecte pisos, paredes y muebles que tocó el agua."
+          ]
+        },
+        {
+          "titulo": "Agua y comida",
+          "pasos": [
+            "Tire la comida que tocó el agua de la inundación, aunque esté en empaque.",
+            "Tome agua embotellada hasta que su organismo de agua diga que la de la llave ya es segura."
+          ]
+        },
+        {
+          "titulo": "Para la próxima vez",
+          "pasos": [
+            "Fíjese por dónde entró el agua y hasta qué altura llegó. Esa marca le dice qué tanto necesita proteger.",
+            "Si usó la compuerta, enjuáguela con agua limpia, déjela secar y guárdela para la próxima lluvia.",
+            "Revise la guía «Antes de que llueva» para preparar su casa con tiempo."
+          ]
+        }
+      ],
+      "fuentes": [
+        { "nombre": "CENAPRED y CONAGUA, Qué hacer en caso de inundación", "enlace": "https://pcivil.michoacan.gob.mx/wp-content/uploads/2025/04/259-INFOGRAFAENCASODEINUNDACIN.pdf" },
+        { "nombre": "IMSS, En caso de inundación", "enlace": "https://cvoed.imss.gob.mx/wp-content/uploads/2017/06/26-EN-CASO-DE-INUNDACI%C3%93N.pdf" }
+      ]
+    },
+    {
+      "numero": 4,
+      "slug": "mochila-de-emergencia",
+      "titulo": "Mochila de emergencia",
+      "tema": "Qué llevar si tiene que salir",
+      "portada": "/media/regalo/guia-4-portada.jpg",
+      "intro": "Si tiene que salir de su casa de prisa, no habrá tiempo de buscar nada. Una mochila lista le da lo necesario para los primeros días. Prepárela antes de la temporada de lluvias y déjela cerca de la salida.",
+      "secciones": [
+        {
+          "titulo": "Lo que no puede faltar",
+          "pasos": [
+            "Documentos importantes, como actas, identificaciones, escrituras y pólizas, dentro de una bolsa que no deje pasar el agua.",
+            "Agua embotellada.",
+            "Comida que no se eche a perder, como latas con abre fácil y barras.",
+            "Medicinas que toma su familia y una copia de las recetas.",
+            "Botiquín de primeros auxilios.",
+            "Linterna y pilas de repuesto.",
+            "Radio de pilas para seguir los avisos.",
+            "Cargador portátil para el celular.",
+            "Efectivo en billetes chicos y monedas.",
+            "Una lista en papel con los teléfonos de su familia."
+          ]
+        },
+        {
+          "titulo": "Para estar más cómodo",
+          "pasos": [
+            "Un cambio de ropa por persona y un impermeable.",
+            "Artículos de limpieza personal, como jabón, cepillo de dientes y papel higiénico.",
+            "Una cobija ligera.",
+            "Lo que necesiten los bebés, los adultos mayores o las personas con alguna discapacidad.",
+            "Comida y agua para sus mascotas."
+          ]
+        },
+        {
+          "titulo": "Para que siempre esté lista",
+          "pasos": [
+            "Déjela cerca de la puerta y que toda la familia sepa dónde está.",
+            "Al empezar cada temporada de lluvias revise que el agua, la comida y las medicinas no estén caducadas, y que la linterna y el radio funcionen.",
+            "La mochila no sustituye el plan de su familia. Acuerden por dónde salir, dónde verse y cómo comunicarse."
+          ]
+        }
+      ],
+      "fuentes": [
+        { "nombre": "IMSS, En caso de inundación", "enlace": "https://cvoed.imss.gob.mx/wp-content/uploads/2017/06/26-EN-CASO-DE-INUNDACI%C3%93N.pdf" },
+        { "nombre": "Diluvium, Kit de evacuación rápida", "enlace": "https://diluvium.com.mx/blogs/blog/como-prepararse-para-una-inundacion-en-temporada-de-lluvias-parte-4" }
+      ]
+    },
+    {
+      "numero": 5,
+      "slug": "coladeras-y-desagues",
+      "titulo": "Coladeras y desagües",
+      "tema": "Cómo revisarlos para que no se tapen",
+      "portada": "/media/regalo/guia-5-portada.jpg",
+      "intro": "Muchas inundaciones empiezan con una coladera tapada. Cuando la basura y las hojas bloquean el drenaje, el agua no tiene por dónde irse y sube. Una revisión sencilla antes de las lluvias evita muchos problemas.",
+      "secciones": [
+        {
+          "titulo": "En su casa",
+          "pasos": [
+            "Limpie las coladeras del patio, la cochera y la azotea. Quite hojas, tierra y basura de las rejillas.",
+            "Limpie las canaletas y revise que los bajantes no estén tapados.",
+            "Pruebe con una cubeta de agua. Si el agua tarda en bajar, hay algo atorado.",
+            "No tire grasa, aceite ni toallitas húmedas al fregadero o al escusado. Se pegan en el tubo y lo van cerrando."
+          ]
+        },
+        {
+          "titulo": "Señales de que algo anda mal",
+          "pasos": [
+            "El agua tarda en bajar en la regadera o el lavabo.",
+            "Se oye un borboteo en el escusado o en las coladeras.",
+            "Sale mal olor del drenaje.",
+            "Si nota alguna de estas señales, llame a un plomero antes de que lleguen las lluvias."
+          ]
+        },
+        {
+          "titulo": "En la calle",
+          "pasos": [
+            "No deje basura en la calle. La lluvia la arrastra hasta las coladeras.",
+            "Si la coladera de su calle está tapada, repórtela al municipio o al organismo de agua de su ciudad.",
+            "Nunca abra ni se meta a una alcantarilla."
+          ]
+        },
+        {
+          "titulo": "Cuando el drenaje se llena",
+          "texto": "Con lluvias muy fuertes el drenaje de la calle se llena y el agua busca salir por las coladeras de la casa, la regadera y el escusado. Para evitarlo hay dos opciones.",
+          "pasos": [
+            "Tapón inflable. Se mete en la coladera y se infla hasta sellarla. Hay tamaños de 2, 3 y 4 pulgadas.",
+            "Válvula check. Deja salir el agua del drenaje pero no la deja regresar. La coloca un plomero con experiencia."
+          ]
+        }
+      ],
+      "fuentes": [
+        { "nombre": "Diluvium, Por qué aumentan las inundaciones en nuestras ciudades", "enlace": "https://diluvium.com.mx/blogs/blog/por-que-aumentan-las-inundaciones-en-nuestras-ciudades" },
+        { "nombre": "Diluvium, Cómo evitar que entre agua a la casa cuando llueve", "enlace": "https://diluvium.com.mx/blogs/blog/como-prepararse-para-una-inundacion-en-temporada-de-lluvias" },
+        { "nombre": "Diluvium, ficha del Tapón Inflable", "enlace": "https://diluvium.com.mx/products/tapon-inflable-anti-inundaciones" }
+      ]
+    }
+  ]
+}

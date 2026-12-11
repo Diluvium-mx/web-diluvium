@@ -8,7 +8,7 @@
 
 import type { Payload } from "payload";
 
-export type TipoCorreo = "confirmacion-pedido" | "confirmacion-envio" | "pedido-entregado" | "pago-abandonado" | "pedido-nuevo" | "mensaje-nuevo" | "confirmacion-boletin";
+export type TipoCorreo = "confirmacion-pedido" | "confirmacion-envio" | "pedido-entregado" | "pago-abandonado" | "pedido-nuevo" | "mensaje-nuevo" | "confirmacion-boletin" | "guias-regalo";
 
 export type DatosCorreo = {
   para: string;
