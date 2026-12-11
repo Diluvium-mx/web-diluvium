@@ -52,6 +52,7 @@ export function CicloEntradaCD({
   const lista = visuales.filter((v) => v.src);
   const caja = useRef<HTMLDivElement>(null);
   const capas = useRef<(HTMLDivElement | null)[]>([]);
+  const marcos = useRef<(HTMLDivElement | null)[]>([]);
   const [actual, setActual] = useState(0);
   const [paso, setPaso] = useState(0);
   const [visible, setVisible] = useState(false);
@@ -97,6 +98,22 @@ export function CicloEntradaCD({
     return () => window.clearTimeout(t);
   }, [visible, actual, cuantas, tipoActual, tiempoFoto, tiempoVideo, retraso, fija]);
 
+  // Un video se ve una sola vez (dueño 11-dic-2026): si dura menos que su tiempo, al terminar pasa a la siguiente
+  // pieza en vez de volver a empezar. Si dura más, lo corta el tiempo de arriba, como antes.
+  useEffect(() => {
+    if (!visible || cuantas < 2 || fija !== null || tipoActual !== "video") return;
+    const v = marcos.current[actual]?.querySelector("video");
+    if (!v) return;
+    v.loop = false;
+    const alTerminar = () => {
+      empezo.current = true;
+      setActual((i) => (i + 1) % cuantas);
+      setPaso((p) => p + 1);
+    };
+    v.addEventListener("ended", alTerminar);
+    return () => v.removeEventListener("ended", alTerminar);
+  }, [visible, actual, cuantas, tipoActual, fija]);
+
   // El acercamiento de la foto que entra: una se acerca y la siguiente se aleja. Sigue durante el fundido de salida.
   useEffect(() => {
     const capa = capas.current[actual];
@@ -125,6 +142,9 @@ export function CicloEntradaCD({
       {lista.map((v, k) => (
         <div
           key={`${v.tipo}-${v.src}-${k}`}
+          ref={(el) => {
+            marcos.current[k] = el;
+          }}
           aria-hidden={k !== actual || undefined}
           className={`absolute inset-0 transition-opacity duration-[900ms] ease-in-out ${k === actual ? "z-[1] opacity-100" : "z-0 opacity-0"}`}
         >
