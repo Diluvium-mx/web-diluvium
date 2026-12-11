@@ -4,6 +4,7 @@
 // acentos ni mayúsculas, en la pregunta y en la respuesta.
 
 import { useId, useMemo, useState } from "react";
+import { limpiarHtml } from "@/lib/limpiar-html";
 import { conMensaje } from "../landing/datos";
 import { IconoWhatsapp } from "../landing/piezas";
 
@@ -25,7 +26,7 @@ function Plegable({ p }: { p: Pregunta }) {
           <path d="M12 5v14M5 12h14" />
         </svg>
       </summary>
-      <div className="px-5 pb-5 text-[17px] leading-[1.6] text-[#3b4a5e] [&_a]:font-bold [&_a]:text-[#155eeb] [&_p]:m-0 [&_p+p]:mt-2 [&_ul]:my-2 [&_ul]:pl-5" dangerouslySetInnerHTML={{ __html: p.respuesta }} />
+      <div className="px-5 pb-5 text-[17px] leading-[1.6] text-[#3b4a5e] [&_a]:font-bold [&_a]:text-[#155eeb] [&_p]:m-0 [&_p+p]:mt-2 [&_ul]:my-2 [&_ul]:pl-5" dangerouslySetInnerHTML={{ __html: limpiarHtml(p.respuesta) }} />
     </details>
   );
 }

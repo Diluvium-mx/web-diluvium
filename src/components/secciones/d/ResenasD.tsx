@@ -17,6 +17,10 @@
 
 // 9-dic-2026 (dueño, S8 de docs/cro.md): con piezas «video» (video, poster, duration) corren arriba de las reseñas los
 // videos de clientes (pieza compartida cd/CarruselVideosCD), con las flechas y esquinas de B.
+//
+// 11-dic-2026 (dueño, en las tres versiones): en las fichas las reseñas van justo después de la caja de compra, sin
+// barras de estrellas, y con «hide_topics_title» los temas corren sin el título «Lo que más dicen», justo debajo de
+// la calificación. En la compuerta, debajo del número va «más de 2,000 compuertas vendidas» («total_text», dueño 11-dic-2026), y el botón dice «Ver más reseñas», sin contador.
 
 import resenas from "@contenido/resenas.json";
 import { CarruselVideosCD } from "../cd/CarruselVideosCD";
@@ -35,6 +39,8 @@ import { AdornoD, fondoD } from "./fondos";
 type Resena = { nombre: string; calificacion: number | string; texto: string; fotos: string[]; producto?: { url?: string } | null };
 
 const MINIMO_ESTRELLAS = 2;
+/** Interruptor de la plantilla: el administrador lo guarda como texto («true»). */
+const si = (v: unknown) => v === true || v === "true";
 const sinAcentos = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 /** Los colores de D para las piezas de C, que leen sus variables --c-…. */
@@ -117,7 +123,7 @@ export function ResenasD({ seccion }: PropsSeccion) {
               resenas={orden.map(({ id, nombre, texto: t, estrellas, foto }) => ({ id, nombre, texto: t, estrellas, foto }))}
               textos={{
                 verTodas: tx(a, "more_button", "Ver más reseñas"),
-                verMas: tx(a, "next_button", "Ver {n} reseñas más"),
+                verMas: tx(a, "next_button", "Ver más reseñas"),
                 viendo: texto(a, "viewing_text") ? textoVersion(a, "viewing_text") : "",
                 cerrar: tx(a, "close_text", "Cerrar las reseñas"),
                 leer: tx(a, "read_more_text", "Leer completa"),
@@ -191,14 +197,15 @@ export function ResenasD({ seccion }: PropsSeccion) {
             )}
           </>
         ) : (
-        <div className="mt-6" style={PALETA_D}>
+        <div className={si(a.hide_topics_title) ? "mt-4" : "mt-6"} style={PALETA_D}>
           <ListaResenasC
             resenas={lista}
             temas={temas.map(({ id, nombre }) => ({ id, nombre }))}
+            sinTituloTemas={si(a.hide_topics_title)}
             textos={{
               temas: tx(a, "topics_text", "Lo que más dicen"),
               todas: tx(a, "all_text", "Todas"),
-              verMas: tx(a, "more_button", "Ver 10 reseñas más"),
+              verMas: tx(a, "more_button", "Ver más reseñas"),
               leer: tx(a, "read_more_text", "Ver más"),
               resena: tx(a, "viewer_title", "Reseña {n}"),
               anterior: tx(a, "prev_button", "Anterior"),

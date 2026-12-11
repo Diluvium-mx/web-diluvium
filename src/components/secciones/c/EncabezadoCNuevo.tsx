@@ -150,7 +150,8 @@ export function EncabezadoCNuevo(p: Props) {
                     </li>
                     {i === 0 && (productos.length > 0 || repuestos) && (
                       <li>
-                        <details open className="group/productos">
+                        {/* Cerrado al abrir el menú (dueño, 11-dic-2026, Mapa 1236): los productos salen solo al tocar «Productos». */}
+                        <details className="group/productos">
                           <summary className={`${RENGLON} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
                             <span className={CIRCULO}>
                               <Icono nombre="tienda" />

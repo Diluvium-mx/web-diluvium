@@ -36,7 +36,8 @@ export const Medios: CollectionConfig = {
   upload: {
     // Se guardan en Cloudflare R2 (en esta Mac, en su copia local). Sin recortes ni punto de enfoque: Cloudflare no
     // tiene «sharp», la herramienta que los hace.
-    mimeTypes: ["image/*", "video/mp4", "video/webm"],
+    // Lista cerrada (revisión de seguridad del 10-dic-2026, P3): sin SVG, que puede llevar código escondido.
+    mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif", "video/mp4", "video/webm"],
     crop: false,
     focalPoint: false,
   },

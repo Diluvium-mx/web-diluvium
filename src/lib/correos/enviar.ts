@@ -1,12 +1,14 @@
 // Manda un correo con Resend (su API por fetch, sin dependencias) y lo anota en «Correos enviados» (colección
 // «correos» del administrador). Sin RESEND_API_KEY no falla: el correo queda anotado como «pendiente» y se escribe una
 // línea en el registro. Nunca lanza error ni escribe la llave: quien lo llama (p. ej. guardar un pedido) sigue igual.
+// El registro del servidor lleva solo el tipo de correo y su número en «Correos enviados» (revisión de seguridad del
+// 10-dic-2026, P10): el asunto puede llevar el nombre del cliente y el correo es un dato personal.
 //
 // Variables (.env.example): RESEND_API_KEY, CORREO_REMITENTE («Diluvium <pedidos@diluvium.com.mx>»), CORREO_TIENDA.
 
 import type { Payload } from "payload";
 
-export type TipoCorreo = "confirmacion-pedido" | "confirmacion-envio" | "pedido-entregado" | "pago-abandonado" | "pedido-nuevo" | "mensaje-nuevo";
+export type TipoCorreo = "confirmacion-pedido" | "confirmacion-envio" | "pedido-entregado" | "pago-abandonado" | "pedido-nuevo" | "mensaje-nuevo" | "confirmacion-boletin";
 
 export type DatosCorreo = {
   para: string;
@@ -27,11 +29,6 @@ export type ResultadoCorreo = { estado: "pendiente" | "enviado" | "error"; error
 const RESEND = "https://api.resend.com/emails";
 const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/** «cliente@dominio.mx» → «c***@dominio.mx», para el registro (sin datos completos de clientes). */
-function oculto(correo: string): string {
-  const [u, d] = correo.split("@");
-  return d ? `${u.slice(0, 1)}***@${d}` : "***";
-}
 
 async function abrirPayload(dado?: Payload): Promise<Payload> {
   if (dado) return dado;
@@ -47,6 +44,8 @@ export async function enviarCorreo(datos: DatosCorreo): Promise<ResultadoCorreo>
 
   let payload: Payload | null = null;
   let registro: number | string | null = null;
+  /** Lo que se escribe en el registro: tipo, número del correo y del pedido (sin asunto ni destinatario). */
+  const etiqueta = () => `${tipo ?? "correo"}${registro !== null ? ` n.º ${registro}` : ""}${pedido ? ` (pedido ${pedido})` : ""}`;
   try {
     payload = await abrirPayload(datos.payload);
     const creado = await payload.create({
@@ -56,7 +55,7 @@ export async function enviarCorreo(datos: DatosCorreo): Promise<ResultadoCorreo>
     });
     registro = creado.id;
   } catch (e) {
-    console.error(`[correos] No se pudo anotar «${asunto}»: ${e instanceof Error ? e.message : String(e)}`);
+    console.error(`[correos] No se pudo anotar ${etiqueta()}: ${e instanceof Error ? e.message : String(e)}`);
   }
 
   const anotar = async (resultado: ResultadoCorreo) => {
@@ -64,19 +63,19 @@ export async function enviarCorreo(datos: DatosCorreo): Promise<ResultadoCorreo>
     try {
       await payload.update({ collection: "correos", id: registro, depth: 0, data: { estado: resultado.estado, error: resultado.error ?? "" } });
     } catch (e) {
-      console.error(`[correos] No se pudo actualizar «${asunto}»: ${e instanceof Error ? e.message : String(e)}`);
+      console.error(`[correos] No se pudo actualizar ${etiqueta()}: ${e instanceof Error ? e.message : String(e)}`);
     }
   };
 
   if (!CORREO.test(para)) {
     const r: ResultadoCorreo = { estado: "error", error: "Correo de destino inválido" };
     await anotar(r);
-    console.warn(`[correos] ${tipo ?? "correo"} «${asunto}»: correo de destino inválido`);
+    console.warn(`[correos] ${etiqueta()}: correo de destino inválido`);
     return r;
   }
 
   if (!llave) {
-    console.info(`[correos] ${tipo ?? "correo"} «${asunto}» → ${oculto(para)}: pendiente (falta RESEND_API_KEY, no se envió)`);
+    console.info(`[correos] ${etiqueta()}: pendiente (falta RESEND_API_KEY, no se envió)`);
     return { estado: "pendiente" };
   }
 
@@ -111,6 +110,6 @@ export async function enviarCorreo(datos: DatosCorreo): Promise<ResultadoCorreo>
   }
 
   await anotar(resultado);
-  console.info(`[correos] ${tipo ?? "correo"} «${asunto}» → ${oculto(para)}: ${resultado.estado}${resultado.error ? ` (${resultado.error})` : ""}`);
+  console.info(`[correos] ${etiqueta()}: ${resultado.estado}${resultado.error ? ` (${resultado.error})` : ""}`);
   return resultado;
 }

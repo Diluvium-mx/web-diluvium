@@ -5,3 +5,6 @@ PAYLOAD_SECRET=
 # En esta Mac: la llave secreta de prueba de Cloudflare que siempre pasa (documentación de Turnstile,
 # sección «Testing»). En producción, la real con npm run cf:turnstile.
 TURNSTILE_SECRET_KEY=
+# Llave propia del freno contra robots, para las huellas de IP y correo (openssl rand -hex 32). Vacía = se deriva de
+# PAYLOAD_SECRET. En producción va en Cloudflare como secreto, nunca aquí (docs/seguridad.md §15).
+FRENO_SECRET=

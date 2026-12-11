@@ -66,9 +66,19 @@ function correoBase(correo: string): string {
   return `${usuario.split("+")[0]}@${dominio}`;
 }
 
+/**
+ * Llave de las huellas (revisión de seguridad del 10-dic-2026, P10): FRENO_SECRET, propia del freno. Mientras no se
+ * ponga, una llave derivada de PAYLOAD_SECRET que solo sirve para esto (la del administrador nunca se usa tal cual).
+ */
+function llaveHuellas(): string {
+  const propia = process.env.FRENO_SECRET?.trim();
+  if (propia) return propia;
+  return createHmac("sha256", String(process.env.PAYLOAD_SECRET)).update("diluvium:freno:huellas").digest("hex");
+}
+
 /** En la base no se guarda la IP ni el correo: solo una huella que no se puede revertir sin la llave del servidor. */
 function huella(texto: string): string {
-  return createHmac("sha256", String(process.env.PAYLOAD_SECRET)).update(texto).digest("hex").slice(0, 40);
+  return createHmac("sha256", llaveHuellas()).update(texto).digest("hex").slice(0, 40);
 }
 
 /** Valida el token de Turnstile con Cloudflare. Cualquier duda (sin token, sin respuesta, sin llave) es «no». */

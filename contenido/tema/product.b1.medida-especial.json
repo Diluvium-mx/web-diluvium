@@ -160,6 +160,77 @@
    ]
   },
   {
+   "id": "d_resenas_medida",
+   "tipo": "d-resenas",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "Lo que dicen de la compuerta a la medida",
+    "text": "",
+    "product_filter": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
+    "total_text": "más de 200 reseñas",
+    "topics_text": "Lo que más dicen",
+    "all_text": "Todas",
+    "more_button": "Ver más reseñas",
+    "read_more_text": "Ver más",
+    "viewer_title": "Reseña {n}",
+    "prev_button": "Anterior",
+    "next_button": "Siguiente",
+    "close_text": "Cerrar",
+    "show_bars": false,
+    "hide_topics_title": "true"
+   },
+   "bloques": [
+    {
+     "id": "tema_1",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Fácil de colocar",
+      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
+     }
+    },
+    {
+     "id": "tema_2",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buena calidad",
+      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
+     }
+    },
+    {
+     "id": "tema_3",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Llegó rápido",
+      "words": "llego, envio, entrega, rapido"
+     }
+    },
+    {
+     "id": "tema_4",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Tranquilidad",
+      "words": "tranquil, paz, duerm, dormir, preocup"
+     }
+    },
+    {
+     "id": "tema_5",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "No pasa el agua",
+      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
+     }
+    },
+    {
+     "id": "tema_6",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buen servicio",
+      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
+     }
+    }
+   ]
+  },
+  {
    "id": "d_especificaciones_medida",
    "tipo": "d-especificaciones",
    "ajustes": {
@@ -261,79 +332,10 @@
    ]
   },
   {
-   "id": "d_resenas_medida",
-   "tipo": "d-resenas",
-   "ajustes": {
-    "fondo": "gris",
-    "heading": "Lo que dicen de la compuerta a la medida",
-    "text": "",
-    "product_filter": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
-    "total_text": "más de 200 reseñas",
-    "topics_text": "Lo que más dicen",
-    "all_text": "Todas",
-    "more_button": "Ver 10 reseñas más",
-    "read_more_text": "Ver más",
-    "viewer_title": "Reseña {n}",
-    "prev_button": "Anterior",
-    "next_button": "Siguiente",
-    "close_text": "Cerrar"
-   },
-   "bloques": [
-    {
-     "id": "tema_1",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Fácil de colocar",
-      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
-     }
-    },
-    {
-     "id": "tema_2",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Buena calidad",
-      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
-     }
-    },
-    {
-     "id": "tema_3",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Llegó rápido",
-      "words": "llego, envio, entrega, rapido"
-     }
-    },
-    {
-     "id": "tema_4",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Tranquilidad",
-      "words": "tranquil, paz, duerm, dormir, preocup"
-     }
-    },
-    {
-     "id": "tema_5",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "No pasa el agua",
-      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
-     }
-    },
-    {
-     "id": "tema_6",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Buen servicio",
-      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
-     }
-    }
-   ]
-  },
-  {
    "id": "d_dudas_medida",
    "tipo": "d-dudas",
    "ajustes": {
-    "fondo": "blanco",
+    "fondo": "gris",
     "heading": "Las {n} dudas más comunes",
     "other_question": "¿No está su duda?",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
@@ -387,10 +389,10 @@
    "id": "d_otros_medida",
    "tipo": "d-otros",
    "ajustes": {
-    "fondo": "gris",
+    "fondo": "blanco",
     "heading": "Otros productos",
     "from_text": "Desde",
-    "button_text": "Ver producto"
+    "button_text": "Comprar"
    },
    "bloques": [
     {

@@ -24,7 +24,7 @@ export function FotosProblemaE({ fotos, cada = 5000 }: { fotos: Foto[]; cada?: n
     };
   }, [fotos.length, cada]);
   return (
-    <div className="absolute inset-0 -z-10">
+    <div className="e-foto-funde absolute inset-0 -z-10">
       {fotos.map((f, i) => (
         <Image
           key={f.src}

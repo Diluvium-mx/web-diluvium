@@ -109,7 +109,7 @@ export function PortadaD({ seccion }: PropsSeccion) {
           <DatosGrandesD datos={datos} />
         </div>
       )}
-      <FranjaLogosCD logos={logos} color={texto(a, "logos_color") || "#0b2545"} opacidad={0.55} sinPausa className="-mt-2 pb-6 lg:-mt-4 lg:pb-10" />
+      <FranjaLogosCD logos={logos} color={texto(a, "logos_color") || "#0b2545"} sinPausa intercalado className="-mt-2 pb-6 lg:-mt-4 lg:pb-10" />
     </section>
   );
 }

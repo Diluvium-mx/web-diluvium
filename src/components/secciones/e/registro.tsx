@@ -70,7 +70,8 @@ const PIEZAS: Record<string, ComponentType<PropsSeccion>> = {
   "e-pie": PieE,
   // Formulario de correo con su ventana (dueño, 9-dic-2026, docs/cro.md › S9): la pieza compartida de B (cd/CorreoCD) con
   // el estilo de D, que es el de C.
-  "e-correo": estiloE(CorreoCD),
+  // C: la foto en un marco dentro de la tarjeta (dueño 11-dic-2026, Mapa 443; fotoMarco en cd/CorreoCD).
+  "e-correo": estiloE((props) => <CorreoCD {...props} fotoMarco />),
   // Tabla contra sacos de arena y tablas de madera (dueño, 9-dic-2026, docs/cro.md › S7), diseño T4 compartido.
   "e-comparacion": ComparacionE,
   // Ficha de producto.

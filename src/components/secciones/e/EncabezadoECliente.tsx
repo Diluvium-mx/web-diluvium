@@ -236,7 +236,7 @@ export function EncabezadoECliente({
           </nav>
         </dialog>
         {/* En <body>: así queda encima de la barra de compra y de todo lo fijo de la página. */}
-        {carrito && createPortal(carrito.anadido ? <AvisoAgregadoD cerrar={cerrarCarrito} verCarrito={() => setCarrito({ anadido: false })} /> : <PanelCarritoD cerrar={cerrarCarrito} />, document.body)}
+        {carrito && createPortal(carrito.anadido ? <AvisoAgregadoD cerrar={cerrarCarrito} verCarrito={() => setCarrito({ anadido: false })} /> : <PanelCarritoD cerrar={cerrarCarrito} textoVacio="Evite inundaciones" />, document.body)}
       </header>
     </>
   );

@@ -4,27 +4,33 @@
 // C (cd/CorreoCD); cada versión le pasa sus colores («tema») y su manera de mover la pantalla («vitrina»: A historias,
 // B y C cajas).
 //
-// 1. Al pasar la primera pantalla sale abajo a la izquierda un aviso chico, «Tiene un regalo» con «Ábralo», sin X: no
-//    tapa la página y se queda ahí hasta que la persona lo toca. Se sacude al llegar y otra vez a los 9 segundos. Se
-//    esconde mientras el formulario de correo de la portada está a la vista (ahí sobra).
+// 1. Al llegar a la sección del formulario de correo de la portada (id «correo»; cuando se ve el 30 % de ella, o el
+//    30 % de la pantalla si es más alta) sale abajo a la izquierda un aviso chico, «Tiene un regalo» con «Ábralo», sin
+//    X. Antes no sale (dueño, 11-dic-2026). Si caería justo encima del campo o del botón de ese formulario, espera a que
+//    la persona baje un poco más. No tapa la página y se queda ahí hasta que la persona lo toca. Se sacude al llegar y
+//    otra vez a los 9 segundos.
 // 2. Al tocarlo, la tapa de la caja sale volando y crece la tarjeta: «Su regalo de Diluvium», la pantalla animada con
 //    las lluvias de su estado, las guías y las ofertas (Vitrina.tsx), «Deje su correo y se lo mandamos gratis», el
 //    campo y el botón. La tarjeta sí lleva X y también se cierra con Esc.
-// Reglas de siempre (docs/cro.md › S9): sale una sola vez por persona (se guarda en el navegador), nunca si ya dejó su
-// correo, ni si el formulario de la portada (id «correo») está a la vista, ni en «?mapa» ni dentro del editor. En el
-// celular nunca tapa la página (Google castiga las ventanas que tapan todo).
+// En la página publicada (docs/cro.md › S9): sale una sola vez por persona (se guarda en el navegador), nunca si ya
+// dejó su correo, ni dentro de otra página. En el celular nunca tapa la página (Google castiga las ventanas que tapan
+// todo). Con «?mapa» nunca sale.
 //
-// Solo en esta Mac (para revisarla): «?regalo» la saca aunque ya haya salido, «?regalo=abierto» la abre de una vez,
-// «?estado=OAX» (o «ninguno») elige el estado, «?lluvia=no» enseña el ejemplo sin lluvia y «?lluvia=temporada» enseña
-// lo que ve el público mientras no esté conectado el pronóstico (la temporada de lluvias, sin números de ejemplo).
+// Solo en esta Mac (npm run dev, para revisarla): sale cada vez que se llega al formulario, sin guardar nada en el
+// navegador, y también en la vista del editor. «?publico» la hace portarse como en la página publicada, «?regalo» la
+// saca de una vez sin bajar, «?regalo=abierto» la abre de una vez, «?estado=OAX» (o «ninguno») elige el estado,
+// las lluvias salen del pronóstico real de Conagua como en la página; «?lluvia=si», «manana» o «no» enseñan números de ejemplo
+// y «?lluvia=temporada» la temporada de lluvias (lo que ve quien no da su estado o si el pronóstico no contesta). «?conexion=MX,NLE,Monterrey» y
+// «?zona=America/Monterrey» (o «ninguna») hacen como si la persona estuviera en otro lugar.
 
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import "./regalo.css";
 import { FormularioCorreo, marcarVista, yaVista, type ClasesCorreo, type TextosCorreo } from "../CorreoCDCliente";
 import { CajaRegalo } from "./dibujos";
-import { claveEstado, estadoDe, resolverEstado, type ClaveEstado, type DatosConexion } from "./estados";
-import { Vitrina, type EstiloVitrina } from "./Vitrina";
+import { ListaEstados } from "./ListaEstados";
+import { ciudadDelEstado, claveEstado, estadoDe, resolverEstado, type ClaveEstado, type DatosConexion } from "./estados";
+import { Vitrina, type EstiloVitrina, type ModoLluvia } from "./Vitrina";
 
 export type TemaRegalo = "a" | "b" | "c";
 
@@ -41,10 +47,17 @@ export type TextosRegalo = {
   cerrar: string;
 };
 
-/** Se guarda en el navegador el estado que la persona eligió en «¿No es su estado? Cámbielo». */
+/** Se guarda en el navegador el estado que la persona eligió en «¿En qué estado vive? Elíjalo». */
 const CLAVE_ESTADO = "diluvium-estado";
 
 const ABAJO = "bottom-[calc(12px+var(--abajo))] md:bottom-[calc(24px+var(--abajo))]";
+
+/** Cómo sale la parte de las lluvias: en la página, el pronóstico de Conagua; en esta Mac, «?lluvia=temporada», «si» o
+ *  «no» enseñan la temporada o números de ejemplo. */
+function modoLluvia(ejemplos: boolean): ModoLluvia {
+  const v = ejemplos ? new URLSearchParams(location.search).get("lluvia") : null;
+  return v === "temporada" || v === "si" || v === "manana" || v === "no" ? v : "real";
+}
 
 /** El formulario con el aspecto de la ventana (regalo.css). El texto de baja y privacidad sale al dejar el correo. */
 const CLASES: ClasesCorreo = {
@@ -80,12 +93,35 @@ function zonaHoraria(): string | undefined {
   }
 }
 
-/** Saca el aviso al pasar la primera pantalla. Regresa si está a la vista, si va saliendo y cómo cerrarlo. */
-function useAparecer(ejemplos: boolean, alAparecer: () => void) {
+/** ¿Ya se ve una buena parte (30 %) de la sección del formulario de correo («correo»)? Si la sección es más alta que la
+ *  pantalla, cuenta el 30 % de la pantalla. */
+function formularioALaVista(): boolean {
+  const f = document.getElementById("correo")?.getBoundingClientRect();
+  if (!f || f.height <= 0) return false;
+  const visto = Math.min(f.bottom, innerHeight) - Math.max(f.top, 0);
+  return visto >= 0.3 * Math.min(f.height, innerHeight);
+}
+
+/** ¿Quedaría el aviso encima del campo o del botón del formulario de la portada? (En B, en el celular, sube sobre la
+ *  barra de WhatsApp y caía justo sobre «Avísenme».) Entonces se espera a que la persona baje un poco más. */
+function tapariaElFormulario(abajo: number): boolean {
+  const compu = innerWidth >= 768;
+  const orilla = compu ? 24 : 12;
+  const zona = { izq: orilla, der: orilla + 250, abajo: innerHeight - orilla, arriba: innerHeight - orilla - (compu ? 0 : abajo) - 76 };
+  return [...document.querySelectorAll("#correo input:not([type=hidden]), #correo button, #correo select, #correo textarea")].some((e) => {
+    const r = e.getBoundingClientRect();
+    return r.width > 0 && r.left < zona.der && r.right > zona.izq && r.top < zona.abajo && r.bottom > zona.arriba;
+  });
+}
+
+/** Saca el aviso al llegar al formulario de correo de la portada. Regresa si está a la vista, si va saliendo y cómo
+ *  cerrarlo. */
+function useAparecer(ejemplos: boolean, abajo: number, alAparecer: () => void) {
   const [abierta, setAbierta] = useState(false);
   const [saliendo, setSaliendo] = useState(false);
   const [deUna, setDeUna] = useState(false);
   const aparecer = useRef(alAparecer);
+  const sigueAbierta = useRef(false);
   useEffect(() => {
     aparecer.current = alAparecer;
   });
@@ -95,34 +131,58 @@ function useAparecer(ejemplos: boolean, alAparecer: () => void) {
     // Solo en esta Mac: «?regalo» la saca aunque ya haya salido, sin bajar y sin guardar nada.
     if (ejemplos && q.has("regalo")) {
       const t = window.setTimeout(() => {
+        sigueAbierta.current = true;
         aparecer.current();
         setDeUna(q.get("regalo") === "abierto");
         setAbierta(true);
       }, 600);
       return () => window.clearTimeout(t);
     }
-    if (yaVista()) return;
-    // En el mapa de la página y dentro del editor no sale: estorbaría para pedir cambios.
-    if (q.has("mapa") || window.self !== window.top) return;
-    let hecho = false;
+    // En el mapa de la página nunca sale: estorbaría para pedir cambios.
+    if (q.has("mapa")) return;
+    // En la página publicada sale una sola vez por persona y nunca dentro de otra página. En esta Mac sale cada vez que
+    // se llega al formulario, sin guardar nada, y también en la vista del editor, para revisarla cuando sea
+    // («?publico» la hace portarse como en la página publicada).
+    const recordar = !ejemplos || q.has("publico");
+    if (recordar && (yaVista() || window.self !== window.top)) return;
+    // Para volver a salir (solo en esta Mac), el formulario tiene que dejar de verse y la persona volver a llegar.
+    let fuera = true;
+    let cuadro = 0;
     const revisar = () => {
-      if (hecho || yaVista() || scrollY <= innerHeight * 0.9) return;
-      // Si el formulario de la portada está a la vista, la ventana sobra: se espera a que siga bajando o subiendo.
-      const f = document.getElementById("correo")?.getBoundingClientRect();
-      if (f && f.top < innerHeight && f.bottom > 0) return;
-      hecho = true;
-      marcarVista();
-      aparecer.current();
-      setAbierta(true);
-      window.removeEventListener("scroll", revisar);
+      cancelAnimationFrame(cuadro);
+      cuadro = requestAnimationFrame(() => {
+        const aLaVista = formularioALaVista();
+        if (!aLaVista) {
+          fuera = true;
+          return;
+        }
+        if (!fuera || sigueAbierta.current || (recordar && yaVista()) || tapariaElFormulario(abajo)) return;
+        fuera = false;
+        sigueAbierta.current = true;
+        if (recordar) marcarVista();
+        aparecer.current();
+        setDeUna(false);
+        setAbierta(true);
+        if (recordar) {
+          window.removeEventListener("scroll", revisar);
+          window.removeEventListener("resize", revisar);
+        }
+      });
     };
+    revisar();
     window.addEventListener("scroll", revisar, { passive: true });
-    return () => window.removeEventListener("scroll", revisar);
-  }, [ejemplos]);
+    window.addEventListener("resize", revisar, { passive: true });
+    return () => {
+      cancelAnimationFrame(cuadro);
+      window.removeEventListener("scroll", revisar);
+      window.removeEventListener("resize", revisar);
+    };
+  }, [ejemplos, abajo]);
 
   const cerrar = useCallback(() => {
     setSaliendo(true);
     window.setTimeout(() => {
+      sigueAbierta.current = false;
       setAbierta(false);
       setSaliendo(false);
     }, 280);
@@ -131,35 +191,48 @@ function useAparecer(ejemplos: boolean, alAparecer: () => void) {
   return { abierta, saliendo, cerrar, deUna };
 }
 
-/** El estado de quien visita (estados.ts): el que eligió, o la conexión con la zona horaria. Se pide al salir el aviso,
- *  para que ya esté al abrir la tarjeta; mientras llega, la pantalla dice «México». */
+/** El estado de quien visita (estados.ts): el que eligió, o la conexión con la zona horaria; y su ciudad, solo si la
+ *  conexión la da y es del mismo estado. Se pide al salir el aviso, para que ya esté al abrir la tarjeta; mientras
+ *  llega, la pantalla dice «México». En esta Mac la conexión es la de prueba (Los Mochis, ubicacion/route.ts). */
 function useEstado(activo: boolean, ejemplos: boolean) {
-  const [estado, setEstado] = useState<ClaveEstado | null>(null);
+  const [lugar, setLugar] = useState<{ estado: ClaveEstado | null; ciudad: string | null }>({ estado: null, ciudad: null });
+  const conexion = useRef<DatosConexion | null>(null);
   useEffect(() => {
     if (!activo) return;
     let vivo = true;
     const q = new URLSearchParams(location.search);
-    const buscar = async (): Promise<ClaveEstado | null> => {
-      if (ejemplos && q.has("estado")) return claveEstado(q.get("estado"));
-      const elegido = leerEstado();
-      if (elegido) return elegido;
-      const conexion = await fetch("/ubicacion", { cache: "no-store" })
-        .then((r) => (r.ok ? (r.json() as Promise<DatosConexion>) : null))
-        .catch(() => null);
-      return resolverEstado(conexion, zonaHoraria());
+    const ciudadDe = (clave: ClaveEstado | null) => (clave && claveEstado(conexion.current?.region) === clave ? ciudadDelEstado(conexion.current?.ciudad, clave) : null);
+    const buscar = async () => {
+      if (ejemplos && q.has("estado")) return { estado: claveEstado(q.get("estado")), ciudad: null };
+      // Solo en esta Mac, para ver otros lugares, «?conexion=MX,NLE,Monterrey»
+      // o «ninguna» hace como si Cloudflare diera eso, y «?zona=America/Monterrey» o «ninguna» cambia la zona horaria.
+      const simulada = ejemplos && (q.has("conexion") || q.has("zona"));
+      if (simulada && q.has("conexion")) {
+        const [pais = null, region = null, ciudad = null] = (q.get("conexion") ?? "").split(",").map((t) => t.trim() || null);
+        conexion.current = pais && pais !== "ninguna" ? { pais, region, ciudad } : null;
+      } else {
+        conexion.current = await fetch("/ubicacion", { cache: "no-store" })
+          .then((r) => (r.ok ? (r.json() as Promise<DatosConexion>) : null))
+          .catch(() => null);
+      }
+      const zona = simulada && q.has("zona") ? (q.get("zona") === "ninguna" ? undefined : (q.get("zona") ?? undefined)) : conexion.current?.prueba ? "America/Mazatlan" : zonaHoraria();
+      const elegido = simulada ? null : leerEstado();
+      const clave = elegido ?? resolverEstado(conexion.current, zona);
+      return { estado: clave, ciudad: ciudadDe(clave) };
     };
-    buscar().then((clave) => {
-      if (vivo) setEstado(clave);
+    buscar().then((l) => {
+      if (vivo) setLugar(l);
     });
     return () => {
       vivo = false;
     };
   }, [activo, ejemplos]);
   const elegir = useCallback((clave: ClaveEstado) => {
-    setEstado(clave);
+    const c = conexion.current;
+    setLugar({ estado: clave, ciudad: c && claveEstado(c.region) === clave ? ciudadDelEstado(c.ciudad, clave) : null });
     guardarEstado(clave);
   }, []);
-  return { estado, elegir };
+  return { ...lugar, elegir };
 }
 
 /** Cuánto subir lo de abajo: lo que pide la versión solo mientras su botón fijo de WhatsApp («-barra», en B) está a la
@@ -195,19 +268,6 @@ function useBotonFijo(alto: number, activo: boolean) {
     };
   }, [alto, activo]);
   return abajo;
-}
-
-/** Mientras el formulario de correo de la portada está a la vista, el aviso chico se esconde. */
-function useFormularioVisible(activo: boolean) {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const f = document.getElementById("correo");
-    if (!activo || !f) return;
-    const o = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.2 });
-    o.observe(f);
-    return () => o.disconnect();
-  }, [activo]);
-  return visible;
 }
 
 /** «Su regalo de Diluvium» con la palabra «regalo» en el color de la versión. */
@@ -266,6 +326,9 @@ export function VentanaRegalo({
   const [letras, setLetras] = useState<CSSProperties>({});
   const [etapa, setEtapa] = useState<"cerrado" | "abriendo" | "abierto">("cerrado");
   const [sacudida, setSacudida] = useState(0);
+  const [lista, setLista] = useState(false);
+  /** Ya dejó su correo: se quita «Deje su correo y se lo mandamos gratis» (dueño 11-dic). */
+  const [enviado, setEnviado] = useState(false);
 
   // La ventana va en <body>, fuera de la versión: se lleva sus letras (--font-titulo y --font-texto).
   const tomarLetras = useCallback(() => {
@@ -278,10 +341,17 @@ export function VentanaRegalo({
     });
   }, []);
 
-  const { abierta, saliendo, cerrar, deUna } = useAparecer(ejemplos, tomarLetras);
-  const { estado, elegir } = useEstado(abierta, ejemplos);
+  // Cada vez que sale (en esta Mac puede salir varias veces) empieza como aviso, con sus letras al día.
+  const alAparecer = useCallback(() => {
+    tomarLetras();
+    setEtapa("cerrado");
+    setSacudida(0);
+    setLista(false);
+  }, [tomarLetras]);
+
+  const { abierta, saliendo, cerrar, deUna } = useAparecer(ejemplos, abajo, alAparecer);
+  const { estado, ciudad, elegir } = useEstado(abierta, ejemplos);
   const subir = useBotonFijo(abajo, abierta);
-  const formularioVisible = useFormularioVisible(abierta && etapa === "cerrado");
   const abiertaYa = etapa === "abierto" || deUna;
 
   useEffect(() => {
@@ -296,11 +366,20 @@ export function VentanaRegalo({
     // La tarjeta toma el foco (sin mover la página ni abrir el teclado) y se cierra con Esc.
     tarjeta.current?.focus({ preventScroll: true });
     const tecla = (e: KeyboardEvent) => {
-      if (e.key === "Escape") cerrar();
+      if (e.key === "Escape" && !e.defaultPrevented) cerrar();
     };
     window.addEventListener("keydown", tecla);
     return () => window.removeEventListener("keydown", tecla);
   }, [abierta, abiertaYa, cerrar]);
+
+  const abrirLista = () => {
+    if (tarjeta.current) tarjeta.current.scrollTop = 0;
+    setLista(true);
+  };
+  const cerrarLista = () => {
+    setLista(false);
+    tarjeta.current?.focus({ preventScroll: true });
+  };
 
   const abrirla = () => {
     setEtapa("abriendo");
@@ -312,7 +391,7 @@ export function VentanaRegalo({
       ? createPortal(
           <div data-tema={tema} className="regalo pointer-events-none fixed inset-0 z-[90]" style={{ ["--abajo" as string]: `${subir}px`, ...letras }}>
             {!abiertaYa ? (
-              <div data-tapado={formularioVisible} inert={formularioVisible} className={`r-aviso absolute left-3 ${ABAJO} md:left-6`}>
+              <div className={`r-aviso absolute left-3 ${ABAJO} md:left-6`}>
                 <div className={`r2-entra ${saliendo ? "r-sale" : ""} pointer-events-auto rounded-full border border-(--r-linea) bg-white p-1.5 shadow-[0_14px_30px_-12px_rgba(6,24,47,0.5)]`}>
                   <button type="button" onClick={abrirla} aria-haspopup="dialog" className="flex min-h-[56px] cursor-pointer items-center gap-2.5 rounded-full pr-4 text-left">
                     <span key={sacudida} className={`${sacudida ? "r2-sacude-otra" : "r2-sacude"} ${etapa === "abriendo" ? "r-tapa-sale" : ""} flex size-14 items-center justify-center rounded-full bg-(--r-claro)`}>
@@ -331,7 +410,7 @@ export function VentanaRegalo({
                 role="dialog"
                 aria-labelledby={`${id}-titulo`}
                 tabIndex={-1}
-                className={`r2-crece ${saliendo ? "r-sale" : ""} r-claro r-borde r-redondo r-sombra pointer-events-auto absolute inset-x-3 ${ABAJO} max-h-[calc(100svh-24px-var(--abajo))] overflow-x-hidden overflow-y-auto overscroll-contain outline-none md:inset-x-auto md:left-6 md:w-[440px]`}
+                className={`r2-crece ${saliendo ? "r-sale" : ""} r-claro r-borde r-redondo r-sombra pointer-events-auto absolute inset-x-3 ${ABAJO} max-h-[calc(100svh-24px-var(--abajo))] overflow-x-hidden ${lista ? "overflow-y-hidden" : "overflow-y-auto"} overscroll-contain outline-none md:inset-x-auto md:left-6 md:w-[440px]`}
               >
                 <Adorno />
                 <button type="button" onClick={cerrar} aria-label={textos.cerrar} className="r-cerrar absolute top-2 right-2 z-[3]">
@@ -339,7 +418,17 @@ export function VentanaRegalo({
                     <path d="M6 6l12 12M18 6L6 18" />
                   </svg>
                 </button>
-                <div className="relative z-[1] p-3.5 pb-4 md:p-5 md:pb-7">
+                {lista && (
+                  <ListaEstados
+                    elegido={estado}
+                    alCerrar={cerrarLista}
+                    alElegir={(clave) => {
+                      elegir(clave);
+                      cerrarLista();
+                    }}
+                  />
+                )}
+                <div inert={lista} className="relative z-[1] p-3.5 pb-4 md:p-5 md:pb-7">
                   <div className="flex items-center gap-2.5 pr-11 md:gap-3 md:pr-12">
                     <span className="r-tapa-abierta flex size-11 shrink-0 items-center justify-center rounded-full bg-(--r-claro) md:size-14">
                       <CajaRegalo className="size-9 overflow-visible md:size-12" />
@@ -352,14 +441,16 @@ export function VentanaRegalo({
                     <Vitrina
                       estilo={vitrina}
                       estado={estadoDe(estado)}
-                      ejemplos={ejemplos && new URLSearchParams(location.search).get("lluvia") !== "temporada"}
-                      conLluvia={!(ejemplos && new URLSearchParams(location.search).get("lluvia") === "no")}
-                      alElegir={elegir}
+                      ciudad={ciudad}
+                      pausada={lista}
+                      alPedirLista={abrirLista}
+                      lluvia={modoLluvia(ejemplos)}
                     />
                   </div>
-                  <p className="m-0 mt-2.5 text-[17px] leading-snug font-semibold md:mt-3 md:text-[18px]">{textos.texto}</p>
-                  <div className="mt-2 md:mt-2.5">
-                    <FormularioCorreo origen="ventana" textos={textosFormulario} clases={CLASES} prueba={prueba} notaAlEnviar />
+                  {!enviado && <p className="m-0 mt-2.5 text-[17px] leading-snug font-semibold md:mt-3 md:text-[18px]">{textos.texto}</p>}
+                  <div className={enviado ? "mt-3 md:mt-3.5" : "mt-2 md:mt-2.5"}>
+                    {/* Sin el texto chico de darse de baja y privacidad, tampoco en el «¡Gracias!» (dueño 11-dic). */}
+                    <FormularioCorreo origen="ventana" textos={textosFormulario} clases={CLASES} prueba={prueba} sinNota alEnviar={() => setEnviado(true)} />
                   </div>
                 </div>
               </section>

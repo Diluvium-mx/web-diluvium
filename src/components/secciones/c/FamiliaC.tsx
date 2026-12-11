@@ -53,7 +53,7 @@ export function FamiliaC({ seccion }: PropsSeccion) {
                       </span>
                     )}
                     <span className="mt-2 block text-[17px] font-semibold text-(--c-tinta) underline decoration-boton decoration-[3px] underline-offset-4 md:mt-auto md:pt-2">
-                      {texto(ba, "button_text") ? textoVersion(ba, "button_text") : tx(a, "button_text", "Ver producto")} →
+                      {texto(ba, "button_text") ? textoVersion(ba, "button_text") : tx(a, "button_text", "Comprar")}
                     </span>
                   </span>
                 </a>

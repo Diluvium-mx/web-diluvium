@@ -122,7 +122,7 @@ export function TamanoD({ seccion, producto }: PropsSeccion) {
               paraEntradas: tx(a, "range_text", "Es para entradas de {desde} a {hasta} cm."),
               elegir: tx(a, "choose_button", "Elegir la {nombre}"),
               masAncha: tx(a, "wider_text", "Su entrada mide más de {hasta} cm. Se la hacemos a la medida."),
-              masAnchaBoton: tx(a, "wider_button", "Ver la hecha a la medida"),
+              masAnchaBoton: tx(a, "wider_button", "Pedirla a la medida"),
               masAngosta: tx(a, "narrow_text", "Su entrada mide menos de {desde} cm. Escríbanos y le ayudamos."),
               whatsapp: tx(a, "whatsapp_text", "Preguntar por WhatsApp"),
               agotado: tx(a, "sold_out", "Ese tamaño está agotado. Escríbanos y le avisamos cuándo llega."),

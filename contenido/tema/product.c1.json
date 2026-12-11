@@ -40,10 +40,10 @@
     "fit_detail": "De {medidas}.",
     "wider_result": "Su entrada necesita una compuerta hecha a su medida",
     "wider_detail": "Su entrada es más ancha que los tamaños estándar.",
-    "wider_link_text": "Ver la hecha a la medida",
+    "wider_link_text": "Pedirla a la medida",
     "mini_text": "Para su entrada, la Mini Compuerta",
     "mini_detail": "Su entrada es más angosta que la estándar. La Mini mide 30 cm de alto.",
-    "mini_link_text": "Ver la Mini Compuerta",
+    "mini_link_text": "Elegir la Mini Compuerta",
     "narrower_text": "¿Su entrada mide {cm} cm?",
     "narrower_detail": "Es más angosta que nuestra compuerta más chica.",
     "narrower_link_text": "Revisar mi caso por WhatsApp",
@@ -139,6 +139,81 @@
      "ajustes": {
       "icon": "pago",
       "text": "Pago seguro con tarjeta o PayPal"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_resenas",
+   "tipo": "e-resenas",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Lo que dicen quienes ==ya la tienen==",
+    "summary_text": "Más de 2,000 compuertas vendidas",
+    "min_stars": 1,
+    "all_text": "Todas",
+    "more_button": "Ver más reseñas",
+    "read_more_text": "Ver más",
+    "viewer_title": "Reseña {n}",
+    "prev_button": "Anterior",
+    "next_button": "Siguiente",
+    "close_text": "Cerrar"
+   },
+   "bloques": [
+    {
+     "id": "tema_1",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Fácil de colocar",
+      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
+     }
+    },
+    {
+     "id": "tema_2",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buena calidad",
+      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
+     }
+    },
+    {
+     "id": "tema_3",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Llegó rápido",
+      "words": "llego, envio, entrega, rapido"
+     }
+    },
+    {
+     "id": "tema_4",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Tranquilidad",
+      "words": "tranquil, paz, duerm, dormir, preocup"
+     }
+    },
+    {
+     "id": "tema_5",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "No pasa el agua",
+      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
+     }
+    },
+    {
+     "id": "tema_6",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buen servicio",
+      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
+     }
+    },
+    {
+     "id": "hidden_1",
+     "tipo": "hidden_review",
+     "ajustes": {
+      "name": "Guadalupe",
+      "text": "Mi puerta mide 3.90, no me funciona"
      }
     }
    ]
@@ -298,81 +373,6 @@
      "tipo": "step",
      "ajustes": {
       "heading": "Gire el gato hasta que quede firme"
-     }
-    }
-   ]
-  },
-  {
-   "id": "e_resenas",
-   "tipo": "e-resenas",
-   "ajustes": {
-    "fondo": "blanco",
-    "heading": "Lo que dicen quienes ==ya la tienen==",
-    "summary_text": "+2,000 compuertas vendidas",
-    "min_stars": 1,
-    "all_text": "Todas",
-    "more_button": "Ver 10 reseñas más",
-    "read_more_text": "Ver más",
-    "viewer_title": "Reseña {n}",
-    "prev_button": "Anterior",
-    "next_button": "Siguiente",
-    "close_text": "Cerrar"
-   },
-   "bloques": [
-    {
-     "id": "tema_1",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Fácil de colocar",
-      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
-     }
-    },
-    {
-     "id": "tema_2",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Buena calidad",
-      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
-     }
-    },
-    {
-     "id": "tema_3",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Llegó rápido",
-      "words": "llego, envio, entrega, rapido"
-     }
-    },
-    {
-     "id": "tema_4",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Tranquilidad",
-      "words": "tranquil, paz, duerm, dormir, preocup"
-     }
-    },
-    {
-     "id": "tema_5",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "No pasa el agua",
-      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
-     }
-    },
-    {
-     "id": "tema_6",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Buen servicio",
-      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
-     }
-    },
-    {
-     "id": "hidden_1",
-     "tipo": "hidden_review",
-     "ajustes": {
-      "name": "Guadalupe",
-      "text": "Mi puerta mide 3.90, no me funciona"
      }
     }
    ]
@@ -606,33 +606,16 @@
       "heading": "¿Puedo recogerla en su oficina?",
       "description": "<p>Sí, las compuertas estándar las puede recoger en nuestra oficina de Los Mochis en este horario.</p><p>Lunes a viernes de 9:00 AM a 6:00 PM<br>Sábado de 9:00 AM a 1:00 PM</p><p>Escríbanos para tenerla lista.</p>"
      }
+    },
+    {
+     "id": "question_envio",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Cuándo me llega?",
+      "description": "<p>Llega en 3 a 5 días hábiles a cualquier parte de México y el envío es gratis. En zonas extendidas puede tardar un poco más.</p>"
+     }
     }
    ]
-  },
-  {
-   "id": "e_despues",
-   "tipo": "e-despues",
-   "ajustes": {
-    "fondo": "gris",
-    "heading": "El agua también puede salir por ==la coladera==",
-    "video": "/media/videos/70f9873d92ad4624a0afd21a1e295751.HD-720p-1.6Mbps-46623892.mp4",
-    "video_alt": "Video de cómo se coloca el tapón inflable en una coladera",
-    "sound_hint": "Toque para oír",
-    "producto": "tapon-inflable-anti-inundaciones",
-    "image": "/media/arcads/aprobadas/recorte-tapon.png",
-    "alt": "Tapón inflable para coladera",
-    "card_heading": "Tapón inflable para coladera",
-    "text": "Cuando el drenaje se satura, el agua sale por las coladeras del patio o del baño. El tapón se mete en la tubería y, al inflarlo, la cierra.",
-    "from_text": "Desde",
-    "button_text": "Ver el tapón",
-    "show_bundle": false,
-    "bundle_heading": "Compuerta y tapón juntos",
-    "bundle_text": "Proteja la puerta y la coladera con un solo pedido.",
-    "bundle_price": "",
-    "bundle_link": "",
-    "bundle_button": "Quiero el paquete"
-   },
-   "bloques": []
   },
   {
    "id": "e_cierre_producto",

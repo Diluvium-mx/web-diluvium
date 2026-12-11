@@ -45,7 +45,7 @@ export function FamiliaE({ seccion }: PropsSeccion) {
                         </span>
                       )}
                       <span className="mt-2 flex min-h-11 items-center justify-center rounded-lg bg-[#0b2545] px-3 text-center text-[16px] font-semibold text-white">
-                        {rellenarE(texto(b.ajustes, "button_text")) || tx(a, "button_text", "Ver producto")}
+                        {rellenarE(texto(b.ajustes, "button_text")) || tx(a, "button_text", "Comprar")}
                       </span>
                     </span>
                   </span>

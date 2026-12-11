@@ -1,17 +1,19 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type ChangeEvent, type PointerEvent as EventoPuntero, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent as EventoPuntero, type ReactNode } from "react";
 import { CajaRegalo, Clima, Icono } from "./dibujos";
-import { ESTADOS, claveEstado, type ClaveEstado, type Estado, type Mar } from "./estados";
+import type { Estado, Mar } from "./estados";
 
 // La pantalla animada de la ventana del regalo (dueño, 10-dic-2026), entre «Su regalo de Diluvium» y «Deje su correo
 // y se lo mandamos gratis». Tres partes, una tras otra:
-//   1. Las lluvias en el estado de quien visita. Con el pronóstico conectado (paso 3, Servicio Meteorológico Nacional)
-//      serán las lluvias de las próximas horas; mientras tanto, la temporada de lluvias y ciclones de su estado (o de
-//      México si no se sabe dónde está), con cuánto falta. Números de lluvia inventados nunca: los de ejemplo solo se
-//      ven en esta Mac («ejemplos»). Abajo, «¿No es su estado? Cámbielo» abre la lista de los 32 estados.
-//   2. Las 5 guías en PDF en fila, con el título y el tema de cada una.
-//   3. Las ofertas de los próximos días festivos.
+//   1. Las lluvias en la ciudad o el estado de quien visita: hoy, mañana y pasado, del pronóstico por municipio del
+//      Servicio Meteorológico Nacional de Conagua (app/(sitio)/pronostico/route.ts; dueño 11-dic). Si no se sabe su
+//      estado, o el pronóstico no contesta, la temporada de lluvias y ciclones de su estado (o de México), con cuánto
+//      falta. Números de lluvia inventados nunca: los de ejemplo solo se ven en esta Mac con «?lluvia=si» o «no». Solo
+//      si no se supo dónde vive sale «¿En qué estado vive? Elíjalo», que abre la lista de los 32 estados con el diseño
+//      de la versión (ListaEstados.tsx; dueño 11-dic).
+//   2. Las guías gratuitas en fila, cada una con su portada en chico. Se tocan para verlas (dueño 11-dic).
+//   3. Las ofertas de temporada, sin fechas ni cuenta regresiva (dueño 11-dic).
 // Dos maneras de moverla: «historias» (A: rayitas arriba como los estados de WhatsApp, se toca a la derecha o a la
 // izquierda para avanzar o regresar) y «cajas» (B y C: tres cajitas de regalo a la izquierda que se abren).
 // Se detiene con el ratón encima, mientras la lista de estados está abierta y si la persona pidió menos movimiento.
@@ -20,50 +22,68 @@ export type EstiloVitrina = "historias" | "cajas";
 
 /* ───────────── Datos ───────────── */
 
-const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+const DIAS_LARGOS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 const DIAS_CORTOS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
-const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 const DIA_MS = 86_400_000;
 
-/** Las guías en PDF que se prometen. Hay que escribirlas antes de publicar la página. */
+/** Las guías gratuitas que se prometen (PDF). Hay que escribirlas antes de publicar la página. Su portada es
+ *  public/media/regalo/guia-<número>.webp. */
 const GUIAS = [
-  { titulo: "Antes de que llueva", tema: "Cómo preparar su casa y su entrada", icono: "casa" },
-  { titulo: "Durante la inundación", tema: "Qué hacer paso a paso", icono: "agua" },
-  { titulo: "Después del agua", tema: "Cómo limpiar y revisar sin riesgos", icono: "limpia" },
-  { titulo: "Mochila de emergencia", tema: "Qué llevar si tiene que salir", icono: "mochila" },
-  { titulo: "Coladeras y desagües", tema: "Cómo revisarlos para que no se tapen", icono: "coladera" },
+  { titulo: "Antes de que llueva", tema: "Cómo preparar su casa y su entrada" },
+  { titulo: "Durante la inundación", tema: "Qué hacer paso a paso" },
+  { titulo: "Después del agua", tema: "Cómo limpiar y revisar sin riesgos" },
+  { titulo: "Mochila de emergencia", tema: "Qué llevar si tiene que salir" },
+  { titulo: "Coladeras y desagües", tema: "Cómo revisarlos para que no se tapen" },
 ] as const;
 
 const mismoDia = (a: Date, b: Date) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 const soloDia = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-
-function horaCorta(d: Date) {
-  const h = d.getHours();
-  return `${h % 12 === 0 ? 12 : h % 12} ${h < 12 ? "AM" : "PM"}`;
-}
 
 function diaCorto(d: Date, ahora: Date) {
   if (mismoDia(d, ahora)) return "Hoy";
   return mismoDia(d, new Date(ahora.getTime() + DIA_MS)) ? "Mañana" : DIAS_CORTOS[d.getDay()];
 }
 
-const fechaDeHoy = (ahora: Date) => `Hoy ${DIAS[ahora.getDay()]} ${ahora.getDate()} de ${MESES[ahora.getMonth()]}`;
 
-type Recuadro = { dia: string; hora: string; prob: number };
+/** Un día del pronóstico: probabilidad de lluvia (0 a 100) y cómo estará el cielo. */
+export type DiaLluvia = { fecha: Date; prob: number; cielo: string };
 
-/** Solo en esta Mac: tres recuadros de ejemplo desde la próxima hora, cada tres horas, fijos por estado. En la página
- *  publicada saldrán del pronóstico por municipio del Servicio Meteorológico Nacional (paso 3). */
-function pronosticoDeEjemplo(nombre: string, conLluvia: boolean, ahora: Date): Recuadro[] {
+/** Cómo sale la parte de las lluvias. «real» es la de la página; las otras tres son atajos de esta Mac. */
+export type ModoLluvia = "real" | "temporada" | "si" | "manana" | "no";
+
+/** Solo en esta Mac («?lluvia=si», «manana» o «no»): tres días de ejemplo, fijos por estado. */
+function pronosticoDeEjemplo(nombre: string, modo: "si" | "manana" | "no", ahora: Date): DiaLluvia[] {
   const semilla = [...nombre].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 997, 7);
-  const base = new Date(ahora);
-  base.setMinutes(0, 0, 0);
-  base.setHours(base.getHours() + 1);
-  return [0, 3, 6].map((mas, i) => {
-    const h = new Date(base.getTime() + mas * 3_600_000);
+  return [0, 1, 2].map((mas, i) => {
     const ruido = (semilla + i * 37) % 10;
-    const crudo = conLluvia ? [70, 85, 55][i] + ruido - 5 : [10, 5, 0][i] + (ruido % 6);
-    return { dia: diaCorto(h, ahora), hora: horaCorta(h), prob: Math.max(0, Math.min(95, Math.round(crudo / 5) * 5)) };
+    const crudo = modo === "si" ? [70, 85, 55][i] + ruido - 5 : modo === "manana" ? [10, 75, 60][i] + (ruido % 6) : [10, 5, 0][i] + (ruido % 6);
+    const prob = Math.max(0, Math.min(95, Math.round(crudo / 5) * 5));
+    return { fecha: new Date(soloDia(ahora).getTime() + mas * DIA_MS), prob, cielo: prob >= 30 ? "Lluvia" : "Despejado" };
   });
+}
+
+/** El pronóstico de Conagua para su municipio. null mientras llega o si no contesta (entonces sale la temporada).
+ *  «exacto» es false cuando no se encontró el municipio de su ciudad y se usó el de la ciudad grande de su estado. */
+function usePronostico(estado: Estado | null, ciudad: string | null, modo: ModoLluvia, ahora: Date): { dias: DiaLluvia[] | null; exacto: boolean } {
+  const [real, setReal] = useState<{ dias: DiaLluvia[]; exacto: boolean } | null>(null);
+  const clave = estado?.clave ?? null;
+  useEffect(() => {
+    if (!clave || modo !== "real") return;
+    const control = new AbortController();
+    const q = new URLSearchParams({ estado: clave });
+    if (ciudad) q.set("ciudad", ciudad);
+    fetch(`/pronostico?${q}`, { signal: control.signal })
+      .then((r) => (r.ok ? (r.json() as Promise<{ dias?: { fecha: string; prob: number; cielo: string }[]; exacto?: boolean }>) : null))
+      .then((j) => {
+        if (!j?.dias || j.dias.length < 3) return;
+        setReal({ dias: j.dias.slice(0, 3).map((x) => ({ fecha: new Date(`${x.fecha}T12:00:00`), prob: x.prob, cielo: x.cielo })), exacto: j.exacto !== false });
+      })
+      .catch(() => {});
+    return () => control.abort();
+  }, [clave, ciudad, modo]);
+  if (!estado || modo === "temporada") return { dias: null, exacto: true };
+  if (modo !== "real") return { dias: pronosticoDeEjemplo(estado.nombre, modo, ahora), exacto: true };
+  return real ?? { dias: null, exacto: true };
 }
 
 type Temporada = { pacifico: boolean; atlantico: boolean; grande: string; chico: string };
@@ -84,49 +104,17 @@ function temporada(ahora: Date, mar: Mar | null): Temporada {
   return { pacifico: activa("pacifico"), atlantico: activa("atlantico"), grande, chico: "para las lluvias" };
 }
 
-function tercerDomingo(anio: number, mes: number) {
-  const primero = (7 - new Date(anio, mes, 1).getDay()) % 7;
-  return new Date(anio, mes, 1 + primero + 14);
-}
-
-/** El Buen Fin empieza el viernes antes del tercer lunes de noviembre (aproximado: cambia cada año). */
-function buenFin(anio: number) {
-  const primerLunes = 1 + ((8 - new Date(anio, 10, 1).getDay()) % 7);
-  return new Date(anio, 10, primerLunes + 14 - 3);
-}
-
-type Oferta = { titulo: string; corto: string; dia: string; faltan: number };
-
-/** Las tres ofertas que vienen según la fecha de hoy. Sin porcentajes: solo el día festivo. */
-function proximasOfertas(ahora: Date): Oferta[] {
-  const lista = (a: number) => [
-    { titulo: "Oferta de Reyes", corto: "Reyes", fecha: new Date(a, 0, 6) },
-    { titulo: "Oferta del Día de las Madres", corto: "Día de las Madres", fecha: new Date(a, 4, 10) },
-    { titulo: "Oferta del Día del Padre", corto: "Día del Padre", fecha: tercerDomingo(a, 5) },
-    { titulo: "Oferta de Fiestas Patrias", corto: "Fiestas Patrias", fecha: new Date(a, 8, 16) },
-    { titulo: "Ofertas del Buen Fin", corto: "Buen Fin", fecha: buenFin(a) },
-    { titulo: "Oferta de Navidad", corto: "Navidad", fecha: new Date(a, 11, 25) },
-  ];
-  const hoy = soloDia(ahora);
-  return [...lista(hoy.getFullYear()), ...lista(hoy.getFullYear() + 1)]
-    .filter((o) => o.fecha >= hoy)
-    .slice(0, 3)
-    .map((o) => ({ titulo: o.titulo, corto: o.corto, dia: `${o.fecha.getDate()} de ${MESES[o.fecha.getMonth()]}`, faltan: Math.round((o.fecha.getTime() - hoy.getTime()) / DIA_MS) }));
-}
-
-const textoFaltan = (n: number) => (n === 0 ? "Es hoy" : n === 1 ? "Falta 1 día" : `Faltan ${n} días`);
-
 /* ───────────── Las tres partes ───────────── */
 
 type Datos = {
   estado: Estado | null;
-  /** Números de lluvia de ejemplo (solo en esta Mac, con estado conocido). */
-  ejemplo: boolean;
-  conLluvia: boolean;
+  /** Su ciudad, si la conexión la dio y es de su estado. */
+  ciudad: string | null;
+  /** El pronóstico de su municipio (hoy, mañana y pasado), o null para enseñar la temporada. */
+  dias: DiaLluvia[] | null;
   ahora: Date;
-  ofertas: Oferta[];
-  elegir: (clave: ClaveEstado) => void;
-  detener: (si: boolean) => void;
+  pedirLista: () => void;
+  irAGuia: (k: number) => void;
 };
 
 function Encabezado({ icono, children }: { icono: string; children: ReactNode }) {
@@ -138,64 +126,54 @@ function Encabezado({ icono, children }: { icono: string; children: ReactNode })
   );
 }
 
-/** «¿No es su estado? Cámbielo»: el texto lleva encima la lista del teléfono, invisible, para que al tocarlo se abra la
- *  lista grande de siempre (fácil de usar a cualquier edad). Ocupa poco a la vista y se toca en 44 px de alto. */
-function CambiarEstado({ d }: { d: Datos }) {
-  // Al elegir, la pantalla sigue su paso (el foco se queda en la lista para quien usa el teclado).
-  const cambiar = (e: ChangeEvent<HTMLSelectElement>) => {
-    const clave = claveEstado(e.target.value);
-    if (clave) d.elegir(clave);
-    d.detener(false);
-  };
+/** «¿En qué estado vive? Elíjalo»: sale solo cuando no se supo dónde vive la persona (otro país, red privada o sin
+ *  datos). Abre la lista de los 32 estados con el diseño de la versión (ListaEstados.tsx). Se toca en 44 px de alto. */
+function ElegirEstado({ d }: { d: Datos }) {
   return (
-    <label className="pointer-events-auto relative -my-2.5 flex min-h-11 w-fit max-w-full cursor-pointer items-center gap-1.5 rounded-md text-[16px] leading-tight text-white/85 has-[select:focus-visible]:outline-3 has-[select:focus-visible]:outline-(--r-luz)">
-      <span>{d.estado ? "¿No es su estado?" : "¿En qué estado vive?"}</span>
+    <button
+      type="button"
+      onClick={d.pedirLista}
+      aria-haspopup="dialog"
+      className="pointer-events-auto relative -my-2.5 flex min-h-11 w-fit max-w-full cursor-pointer items-center gap-1.5 rounded-md text-left text-[16px] leading-tight text-white/85"
+    >
+      <span>¿En qué estado vive?</span>
       <span className="inline-flex items-center gap-0.5 font-bold text-(--r-luz) underline underline-offset-4">
-        {d.estado ? "Cámbielo" : "Elíjalo"}
+        Elíjalo
         <Icono nombre="abajo" className="size-4" />
       </span>
-      <select
-        value={d.estado?.clave ?? ""}
-        onChange={cambiar}
-        onFocus={() => d.detener(true)}
-        onBlur={() => d.detener(false)}
-        className="absolute inset-0 w-full cursor-pointer appearance-none text-[16px] opacity-0"
-      >
-        <option value="" disabled>
-          Elija su estado
-        </option>
-        {ESTADOS.map((e) => (
-          <option key={e.clave} value={e.clave}>
-            {e.nombre}
-          </option>
-        ))}
-      </select>
-    </label>
+    </button>
   );
 }
 
-/** Solo en esta Mac: las lluvias de las próximas horas con números de ejemplo (así se verá con el pronóstico). */
-function PanelPronostico({ d, estado }: { d: Datos; estado: Estado }) {
-  const recuadros = pronosticoDeEjemplo(estado.nombre, d.conLluvia, d.ahora);
+const lugarDe = (d: Datos) => d.ciudad ?? d.estado?.nombre ?? "México";
+
+/** El título según el primer día con lluvia (30% o más): «Lluvia hoy en…», «Lluvia mañana en…», «Lluvia el domingo
+ *  en…» o «Sin lluvia cerca en…». Solo el título, sin más texto (dueño 11-dic). */
+function tituloLluvia(dias: DiaLluvia[], lugar: string, ahora: Date) {
+  const k = dias.findIndex((x) => x.prob >= 30);
+  if (k < 0) return `Sin lluvia cerca en ${lugar}`;
+  const dia = diaCorto(dias[k].fecha, ahora);
+  if (dia === "Hoy") return `Lluvia hoy en ${lugar}`;
+  if (dia === "Mañana") return `Lluvia mañana en ${lugar}`;
+  return `Lluvia el ${DIAS_LARGOS[dias[k].fecha.getDay()]} en ${lugar}`;
+}
+
+/** Las lluvias de hoy, mañana y pasado en su municipio, del pronóstico de Conagua. Recuadros grandes que llenan la
+ *  pantalla. */
+function PanelPronostico({ d, dias }: { d: Datos; dias: DiaLluvia[] }) {
   return (
-    <div className="flex flex-col gap-2">
-      <div>
-        <Encabezado icono="lluvia">{d.conLluvia ? `Lluvias próximas en ${estado.nombre}` : `Sin lluvia cerca en ${estado.nombre}`}</Encabezado>
-        <p className="m-0 mt-0.5 text-[16px] leading-snug text-white/80">{d.conLluvia ? fechaDeHoy(d.ahora) : `${fechaDeHoy(d.ahora)}. Le avisamos antes de la próxima`}</p>
-      </div>
-      <div className="grid grid-cols-3 gap-2">
-        {recuadros.map((r, k) => (
-          <div key={k} className="v-recuadro flex flex-col items-center rounded-[10px] bg-white/12 px-1 pt-1.5 pb-2 text-center" style={{ animationDelay: `${k * 90}ms` }}>
-            <span className="text-[16px] leading-tight font-bold">{r.dia}</span>
-            <span className="text-[16px] leading-tight text-white/85">{r.hora}</span>
-            <span className="mt-1 flex items-center gap-1">
-              <Clima lluvia={r.prob >= 30} className="size-7" />
-              <span className="text-[19px] leading-none font-extrabold text-(--r-luz)">{r.prob}%</span>
-            </span>
+    <div className="flex h-full flex-col gap-2.5">
+      <Encabezado icono="lluvia">{tituloLluvia(dias, lugarDe(d), d.ahora)}</Encabezado>
+      <div className="grid flex-1 grid-cols-3 gap-2">
+        {dias.map((r, k) => (
+          <div key={k} className="v-recuadro flex min-w-0 flex-col items-center justify-center gap-1 rounded-[12px] bg-white/12 px-1 py-2.5 text-center" style={{ animationDelay: `${k * 90}ms` }}>
+            <span className="text-[18px] leading-tight font-bold">{diaCorto(r.fecha, d.ahora)}</span>
+            <Clima lluvia={r.prob >= 30} className="size-11" />
+            <span className="text-[26px] leading-none font-extrabold text-(--r-luz)">{r.prob}%</span>
+            <span className="text-[16px] leading-tight text-white/85">{r.cielo}</span>
           </div>
         ))}
       </div>
-      <CambiarEstado d={d} />
     </div>
   );
 }
@@ -210,8 +188,8 @@ function PanelTemporada({ d }: { d: Datos }) {
     { id: "atlantico", nombre: "Atlántico", activa: t.atlantico, desde: "1 de junio" },
   ] as const;
   return (
-    <div className="flex flex-col gap-2">
-      <Encabezado icono="lluvia">Lluvias en {d.estado?.nombre ?? "México"}</Encabezado>
+    <div className="flex h-full flex-col gap-2">
+      <Encabezado icono="lluvia">Lluvias en {lugarDe(d)}</Encabezado>
       <div className="v-recuadro flex items-center gap-3 rounded-[10px] bg-white/12 px-3 py-2">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/15">
           <Clima lluvia className="size-7" />
@@ -221,12 +199,12 @@ function PanelTemporada({ d }: { d: Datos }) {
           <span className="text-[16px] leading-tight text-white/85">{t.chico}</span>
         </span>
       </div>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid flex-1 grid-cols-2 gap-2">
         {mares.map((m, k) => (
           <div
             key={m.id}
             data-suyo={d.estado?.mar === m.id}
-            className="v-recuadro v-mar rounded-[10px] bg-white/12 px-2.5 py-1.5"
+            className="v-recuadro v-mar flex flex-col justify-center rounded-[10px] bg-white/12 px-2.5 py-1.5"
             style={{ animationDelay: `${120 + k * 90}ms` }}
           >
             <p className="m-0 text-[16px] leading-tight font-bold">{m.nombre}</p>
@@ -234,63 +212,83 @@ function PanelTemporada({ d }: { d: Datos }) {
           </div>
         ))}
       </div>
-      <CambiarEstado d={d} />
+      {!d.estado && <ElegirEstado d={d} />}
     </div>
   );
 }
 
-function Portada({ indice, activa }: { indice: number; activa: boolean }) {
+/** La portada de una guía, en chico (hechas en Arcads el 11-dic, originales en docs/imagenes/regalo/). Se toca para
+ *  verla: se marca y abajo salen su título y su tema. */
+function Portada({ indice, activa, alTocar }: { indice: number; activa: boolean; alTocar: () => void }) {
   const g = GUIAS[indice];
   return (
-    <span className="v-portada-entra block max-w-[52px] min-w-0 flex-1" style={{ animationDelay: `${indice * 80}ms` }}>
-      <span data-activa={activa} className="v-portada relative flex aspect-[3/4] w-full flex-col items-center justify-center gap-0.5 rounded-[3px_8px_8px_3px] bg-white text-(--r-oscuro-2)">
-        <span className="absolute inset-y-0 left-0 w-[5px] rounded-l-[3px] bg-(--r-cinta)" />
-        <Icono nombre={g.icono} className="size-6 text-(--r-oscuro)" />
-        <span className="text-[16px] leading-none font-extrabold">{indice + 1}</span>
-      </span>
-    </span>
+    <button
+      type="button"
+      onClick={alTocar}
+      aria-label={`Guía ${indice + 1}, ${g.titulo}`}
+      aria-pressed={activa}
+      className="v-portada-entra pointer-events-auto block w-[84px] shrink-0 snap-center cursor-pointer"
+      style={{ animationDelay: `${indice * 80}ms` }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- imagen chica fija, sin el optimizador */}
+      <img data-activa={activa} src={`/media/regalo/guia-${indice + 1}.webp`} alt="" width={300} height={400} loading="lazy" decoding="async" className="v-portada block aspect-[3/4] h-auto w-full rounded-[3px_6px_6px_3px] bg-(--r-oscuro-2)" />
+    </button>
   );
 }
 
-function PanelGuias({ activa }: { activa: number }) {
+function PanelGuias({ d, activa }: { d: Datos; activa: number }) {
   const g = GUIAS[activa];
+  const fila = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // No caben las 5 grandes: la fila se recorre sola hasta la guía que se está viendo (sin mover la página).
+    const f = fila.current;
+    const b = f?.children[activa] as HTMLElement | undefined;
+    if (!f || !b || f.scrollWidth <= f.clientWidth) return;
+    f.scrollTo({ left: b.offsetLeft - (f.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
+  }, [activa]);
   return (
-    <div className="flex flex-col gap-2">
-      <Encabezado icono="guia">{GUIAS.length} guías en PDF gratis</Encabezado>
-      <div className="flex items-end justify-between gap-1.5 px-1 pt-2">
+    <div className="flex h-full flex-col justify-center gap-1">
+      <Encabezado icono="guia">Guías gratuitas</Encabezado>
+      <div ref={fila} className="v-fila-guias pointer-events-auto relative -mx-1 flex snap-x gap-2.5 overflow-x-auto px-2 pt-3.5 pb-2">
         {GUIAS.map((_, k) => (
-          <Portada key={k} indice={k} activa={k === activa} />
+          <Portada key={k} indice={k} activa={k === activa} alTocar={() => d.irAGuia(k)} />
         ))}
       </div>
-      <div key={activa} className="v-texto-entra min-h-[44px]">
-        <p className="m-0 text-[17px] leading-tight font-bold">{g.titulo}</p>
+      <div key={activa} className="v-texto-entra min-h-[44px]" aria-live="polite">
+        <p className="m-0 text-[18px] leading-tight font-bold">{g.titulo}</p>
         <p className="m-0 text-[16px] leading-snug text-white/80">{g.tema}</p>
       </div>
     </div>
   );
 }
 
-function PanelOfertas({ d }: { d: Datos }) {
-  const [primera, ...resto] = d.ofertas;
+/** Las ofertas sin fechas ni cuenta regresiva: se dice que hay precios especiales por temporada y en días festivos, y
+ *  que llegan primero al correo (dueño 11-dic). */
+function PanelOfertas() {
+  const chicas = [
+    { texto: "Días festivos", icono: "regalo" },
+    { texto: "Avisos anticipados de lluvia", icono: "lluvia" },
+  ];
   return (
-    <div className="flex flex-col gap-2">
-      <Encabezado icono="oferta">Ofertas en días festivos</Encabezado>
+    <div className="flex h-full flex-col gap-2">
+      <Encabezado icono="oferta">Ofertas de temporada</Encabezado>
       <div className="v-oferta-grande relative flex items-center gap-3 overflow-hidden rounded-[10px] bg-(--r-cinta) px-3 py-2 text-(--r-oscuro-2)">
         <span className="v-mece flex size-10 shrink-0 items-center justify-center rounded-full bg-white/70">
-          <Icono nombre="regalo" className="size-6" />
+          <Icono nombre="oferta" className="size-6" />
         </span>
         <span className="flex flex-col">
-          <span className="text-[18px] leading-tight font-extrabold">{primera.titulo}</span>
-          <span className="text-[16px] leading-tight font-semibold">{textoFaltan(primera.faltan)}</span>
+          <span className="text-[18px] leading-tight font-extrabold">Precios especiales</span>
+          <span className="text-[16px] leading-tight font-semibold">Le llegan primero a su correo</span>
         </span>
         <span className="v-brillo v-brillo-1" aria-hidden="true" />
         <span className="v-brillo v-brillo-2" aria-hidden="true" />
       </div>
-      <div className="grid grid-cols-2 gap-2">
-        {resto.map((o, k) => (
-          <div key={k} className="v-recuadro rounded-[10px] bg-white/12 px-2.5 py-1.5" style={{ animationDelay: `${120 + k * 90}ms` }}>
-            <p className="m-0 text-[16px] leading-tight font-bold">{o.corto}</p>
-            <p className="m-0 text-[16px] leading-tight text-white/80">{o.dia}</p>
+      {/* Llenan lo que queda de alto, con el ícono arriba para que el texto quepa sin salirse (dueño 11-dic). */}
+      <div className="grid flex-1 grid-cols-2 gap-2">
+        {chicas.map((o, k) => (
+          <div key={k} className="v-recuadro flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-[10px] bg-white/12 px-2 py-2.5 text-center" style={{ animationDelay: `${120 + k * 90}ms` }}>
+            <Icono nombre={o.icono} className="size-7 shrink-0 text-(--r-luz)" />
+            <p className="m-0 text-[16px] leading-tight font-bold [overflow-wrap:anywhere]">{o.texto}</p>
           </div>
         ))}
       </div>
@@ -320,23 +318,23 @@ function useQuieto() {
 
 /** Avanza solo de paso en paso. Se detiene con el ratón encima, mientras la lista de estados está abierta o si la
  *  persona pidió menos movimiento. */
-function usePasos() {
+function usePasos(pausada: boolean) {
   const [i, setI] = useState(0);
   const [raton, setRaton] = useState(false);
-  const [lista, setLista] = useState(false);
   const quieto = useQuieto();
-  const detenido = raton || lista || quieto;
+  const detenido = raton || pausada || quieto;
   useEffect(() => {
     if (detenido) return;
     const t = window.setTimeout(() => setI((n) => (n + 1) % PASOS.length), PASOS[i].ms);
     return () => window.clearTimeout(t);
   }, [i, detenido]);
   const alPanel = (panel: number) => setI(PASOS.findIndex((p) => p.panel === panel));
+  const aGuia = (k: number) => setI(PASOS.findIndex((p) => p.panel === 1 && p.item === k));
   const eventos = {
     onPointerEnter: (e: EventoPuntero) => e.pointerType === "mouse" && setRaton(true),
     onPointerLeave: (e: EventoPuntero) => e.pointerType === "mouse" && setRaton(false),
   };
-  return { i, paso: PASOS[i], setI, alPanel, detenido, quieto, eventos, setLista };
+  return { i, paso: PASOS[i], setI, alPanel, aGuia, detenido, quieto, eventos };
 }
 
 const NOMBRES = ["lluvias", "guías", "ofertas"] as const;
@@ -345,14 +343,14 @@ const NOMBRES = ["lluvias", "guías", "ofertas"] as const;
  *  pueden tocar ni recorrer con el teclado (inert). Las animaciones de cada una vuelven a empezar cada vez que sale. */
 function Apilados({ d, paso, clase }: { d: Datos; paso: Paso; clase: string }) {
   const paneles = [
-    d.ejemplo && d.estado ? <PanelPronostico key="l" d={d} estado={d.estado} /> : <PanelTemporada key="l" d={d} />,
-    <PanelGuias key="g" activa={paso.panel === 1 ? paso.item : 0} />,
-    <PanelOfertas key="o" d={d} />,
+    d.dias && d.estado ? <PanelPronostico key="l" d={d} dias={d.dias} /> : <PanelTemporada key="l" d={d} />,
+    <PanelGuias key="g" d={d} activa={paso.panel === 1 ? paso.item : 0} />,
+    <PanelOfertas key="o" />,
   ];
   return (
-    <div className="pointer-events-none relative z-[1] grid">
+    <div className="pointer-events-none relative z-[1] grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)]">
       {paneles.map((p, k) => (
-        <div key={k} data-pos={k === paso.panel ? "ahora" : "otro"} inert={k !== paso.panel} className={`v-panel ${clase} [grid-area:1/1]`}>
+        <div key={k} data-pos={k === paso.panel ? "ahora" : "otro"} inert={k !== paso.panel} className={`v-panel ${clase} min-w-0 [grid-area:1/1]`}>
           {p}
         </div>
       ))}
@@ -361,11 +359,11 @@ function Apilados({ d, paso, clase }: { d: Datos; paso: Paso; clase: string }) {
 }
 
 /** A: rayitas arriba como los estados de WhatsApp; se toca a la derecha para avanzar y a la izquierda para regresar. */
-function Historias({ d }: { d: Datos }) {
-  const { i, paso, setI, detenido, quieto, eventos, setLista } = usePasos();
+function Historias({ d, pausada }: { d: Datos; pausada: boolean }) {
+  const { i, paso, setI, aGuia, detenido, quieto, eventos } = usePasos(pausada);
   const total = (panel: number) => PASOS.filter((p) => p.panel === panel).length;
   const hechos = (panel: number) => PASOS.slice(0, i).filter((p) => p.panel === panel).length;
-  const datos = { ...d, detener: setLista };
+  const datos = { ...d, irAGuia: aGuia };
   return (
     <div {...eventos} className={`v-pantalla relative overflow-hidden p-3 pt-2.5 md:p-3.5 md:pt-3 ${detenido ? "v-pausa" : ""}`}>
       <div className="mb-2.5 flex gap-1.5" aria-hidden="true">
@@ -387,9 +385,9 @@ function Historias({ d }: { d: Datos }) {
 }
 
 /** B y C: tres cajitas de regalo a la izquierda; la de la parte que se ve está abierta. */
-function Cajas({ d }: { d: Datos }) {
-  const { paso, alPanel, eventos, setLista } = usePasos();
-  const datos = { ...d, detener: setLista };
+function Cajas({ d, pausada }: { d: Datos; pausada: boolean }) {
+  const { paso, alPanel, aGuia, eventos } = usePasos(pausada);
+  const datos = { ...d, irAGuia: aGuia };
   return (
     <div {...eventos} className="v-pantalla flex gap-2.5 overflow-hidden p-2.5 md:gap-3 md:p-3">
       <div className="flex shrink-0 flex-col justify-center gap-1.5">
@@ -423,22 +421,26 @@ function Cajas({ d }: { d: Datos }) {
 export function Vitrina({
   estilo,
   estado,
-  ejemplos,
-  conLluvia,
-  alElegir,
+  ciudad,
+  lluvia,
+  pausada,
+  alPedirLista,
 }: {
   estilo: EstiloVitrina;
   estado: Estado | null;
-  /** Solo en esta Mac: lluvias con números de ejemplo cuando se sabe el estado. */
-  ejemplos: boolean;
-  conLluvia: boolean;
-  alElegir: (clave: ClaveEstado) => void;
+  ciudad: string | null;
+  /** «real» en la página; en esta Mac también «temporada», «si» o «no» (números de ejemplo). */
+  lluvia: ModoLluvia;
+  /** Se detiene mientras la lista de estados está abierta. */
+  pausada: boolean;
+  alPedirLista: () => void;
 }) {
   const [ahora] = useState(() => new Date());
-  const d: Datos = { estado, ejemplo: ejemplos, conLluvia, ahora, ofertas: proximasOfertas(ahora), elegir: alElegir, detener: () => {} };
+  const { dias, exacto } = usePronostico(estado, ciudad, lluvia, ahora);
+  const d: Datos = { estado, ciudad: dias && !exacto ? null : ciudad, dias, ahora, pedirLista: alPedirLista, irAGuia: () => {} };
   return (
     <section aria-label="Lo que incluye su regalo" className="v-vitrina">
-      {estilo === "historias" ? <Historias d={d} /> : <Cajas d={d} />}
+      {estilo === "historias" ? <Historias d={d} pausada={pausada} /> : <Cajas d={d} pausada={pausada} />}
     </section>
   );
 }

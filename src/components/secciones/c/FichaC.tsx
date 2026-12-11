@@ -185,6 +185,10 @@ export function FichaC({ seccion, producto }: PropsSeccion) {
                   clases={CLASES_A}
                   enlaceMasAncha={esPropio ? whatsappAncha(a) : undefined}
                   masAnchaWhatsapp={esPropio}
+                  // Sin el botón «¿Mide más de 120 cm?…» (dueño, 11-dic-2026, Mapa 603) y con la garantía y los logos de pago
+                  // centrados (604-609, 29 y 35).
+                  sinBotonMasAncha
+                  centrado
                   // Sin «Pregúntenos por WhatsApp» debajo del botón (A1-P2 24, dueño 8-dic-2026): ya está en la barra de abajo.
                   whatsapp=""
                   garantias={confianza.map((b) => ({ id: b.id, icono: texto(b.ajustes, "icon"), texto: textoVersion(b.ajustes, "text") }))}
@@ -208,7 +212,8 @@ export function FichaC({ seccion, producto }: PropsSeccion) {
                     barraDesde: tx(a, "from_text", "Desde"),
                     barraAntes: tx(a, "bar_before", "antes"),
                     // En A «Más de 120 cm» lleva a WhatsApp: el botón lo dice (sigue a «Pídala a su medida por WhatsApp»).
-                    medidaResultado: { ...TEXTOS_COMPRA, masAnchaEnlace: tx(a, "wider_link_text", esPropio ? "Pedirla por WhatsApp" : TEXTOS_COMPRA.masAnchaEnlace) },
+                    // Botones que dicen la acción (dueño, 10-dic-2026): «Pedirla a la medida» y «Elegir la Mini Compuerta», no «Ver la…».
+                    medidaResultado: { ...TEXTOS_COMPRA, masAnchaEnlace: tx(a, "wider_link_text", esPropio ? "Pedirla por WhatsApp" : "Pedirla a la medida"), miniEnlace: tx(a, "mini_link_text", "Elegir la Mini Compuerta") },
                     comoMedirVentana: { ...TEXTOS_COMO_MEDIR, tituloVideo: tx(a, "video_heading", TEXTOS_COMO_MEDIR.tituloVideo), botonPasos: tx(a, "steps_button", "Véalo en 3 pasos") },
                   }}
                 />

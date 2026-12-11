@@ -104,6 +104,8 @@ secreta. Qué hace el freno: `docs/seguridad.md` §3.
 - La copia ligera de prueba no guarda pedidos, así que no usa estas llaves.
 
 ## Después
+- **Antes de publicar, los pasos finales de seguridad** (`docs/seguridad.md` §15, decisión del dueño del 11-dic-2026):
+  no se hacen todavía, pero ninguno se salta.
 - **Proteger `/admin` con Cloudflare Access** (código por correo, gratis hasta 50 usuarios).
 - **Publicación automática** al guardar en el administrador.
 - **Dominio:** pasar el DNS a Cloudflare para usar `nueva.diluvium.com.mx` y, al final, `www.diluvium.com.mx`. Ese
@@ -112,3 +114,11 @@ secreta. Qué hace el freno: `docs/seguridad.md` §3.
   nuevos. En Seguridad › Bots (o «AI Crawl Control») hay que dejar pasar a los de búsqueda: OAI-SearchBot y
   ChatGPT-User (ChatGPT), Claude-SearchBot y Claude-User (Claude), PerplexityBot, Googlebot y Bingbot. Si se quedan
   bloqueados, los chats de IA dejan de recomendar la tienda (`docs/seo-y-chats-ia.md`).
+- **Ubicación de quien visita (ventana del correo, 11-dic-2026):** en Cloudflare, Reglas › Transformaciones de
+  encabezados administradas, encender «Add visitor location headers». Sin eso `/ubicacion` no recibe estado ni ciudad
+  y la ventana muestra «Lluvias en México» con la lista de estados. Se revisa en la página publicada abriendo
+  `/ubicacion` (debe decir `"prueba": false` y el estado real).
+- **Pronóstico de lluvia (ventana del correo, 11-dic-2026):** `/pronostico` lee el pronóstico diario por municipio del
+  SMN/Conagua (público, sin llave, guardado 1 hora). Antes de publicar: revisar que el Worker alcance
+  `smn.conagua.gob.mx` y que el tiempo de CPU aguante el archivo (5 MB ya abierto). Si falla, la ventana muestra la
+  temporada de lluvias.

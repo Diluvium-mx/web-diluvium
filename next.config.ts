@@ -10,7 +10,9 @@ const SECURITY_HEADERS = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+  // preload (revisión del 10-dic-2026, P13): solo marca que se puede pedir la lista de precarga de los navegadores;
+  // pedirla en hstspreload.org es un paso aparte, cuando todo diluvium.com.mx ya esté en HTTPS.
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   // Copia de prueba (SITIO_PRUEBA=1 al construir): ningún buscador la indexa, ni la página ni las fotos.
   ...(process.env.SITIO_PRUEBA === "1" ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
 ];
@@ -25,7 +27,9 @@ const nextConfig: NextConfig = {
     qualities: [75, 90],
   },
   // Dos diseños raíz (tienda y administrador): la página 404 general va en app/global-not-found.tsx.
-  experimental: { globalNotFound: true },
+  // serverActions: las reseñas mandan hasta 5 fotos; el navegador las achica antes (src/lib/formularios/achicar-foto.ts),
+  // pero con el límite de fábrica (1 MB) una sola foto de celular sin achicar tumbaba el envío (revisión del 11-dic-2026).
+  experimental: { globalNotFound: true, serverActions: { bodySizeLimit: "10mb" } },
   // Direcciones rotas que todavía reciben visitas según Google Analytics (plan de SEO, 25-nov-2026): un enlace mal
   // copiado (Y29tcHVlcn), la dirección de la compuerta con un carácter invisible al final (U+FFFC) y un producto que ya
   // no está en el catálogo. Redirección permanente (301) para no perder esas visitas ni lo que Google ya conoce.

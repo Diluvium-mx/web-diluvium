@@ -129,7 +129,7 @@ export function HeroAnimadoD({ seccion }: PropsSeccion) {
           </div>
         )}
       </div>
-      <FranjaLogosCD logos={logos} color={texto(a, "logos_color") || "#0b2545"} opacidad={0.55} sinPausa className="mt-8 pb-2" />
+      <FranjaLogosCD logos={logos} color={texto(a, "logos_color") || "#0b2545"} sinPausa intercalado className="mt-8 pb-2" />
     </section>
   );
 }

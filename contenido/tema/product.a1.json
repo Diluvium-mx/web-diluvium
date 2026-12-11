@@ -332,6 +332,75 @@
    ]
   },
   {
+   "id": "c_resenas_producto",
+   "tipo": "c-resenas",
+   "ajustes": {
+    "fondo": "blanco",
+    "heading": "Lo que dicen ==quienes ya la usan==",
+    "rating_text": "más de 2,000 compuertas vendidas",
+    "topics_text": "Lo que más dicen",
+    "all_text": "Todas",
+    "more_button": "Ver más reseñas",
+    "read_more_text": "Ver más",
+    "viewer_title": "Reseña {n}",
+    "prev_button": "Anterior",
+    "next_button": "Siguiente",
+    "close_text": "Cerrar",
+    "show_bars": false,
+    "hide_topics_title": "true"
+   },
+   "bloques": [
+    {
+     "id": "tema_1",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Fácil de colocar",
+      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
+     }
+    },
+    {
+     "id": "tema_2",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buena calidad",
+      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
+     }
+    },
+    {
+     "id": "tema_3",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Llegó rápido",
+      "words": "llego, envio, entrega, rapido"
+     }
+    },
+    {
+     "id": "tema_4",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Tranquilidad",
+      "words": "tranquil, paz, duerm, dormir, preocup"
+     }
+    },
+    {
+     "id": "tema_5",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "No pasa el agua",
+      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
+     }
+    },
+    {
+     "id": "tema_6",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buen servicio",
+      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
+     }
+    }
+   ]
+  },
+  {
    "id": "c_caja_producto",
    "tipo": "c-caja",
    "ajustes": {
@@ -486,74 +555,6 @@
       "heading": "Gire el gato hasta que quede firme",
       "image": "/media/versiones/c-paso-3-gato.webp",
       "alt": "Mano girando el gato de la compuerta para dejarla firme"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c_resenas_producto",
-   "tipo": "c-resenas",
-   "ajustes": {
-    "fondo": "blanco",
-    "heading": "Lo que dicen ==quienes ya la usan==",
-    "rating_text": "más de 200 reseñas",
-    "topics_text": "Lo que más dicen",
-    "all_text": "Todas",
-    "more_button": "Ver 10 reseñas más",
-    "read_more_text": "Ver más",
-    "viewer_title": "Reseña {n}",
-    "prev_button": "Anterior",
-    "next_button": "Siguiente",
-    "close_text": "Cerrar",
-    "show_bars": true
-   },
-   "bloques": [
-    {
-     "id": "tema_1",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Fácil de colocar",
-      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
-     }
-    },
-    {
-     "id": "tema_2",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Buena calidad",
-      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
-     }
-    },
-    {
-     "id": "tema_3",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Llegó rápido",
-      "words": "llego, envio, entrega, rapido"
-     }
-    },
-    {
-     "id": "tema_4",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Tranquilidad",
-      "words": "tranquil, paz, duerm, dormir, preocup"
-     }
-    },
-    {
-     "id": "tema_5",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "No pasa el agua",
-      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
-     }
-    },
-    {
-     "id": "tema_6",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Buen servicio",
-      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
      }
     }
    ]
@@ -785,48 +786,8 @@
       "heading": "¿Cuándo llega y si no me convence?",
       "description": "<p>Llega en 3 a 5 días hábiles a cualquier parte de México (puede variar en zona extendida) y el envío es gratis. Si no está satisfecho, tiene 1 año para devolverla en su estado original y sin daños. Escríbanos y le decimos cómo.</p>"
      }
-    },
-    {
-     "id": "question_factura",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Me dan factura?",
-      "description": "<p>Sí. Mándenos sus datos fiscales y su constancia de situación fiscal por WhatsApp o a contacto@diluvium.com.mx y le enviamos su factura.</p>"
-     }
-    },
-    {
-     "id": "question_6",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Cómo pago?",
-      "description": "<p>Con tarjeta de crédito o débito (hasta 6 meses sin intereses con tarjeta de crédito) o con PayPal. Si prefiere transferencia o depósito, escríbanos por WhatsApp.</p>"
-     }
-    },
-    {
-     "id": "question_7",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Qué incluye?",
-      "description": "<p>La compuerta de acero expandible, su funda hecha a la medida, la tira de hule para el contorno, una llave para girar los tornillos de abajo y plastilina de secado rápido.</p>"
-     }
     }
    ]
-  },
-  {
-   "id": "c_tapon_producto",
-   "tipo": "c-tapon",
-   "ajustes": {
-    "fondo": "claro",
-    "heading": "El agua también puede salir ==por la coladera==",
-    "text": "Cuando el drenaje se satura, el agua sale por las coladeras. El tapón se mete en la tubería y la cierra.",
-    "producto": "tapon-inflable-anti-inundaciones",
-    "image": "/media/arcads/aprobadas/recorte-tapon.png",
-    "alt": "Tapón inflable para coladera",
-    "card_heading": "Tapón inflable para coladera",
-    "from_text": "Desde",
-    "button_text": "Ver el tapón"
-   },
-   "bloques": []
   },
   {
    "id": "c_cierre_producto",

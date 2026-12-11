@@ -40,7 +40,7 @@ export function OtrosE({ seccion, producto }: PropsSeccion) {
                       {/* El precio de antes siempre tachado, como en la ficha (revisión de la noche, 7-dic-2026). */}
                       {venta!.precioAntes && <s className="ml-2 text-[15px] text-[#4a5568]">{pesos(venta!.precioAntes)}</s>}
                     </span>
-                    <span className="mt-2 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#0b2545] px-3 text-[16px] font-semibold text-white">{tx(a, "button_text", "Ver producto")}</span>
+                    <span className="mt-2 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#0b2545] px-3 text-[16px] font-semibold text-white">{tx(a, "button_text", "Comprar")}</span>
                   </span>
                 </a>
               </li>

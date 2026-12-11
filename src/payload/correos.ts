@@ -34,6 +34,7 @@ export const Correos: CollectionConfig = {
             { label: "Pago abandonado", value: "pago-abandonado" },
             { label: "Pedido nuevo (tienda)", value: "pedido-nuevo" },
             { label: "Mensaje nuevo (tienda)", value: "mensaje-nuevo" },
+            { label: "Confirmar boletín", value: "confirmacion-boletin" },
           ],
         },
       ],

@@ -74,6 +74,73 @@ Revisar contra `docs/cro.md`. En la revisión del 7-dic la portada y la ficha sa
 `docs/versiones/notas/version-e-entrega-2026-12-01.md`.
 
 ## Bitácora (la más nueva arriba)
+- 11-dic-2026: el dueño aprobó como definitiva la ventana del regalo (cd/regalo, común a A, B y C) con la ubicación,
+  el pronóstico de Conagua, las 5 guías y las ofertas sin fechas. C ya la tiene por la pieza común; nada propio cambió.
+- 11-dic-2026 noche (dueño): en las categorías ya no hay corte recto entre la imagen y el azul; un fundido corto al azul
+  en la orilla de abajo de la imagen (de lado en la tableta), solo sobre el piso, y el título sube sobre lo fundido. La
+  compuerta sigue a la vista y el botón no tapa la imagen. Archivo `e/UsosE.tsx`. Capturas 89.
+- 11-dic-2026 noche (dueño, igual que A): «Filtraciones ligeras» ya no lleva fotos, solo el video del agua que entra
+  por debajo de la puerta (filtraciones-puerta.mp4, encuadre «50% 30%»); con una sola imagen el ciclo no cambia y el
+  video corre en bucle. Archivos `e/UsosE.tsx` (el video del ciclo toma «focal_video»), `index.c1`. Capturas 88.
+- 11-dic-2026 noche: la Mini ya tiene su foto sin compuerta (N1, cuadrada; Coordinación). En la tarjeta 4:3 va con
+  encuadre «50% 68%» para que se vean el agua con hojas y las botas. Archivo `index.c1`. Captura 87.
+- 11-dic-2026 noche: categorías con las fotos aprobadas (E1→G20b estándar, M1→M2 amplia; Coordinación). Las fotos
+  son horizontales y la compuerta va en la parte de abajo, que el texto encima tapaba: ahora cada tarjeta lleva la foto
+  arriba en 4:3 (casi sin recorte) y el texto debajo en el azul; en la tableta, de lado. La Mini con encuadre
+  «50% 75%» para que se vea la compuerta. Archivos `e/UsosE.tsx`, `index.c1`. Capturas 86.
+- 11-dic-2026 («Ventana del correo», por Coordinación): el aviso «Tiene un regalo» ahora sale al llegar al formulario
+  de correo (#correo), igual en A, B y C. En esta Mac sale cada vez (también en el editor, nunca con «?mapa»; con
+  «?publico» se porta como la página publicada); publicada, una vez por persona. Cambio en cd/regalo/VentanaRegalo.tsx y
+  docs/cro.md › S9; C no cambió nada propio.
+- 11-dic-2026 tarde (dueño, por Coordinación): «más de 2,000» en todas las versiones. Portada «Más de 2,000 ventas»
+  (en celulares de menos de 400 px el renglón va un poco más chico y sin las fotos de clientes, para que no se salga),
+  título de reseñas «Más de 2,000 compuertas» y «Más de 2,000 compuertas vendidas» en las reseñas de la portada y las
+  fichas. Botón de la Mini en categorías «Proteger mi entrada de filtraciones», como los otros dos. Archivos
+  `e/UsosE.tsx`, `e/EntradaE.tsx`, `e/ResenasE.tsx` (comentario), `index.c1`, `product.c1`, `product.c1.medida-especial`,
+  `product.c1.tapon-inflable`. Captura 85.
+- 11-dic-2026 tarde (dueño, por Coordinación), portada de C: (1) categorías con 3 lugares, el tercero la Mini
+  («Filtraciones ligeras», «Hasta 20 cm de agua», a /products/mini-compuerta); cada tarjeta es el ciclo común
+  cd/CicloEntradaCD (sin compuerta, con compuerta y video, campos como A: image_sin, image_con, video_hosted, poster),
+  en la computadora en fila y el video de estándar o amplia debajo, con las fotos de hoy hasta que lleguen las de
+  «Fotos comunes»; (2) en los 3 pasos una luz amarilla corre por la línea siguiendo al dedo y cada número se enciende al
+  alcanzarlo (e/PasosLuzE.tsx); (3) el formulario de correo sin el texto de baja y privacidad («nota»: falso; en la
+  ventana ese texto sale solo después de dejar el correo); (4) la foto del correo (443) ahora es G22 en un marco dentro
+  de la tarjeta (opción «fotoMarco» de cd/CorreoCD.tsx), ya no el recorte de G24 igual que la 128. Archivos
+  `e/UsosE.tsx`, `e/PasosE.tsx`, `e/PasosLuzE.tsx` (nuevo), `e/registro.tsx`, `cd/CorreoCD.tsx` (solo «fotoMarco»),
+  `contenido/tema/index.c1.json`. Capturas 84.
+- 11-dic-2026 (dueño, por Coordinación): la cifra es 2,000 compuertas vendidas (C ya decía «+2000 ventas» en la portada
+  y «+2,000 compuertas vendidas» en las reseñas, se queda así). Sin contador debajo del botón de reseñas; el botón dice
+  «Ver más reseñas» en la portada y en las fichas (antes «Ver 10 reseñas más»).
+- 11-dic-2026 (dueño en el chat de A, por Coordinación, ficha de las 3 versiones): (1) las reseñas van justo después de
+  la caja de compra en la compuerta, la hecha a la medida y el tapón; (2) C ya no tenía barras de estrellas y ahora
+  tampoco muestra el título «Lo que más dicen»; (3) los temas corren deslizándose justo debajo de la calificación;
+  (6) la ficha técnica se contrae, cerrada al abrir, con el mismo botón redondo de «¿Qué trae la compuerta…?» (336);
+  (7) 6 preguntas antes de comprar (se sumó «¿Cuándo me llega?» en la compuerta y el tapón, y «¿Cómo pago?» en la hecha
+  a la medida); (8) sin la parte del tapón en la ficha de la compuerta. Esperan al dueño la cifra de compuertas vendidas
+  («+2,000» sigue igual) y el contador debajo de «Ver más reseñas» (no se colocó). Archivos `e/ResenasE.tsx`,
+  `e/PlegablesE.tsx`, `product.c1.json`, `product.c1.medida-especial.json`, `product.c1.tapon-inflable.json`. Capturas 83.
+- 10-dic-2026 en la noche, revisión de Coordinación: (1) la sombra de la tabla de comparación ya no se corta en la
+  orilla con «Una compuerta para cada tipo de entrada» (`ComparacionE`, más aire abajo, como B arriba de 531); se
+  revisaron con una medición todas las sombras de tarjetas, tablas y fotos en la portada y las 7 fichas, celular y
+  computadora, y ninguna más llega a la orilla de su parte (captura 81). (2) Los tres fondos propuestos ahora se ven de
+  un vistazo: ondas más gruesas y fuertes, olas arriba y abajo de cada parte con azules más hondos, cantera a todo un lado
+  de cada parte (capturas 82). (3) La ficha de C trae «Pedirla a la medida» y «Elegir la Mini Compuerta» de fábrica. (4) El
+  cierre de la portada dice «Proteja su hogar con la solución definitiva» (de usted).
+- 10-dic-2026 en la noche, después (dueño, por Coordinación): **botones que dicen la acción**. Portada «Proteger mi
+  entrada estándar» y «Proteger mi entrada amplia»; tabla del paso 2 «Elegir la Chica» (cambia con el renglón) y «Pedirla
+  a la medida»; accesorios «Pídala aquí» y cierre «Evite inundaciones»; mini «Elija la estándar de 50 cm»; ayuda para
+  medir «Pedirla a la medida» y «Elegir la Mini Compuerta»; tapón «Proteger también la coladera»; tarjetas de productos
+  «Comprar». Ya no queda ningún «Ver la compuerta», «Ver mi compuerta», «Ver la hecha», «Ver la Mini», «Ver el tapón» ni
+  «Ver producto» en C. Capturas 80.
+- 10-dic-2026 en la noche (dueño, por Coordinación): (1) **sin gotas en C** (son solo de B); se quitaron de
+  `e/fondos-e.css`. Antes de las gotas C llevaba el corte en diagonal con la raya azul, que es justo un corte entre
+  partes, así que no se regresó; se quedan los brillos azules suaves. (2) **Ninguna unión con corte**, portada y fichas,
+  celular y computadora: las partes oscuras y el pie pasan de lo claro al azul marino en un degradado más largo y con
+  pasos suaves (`--e-largo`), el brillo azul ya no empieza con orilla recta, y las fotos de fondo de «Una sola lluvia
+  fuerte» y del cierre se desvanecen igual (`.e-foto-funde`). Capturas antes y después en
+  `notas/capturas-e-8dic/78-juntas/`. (3) **Propuestas de dibujos de fondo** en `/editor/propuestas-c-fondos`: C-F1
+  ondas en el agua, C-F2 olas en capas con brillo, C-F3 cantera de la entrada. Cada una es una hoja encima de la página
+  de verdad (`fondos.ts`); la página no cambia hasta que el dueño elija. Capturas 79.
 - 10-dic-2026 (dueño, directo en este chat): el paso 2 de la portada ya no lleva la foto de la cuadrícula; lleva la tabla
   de tamaños que se toca (`e/TablaTamanosE.tsx`). Al elegir un renglón se despliega la compuerta chica a la escala de
   ese tamaño, con la flecha del ancho como el dibujo del paso 1, y «Ver mi compuerta» lleva a la ficha de C con ese

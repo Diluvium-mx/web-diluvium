@@ -14,7 +14,7 @@ import { TablaComparacionCD } from "../cd/TablaComparacionCD";
 export function ComparacionE({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
   return (
-    <section data-seccion={seccion.tipo} id={seccion.id} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoE(texto(a, "fondo") || "blanco")} py-12 md:py-20`}>
+    <section data-seccion={seccion.tipo} id={seccion.id} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoE(texto(a, "fondo") || "blanco")} pt-12 pb-24 md:pt-20 md:pb-28`}>
       <div className="marco-version">
         <TablaComparacionCD seccion={seccion} titulo={formato(textoVersion(a, "heading"))} claseTitulo="titulo-version m-0 text-[30px] leading-[1.15] md:text-[40px]" />
       </div>

@@ -7323,7 +7323,7 @@
       },
       {
        "clave": "alt",
-       "tipo": "texto",
+       "tipo": "textoLargo",
        "etiqueta": "Texto alternativo (para quien no ve la foto)",
        "diseno": false
       },
@@ -7739,6 +7739,12 @@
      "clave": "show_bars",
      "tipo": "siNo",
      "etiqueta": "Mostrar las barras de estrellas",
+     "diseno": false
+    },
+    {
+     "clave": "hide_topics_title",
+     "tipo": "texto",
+     "etiqueta": "Hide topics título",
      "diseno": false
     },
     {
@@ -10422,6 +10428,12 @@
      "diseno": false
     },
     {
+     "clave": "hide_topics_title",
+     "tipo": "texto",
+     "etiqueta": "Hide topics título",
+     "diseno": false
+    },
+    {
      "clave": "product_filter",
      "tipo": "texto",
      "etiqueta": "Producto filtro",
@@ -11082,123 +11094,6 @@
      ]
     }
    ]
-  },
-  {
-   "tipo": "e-despues",
-   "slug": "e-despues",
-   "dbName": "s106",
-   "etiqueta": "C: lo que va a necesitar después",
-   "campos": [
-    {
-     "clave": "fondo",
-     "tipo": "texto",
-     "etiqueta": "Fondo (blanco, gris o marino)",
-     "diseno": false
-    },
-    {
-     "clave": "heading",
-     "tipo": "texto",
-     "etiqueta": "Título",
-     "diseno": false
-    },
-    {
-     "clave": "video",
-     "tipo": "video",
-     "etiqueta": "Video",
-     "diseno": false
-    },
-    {
-     "clave": "video_alt",
-     "tipo": "texto",
-     "etiqueta": "Video: descripción para quien no lo ve",
-     "diseno": false
-    },
-    {
-     "clave": "sound_hint",
-     "tipo": "texto",
-     "etiqueta": "Aviso del sonido del video",
-     "diseno": false
-    },
-    {
-     "clave": "producto",
-     "tipo": "texto",
-     "etiqueta": "Producto (su dirección, sin /products/)",
-     "diseno": false
-    },
-    {
-     "clave": "image",
-     "tipo": "imagen",
-     "etiqueta": "Imagen",
-     "diseno": false
-    },
-    {
-     "clave": "alt",
-     "tipo": "texto",
-     "etiqueta": "Texto alternativo (para quien no ve la foto)",
-     "diseno": false
-    },
-    {
-     "clave": "card_heading",
-     "tipo": "texto",
-     "etiqueta": "Tarjeta: título",
-     "diseno": false
-    },
-    {
-     "clave": "text",
-     "tipo": "textoLargo",
-     "etiqueta": "Texto",
-     "diseno": false
-    },
-    {
-     "clave": "from_text",
-     "tipo": "texto",
-     "etiqueta": "Texto antes del precio («Desde»)",
-     "diseno": false
-    },
-    {
-     "clave": "button_text",
-     "tipo": "texto",
-     "etiqueta": "Texto del botón",
-     "diseno": false
-    },
-    {
-     "clave": "show_bundle",
-     "tipo": "siNo",
-     "etiqueta": "Paquete compuerta y tapón: se ve",
-     "diseno": false
-    },
-    {
-     "clave": "bundle_heading",
-     "tipo": "texto",
-     "etiqueta": "Paquete: título",
-     "diseno": false
-    },
-    {
-     "clave": "bundle_text",
-     "tipo": "texto",
-     "etiqueta": "Paquete: texto",
-     "diseno": false
-    },
-    {
-     "clave": "bundle_price",
-     "tipo": "texto",
-     "etiqueta": "Paquete: precio (falta que el dueño lo diga)",
-     "diseno": false
-    },
-    {
-     "clave": "bundle_link",
-     "tipo": "texto",
-     "etiqueta": "Paquete: enlace",
-     "diseno": false
-    },
-    {
-     "clave": "bundle_button",
-     "tipo": "texto",
-     "etiqueta": "Paquete: texto del botón",
-     "diseno": false
-    }
-   ],
-   "bloques": []
   },
   {
    "tipo": "e-dudas",
@@ -13138,15 +13033,33 @@
      "etiqueta": "Lugar donde se usa (foto, título y texto)",
      "campos": [
       {
-       "clave": "image",
+       "clave": "image_sin",
        "tipo": "imagen",
-       "etiqueta": "Imagen",
+       "etiqueta": "Imagen sin",
        "diseno": false
       },
       {
-       "clave": "alt",
+       "clave": "image_con",
+       "tipo": "imagen",
+       "etiqueta": "Imagen con",
+       "diseno": false
+      },
+      {
+       "clave": "alt_con",
        "tipo": "texto",
-       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "etiqueta": "Alt con",
+       "diseno": false
+      },
+      {
+       "clave": "video_hosted",
+       "tipo": "video",
+       "etiqueta": "Video propio",
+       "diseno": false
+      },
+      {
+       "clave": "poster",
+       "tipo": "imagen",
+       "etiqueta": "Foto antes de reproducir",
        "diseno": false
       },
       {
@@ -13162,9 +13075,21 @@
        "diseno": false
       },
       {
-       "clave": "focal",
+       "clave": "alt_video",
+       "tipo": "textoLargo",
+       "etiqueta": "Alt video",
+       "diseno": false
+      },
+      {
+       "clave": "alt_sin",
        "tipo": "texto",
-       "etiqueta": "Encuadre de la foto (x% y%)",
+       "etiqueta": "Alt sin",
+       "diseno": false
+      },
+      {
+       "clave": "focal_video",
+       "tipo": "texto",
+       "etiqueta": "Focal video",
        "diseno": false
       }
      ]
@@ -15422,69 +15347,6 @@
    ]
   },
   {
-   "tipo": "c-tapon",
-   "slug": "c-tapon",
-   "dbName": "s155",
-   "etiqueta": "A: tapón para la coladera",
-   "campos": [
-    {
-     "clave": "fondo",
-     "tipo": "texto",
-     "etiqueta": "Fondo (claro, blanco o noche)",
-     "diseno": false
-    },
-    {
-     "clave": "heading",
-     "tipo": "texto",
-     "etiqueta": "Título",
-     "diseno": false
-    },
-    {
-     "clave": "text",
-     "tipo": "textoLargo",
-     "etiqueta": "Texto",
-     "diseno": false
-    },
-    {
-     "clave": "producto",
-     "tipo": "texto",
-     "etiqueta": "Producto (su dirección, sin /products/)",
-     "diseno": false
-    },
-    {
-     "clave": "image",
-     "tipo": "imagen",
-     "etiqueta": "Imagen",
-     "diseno": false
-    },
-    {
-     "clave": "alt",
-     "tipo": "texto",
-     "etiqueta": "Texto alternativo (para quien no ve la foto)",
-     "diseno": false
-    },
-    {
-     "clave": "card_heading",
-     "tipo": "texto",
-     "etiqueta": "Tarjeta: título",
-     "diseno": false
-    },
-    {
-     "clave": "from_text",
-     "tipo": "texto",
-     "etiqueta": "Texto antes del precio («Desde»)",
-     "diseno": false
-    },
-    {
-     "clave": "button_text",
-     "tipo": "texto",
-     "etiqueta": "Texto del botón",
-     "diseno": false
-    }
-   ],
-   "bloques": []
-  },
-  {
    "tipo": "c-video",
    "slug": "c-video",
    "dbName": "s157",
@@ -15561,99 +15423,6 @@
      ]
     }
    ]
-  },
-  {
-   "tipo": "d-despues",
-   "slug": "d-despues",
-   "dbName": "s159",
-   "etiqueta": "B: tapón para la coladera (lo que necesita después)",
-   "campos": [
-    {
-     "clave": "fondo",
-     "tipo": "texto",
-     "etiqueta": "Fondo (blanco, gris o marino)",
-     "diseno": false
-    },
-    {
-     "clave": "heading",
-     "tipo": "texto",
-     "etiqueta": "Título",
-     "diseno": false
-    },
-    {
-     "clave": "text",
-     "tipo": "textoLargo",
-     "etiqueta": "Texto",
-     "diseno": false
-    },
-    {
-     "clave": "video",
-     "tipo": "video",
-     "etiqueta": "Video",
-     "diseno": false
-    },
-    {
-     "clave": "video_poster",
-     "tipo": "imagen",
-     "etiqueta": "Video: foto antes de reproducir",
-     "diseno": false
-    },
-    {
-     "clave": "video_alt",
-     "tipo": "texto",
-     "etiqueta": "Video: descripción para quien no lo ve",
-     "diseno": false
-    },
-    {
-     "clave": "sound_hint",
-     "tipo": "texto",
-     "etiqueta": "Aviso del sonido del video",
-     "diseno": false
-    },
-    {
-     "clave": "producto",
-     "tipo": "texto",
-     "etiqueta": "Producto (su dirección, sin /products/)",
-     "diseno": false
-    },
-    {
-     "clave": "image",
-     "tipo": "imagen",
-     "etiqueta": "Imagen",
-     "diseno": false
-    },
-    {
-     "clave": "alt",
-     "tipo": "texto",
-     "etiqueta": "Texto alternativo (para quien no ve la foto)",
-     "diseno": false
-    },
-    {
-     "clave": "card_heading",
-     "tipo": "texto",
-     "etiqueta": "Tarjeta: título",
-     "diseno": false
-    },
-    {
-     "clave": "card_text",
-     "tipo": "texto",
-     "etiqueta": "Tarjeta: texto",
-     "diseno": false
-    },
-    {
-     "clave": "from_text",
-     "tipo": "texto",
-     "etiqueta": "Texto antes del precio («Desde»)",
-     "diseno": false
-    },
-    {
-     "clave": "button_text",
-     "tipo": "texto",
-     "etiqueta": "Texto del botón",
-     "diseno": false
-    }
-   ],
-   "bloques": []
   },
   {
    "tipo": "d-objeciones",
@@ -16834,37 +16603,17 @@
        "diseno": false
       },
       {
-       "clave": "desktop_image",
+       "clave": "image_sin",
        "tipo": "imagen",
-       "etiqueta": "Imagen (computadora)",
+       "etiqueta": "Imagen sin",
        "diseno": false
       },
       {
-       "clave": "mobile_image",
+       "clave": "image_con",
        "tipo": "imagen",
-       "etiqueta": "Imagen (celular)",
+       "etiqueta": "Imagen con",
        "diseno": false
       },
-      {
-       "clave": "button_label",
-       "tipo": "texto",
-       "etiqueta": "Texto del botón",
-       "diseno": false
-      },
-      {
-       "clave": "button_link",
-       "tipo": "texto",
-       "etiqueta": "Enlace del botón",
-       "diseno": false
-      }
-     ]
-    },
-    {
-     "tipo": "video",
-     "slug": "s181-b01",
-     "dbName": "s181b01",
-     "etiqueta": "Video",
-     "campos": [
       {
        "clave": "video_hosted",
        "tipo": "video",
@@ -16878,9 +16627,51 @@
        "diseno": false
       },
       {
-       "clave": "alt",
+       "clave": "button_label",
        "tipo": "texto",
-       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "etiqueta": "Texto del botón",
+       "diseno": false
+      },
+      {
+       "clave": "button_link",
+       "tipo": "texto",
+       "etiqueta": "Enlace del botón",
+       "diseno": false
+      },
+      {
+       "clave": "alt_video",
+       "tipo": "textoLargo",
+       "etiqueta": "Alt video",
+       "diseno": false
+      },
+      {
+       "clave": "alt_sin",
+       "tipo": "texto",
+       "etiqueta": "Alt sin",
+       "diseno": false
+      },
+      {
+       "clave": "alt_con",
+       "tipo": "texto",
+       "etiqueta": "Alt con",
+       "diseno": false
+      },
+      {
+       "clave": "focal_con",
+       "tipo": "texto",
+       "etiqueta": "Focal con",
+       "diseno": false
+      },
+      {
+       "clave": "text",
+       "tipo": "texto",
+       "etiqueta": "Texto",
+       "diseno": false
+      },
+      {
+       "clave": "focal_video",
+       "tipo": "texto",
+       "etiqueta": "Focal video",
        "diseno": false
       }
      ]
@@ -16910,24 +16701,6 @@
      "tipo": "texto",
      "etiqueta": "Texto",
      "diseno": false
-    },
-    {
-     "clave": "video",
-     "tipo": "video",
-     "etiqueta": "Video",
-     "diseno": false
-    },
-    {
-     "clave": "video_poster",
-     "tipo": "imagen",
-     "etiqueta": "Video: foto antes de reproducir",
-     "diseno": false
-    },
-    {
-     "clave": "video_alt",
-     "tipo": "texto",
-     "etiqueta": "Video: descripción para quien no lo ve",
-     "diseno": false
     }
    ],
    "bloques": [
@@ -16944,21 +16717,51 @@
        "diseno": false
       },
       {
-       "clave": "image",
-       "tipo": "imagen",
-       "etiqueta": "Imagen",
-       "diseno": false
-      },
-      {
-       "clave": "mobile_image",
-       "tipo": "imagen",
-       "etiqueta": "Imagen (celular)",
-       "diseno": false
-      },
-      {
-       "clave": "alt",
+       "clave": "text",
        "tipo": "texto",
-       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "etiqueta": "Texto",
+       "diseno": false
+      },
+      {
+       "clave": "image_sin",
+       "tipo": "imagen",
+       "etiqueta": "Imagen sin",
+       "diseno": false
+      },
+      {
+       "clave": "focal_sin",
+       "tipo": "texto",
+       "etiqueta": "Focal sin",
+       "diseno": false
+      },
+      {
+       "clave": "image_con",
+       "tipo": "imagen",
+       "etiqueta": "Imagen con",
+       "diseno": false
+      },
+      {
+       "clave": "focal_con",
+       "tipo": "texto",
+       "etiqueta": "Focal con",
+       "diseno": false
+      },
+      {
+       "clave": "alt_con",
+       "tipo": "texto",
+       "etiqueta": "Alt con",
+       "diseno": false
+      },
+      {
+       "clave": "video_hosted",
+       "tipo": "video",
+       "etiqueta": "Video propio",
+       "diseno": false
+      },
+      {
+       "clave": "poster",
+       "tipo": "imagen",
+       "etiqueta": "Foto antes de reproducir",
        "diseno": false
       },
       {
@@ -16971,6 +16774,24 @@
        "clave": "link",
        "tipo": "texto",
        "etiqueta": "Enlace",
+       "diseno": false
+      },
+      {
+       "clave": "alt_video",
+       "tipo": "textoLargo",
+       "etiqueta": "Alt video",
+       "diseno": false
+      },
+      {
+       "clave": "alt_sin",
+       "tipo": "texto",
+       "etiqueta": "Alt sin",
+       "diseno": false
+      },
+      {
+       "clave": "focal_video",
+       "tipo": "texto",
+       "etiqueta": "Focal video",
        "diseno": false
       }
      ]
@@ -16997,7 +16818,7 @@
     },
     {
      "clave": "text",
-     "tipo": "textoLargo",
+     "tipo": "texto",
      "etiqueta": "Texto",
      "diseno": false
     },
@@ -17077,6 +16898,12 @@
      "clave": "close_text",
      "tipo": "texto",
      "etiqueta": "Galería: botón «Cerrar»",
+     "diseno": false
+    },
+    {
+     "clave": "nota",
+     "tipo": "siNo",
+     "etiqueta": "Nota",
      "diseno": false
     }
    ],
@@ -17185,6 +17012,12 @@
      "clave": "popup",
      "tipo": "siNo",
      "etiqueta": "Popup",
+     "diseno": false
+    },
+    {
+     "clave": "nota",
+     "tipo": "siNo",
+     "etiqueta": "Nota",
      "diseno": false
     },
     {

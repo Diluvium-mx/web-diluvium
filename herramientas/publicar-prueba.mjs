@@ -26,7 +26,12 @@ rmSync(COPIA, { recursive: true, force: true });
 mkdirSync(COPIA, { recursive: true });
 if (desde) {
   // Lo guardado en git (sin cambios a medio hacer); las capturas y la base local no están en git.
-  execFileSync("sh", ["-c", `git archive ${JSON.stringify(desde)} | tar -x -C ${JSON.stringify(COPIA)}`], { cwd: RAIZ, stdio: "inherit" });
+  // Sin pasar por la terminal (revisión de seguridad del 10-dic-2026): el nombre de la rama nunca se lee como comando
+  // ni como opción de git.
+  if (!/^[\w][\w./-]*$/.test(desde)) throw new Error(`Nombre de rama no válido: ${desde}`);
+  const paquete = join(tmpdir(), "diluvium-prueba-ligera.tar");
+  execFileSync("git", ["archive", "--format=tar", `--output=${paquete}`, desde], { cwd: RAIZ, stdio: "inherit" });
+  execFileSync("tar", ["-x", "-f", paquete, "-C", COPIA], { stdio: "inherit" });
 } else cpSync(RAIZ, COPIA, {
   recursive: true,
   filter: (src) => {
@@ -162,7 +167,7 @@ writeFileSync(
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Robots-Tag: noindex, nofollow
 `,
 );

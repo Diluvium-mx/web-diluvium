@@ -9,6 +9,8 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { avisoMensajeNuevo } from "@/lib/correos/avisos";
+import { EXTENSION, tipoDeArchivo } from "@/lib/seguridad/tipo-archivo";
+import { mandarConfirmacion } from "./boletin";
 
 const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_MS = 2500;
@@ -67,7 +69,10 @@ const ORIGENES = new Set<OrigenSuscripcion>(["pie", "pago", "portada", "ventana"
 
 /**
  * Boletín del pie, la casilla de novedades de la pantalla de pago y, desde el 9-dic-2026, el formulario de correo de
- * la portada y su ventana (S9 de docs/cro.md). Si ya estaba, solo se reactiva.
+ * la portada y su ventana (S9 de docs/cro.md). Doble confirmación (revisión de seguridad del 10-dic-2026, P5): queda
+ * guardado sin suscribir y le llega un enlace para confirmar (uno por día como máximo). Una baja nunca se vuelve a
+ * prender sola: solo si la persona confirma otra vez con el enlace. La respuesta es la misma en todos los casos, para no
+ * dar pistas de qué correos ya están.
  */
 export async function suscribir(correoBruto: string, origen: OrigenSuscripcion = "pie", trampa?: Trampa): Promise<RespuestaFormulario> {
   if (esRobot(trampa)) return { ok: true };
@@ -76,12 +81,16 @@ export async function suscribir(correoBruto: string, origen: OrigenSuscripcion =
   if (!CORREO.test(correo)) return { ok: false, error: "Correo electrónico no es válido." };
   const payload = await getPayload({ config });
   const { docs } = await payload.find({ collection: "suscriptores", depth: 0, limit: 1, where: { correo: { equals: correo } } });
-  if (docs[0]) await payload.update({ collection: "suscriptores", id: docs[0].id, data: { activo: true } });
-  else await payload.create({ collection: "suscriptores", data: { correo, origen: ORIGENES.has(origen) ? origen : "pie", activo: true } });
+  const ya = docs[0];
+  if (ya?.activo && ya.confirmado) return { ok: true };
+  const suscriptor =
+    ya ?? (await payload.create({ collection: "suscriptores", data: { correo, origen: ORIGENES.has(origen) ? origen : "pie", activo: false, confirmado: false } }));
+  await mandarConfirmacion(payload, suscriptor);
   return { ok: true };
 }
 
-const TIPOS_FOTO = new Set(["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"]);
+// Se mira el tipo real del archivo por sus primeros bytes, no el que dice el navegador (revisión del 10-dic-2026, P4).
+const TIPOS_FOTO = new Set(["image/jpeg", "image/png", "image/webp", "image/heic"]);
 const MAX_FOTO = 8 * 1024 * 1024;
 
 /**
@@ -108,12 +117,13 @@ export async function enviarResena(datos: FormData): Promise<RespuestaFormulario
   const fotos: { foto: number | string }[] = [];
   for (const archivo of datos.getAll("fotos").slice(0, 5)) {
     if (!(archivo instanceof File) || !archivo.size) continue;
-    if (!TIPOS_FOTO.has(archivo.type) || archivo.size > MAX_FOTO) return { ok: false, error: "Las fotos deben ser JPG, PNG o WebP de hasta 8 MB", campo: "fotos" };
-    const nombreArchivo = `resena-${Date.now()}-${fotos.length + 1}.${archivo.type.split("/")[1].replace("jpeg", "jpg")}`;
+    const tipo = await tipoDeArchivo(archivo);
+    if (!tipo || !TIPOS_FOTO.has(tipo) || archivo.size > MAX_FOTO) return { ok: false, error: "Las fotos deben ser JPG, PNG o WebP de hasta 8 MB", campo: "fotos" };
+    const nombreArchivo = `resena-${Date.now()}-${fotos.length + 1}.${EXTENSION[tipo]}`;
     const medio = await payload.create({
       collection: "medios",
       data: { alt: `Foto de la reseña de ${nombre}` },
-      file: { data: Buffer.from(await archivo.arrayBuffer()), mimetype: archivo.type, name: nombreArchivo, size: archivo.size },
+      file: { data: Buffer.from(await archivo.arrayBuffer()), mimetype: tipo, name: nombreArchivo, size: archivo.size },
     });
     fotos.push({ foto: medio.id });
   }

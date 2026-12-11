@@ -25,7 +25,7 @@
     "sound_hint": "Toque para oír",
     "other_text": "¿Aún no tiene la compuerta?",
     "other_link": "/products/compuerta-anti-inundaciones",
-    "other_link_text": "Ver la compuerta"
+    "other_link_text": "Pídala aquí"
    },
    "bloques": [
     {
@@ -126,7 +126,7 @@
     "fondo": "gris",
     "heading": "Otros productos",
     "from_text": "Desde",
-    "button_text": "Ver producto"
+    "button_text": "Comprar"
    },
    "bloques": [
     {
@@ -207,7 +207,7 @@
    "ajustes": {
     "heading": "La temporada de lluvias no espera",
     "text": "Proteja su entrada antes de la próxima tormenta.",
-    "button_text": "Ver la compuerta",
+    "button_text": "Evite inundaciones",
     "button_link": "/products/compuerta-anti-inundaciones",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, revisé su página y todavía tengo una duda sobre la compuerta, ¿me pueden ayudar?",

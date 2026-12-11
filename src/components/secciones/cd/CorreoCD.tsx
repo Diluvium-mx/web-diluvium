@@ -72,7 +72,10 @@ function versionVentana(tipo: string): { tema: TemaRegalo; vitrina: EstiloVitrin
   return { tema: "a", vitrina: "historias", abajo: 0 };
 }
 
-export function CorreoCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo }) {
+/** «fotoMarco» (C, dueño 11-dic-2026, Mapa 443): la foto, con su fondo, va dentro de la tarjeta en un marco blanco con
+ *  aro azul (arriba en el celular, a la derecha en la computadora), en lugar del recorte que sale por arriba, para que
+ *  no se vea igual que la nota del equipo (128). A y B no lo usan. */
+export function CorreoCD({ seccion, estilo, fotoMarco = false }: PropsSeccion & { estilo: Estilo; fotoMarco?: boolean }) {
   const a = seccion.ajustes;
   const s = ESTILOS[estilo];
   const clases = clasesCorreo(estilo);
@@ -88,11 +91,16 @@ export function CorreoCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo })
       <div className="marco-version">
         {/* Celular: la foto arriba, recortada a la cintura, apoyada en la tarjeta. Computadora: la foto a la derecha,
             saliendo por arriba de la tarjeta, como la del «¡Hola!» de hoy. */}
-        <div className="relative md:pt-12">
-          <div className="mx-auto w-[min(78%,340px)] md:hidden">
+        <div className={fotoMarco ? "relative" : "relative md:pt-12"}>
+          <div className={fotoMarco ? "hidden" : "mx-auto w-[min(78%,340px)] md:hidden"}>
             <Image src={foto} alt="" width={FOTO_ANCHO} height={FOTO_ALTO} sizes="340px" className="block h-auto w-full" style={estiloFoto(a)} />
           </div>
           <div className={`${s.tarjeta} relative p-5 md:min-h-[380px] md:p-10 md:pr-[46%] lg:pr-[44%]`}>
+            {fotoMarco && (
+              <div className="relative -mx-1 mb-5 aspect-[4/3] -rotate-1 overflow-hidden rounded-2xl border-[6px] border-white shadow-[0_0_0_3px_#0b2545,0_18px_36px_-18px_rgba(11,37,69,0.7)] md:absolute md:top-8 md:right-8 md:bottom-8 md:mx-0 md:mb-0 md:aspect-auto md:w-[38%] md:rotate-2">
+                <Image src={foto} alt={alt} fill sizes="(min-width: 768px) 440px, calc(100vw - 48px)" className="object-cover" style={estiloFoto(a)} {...marcaEditar(seccion.id, "", "image")} />
+              </div>
+            )}
             <h2 id={`titulo-${seccion.id}`} className={`${s.h2} mt-0!`}>
               {formato(textoVersion(a, "heading") || "¡Hola! Le avisamos antes de que llueva")}
             </h2>
@@ -116,7 +124,7 @@ export function CorreoCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo })
             </div>
             {/* La foto sale por arriba de la tarjeta. Como es más ancha que alta, se recorta a los lados: a la derecha
                 la corta el borde de la tarjeta y a la izquierda se desvanece. */}
-            <div className="pointer-events-none absolute right-0 bottom-0 -top-12 hidden w-[46%] overflow-hidden rounded-br-xl md:block lg:w-[44%]">
+            <div className={fotoMarco ? "hidden" : "pointer-events-none absolute right-0 bottom-0 -top-12 hidden w-[46%] overflow-hidden rounded-br-xl md:block lg:w-[44%]"}>
               <Image
                 src={foto}
                 alt={alt}

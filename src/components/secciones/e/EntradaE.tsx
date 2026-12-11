@@ -63,7 +63,9 @@ export function EntradaE({ seccion }: PropsSeccion) {
         )}
         <div className="lg:self-start">
           {/* Dueño, 8-dic-2026 (Mapa 32): «+2000 ventas» más grande y, en el hueco de la derecha, fotos de clientes
-              (reseñas publicadas), en el mismo renglón para que el botón de abajo no se mueva. */}
+              (reseñas publicadas), en el mismo renglón para que el botón de abajo no se mueva. Desde el 11-dic-2026 dice «Más de
+              2,000 ventas» (más largo): en celulares de menos de 400 px va un poco más chico y sin las fotos, para que nada se
+              salga de la pantalla. */}
           {texto(a, "rating_text") && (
             <a href={tx(a, "rating_link", "#resenas")} data-evento="calificacion_portada" className="flex min-h-11 w-full items-center justify-between gap-2 no-underline lg:max-w-[560px]">
               <span className="flex min-w-0 items-center gap-1.5 text-[#0b2545] md:gap-2">
@@ -73,9 +75,9 @@ export function EntradaE({ seccion }: PropsSeccion) {
                     <EstrellaD key={i} />
                   ))}
                 </span>
-                <span className="font-titulo text-[19px] leading-none font-extrabold whitespace-nowrap md:text-[21px]">{t("rating_text")}</span>
+                <span className="font-titulo text-[17px] leading-none font-extrabold whitespace-nowrap min-[400px]:text-[19px] md:text-[21px]">{t("rating_text")}</span>
               </span>
-              <span className="flex shrink-0 -space-x-2.5" aria-hidden="true">
+              <span className="flex shrink-0 -space-x-2.5 max-[399px]:hidden" aria-hidden="true">
                 {FOTOS_CLIENTES.map((f, i) => (
                   <span key={f} className={`relative size-8 overflow-hidden rounded-full bg-white ring-2 ring-white md:size-10 ${i === 2 ? "max-[420px]:hidden" : ""}`}>
                     <Image src={f} alt="" fill sizes="40px" className="object-cover" />

@@ -4,6 +4,7 @@
 // desvanecida; la flecha da media vuelta. Al cerrar, la respuesta queda oculta también para el teclado.
 
 import { useId, useState } from "react";
+import { limpiarHtml } from "@/lib/limpiar-html";
 
 export type Pregunta = { id: string; pregunta: string; respuestaHtml: string };
 
@@ -74,7 +75,7 @@ export function Acordeon({
                   className={`texto-rico transition-opacity duration-150 ease-[cubic-bezier(0.4,0,0.3,1)] ${
                     abierta ? "opacity-100" : "opacity-0"
                   }`}
-                  dangerouslySetInnerHTML={{ __html: p.respuestaHtml }}
+                  dangerouslySetInnerHTML={{ __html: limpiarHtml(p.respuestaHtml) }}
                 />
               </div>
             </div>

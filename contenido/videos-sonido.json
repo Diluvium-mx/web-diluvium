@@ -66,6 +66,22 @@
    "sonido": true,
    "maximoDb": -3.3
   },
+  "/media/hero-b/hero-b-cel.mov": {
+   "bytes": 1043401,
+   "sonido": false
+  },
+  "/media/hero-b/hero-b-cel.webm": {
+   "bytes": 527510,
+   "sonido": false
+  },
+  "/media/hero-b/hero-b-compu.mov": {
+   "bytes": 1234711,
+   "sonido": false
+  },
+  "/media/hero-b/hero-b-compu.webm": {
+   "bytes": 829455,
+   "sonido": false
+  },
   "/media/videos/0f6dc8a163ee49a7880a0d90cfe862be.HD-720p-1.6Mbps-46333397.mp4": {
    "bytes": 4136199,
    "sonido": true,

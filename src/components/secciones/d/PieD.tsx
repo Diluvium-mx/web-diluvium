@@ -41,7 +41,7 @@ export function PieD({ seccion }: PropsSeccion) {
     <>
     {tips}
     {/* Sin raya ni corte arriba (dueño, 10-dic-2026): el azul del pie sale del azul claro de la parte de arriba. */}
-    <footer data-seccion="d-pie" className="bg-[linear-gradient(180deg,#eaf4fc_0px,#0d5a8f_70px,#071a33_150px,#071a33_100%)] pt-32 pb-28 text-white lg:pb-12">
+    <footer data-seccion="d-pie" className="bg-[linear-gradient(180deg,#eaf4fc_0px,#b4d3ea_45px,#4a8cc0_100px,#0d5a8f_150px,#071a33_240px,#071a33_100%)] pt-44 pb-28 text-white lg:pb-12">
       <div className="marco-version grid gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           {texto(a, "logo") && (

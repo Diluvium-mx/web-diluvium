@@ -172,9 +172,9 @@ export function IconoCompra({ nombre, className = "size-5" }: { nombre: string; 
 }
 
 /** Los pagos que se aceptan hoy (dueño, 10-dic-2026). OXXO va junto a Mercado Pago, porque se paga dentro de él. */
-function LogosPago() {
+function LogosPago({ centrado = false }: { centrado?: boolean }) {
   return (
-    <ul className="m-0 mt-3 flex list-none flex-wrap items-center gap-1.5 p-0 sm:gap-2" aria-label="Formas de pago">
+    <ul className={`m-0 mt-3 flex list-none flex-wrap items-center gap-1.5 p-0 sm:gap-2 ${centrado ? "justify-center" : ""}`} aria-label="Formas de pago">
       {[LogoVisa, LogoMastercard, LogoAmex, LogoMercadoPago, LogoOxxo].map((Logo, i) => (
         <li key={i} className="flex">
           <Logo className="h-[26px] w-[40px] shrink-0 rounded-[4px] ring-1 ring-[#dde2e8] sm:h-7 sm:w-[44px]" />
@@ -220,6 +220,8 @@ export function CompraCD({
   pagos = true,
   masAnchaWhatsapp = false,
   tamanoDesdeEnlace = false,
+  sinBotonMasAncha = false,
+  centrado = false,
 }: {
   tamanos: Tamano[];
   textos: TextosCompraCD;
@@ -233,6 +235,11 @@ export function CompraCD({
   /** Con ?variant=… en la dirección, ese tamaño llega elegido (la tabla del paso 2 de la portada de C, 10-dic-2026). Sin
       nada, como antes. */
   tamanoDesdeEnlace?: boolean;
+  /** Sin el botón «Más de … cm» debajo de los tamaños; quien mide más lo sigue viendo en «¿Cuánto mide su entrada?»
+      (A, dueño 11-dic-2026, Mapa 603). Sin nada, como antes. */
+  sinBotonMasAncha?: boolean;
+  /** La garantía, el pago seguro y los logos de pago centrados (A, dueño 11-dic-2026, Mapa 604-609, 29 y 35). */
+  centrado?: boolean;
   /** Enlace de WhatsApp con su mensaje ya escrito (vacío: sin el botón). */
   whatsapp: string;
   /** Lo que va junto al botón: garantía, pago seguro, devolución (ícono y texto). */
@@ -455,7 +462,7 @@ export function CompraCD({
               );
             })}
           </div>
-          {conMedidas && enlaceMasAncha && hasta && (
+          {conMedidas && enlaceMasAncha && hasta && !sinBotonMasAncha && (
             <>
               <button
                 type="button"
@@ -516,9 +523,9 @@ export function CompraCD({
       )}
 
       {garantias.length > 0 && (
-        <ul className="m-0 mt-4 grid list-none gap-2.5 border-t border-[#dde2e8] p-0 pt-4">
+        <ul className={`m-0 mt-4 list-none border-t border-[#dde2e8] p-0 pt-4 grid ${centrado ? "grid-cols-2 gap-3" : "gap-2.5"}`}>
           {garantias.map((g) => (
-            <li key={g.id} data-pieza={g.id} className="flex items-center gap-3 text-[17px] leading-snug font-semibold">
+            <li key={g.id} data-pieza={g.id} className={`flex items-center leading-snug font-semibold ${centrado ? "flex-col gap-1.5 text-center text-[16px]" : "gap-3 text-[17px]"}`}>
               <span className={`flex size-9 shrink-0 items-center justify-center rounded-full ${c.icono}`}>
                 <IconoCompra nombre={g.icono} className="size-5" />
               </span>
@@ -527,9 +534,9 @@ export function CompraCD({
           ))}
         </ul>
       )}
-      {pagos && <LogosPago />}
+      {pagos && <LogosPago centrado={centrado} />}
       {enlacePolitica && textos.politica && (
-        <a href={enlacePolitica} className="mt-1.5 ml-12 inline-flex min-h-11 items-center text-[16px] font-semibold text-[#0b2545] underline underline-offset-4">
+        <a href={enlacePolitica} className={`mt-1.5 ${centrado ? "mx-auto flex w-fit" : "ml-12 inline-flex"} min-h-11 items-center text-[16px] font-semibold text-[#0b2545] underline underline-offset-4`}>
           {textos.politica}
         </a>
       )}

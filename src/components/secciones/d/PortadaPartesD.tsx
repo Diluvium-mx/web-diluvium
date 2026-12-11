@@ -13,10 +13,10 @@ import { formato } from "../landing/formato";
 import { IconoWhatsapp } from "../landing/piezas";
 import { medidasImagen } from "../ImagenBanner";
 import { BOTON_D, BOTON_D_CONTORNO, BOTON_D_WHATSAPP, IconoD, TARJETA_D, TituloD } from "./comun";
+import { PasosLuzD } from "./PasosLuzD";
+import { CicloEntradaCD, type VisualEntrada } from "../cd/CicloEntradaCD";
 import { AdornoD, fondoD, tipoFondoD } from "./fondos";
 import { AvisoFestivo, FechaPaso, TiraSaleHoy } from "./FechasAcompanaD";
-import { tieneSonido } from "@/lib/videos";
-import { VideoAutomatico } from "../landing/VideoAutomatico";
 
 type Seccion = PropsSeccion["seccion"];
 
@@ -190,13 +190,24 @@ export function AcompanaD({ seccion }: PropsSeccion) {
         </div>
         <div>
         <TiraSaleHoy />
+        {/* La luz recorre la línea al bajar la página y regresa al subir (dueño, 11-dic-2026; PasosLuzD). */}
+        <PasosLuzD>
         <ol className="m-0 grid list-none gap-0 p-0">
           {pasos.map((b, i) => {
             const ultimo = i === pasos.length - 1;
             return (
               <li key={b.id} data-pieza={b.id} className={`relative grid grid-cols-[60px_minmax(0,1fr)] gap-4 ${ultimo ? "" : "pb-7"}`}>
-                {!ultimo && <span aria-hidden="true" className="absolute top-[60px] bottom-0 left-[28.5px] w-[3px] rounded-full bg-[#0b2545]/20" />}
-                <span className={`relative flex size-[60px] items-center justify-center rounded-full ${ultimo ? "bg-[#ffc83d] text-[#0b2545]" : "bg-[#0b2545] text-[#ffc83d]"} shadow-[0_10px_20px_-12px_rgba(11,37,69,0.8)]`}>
+                {!ultimo && (
+                  <span aria-hidden="true" className="absolute top-[30px] bottom-[-30px] left-[28.5px] w-[3px] rounded-full bg-[#0b2545]/20">
+                    <span data-paso-tramo="" className="group/tramo absolute inset-x-0 top-0 block h-0 rounded-full bg-[#ffc83d]">
+                      <span className="absolute -bottom-[6px] left-1/2 size-[13px] -translate-x-1/2 rounded-full bg-[#ffe9a8] opacity-0 shadow-[0_0_14px_5px_rgba(255,200,61,0.85)] transition-opacity duration-200 group-data-moviendo/tramo:opacity-100" />
+                    </span>
+                  </span>
+                )}
+                <span
+                  data-paso-numero=""
+                  className="relative z-[1] flex size-[60px] items-center justify-center rounded-full bg-[#0b2545] text-[#ffc83d] shadow-[0_10px_20px_-12px_rgba(11,37,69,0.8)] transition-[background-color,color,scale,box-shadow] duration-300 data-encendido:scale-110 data-encendido:bg-[#ffc83d] data-encendido:text-[#0b2545] data-encendido:shadow-[0_0_0_6px_rgba(255,200,61,0.3),0_10px_20px_-10px_rgba(11,37,69,0.7)]"
+                >
                   <IconoD nombre={texto(b.ajustes, "icon") || "palomita"} className="size-7" />
                 </span>
                 <div className={`${TARJETA_D} p-4 md:p-5`}>
@@ -208,6 +219,7 @@ export function AcompanaD({ seccion }: PropsSeccion) {
             );
           })}
         </ol>
+        </PasosLuzD>
         </div>
       </div>
     </section>
@@ -398,74 +410,80 @@ export function AsesorD({ seccion }: PropsSeccion) {
   );
 }
 
+/** El texto del botón con la flecha pegada a la última palabra, para que nunca baje sola a otro renglón. */
+function BotonConFlecha({ texto: t }: { texto: string }) {
+  const corte = t.lastIndexOf(" ");
+  const inicio = corte > 0 ? t.slice(0, corte + 1) : "";
+  const ultima = corte > 0 ? t.slice(corte + 1) : t;
+  return (
+    <>
+      {inicio}
+      <span className="whitespace-nowrap">
+        {ultima}
+        <svg viewBox="0 0 24 24" className="ml-1.5 inline size-5 align-[-4px] transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </span>
+    </>
+  );
+}
+
+/** Las tres imágenes del ciclo de una entrada (cd/CicloEntradaCD, como visualesDe de c/CategoriasC): sin compuerta
+ *  («image_sin»), con su compuerta («image_con»; si falta, la foto de antes, «mobile_image» o «image») y el video
+ *  («video_hosted», «poster» y su encuadre «focal_video»). Las vacías se saltan: una tarjeta con solo el video (la de
+ *  «Filtraciones ligeras», dueño 11-dic-2026) muestra solo el video, sin ciclo. */
+function visualesEntradaD(seccionId: string, b: { id: string; ajustes: Record<string, unknown> }): VisualEntrada[] {
+  const t = b.ajustes;
+  const titulo = texto(t, "heading").replace(/==/g, "");
+  const con = texto(t, "image_con") || texto(t, "mobile_image") || texto(t, "image");
+  return [
+    { tipo: "foto", src: texto(t, "image_sin"), alt: texto(t, "alt_sin") || `${titulo}, sin compuerta`, estilo: estiloFoto(t, "image_sin"), marca: marcaEditar(seccionId, b.id, "image_sin") },
+    { tipo: "foto", src: con, alt: texto(t, "alt_con") || texto(t, "alt") || `${titulo}, con su compuerta Diluvium`, estilo: estiloFoto(t, "image_con"), marca: marcaEditar(seccionId, b.id, "image_con") },
+    { tipo: "video", src: texto(t, "video_hosted"), poster: texto(t, "poster"), alt: texto(t, "alt_video") || `Video de ${titulo.toLowerCase()}`, estilo: estiloFoto(t, "video"), marca: marcaEditar(seccionId, b.id, "video_hosted") },
+  ];
+}
+
 /**
- * «d-categorias»: compuertas para cada tipo de entrada (S4 de docs/cro.md, dueño 9-dic-2026), como en la portada de hoy
- * (index.json › content-collage): el video «¿Tu entrada es estándar o amplia?» y una tarjeta por modelo (piezas
- * «category»: título, foto de computadora, foto de celular, botón y enlace). Entradas estándar lleva a la compuerta y
- * entradas amplias a la XXL a la medida. Celular: el video y debajo las dos tarjetas lado a lado, con las fotos
- * cuadradas. Computadora: el video a la izquierda y las tarjetas una sobre otra a la derecha, con las fotos anchas.
+ * «d-categorias»: compuertas para cada tipo de entrada (S4 de docs/cro.md, dueño 9-dic-2026). Desde el 11-dic-2026 son
+ * tres bloques (dueño): entrada estándar, entrada amplia y «Filtraciones ligeras» (la Mini, para las mismas entradas,
+ * 30 cm de alto, detiene hasta 20 cm de agua). Cada bloque es una tarjeta de B: arriba el ciclo de la misma entrada
+ * (cd/CicloEntradaCD: sin compuerta, con su compuerta y video, con acercamiento; cada tarjeta empieza 1.3 s después
+ * de la anterior) y abajo el título, la línea corta («text», el ancho o el agua) y el botón que contesta la pregunta.
+ * Celular: una tarjeta debajo de otra, el cuadro a 4:3. Computadora: tres columnas, el cuadro cuadrado.
  */
 export function CategoriasD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
-  const video = texto(a, "video");
   const tarjetas = seccion.bloques.filter((b) => b.tipo === "category" && texto(b.ajustes, "heading") && texto(b.ajustes, "link"));
   return (
     <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "blanco")} py-10 md:py-14`}>
       <AdornoD a={a} lado="izquierda" />
       <div className="marco-version">
         <Encabezado seccion={seccion} centrado />
-        <div className="mt-7 grid gap-4 md:mt-9 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-6">
-          {video && (
-            <div className="relative mx-auto aspect-square w-full max-w-[520px] overflow-hidden rounded-xl bg-[#0b2545] md:max-w-none">
-              <VideoAutomatico
-                src={video}
-                poster={texto(a, "video_poster")}
-                alt={tx(a, "video_alt", "Video de una entrada estándar y una entrada amplia con su compuerta")}
-                estilo={estiloFoto(a, "video")}
-                tocaParaOir={tx(a, "sound_hint", "Toque para oír")}
-                sinSonido={!tieneSonido(video)}
-                marca={marcaEditar(seccion.id, "", "video")}
-                tamanos="(min-width: 768px) 560px, calc(100vw - 32px)"
-              />
-            </div>
-          )}
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-1 md:gap-6">
-            {tarjetas.map((b) => {
-              const t = b.ajustes;
-              const compu = texto(t, "image");
-              const celular = texto(t, "mobile_image") || compu;
-              return (
+        <ul className={`m-0 mt-7 grid list-none gap-4 p-0 md:mt-9 md:gap-6 ${tarjetas.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+          {tarjetas.map((b, k) => {
+            const t = b.ajustes;
+            return (
+              <li key={b.id} data-pieza={b.id} className="flex">
                 <a
-                  key={b.id}
                   href={texto(t, "link")}
-                  data-pieza={b.id}
                   data-evento="toca_categoria"
-                  className={`${TARJETA_D} group flex flex-col overflow-hidden transition-shadow hover:shadow-[0_16px_34px_-18px_rgba(11,37,69,0.6)] md:flex-row md:items-stretch`}
+                  className={`${TARJETA_D} group flex w-full flex-col overflow-hidden transition-shadow hover:shadow-[0_16px_34px_-18px_rgba(11,37,69,0.6)]`}
                 >
-                  <span className="relative block aspect-square overflow-hidden bg-[#dde2e8] md:aspect-auto md:min-h-[200px] md:w-[58%] md:shrink-0">
-                    {celular && (
-                      <Image src={celular} alt={texto(t, "alt")} fill sizes="calc(50vw - 24px)" className="object-cover transition-transform duration-500 group-hover:scale-[1.03] md:hidden" style={estiloFoto(t)} {...marcaEditar(seccion.id, b.id, "mobile_image")} />
-                    )}
-                    {compu && (
-                      <Image src={compu} alt={texto(t, "alt")} fill sizes="380px" className="hidden object-cover transition-transform duration-500 group-hover:scale-[1.03] md:block" style={estiloFoto(t)} {...marcaEditar(seccion.id, b.id, "image")} />
-                    )}
-                  </span>
-                  <span className="flex flex-1 flex-col justify-center gap-3 p-3.5 md:p-6">
-                    <span className="titulo-version block text-[21px] leading-[1.15] text-[#0b2545] md:text-[28px]">{formato(textoVersion(t, "heading"))}</span>
+                  <CicloEntradaCD visuales={visualesEntradaD(seccion.id, b)} className="aspect-[4/3] md:aspect-square" fondo="bg-[#dde2e8]" tamanos="(min-width: 768px) 400px, calc(100vw - 32px)" retraso={k * 1300} />
+                  <span className="flex flex-1 flex-col gap-1.5 p-4 md:gap-2 md:p-6">
+                    <span className="titulo-version block text-[23px] leading-[1.15] text-[#0b2545] md:text-[28px]">{formato(textoVersion(t, "heading"))}</span>
+                    {texto(t, "text") && <span className="block text-[17px] leading-snug font-semibold text-[#1f5f8f] md:text-[18px]">{formato(textoVersion(t, "text"))}</span>}
                     {texto(t, "button_text") && (
-                      <span className="inline-flex min-h-12 items-center gap-1.5 text-[17px] font-bold text-[#0b2545] underline decoration-[#ffc83d] decoration-[3px] underline-offset-4 md:text-[19px]">
-                        {formato(textoVersion(t, "button_text"))}
-                        <svg viewBox="0 0 24 24" className="size-5 shrink-0 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-                          <path d="M5 12h14M13 6l6 6-6 6" />
-                        </svg>
+                      <span className="mt-1 block py-2 text-[18px] leading-snug font-bold text-[#0b2545] underline decoration-[#ffc83d] decoration-[3px] underline-offset-4 md:mt-auto md:text-[19px]">
+                        <BotonConFlecha texto={textoVersion(t, "button_text")} />
                       </span>
                     )}
                   </span>
                 </a>
-              );
-            })}
-          </div>
-        </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

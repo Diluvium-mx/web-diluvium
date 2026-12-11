@@ -12,6 +12,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { enviarResena } from "@/lib/formularios/acciones";
+import { achicarFoto } from "@/lib/formularios/achicar-foto";
 import { useTrampa } from "@/components/comunes/Trampa";
 import { CLASE_BOTON, IconoTache } from "./piezas";
 import type { TextosResenaNueva } from "./textos";
@@ -115,8 +116,8 @@ function VentanaResenaVersion({ producto, textos, prueba, cerrar }: { producto: 
     const t = datos();
     f.set("sitio", t.sitio ?? "");
     if (t.abierto) f.set("abierto", String(t.abierto));
-    fotos.forEach((x) => f.append("fotos", x.archivo));
     iniciar(async () => {
+      for (const x of fotos) f.append("fotos", await achicarFoto(x.archivo));
       try {
         const r = await enviarResena(f);
         if (r.ok) setEnviada(true);

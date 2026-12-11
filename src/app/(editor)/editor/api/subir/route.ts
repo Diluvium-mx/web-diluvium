@@ -5,6 +5,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { revisarPedido } from "@/lib/editor/guardia";
 import { medirFotos, medirVideos, RAIZ } from "@/lib/editor/archivos";
+import { tipoDeArchivo } from "@/lib/seguridad/tipo-archivo";
 
 export const dynamic = "force-dynamic";
 
@@ -36,7 +37,9 @@ export async function POST(request: Request) {
   const datos = await request.formData().catch(() => null);
   const archivo = datos?.get("archivo");
   if (!(archivo instanceof File)) return Response.json({ ok: false, mensaje: "No llegó ningún archivo." }, { status: 400 });
-  const tipo = TIPOS[archivo.type];
+  // El tipo real, por los primeros bytes del archivo; el que dice el navegador no cuenta (revisión del 10-dic-2026, P4).
+  const real = await tipoDeArchivo(archivo);
+  const tipo = real ? TIPOS[real] : undefined;
   if (!tipo) return Response.json({ ok: false, mensaje: "Solo fotos JPG, PNG o WebP, o videos MP4." }, { status: 400 });
   if (archivo.size > tipo.max) return Response.json({ ok: false, mensaje: `Pesa demasiado (máximo ${tipo.max / 1024 / 1024} MB).` }, { status: 400 });
 

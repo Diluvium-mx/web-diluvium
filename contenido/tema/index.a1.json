@@ -455,7 +455,7 @@
    "ajustes": {
     "fondo": "claro",
     "subheading": "",
-    "heading": "Llueve afuera. ==Adentro todo sigue seco.==",
+    "heading": "Mientras llueve afuera. ==Adentro todo sigue seco.==",
     "image_before": "/media/arcads/aprobadas/g18a-d1-sin-compuerta.webp",
     "alt_before": "Sin compuerta, el agua del patio entra por la puerta e inunda toda la casa",
     "label_before": "Sin Diluvium",
@@ -477,7 +477,7 @@
      "tipo": "chip",
      "ajustes": {
       "icon": "gota",
-      "text": "Sello de hule en todo el contorno"
+      "text": "Sello hermético en todo el contorno"
      }
     },
     {
@@ -485,7 +485,7 @@
      "tipo": "chip",
      "ajustes": {
       "icon": "reloj",
-      "text": "Reutilizable de 5 a 7 años"
+      "text": "Instale en 10 minutos, quítela en 5."
      }
     }
    ]
@@ -624,27 +624,25 @@
     "fondo": "blanco",
     "subheading": "",
     "heading": "Compuertas para cada ==tipo de entrada==",
-    "text": "Conozca nuestros dos modelos según el tamaño de su entrada, estándar o amplia."
+    "text": "Elija su modelo según el tamaño de su entrada y cuánta agua le llega."
    },
    "bloques": [
-    {
-     "id": "video_tipos",
-     "tipo": "video",
-     "ajustes": {
-      "video_hosted": "/media/videos/1a729650f70648fc8472e67884478410.HD-720p-1.6Mbps-47678359.mp4",
-      "poster": "/media/files/tipos-de-entrada-poster.jpg",
-      "alt": "Video que explica cómo saber si su entrada es estándar o amplia"
-     }
-    },
     {
      "id": "categoria_estandar",
      "tipo": "category",
      "ajustes": {
       "heading": "Entradas estándar",
-      "desktop_image": "/media/files/bueno_2.jpg",
-      "mobile_image": "/media/files/Frame_623.jpg",
-      "button_label": "Ver la compuerta",
-      "button_link": "/products/compuerta-anti-inundaciones"
+      "text": "De 69 a 120 cm de ancho",
+      "image_sin": "/media/arcads/aprobadas/e1-categorias-estandar-sin-compuerta.webp",
+      "image_con": "/media/arcads/aprobadas/g20b-b1-portada79-despues-compuerta.webp",
+      "video_hosted": "/media/videos/entrada-estandar-corte.mp4",
+      "poster": "/media/files/entrada-estandar-corte.jpg",
+      "button_label": "Proteja su entrada estándar",
+      "button_link": "/products/compuerta-anti-inundaciones",
+      "alt_video": "Video de la compuerta estándar colocada en una entrada estándar",
+      "alt_sin": "Entrada de una casa con puerta de aluminio, sin compuerta",
+      "alt_con": "La misma entrada con la Compuerta Diluvium colocada",
+      "focal_con": "50% 90%"
      }
     },
     {
@@ -652,10 +650,31 @@
      "tipo": "category",
      "ajustes": {
       "heading": "Entradas amplias",
-      "desktop_image": "/media/files/bueno_horizontal.jpg",
-      "mobile_image": "/media/files/Frame_624.jpg",
-      "button_label": "Ver la XXL a la medida",
-      "button_link": "/products/compuerta-anti-inundaciones-hecha-a-la-medida"
+      "text": "De 121 a 250 cm de ancho",
+      "image_sin": "/media/arcads/aprobadas/m1-categorias-amplia-sin-compuerta.webp",
+      "image_con": "/media/arcads/aprobadas/m2-categorias-amplia-con-compuerta-real.webp",
+      "video_hosted": "/media/videos/entrada-amplia-corte.mp4",
+      "poster": "/media/files/entrada-amplia-corte.jpg",
+      "button_label": "Proteja su entrada amplia",
+      "button_link": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
+      "alt_video": "Video de la compuerta hecha a la medida colocada en una entrada amplia",
+      "alt_sin": "Entrada amplia de dos hojas de madera, sin compuerta",
+      "alt_con": "Entrada amplia de dos hojas con la compuerta hecha a la medida colocada",
+      "focal_con": "50% 90%"
+     }
+    },
+    {
+     "id": "categoria_reducida",
+     "tipo": "category",
+     "ajustes": {
+      "heading": "Filtraciones ligeras",
+      "text": "Hasta 20 cm de agua",
+      "video_hosted": "/media/videos/filtraciones-puerta.mp4",
+      "poster": "/media/files/filtraciones-puerta.jpg",
+      "button_label": "Proteja su entrada de filtraciones",
+      "button_link": "/products/mini-compuerta",
+      "alt_video": "Video del agua con lodo que entra por debajo de la puerta y se extiende por el piso de la casa",
+      "focal_video": "50% 30%"
      }
     }
    ]
@@ -666,10 +685,10 @@
    "ajustes": {
     "fondo": "claro",
     "heading": "No necesita confiar en nosotros. ==Confíe en ellos.==",
-    "rating_text": "más de 200 reseñas",
+    "rating_text": "más de 2,000 compuertas vendidas",
     "topics_text": "Lo que más dicen",
     "all_text": "Todas",
-    "more_button": "Ver 10 reseñas más",
+    "more_button": "Ver más reseñas",
     "read_more_text": "Ver más",
     "viewer_title": "Reseña {n}",
     "prev_button": "Anterior",
@@ -949,7 +968,7 @@
     "button_link": "/products/compuerta-anti-inundaciones",
     "whatsapp_link": "",
     "whatsapp_text": "Pregúntenos por WhatsApp",
-    "seal_title": "Garantía en todos los productos"
+    "seal_title": "1 año de garantía en todos los productos"
    },
    "bloques": []
   },

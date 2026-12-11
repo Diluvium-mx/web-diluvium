@@ -15,6 +15,9 @@
 // Dueño, 9-dic-2026 (C, 528): con «haciaAbajo», al tocar «Ver 10 reseñas más» la página no se mueve. Las 10 nuevas se
 // abren debajo, el cliente las baja deslizando y al final vuelve a salir el botón. Sin esto el navegador seguía al botón
 // (el ajuste automático de la vista) y las reseñas nuevas parecían salir hacia arriba.
+// Dueño, 11-dic-2026 (A, 528 y 183): con «contador», debajo del botón va en letra chica cuántas se ven de cuántas
+// («17 de 237»); con «sinTituloTemas», la fila de temas va sin el título «Lo que más dicen» (167), justo debajo de la
+// calificación. Las dos son opcionales: B y C siguen igual mientras no las pidan.
 
 import Image from "next/image";
 import { useRef, useState } from "react";
@@ -44,6 +47,8 @@ export function ListaResenasC({
   primerBoton,
   haciaAbajo = false,
   botonFino = false,
+  contador = false,
+  sinTituloTemas = false,
 }: {
   resenas: R[];
   temas: { id: string; nombre: string }[];
@@ -56,6 +61,10 @@ export function ListaResenasC({
   haciaAbajo?: boolean;
   /** Botón de «ver más» chico y fino, con una flecha (A, dueño 9-dic-2026, Mapa 528: el grande se veía tosco). */
   botonFino?: boolean;
+  /** Debajo del botón, en letra chica, cuántas se ven de cuántas («17 de 237»). */
+  contador?: boolean;
+  /** La fila de temas sin su título visible. */
+  sinTituloTemas?: boolean;
 }) {
   const [tema, setTema] = useState<string | null>(null);
   const [cuantas, setCuantas] = useState(alAbrir);
@@ -129,8 +138,8 @@ export function ListaResenasC({
     <div>
       {temas.length > 0 && (
         <>
-          <p className="m-0 font-titulo text-[18px] font-medium text-(--c-tinta)">{textos.temas}</p>
-          <div className="cinta-c-marco -mx-4 mt-3 overflow-hidden px-4 sm:mx-0 sm:px-0" role="group" aria-label={textos.temas}>
+          {!sinTituloTemas && <p className="m-0 font-titulo text-[18px] font-medium text-(--c-tinta)">{textos.temas}</p>}
+          <div className={`cinta-c-marco -mx-4 overflow-hidden ${sinTituloTemas ? "" : "mt-3"} px-4 sm:mx-0 sm:px-0`} role="group" aria-label={textos.temas}>
             <div className="cinta-c flex w-max">
               {fila(false)}
               {fila(true)}
@@ -177,7 +186,7 @@ export function ListaResenasC({
         </button>
       )}
       {cuantas < lista.length && (
-        <div className="mt-6 flex justify-center">
+        <div className={`mt-6 flex justify-center ${contador ? "flex-col items-center gap-1.5" : ""}`}>
           <button
             type="button"
             onClick={verMas}
@@ -195,6 +204,11 @@ export function ListaResenasC({
               </svg>
             )}
           </button>
+          {contador && (
+            <p className="m-0 text-[14px] leading-none text-(--c-suave)" aria-live="polite">
+              {Math.min(cuantas, lista.length)} de {lista.length}
+            </p>
+          )}
         </div>
       )}
 

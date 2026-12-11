@@ -36,6 +36,10 @@ type Props = {
   fotoInmediata?: boolean;
   /** Ancho con que se ve la foto al instante (atributo sizes), para que el teléfono baje la foto del tamaño justo. */
   tamanos?: string;
+  /** Video de adorno (Coordinación, 11-dic-2026; ciclo de las categorías, cd/CicloEntradaCD): sin botón ni ▶, no se
+   *  pausa al tocarlo (el toque sigue al enlace de la tarjeta, si lo hay), sin sonido y oculto a los lectores de
+   *  pantalla, porque la tarjeta ya lleva su texto y su enlace. */
+  decorativo?: boolean;
 };
 
 function Icono({ d, className = "size-8" }: { d: string; className?: string }) {
@@ -51,7 +55,7 @@ const PAUSA = "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z";
 const SIN_SONIDO = "M4 9v6h4l5 4V5L8 9H4zm12.6 3l2.7-2.7-1.1-1.1-2.7 2.7-2.7-2.7-1.1 1.1 2.7 2.7-2.7 2.7 1.1 1.1 2.7-2.7 2.7 2.7 1.1-1.1z";
 const CON_SONIDO = "M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z";
 
-export function VideoGaleria({ src, poster, alt, activo, estilo, marca, conSonido = false, ajuste = "cover", tocaParaOir = "Toque para oír", sinSonido = false, fotoInmediata = false, tamanos = "100vw" }: Props) {
+export function VideoGaleria({ src, poster, alt, activo, estilo, marca, conSonido = false, ajuste = "cover", tocaParaOir = "Toque para oír", sinSonido = false, fotoInmediata = false, tamanos = "100vw", decorativo = false }: Props) {
   const video = useRef<HTMLVideoElement>(null);
   const barra = useRef<HTMLDivElement>(null);
   const [andando, setAndando] = useState(false);
@@ -176,7 +180,8 @@ export function VideoGaleria({ src, poster, alt, activo, estilo, marca, conSonid
         playsInline
         preload="none"
         disablePictureInPicture
-        aria-label={alt}
+        aria-label={decorativo ? undefined : alt}
+        aria-hidden={decorativo || undefined}
         className={`absolute inset-0 size-full ${ajuste === "contain" ? "object-contain" : "object-cover"} ${fotoInmediata ? `transition-opacity duration-300 ${yaCorrio ? "opacity-100" : "opacity-0"}` : ""}`}
         style={estilo}
         {...marca}
@@ -191,6 +196,7 @@ export function VideoGaleria({ src, poster, alt, activo, estilo, marca, conSonid
       />
 
       {/* Toda la superficie: tocar pausa o reproduce. Deslizar sigue pasando de foto (un toque no es un deslizar). */}
+      {!decorativo && (
       <button
         type="button"
         onClick={alternar}
@@ -212,8 +218,9 @@ export function VideoGaleria({ src, poster, alt, activo, estilo, marca, conSonid
           <span aria-hidden="true" className="size-12 animate-spin rounded-full border-4 border-white/30 border-t-white" />
         )}
       </button>
+      )}
 
-      {!sinSonido && (
+      {!sinSonido && !decorativo && (
         <>
           <button
             type="button"

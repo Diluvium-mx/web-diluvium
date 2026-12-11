@@ -62,3 +62,6 @@ alternativo, y cada uno la pone en su versión. Catálogo: `docs/imagenes/catalo
 - **8-dic** P1-P4: el dueño eligió fotos reales de su carpeta (R06, R17 en lugar de R34, R42, R05). Recortadas a 16:9 (1920x1072), números de casa de R06 tapados a mano. Guardadas en `aprobadas/p1…p4-c-*-real.webp`, rutas y textos mandados a C y a Coordinación.
 - **8-dic** El dueño confirmó que R17 y R05 son suyas: P2 y P4 se quedan.
 - **10-dic** Dibujos de los pasos de C: 6 hechos, pasaron D1-B, D1-C y D3-C. El dueño aprobó D1-B (guardado en `aprobadas/d1b-c-medir-ancho-dibujo.webp`) y pidió rehacer D3-C con una persona terminando de colocar la compuerta del lado derecho, la compuerta del tamaño de la de hoy y sin caja.
+- **11-dic** Categorías de la portada (A, B y C): el dueño aprobó la lista. E1 pasó al segundo intento (zona retocada pegada sobre la foto real) y M2 es un cuadro real del video 45c60d93; los dos aprobados. N1 falló dos veces (agua de IA) y espera decisión del dueño. Falta M1.
+- **11-dic** M1 (amplia sin compuerta) aprobada, retoque del cuadro real M2. Quedan E1, E2, M1, M2 y N2; falta N1.
+- **11-dic** N1 (Mini sin compuerta) aprobada: cuadro real del video 97ace9cb en lugar de IA. Las seis fotos de categorías quedan aprobadas.

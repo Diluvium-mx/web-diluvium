@@ -6,7 +6,8 @@
 // Con «diseno: fila» (propuesta del 9-dic-2026, como los pasos de G, f-pasos): los números van sobre una línea en forma de
 // ola, en fila en la computadora y uno debajo de otro en el celular, cada uno con su foto, título y texto.
 // Desde el 9-dic-2026 (dueño) una luz recorre la línea del 1 al 4 (Mapa 28, 32, 36 y 40) y cada número se enciende en
-// naranja al llegar, una vuelta cada 6 s (c/fondos-c.css › c-pasos-linea, c-paso-…, c-tramo-…).
+// naranja al llegar. Desde el 11-dic-2026 (dueño) esa luz sigue al dedo: avanza al bajar y regresa al subir
+// (PasosAvanceC), ya no da vueltas sola.
 
 import Image from "next/image";
 import type { PropsSeccion } from "../registro";
@@ -15,6 +16,7 @@ import { estiloFoto, marcaEditar } from "@/lib/mapa";
 import { textoVersion } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { claseFondoC, Etiqueta, TITULO_C } from "./comun";
+import { PasosAvanceC } from "./PasosAvanceC";
 
 export function HistoriasC({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
@@ -57,15 +59,6 @@ export function HistoriasC({ seccion }: PropsSeccion) {
   );
 }
 
-// Las clases van completas para que Tailwind las encuentre: animación del número en el celular y en la computadora, y
-// del tramo de línea que baja hasta el siguiente número en el celular.
-const ANIM_NUMERO = [
-  "animate-[c-paso-1-cel_6s_linear_infinite] md:animate-[c-paso-1_6s_linear_infinite]",
-  "animate-[c-paso-2-cel_6s_linear_infinite] md:animate-[c-paso-2_6s_linear_infinite]",
-  "animate-[c-paso-3-cel_6s_linear_infinite] md:animate-[c-paso-3_6s_linear_infinite]",
-  "animate-[c-paso-4-cel_6s_linear_infinite] md:animate-[c-paso-4_6s_linear_infinite]",
-];
-const ANIM_TRAMO = ["animate-[c-tramo-1_6s_linear_infinite]", "animate-[c-tramo-2_6s_linear_infinite]", "animate-[c-tramo-3_6s_linear_infinite]"];
 const OLA = "M0 48 C 120 48, 200 18, 300 22 S 480 58, 600 50 S 780 12, 900 20 S 1080 52, 1200 40";
 
 /** Los pasos en fila sobre una línea de ola, como los de G (f-pasos), con su foto. */
@@ -83,7 +76,7 @@ function PasosEnFila({ seccion }: PropsSeccion) {
           </h2>
           {texto(a, "text") && <p className="m-0 mt-3 text-[18px] leading-[1.6] lg:mx-auto lg:max-w-[40rem]">{formato(textoVersion(a, "text"))}</p>}
         </div>
-        <div className="relative mt-8 md:mt-10">
+        <PasosAvanceC>
           <svg viewBox="0 0 1200 80" preserveAspectRatio="none" className="absolute top-[4px] left-0 hidden h-[60px] w-full md:block" aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id={`ola-${seccion.id}`} x1="0" x2="1">
@@ -92,19 +85,20 @@ function PasosEnFila({ seccion }: PropsSeccion) {
               </linearGradient>
             </defs>
             <path d={OLA} fill="none" stroke={`url(#ola-${seccion.id})`} strokeWidth="5" strokeLinecap="round" />
-            <path d={OLA} pathLength={1} fill="none" stroke="#e07b0c" strokeWidth="5" strokeLinecap="round" strokeDasharray="1" strokeDashoffset="1" className="animate-[c-pasos-linea_6s_linear_infinite] motion-reduce:hidden" />
+            <path d={OLA} pathLength={1} fill="none" stroke="#e07b0c" strokeWidth="5" strokeLinecap="round" strokeDasharray="1" strokeDashoffset="1" data-paso-linea="" />
           </svg>
           <ol className="relative m-0 grid list-none gap-6 p-0 md:grid-cols-4 md:gap-5">
             {pasos.map((b, i) => (
               <li key={b.id} data-pieza={b.id} className="relative grid grid-cols-[52px_minmax(0,1fr)] gap-4 md:block md:text-center">
                 {i < pasos.length - 1 && (
                   <span aria-hidden="true" className="absolute top-14 bottom-[-24px] left-[25px] w-[3px] overflow-hidden rounded-full bg-[#cfe0fa] md:hidden">
-                    <span className={`absolute inset-0 origin-top scale-y-0 bg-[#e07b0c] motion-reduce:hidden ${ANIM_TRAMO[i] ?? ""}`} />
+                    <span data-paso-tramo="" className="absolute inset-0 origin-top bg-[#e07b0c]" style={{ transform: "scaleY(0)" }} />
                   </span>
                 )}
                 <span
                   aria-hidden="true"
-                  className={`relative z-[1] flex size-[52px] items-center justify-center rounded-full border-[5px] border-white bg-(--c-tinta) font-titulo text-[21px] font-bold text-white shadow-[0_6px_16px_-6px_rgba(15,39,71,0.7)] motion-reduce:animate-none md:mx-auto ${ANIM_NUMERO[i] ?? ""} ${["md:mt-[16px]", "md:-mt-[2px]", "md:mt-[20px]", "md:mt-[6px]"][i % 4]}`}
+                  data-paso-numero=""
+                  className={`relative z-[1] flex size-[52px] items-center justify-center rounded-full border-[5px] border-white bg-(--c-tinta) font-titulo text-[21px] font-bold text-white shadow-[0_6px_16px_-6px_rgba(15,39,71,0.7)] transition-[background-color,scale] duration-300 data-encendido:scale-110 data-encendido:bg-[#e07b0c] md:mx-auto ${["md:mt-[16px]", "md:-mt-[2px]", "md:mt-[20px]", "md:mt-[6px]"][i % 4]}`}
                 >
                   {i + 1}
                 </span>
@@ -123,7 +117,7 @@ function PasosEnFila({ seccion }: PropsSeccion) {
               </li>
             ))}
           </ol>
-        </div>
+        </PasosAvanceC>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import politicas from "@contenido/politicas.json";
 import { ESTILO_TEXTO_PAGINA } from "@/components/secciones/ContenidoPagina";
 import { metadatos } from "@/lib/seo";
+import { limpiarHtmlPagina } from "@/lib/limpiar-html";
 
 // Políticas de la tienda con las mismas direcciones que en Shopify: /policies/<nombre>. No son secciones del tema:
 // solo el título y el texto (contenido/politicas.json, sacado con herramientas/extraer-paginas.py).
@@ -29,10 +30,10 @@ export default async function PaginaPolitica({ params }: { params: Promise<{ nom
       <div className="text-center">
         <h1 className="text-[length:var(--h2)]!">{p.tituloVisible}</h1>
       </div>
-      {/* Texto ya limpiado al sacarlo: solo formato y enlaces. */}
+      {/* Se limpia al mostrarlo (revisión de seguridad del 10-dic-2026, P2): el texto se puede editar en el administrador. */}
       <div
         className={`mx-auto w-full max-w-[650px] break-words ${ESTILO_TEXTO_PAGINA}`}
-        dangerouslySetInnerHTML={{ __html: p.cuerpo }}
+        dangerouslySetInnerHTML={{ __html: limpiarHtmlPagina(p.cuerpo) }}
       />
     </div>
   );

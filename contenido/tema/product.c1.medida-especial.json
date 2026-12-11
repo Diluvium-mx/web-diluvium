@@ -112,6 +112,83 @@
    ]
   },
   {
+   "id": "e_resenas_medida",
+   "tipo": "e-resenas",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "Lo que dicen de la compuerta a la medida",
+    "summary_text": "Más de 2,000 compuertas vendidas",
+    "text": "",
+    "product_filter": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
+    "min_stars": 1,
+    "all_text": "Todas",
+    "more_button": "Ver más reseñas",
+    "read_more_text": "Ver más",
+    "viewer_title": "Reseña {n}",
+    "prev_button": "Anterior",
+    "next_button": "Siguiente",
+    "close_text": "Cerrar"
+   },
+   "bloques": [
+    {
+     "id": "tema_1",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Fácil de colocar",
+      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
+     }
+    },
+    {
+     "id": "tema_2",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buena calidad",
+      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
+     }
+    },
+    {
+     "id": "tema_3",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Llegó rápido",
+      "words": "llego, envio, entrega, rapido"
+     }
+    },
+    {
+     "id": "tema_4",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Tranquilidad",
+      "words": "tranquil, paz, duerm, dormir, preocup"
+     }
+    },
+    {
+     "id": "tema_5",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "No pasa el agua",
+      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
+     }
+    },
+    {
+     "id": "tema_6",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buen servicio",
+      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
+     }
+    },
+    {
+     "id": "hidden_1",
+     "tipo": "hidden_review",
+     "ajustes": {
+      "name": "Guadalupe",
+      "text": "Mi puerta mide 3.90, no me funciona"
+     }
+    }
+   ]
+  },
+  {
    "id": "e_plegables_medida",
    "tipo": "e-plegables",
    "ajustes": {
@@ -228,83 +305,6 @@
    ]
   },
   {
-   "id": "e_resenas_medida",
-   "tipo": "e-resenas",
-   "ajustes": {
-    "fondo": "gris",
-    "heading": "Lo que dicen de la compuerta a la medida",
-    "summary_text": "+2,000 compuertas vendidas",
-    "text": "",
-    "product_filter": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
-    "min_stars": 1,
-    "all_text": "Todas",
-    "more_button": "Ver 10 reseñas más",
-    "read_more_text": "Ver más",
-    "viewer_title": "Reseña {n}",
-    "prev_button": "Anterior",
-    "next_button": "Siguiente",
-    "close_text": "Cerrar"
-   },
-   "bloques": [
-    {
-     "id": "tema_1",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Fácil de colocar",
-      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
-     }
-    },
-    {
-     "id": "tema_2",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Buena calidad",
-      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
-     }
-    },
-    {
-     "id": "tema_3",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Llegó rápido",
-      "words": "llego, envio, entrega, rapido"
-     }
-    },
-    {
-     "id": "tema_4",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Tranquilidad",
-      "words": "tranquil, paz, duerm, dormir, preocup"
-     }
-    },
-    {
-     "id": "tema_5",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "No pasa el agua",
-      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
-     }
-    },
-    {
-     "id": "tema_6",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Buen servicio",
-      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
-     }
-    },
-    {
-     "id": "hidden_1",
-     "tipo": "hidden_review",
-     "ajustes": {
-      "name": "Guadalupe",
-      "text": "Mi puerta mide 3.90, no me funciona"
-     }
-    }
-   ]
-  },
-  {
    "id": "e_dudas_medida",
    "tipo": "e-dudas",
    "ajustes": {
@@ -356,6 +356,14 @@
       "heading": "¿Qué garantía tiene?",
       "description": "<p>30 días por defectos de fabricación, por ser hecha a la medida. Su vida útil puede llegar a los 5 a 7 años.</p>"
      }
+    },
+    {
+     "id": "question_pago",
+     "tipo": "question",
+     "ajustes": {
+      "heading": "¿Cómo pago?",
+      "description": "<p>Con tarjeta de crédito o débito a través de Mercado Pago, con hasta 6 meses sin intereses con tarjeta de crédito, o con PayPal. Si prefiere transferencia o depósito, escríbanos por WhatsApp.</p>"
+     }
     }
    ]
   },
@@ -366,7 +374,7 @@
     "fondo": "gris",
     "heading": "Otros productos",
     "from_text": "Desde",
-    "button_text": "Ver producto"
+    "button_text": "Comprar"
    },
    "bloques": [
     {

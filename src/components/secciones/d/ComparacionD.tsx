@@ -14,7 +14,7 @@ import { AdornoD, fondoD } from "./fondos";
 export function ComparacionD({ seccion }: PropsSeccion) {
   const a = seccion.ajustes;
   return (
-    <section data-seccion="d-comparacion" aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "gris")} py-10 md:py-14`}>
+    <section data-seccion="d-comparacion" aria-labelledby={`titulo-${seccion.id}`} className={`${fondoD(texto(a, "fondo") || "gris")} pt-10 pb-20 md:pt-14`}>
       <AdornoD a={a} />
       <div className="marco-version">
         <TablaComparacionCD

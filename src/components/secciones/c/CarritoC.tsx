@@ -1,7 +1,7 @@
 "use client";
 
 // Carrito de C (dueño, 28-nov-2026: propuesta KC1; el de B, la hoja chica, queda solo para B). Una hoja grande que sube
-// desde abajo y tapa casi toda la pantalla, para 40 a 60 años: «Tu carrito» con el ícono del carrito, cada producto con
+// desde abajo y tapa casi toda la pantalla, para 40 a 60 años: «Su carrito» con el ícono del carrito, cada producto con
 // su foto y letra grande, los botones de menos y más de 48 px, el total enorme, «Pagar» naranja de 60 px y debajo
 // WhatsApp por si tiene dudas. Se cierra con la × (o tocando fuera, o con Esc). Tras agregar, una palomita verde
 // confirma «Se agregó a su carrito». El precio de verdad lo vuelve a calcular el servidor al pagar (/checkout).
@@ -90,7 +90,7 @@ export function CarritoC({ cerrar, anadido = false, whatsapp }: { cerrar: () => 
         <div className="flex items-center gap-3 pt-3 pr-3 pb-1 pl-5">
           <IconoBolsa className="size-8 shrink-0 text-(--c-titulo)" />
           <p className="m-0 flex-1 font-titulo text-[26px] font-medium text-(--c-titulo)">
-            Tu carrito{piezas > 0 ? ` (${piezas})` : ""}
+            Su carrito{piezas > 0 ? ` (${piezas})` : ""}
           </p>
           <button ref={equis} type="button" onClick={cerrar} aria-label="Cerrar el carrito" className="flex size-12 cursor-pointer items-center justify-center rounded-full hover:bg-(--c-fondo)">
             <IconoTache className="size-7" />
@@ -108,7 +108,7 @@ export function CarritoC({ cerrar, anadido = false, whatsapp }: { cerrar: () => 
             <p className="m-0 text-[19px]">Su carrito está vacío.</p>
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- EnlacesVersion le pone la dirección de la versión */}
             <a href="/products/compuerta-anti-inundaciones" onClick={cerrar} className={BOTON_C}>
-              Ver la compuerta
+              Proteja su entrada
             </a>
           </div>
         ) : (
@@ -141,7 +141,7 @@ export function CarritoC({ cerrar, anadido = false, whatsapp }: { cerrar: () => 
               {whatsapp && (
                 <a href={conMensaje(whatsapp, "Hola, tengo una duda sobre mi carrito antes de pagar, ¿me pueden ayudar?")} target="_blank" rel="noopener noreferrer" data-evento="toca_whatsapp" className={`${BOTON_WHATSAPP_C} mt-3 sm:w-full`}>
                   <IconoWhatsapp className="size-6" />
-                  ¿Dudas? Te ayudamos por WhatsApp
+                  ¿Dudas? Le ayudamos por WhatsApp
                 </a>
               )}
             </div>

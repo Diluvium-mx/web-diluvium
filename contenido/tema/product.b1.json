@@ -274,6 +274,77 @@
    ]
   },
   {
+   "id": "d_resenas_producto",
+   "tipo": "d-resenas",
+   "ajustes": {
+    "fondo": "gris",
+    "heading": "Qué opinan quienes ya la compraron",
+    "text": "",
+    "total_text": "más de 2,000 compuertas vendidas",
+    "topics_text": "Lo que más dicen",
+    "all_text": "Todas",
+    "more_button": "Ver más reseñas",
+    "read_more_text": "Ver más",
+    "viewer_title": "Reseña {n}",
+    "prev_button": "Anterior",
+    "next_button": "Siguiente",
+    "close_text": "Cerrar",
+    "show_bars": false,
+    "bars_label": "Cuántas reseñas hay de cada calificación",
+    "hide_topics_title": "true"
+   },
+   "bloques": [
+    {
+     "id": "tema_1",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Fácil de colocar",
+      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
+     }
+    },
+    {
+     "id": "tema_2",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buena calidad",
+      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
+     }
+    },
+    {
+     "id": "tema_3",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Llegó rápido",
+      "words": "llego, envio, entrega, rapido"
+     }
+    },
+    {
+     "id": "tema_4",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Tranquilidad",
+      "words": "tranquil, paz, duerm, dormir, preocup"
+     }
+    },
+    {
+     "id": "tema_5",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "No pasa el agua",
+      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
+     }
+    },
+    {
+     "id": "tema_6",
+     "tipo": "topic",
+     "ajustes": {
+      "text": "Buen servicio",
+      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
+     }
+    }
+   ]
+  },
+  {
    "id": "d_total_producto",
    "tipo": "d-total",
    "ajustes": {
@@ -629,81 +700,11 @@
    ]
   },
   {
-   "id": "d_resenas_producto",
-   "tipo": "d-resenas",
-   "ajustes": {
-    "fondo": "blanco",
-    "heading": "Qué opinan quienes ya la compraron",
-    "text": "",
-    "total_text": "más de 200 reseñas",
-    "topics_text": "Lo que más dicen",
-    "all_text": "Todas",
-    "more_button": "Ver 10 reseñas más",
-    "read_more_text": "Ver más",
-    "viewer_title": "Reseña {n}",
-    "prev_button": "Anterior",
-    "next_button": "Siguiente",
-    "close_text": "Cerrar",
-    "show_bars": true,
-    "bars_label": "Cuántas reseñas hay de cada calificación"
-   },
-   "bloques": [
-    {
-     "id": "tema_1",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Fácil de colocar",
-      "words": "facil, sencill, se pone, se coloca, se instala, instalacion, instalar"
-     }
-    },
-    {
-     "id": "tema_2",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Buena calidad",
-      "words": "calidad, resistente, solid, firme, reforzad, fuerte, durader"
-     }
-    },
-    {
-     "id": "tema_3",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Llegó rápido",
-      "words": "llego, envio, entrega, rapido"
-     }
-    },
-    {
-     "id": "tema_4",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Tranquilidad",
-      "words": "tranquil, paz, duerm, dormir, preocup"
-     }
-    },
-    {
-     "id": "tema_5",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "No pasa el agua",
-      "words": "no paso, no entro, no se metio, no entra, no pasa, ni una gota, sellad, sella, funciona, detiene, aguant"
-     }
-    },
-    {
-     "id": "tema_6",
-     "tipo": "topic",
-     "ajustes": {
-      "text": "Buen servicio",
-      "words": "atencion, servicio, atendi, whatsapp, asesor, respond"
-     }
-    }
-   ]
-  },
-  {
    "id": "d_dudas_producto",
    "tipo": "d-dudas",
    "ajustes": {
-    "fondo": "gris",
-    "heading": "Las {n} dudas más comunes",
+    "fondo": "blanco",
+    "heading": "Preguntas ==antes de comprar==",
     "other_question": "¿No está su duda?",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, tengo una pregunta sobre la compuerta que no encontré en su página, ¿me pueden ayudar?",
@@ -757,45 +758,8 @@
       "heading": "¿Cómo pago? ¿Hay meses sin intereses?",
       "description": "<p>Con tarjeta de crédito o débito, o con PayPal. Con tarjeta de crédito puede pagarla hasta en 6 meses sin intereses, y lo elige al momento de pagar. Si prefiere transferencia o depósito, escríbanos por WhatsApp.</p>"
      }
-    },
-    {
-     "id": "question_factura",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Me dan factura?",
-      "description": "<p>Sí. Mándenos sus datos y facturamos al momento.</p>"
-     }
-    },
-    {
-     "id": "question_dura",
-     "tipo": "question",
-     "ajustes": {
-      "heading": "¿Cuánto dura?",
-      "description": "<p>De 5 a 7 años. Se usa una y otra vez. Cuando pasa la lluvia se quita, se guarda y queda lista para la próxima.</p>"
-     }
     }
    ]
-  },
-  {
-   "id": "d_despues_producto",
-   "tipo": "d-despues",
-   "ajustes": {
-    "fondo": "blanco",
-    "heading": "Complete su protección",
-    "text": "El agua también puede salir por la coladera cuando el drenaje se satura. El tapón se mete en la tubería y, al inflarlo, la cierra.",
-    "video": "/media/videos/70f9873d92ad4624a0afd21a1e295751.HD-720p-1.6Mbps-46623892.mp4",
-    "video_poster": "/media/files/70f9873d92ad4624a0afd21a1e295751.thumbnail.0000000000_small.jpg",
-    "video_alt": "Video de cómo se coloca el tapón inflable en una coladera",
-    "sound_hint": "Toque para oír",
-    "producto": "tapon-inflable-anti-inundaciones",
-    "image": "/media/arcads/aprobadas/recorte-tapon.png",
-    "alt": "Tapón inflable para coladera",
-    "card_heading": "Tapón inflable para coladera",
-    "card_text": "Para coladeras de patio, baño o cochera.",
-    "from_text": "Desde",
-    "button_text": "Ver el tapón"
-   },
-   "bloques": []
   },
   {
    "id": "d_cierre_producto",

@@ -2,7 +2,7 @@
 // Cada pieza «product» es un producto, en el orden de la plantilla: foto (se cambia en el editor), etiqueta opcional
 // («La más vendida»), nombre, para qué sirve, la calificación (el número primero) y el precio, que salen del catálogo y
 // de las reseñas publicadas. C: tarjetas grandes una abajo de otra en el celular. D: renglones con la foto a la
-// izquierda en el celular (como una tienda grande) y botón naranja «Ver producto».
+// izquierda en el celular (como una tienda grande) y botón naranja «Comprar» (dueño, 10-dic-2026).
 
 import Image from "next/image";
 import type { PropsSeccion } from "../registro";
@@ -80,7 +80,7 @@ export function ProductosCD({ seccion, estilo }: PropsSeccion & { estilo: Estilo
                       )}
                     </p>
                     <span className={`mt-4 inline-flex items-center justify-center gap-1.5 font-titulo font-semibold ${d ? "min-h-12 rounded-xl bg-boton px-4 text-[17px] text-white" : "min-h-14 rounded-2xl border-[2.5px] border-(--c-tinta) px-5 text-[18px] group-hover:bg-(--c-tinta) group-hover:text-white"}`}>
-                      {tx(a, "button_text", "Ver producto")}
+                      {tx(a, "button_text", "Comprar")}
                       <Flecha className="size-5" />
                     </span>
                   </div>

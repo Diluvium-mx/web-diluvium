@@ -8,10 +8,13 @@
 // Si la persona la toca antes, ya no se mueve sola.
 // En el editor (modo Fotos) tocar la foto grande la elige para cambiarla; se cambia de foto con las chicas.
 // La funda que gira (Funda3D, dueño 3-dic-2026) va en la grande; su foto queda de miniatura.
+// Dueño, 11-dic-2026 (A, Mapa 1): en la esquina de arriba a la derecha de la foto grande, una lupa que la abre en
+// grande en una ventana, con «Anterior» y «Siguiente» para pasar a las demás.
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Funda3D } from "../landing/Funda3D";
+import { IconoTache } from "../landing/piezas";
 
 export type FotoProducto = {
   src: string;
@@ -31,6 +34,79 @@ function Mano({ className = "size-9" }: { className?: string }) {
   );
 }
 
+function Lupa({ className = "size-6" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true" focusable="false">
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" />
+    </svg>
+  );
+}
+
+/** La foto en grande, con «Anterior» y «Siguiente» si hay varias. */
+function FotoEnGrande({ fotos, inicio, cerrar }: { fotos: FotoProducto[]; inicio: number; cerrar: (k: number) => void }) {
+  const caja = useRef<HTMLDialogElement>(null);
+  const [k, setK] = useState(inicio);
+  const dedo = useRef<number | null>(null);
+  useEffect(() => {
+    caja.current?.showModal();
+  }, []);
+  const ir = (n: number) => setK((n + fotos.length) % fotos.length);
+  const f = fotos[k];
+  const boton =
+    "flex h-12 min-w-12 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-white px-4 font-titulo text-[17px] font-semibold text-(--c-tinta) hover:bg-(--c-fondo)";
+  return (
+    <dialog
+      ref={caja}
+      onClose={() => cerrar(k)}
+      aria-label={`Foto ${k + 1} de ${fotos.length}`}
+      onClick={(e) => e.target === caja.current && caja.current?.close()}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") ir(k + 1);
+        if (e.key === "ArrowLeft") ir(k - 1);
+      }}
+      className="m-auto w-[min(94vw,900px)] max-w-none overflow-visible bg-transparent p-0 backdrop:bg-black/85"
+    >
+      <button type="button" onClick={() => caja.current?.close()} className={`${boton} mb-3 ml-auto`}>
+        <IconoTache className="size-6" />
+        Cerrar
+      </button>
+      <div
+        className="overflow-hidden rounded-3xl bg-white p-2"
+        onPointerDown={(e) => (dedo.current = e.clientX)}
+        onPointerUp={(e) => {
+          if (dedo.current === null) return;
+          const d = e.clientX - dedo.current;
+          dedo.current = null;
+          if (Math.abs(d) > 50) ir(d < 0 ? k + 1 : k - 1);
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- la foto en grande se baja solo al abrirla */}
+        <img src={f.src} alt={f.alt} className="block h-auto max-h-[74dvh] w-full rounded-2xl object-contain select-none" draggable={false} />
+      </div>
+      {fotos.length > 1 && (
+        <div className="mt-3 flex items-center justify-between gap-3">
+          <button type="button" onClick={() => ir(k - 1)} className={boton}>
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <path d="m15 6-6 6 6 6" />
+            </svg>
+            Anterior
+          </button>
+          <span className="text-[16px] font-semibold text-white" aria-live="polite">
+            {k + 1} de {fotos.length}
+          </span>
+          <button type="button" onClick={() => ir(k + 1)} className={boton}>
+            Siguiente
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      )}
+    </dialog>
+  );
+}
+
 export function GaleriaProductoC({ fotos }: { fotos: FotoProducto[] }) {
   const [i, setI] = useState(0);
   const columna = useRef<HTMLDivElement>(null);
@@ -43,6 +119,8 @@ export function GaleriaProductoC({ fotos }: { fotos: FotoProducto[] }) {
   // La mano (276) solo se ve al abrir la página: al terminar su animación se desvanece (dueño, 3 y 8-dic-2026).
   const [conMano, setConMano] = useState(true);
   const varias = fotos.length > 1;
+  // La foto en grande (lupa, dueño 11-dic-2026).
+  const [grande, setGrande] = useState(false);
 
   // Con pocas fotos no hay nada más abajo: la flechita solo sale si la columna se puede mover (y se revisa si cambia
   // de tamaño).
@@ -170,7 +248,28 @@ export function GaleriaProductoC({ fotos }: { fotos: FotoProducto[] }) {
             {i + 1} de {fotos.length}
           </span>
         )}
+        {!actual.giro && (
+          <button
+            type="button"
+            onClick={() => setGrande(true)}
+            aria-label={`Ver en grande la foto ${i + 1}`}
+            data-evento="foto_en_grande"
+            className="absolute top-3 right-3 flex size-12 cursor-zoom-in items-center justify-center rounded-full bg-white/92 text-(--c-tinta) shadow-[0_4px_14px_-4px_rgba(6,24,47,0.5)] transition-transform hover:scale-105"
+          >
+            <Lupa />
+          </button>
+        )}
       </div>
+      {grande && (
+        <FotoEnGrande
+          fotos={fotos}
+          inicio={i}
+          cerrar={(k) => {
+            setGrande(false);
+            setI(k);
+          }}
+        />
+      )}
     </div>
   );
 }

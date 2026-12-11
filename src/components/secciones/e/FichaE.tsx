@@ -154,10 +154,10 @@ export function FichaE({ seccion, producto }: PropsSeccion) {
                     teQuedaDetalle: tc("teQuedaDetalle", "fit_detail"),
                     masAncha: tc("masAncha", "wider_result"),
                     masAnchaDetalle: tc("masAnchaDetalle", "wider_detail"),
-                    masAnchaEnlace: tc("masAnchaEnlace", "wider_link_text"),
+                    masAnchaEnlace: tx(a, "wider_link_text", "Pedirla a la medida"),
                     mini: tc("mini", "mini_text"),
                     miniDetalle: tc("miniDetalle", "mini_detail"),
-                    miniEnlace: tc("miniEnlace", "mini_link_text"),
+                    miniEnlace: tx(a, "mini_link_text", "Elegir la Mini Compuerta"),
                     masAngosta: tc("masAngosta", "narrower_text"),
                     masAngostaDetalle: tc("masAngostaDetalle", "narrower_detail"),
                     masAngostaEnlace: tc("masAngostaEnlace", "narrower_link_text"),
@@ -201,7 +201,7 @@ export function FichaE({ seccion, producto }: PropsSeccion) {
             <p className="m-0 mt-4 text-[18px] leading-snug">
               {t("other_text")}{" "}
               <a href={texto(a, "other_link")} className="font-semibold text-[#0b2545] underline decoration-[#ffc83d] decoration-[3px] underline-offset-4">
-                {tx(a, "other_link_text", "Ver la compuerta")}
+                {tx(a, "other_link_text", "Pídala aquí")}
               </a>
             </p>
           )}

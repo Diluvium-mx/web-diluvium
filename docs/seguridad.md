@@ -182,7 +182,8 @@ pida.
 - **Aviso de privacidad** actualizado (Ley Federal de Protección de Datos Personales en Posesión de los
   Particulares, 2025) y términos y política de devoluciones (PROFECO).
 - Se guarda solo lo necesario para entregar y facturar. Nada de tarjetas.
-- Clarity con **enmascarado estricto** en pago y formularios (no graba lo que la gente escribe).
+- Clarity con **enmascarado estricto** en pago y formularios (no graba lo que la gente escribe). Las grabaciones viven
+  solo en Clarity; el medidor propio no guarda IP, nombres, correos, teléfonos ni lo que se escribe (`docs/medicion.md`).
 - Banner de cookies para los píxeles de anuncios.
 
 ## 11. Respaldos y recuperación
@@ -219,4 +220,68 @@ pida.
 - [ ] Respaldo y restauración probados
 - [ ] Redirecciones 301 de todas las direcciones viejas
 - [ ] Aviso de privacidad, términos y devoluciones publicados
+- [ ] Pasos finales de seguridad hechos (§15)
+- [ ] Medición funcionando (`docs/medicion.md` › Pasos 1, 2 y 5): Clarity solo en el dominio y con el ocultado revisado
+      en una visita grabada, el medidor recogiendo con su freno y el aviso de privacidad que los menciona
 - [ ] cyber-neo sin hallazgos críticos ni altos
+
+## 15. Pasos finales antes de publicar (revisión de seguridad del 10-dic-2026)
+
+Decisión del dueño (11-dic-2026): estos puntos **urgen antes de publicar, pero no se hacen todavía**. Se hacen cuando la
+página ya esté casi por publicarse, en este orden, y ninguno se salta. El detalle técnico de cada uno está en el
+reporte (`docs/versiones/notas/seguridad-2026-12-10/reporte.md` › Anexo técnico; esa carpeta está fuera de git).
+
+1. **U1 · Freno de verdad en los 4 formularios** («¡Hola!», Contacto, ventana del correo y reseñas). La casilla invisible
+   de Cloudflare (Turnstile) y el límite por persona y por correo, igual que en la pantalla de pago (`frenarPedido`).
+   Si falta la «trampa», cuenta como robot. Tope de tamaño de lo que se manda: desde el 11-dic-2026 cada envío acepta
+   hasta 10 MB (`serverActions.bodySizeLimit` en `next.config.ts`, para las fotos de las reseñas, que el navegador ya
+   achica a unos 300 KB cada una); el freno debe frenar antes de leer esos 10 MB.
+2. **U2 · Aviso firmado de Mercado Pago (webhook)** al conectar el pago. Revisa la firma, consulta el pago en su API y
+   compara monto, moneda y pedido, una sola vez por pago. «Pagado», «Total», «Artículos» y «Pago» no se pueden cambiar
+   por la API del administrador.
+3. **U3 · Política de scripts (CSP)** con la lista cerrada de sitios (Cloudflare, Mercado Pago, YouTube y, cuando
+   entren, Clarity y los píxeles). También `Cross-Origin-Opener-Policy`.
+4. **U4 · Archivo `_headers`** que se arme en cada despliegue, con los mismos encabezados de seguridad y el «no
+   indexar» de `/v/…`.
+5. **U5 · Candado del administrador.** Su dirección oficial, la lista de sitios permitidos, la cookie «segura y
+   estricta» y Cloudflare Access delante de `/admin`.
+6. **U6 · Usuario del dueño creado antes de abrir el dominio** (o `/admin` cerrado con Access). Con la base vacía, el
+   primero que abre `/admin` se vuelve administrador.
+7. **U7 · Actualizar `@opennextjs/cloudflare` y `wrangler`** a versiones con arreglo de más de una semana.
+8. **U8 · Códigos de descuento.** Límite de intentos en el cotizador y que el contador de usos suba al confirmarse el
+   pago.
+9. **P6 · Pedidos al mismo tiempo.** Que el conteo de intentos del freno y el número de pedido no fallen si llegan dos
+   a la vez (contadores atómicos o reintento).
+10. **P7 · Al conectar el pago.** Que la casilla de Cloudflare revise que la respuesta venga de nuestro dominio y de la
+    acción «pedido», y que «Meses» acepte solo 1, 3, 6, 9 o 12.
+11. **Llave del freno (`FRENO_SECRET`).** Desde el 11-dic-2026 el freno usa su propia llave. El dueño la pone en
+    Cloudflare junto con las de Turnstile (`.dev.vars.example`). Sin ella, el freno usa una llave derivada de la del
+    administrador.
+12. **Antes de actualizar Next:** revisar `herramientas/arreglar-next-dev.mjs`, que cambia un archivo de Next al
+    encender el editor.
+13. **cyber-neo completo otra vez** con la página ya armada para Cloudflare, sin hallazgos críticos ni altos.
+
+Agregados en la segunda revisión (11-dic-2026, con Semgrep, Trivy, Gitleaks, la copia de prueba en Cloudflare y el
+dominio). Reporte en `docs/versiones/notas/seguridad-2026-12-11/reporte.md` (fuera de git).
+
+14. **La página solo en su dominio.** En `wrangler.jsonc`, `"workers_dev": false` y `"preview_urls": false`, y la
+    dirección del dominio en `routes`. Si no, la página también abre en `diluvium.<cuenta>.workers.dev`, donde no llegan
+    el candado de Access (U5) ni las reglas del dominio, y Google vería dos copias.
+15. **Armar la página sin `.env`.** Al armarla, OpenNext copia el `.env` de la carpeta dentro del Worker
+    (`.open-next/cloudflare/next-env.mjs`). Las llaves de producción van solo como secretos de Cloudflare
+    (`wrangler secret put`), y se arma sin `.env` (o con uno sin llaves) para que la llave local nunca viaje.
+16. **En Cloudflare, al pasar el dominio:** «Always Use HTTPS» encendido (hoy la copia de prueba abre también sin
+    candado, por `http://`), DNSSEC encendido y un registro CAA que solo deje sacar certificados a los de Cloudflare.
+17. **Correo del dominio (SPF, DKIM y DMARC).** Hoy `diluvium.com.mx` no tiene SPF ni DMARC, así que cualquiera puede
+    mandar correos que parecen de `contacto@diluvium.com.mx`. Se agregan el SPF de Zoho (y el de Resend al conectarlo),
+    la firma DKIM de los dos y un DMARC que empiece en `p=none` y suba a `p=quarantine`. Esto sirve desde hoy, aunque la
+    tienda siga en Shopify; lo hace el dueño en GoDaddy (o en Cloudflare cuando el dominio pase).
+18. **GitHub antes de cerrar o publicar:** proteger la rama `main` (sin borrarla ni reescribirla) y apagar GitHub
+    Actions mientras no se use (hoy está permitido todo y no hay ninguno).
+19. **Boletín (P5, ya hecho el 11-dic-2026):** al conectar Resend, revisar que el correo «Confirme su suscripción»
+    salga y que la guía que promete el formulario de correo se mande **después** de confirmar. El mensaje de gracias
+    («Ya quedó en la lista…») se cambia, con el OK del dueño, por uno que pida revisar el correo para confirmar. Los
+    suscriptores que vengan de Shopify ya confirmaron allá: se suben con «Confirmó su correo» encendido.
+
+**Decidido por el dueño (11-dic-2026):** P1 (el editor escucha en la red de la casa) no se cambia; el editor solo
+corre en esta Mac.

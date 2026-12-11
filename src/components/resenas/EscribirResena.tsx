@@ -12,6 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { createContext, useContext, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { enviarResena } from "@/lib/formularios/acciones";
+import { achicarFoto } from "@/lib/formularios/achicar-foto";
 import { useTrampa } from "@/components/comunes/Trampa";
 
 type ProductoResena = { nombre: string; titulo: string; imagen: string | null };
@@ -104,8 +105,8 @@ function VentanaResena({ producto, cerrar }: { producto: ProductoResena | null; 
     const t = datos();
     f.set("sitio", t.sitio ?? "");
     if (t.abierto) f.set("abierto", String(t.abierto));
-    fotos.forEach((x) => f.append("fotos", x.archivo));
     iniciar(async () => {
+      for (const x of fotos) f.append("fotos", await achicarFoto(x.archivo));
       const r = await enviarResena(f);
       if (r.ok) setEnviada(true);
       else setError(r.error);

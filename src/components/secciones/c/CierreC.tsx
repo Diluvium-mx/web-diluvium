@@ -21,7 +21,7 @@ export function CierreC({ seccion }: PropsSeccion) {
   const foto = texto(a, "image");
   return (
     <section data-seccion="c-cierre" aria-labelledby={`titulo-${seccion.id}`} className="bg-(--c-fondo) px-4 py-8 md:py-14">
-      <div className={`relative mx-auto max-w-[1100px] overflow-hidden rounded-[32px] bg-[radial-gradient(circle_at_80%_0%,var(--c-acento-hondo),var(--c-tinta)_60%)] px-6 pb-10 text-center text-white md:px-16 md:pt-16 md:pb-14 md:text-left ${foto ? "pt-0" : "pt-48"}`}>
+      <div className={`relative mx-auto max-w-[1100px] overflow-hidden rounded-[32px] bg-[radial-gradient(circle_at_80%_0%,var(--c-acento-hondo),var(--c-tinta)_60%)] px-6 pb-10 text-center text-white md:px-16 md:pt-16 md:pb-14 md:text-left ${foto ? "pt-0" : "pt-56"}`}>
         {foto ? (
           // La foto se desvanece hacia el azul de la tarjeta (dueño, 8-dic-2026: sin que se vea el corte entre la foto y el
           // recuadro): abajo en el celular y a la izquierda en la computadora.
@@ -37,7 +37,8 @@ export function CierreC({ seccion }: PropsSeccion) {
             <path d="M32 9 L53 17 V35 C53 48.5 44 57.5 32 62.5 C20 57.5 11 48.5 11 35 V17 Z" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="2" />
             <path d="M21 36 L29 44 L44 27" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span className="mt-2 font-titulo text-[20px] leading-none font-bold text-white md:text-[24px]">{sello}</span>
+          {/* Dueño, 11-dic-2026 (538): «1 año de garantía en todos los productos» en dos renglones parejos y centrados bajo el escudo. */}
+          <span className="mt-2 max-w-[13rem] text-center font-titulo text-[20px] leading-[1.15] font-bold text-balance text-white md:max-w-[15rem] md:text-[23px]">{sello}</span>
         </div>
         )}
         <div className="relative md:max-w-[34rem]">

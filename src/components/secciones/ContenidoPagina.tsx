@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import type { PropsSeccion } from "./registro";
 import { esquema, siNo } from "@/lib/contenido";
 import { clasesAire } from "./aire";
+import { limpiarHtmlPagina } from "@/lib/limpiar-html";
 
 /** Formato del texto de páginas y políticas (medido en vivo): títulos con 32 px arriba y 16 abajo, párrafos y listas
  * con 32 px abajo (el último párrafo sin aire), listas con la viñeta adentro, citas en recuadro y fotos redondeadas. */
@@ -33,8 +34,8 @@ export function ContenidoPagina({
   const conTitulo = a.show_page_title === undefined || siNo(a, "show_page_title");
   const conTexto = a.show_page_content === undefined || siNo(a, "show_page_content");
   const titulo = conTitulo ? pagina?.tituloVisible ?? "" : "";
-  // El cuerpo es HTML ya limpiado al sacarlo (herramientas/extraer-paginas.py): solo formato, fotos y enlaces.
-  const cuerpo = conTexto ? pagina?.cuerpo ?? "" : "";
+  // El cuerpo se limpia al mostrarlo (revisión de seguridad del 10-dic-2026, P2): solo formato, fotos y enlaces.
+  const cuerpo = conTexto ? limpiarHtmlPagina(pagina?.cuerpo ?? "") : "";
   const app = conTexto ? children : null;
   if (!titulo && !cuerpo && !app) return <div className={esquema(a)} data-seccion="main-page" />;
 

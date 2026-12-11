@@ -55,7 +55,8 @@
 
 /* Portada de A en el celular y la tableta (dueño, 10-dic-2026): el agua sube hasta la mitad del botón de Shark Tank, así su
    orilla en olas no cruza «La coloca en su puerta…». La dibuja .ola-portada-c (PortadaC), pegada a ese botón; el agua de
-   siempre se queda solo en la computadora. */
+   siempre se queda solo en la computadora. Llega a su azul más hondo a 300 px (del botón al final de la parte hay 350 px o
+   más), así abajo es el mismo azul de la ola de la parte siguiente y no se ve corte (dueño, 10-dic-2026). */
 @media (max-width: 1023.98px) {
   .diseno-c > section[data-seccion="c-portada"]::after { display: none; }
 }
@@ -69,13 +70,12 @@
   pointer-events: none;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 C75 4 150 4 225 22 S375 40 450 22 S525 4 600 22 V40 H0Z' fill='%23d6eafc'/%3E%3C/svg%3E") top left / 600px 40px repeat-x,
-    linear-gradient(180deg, transparent 39px, #d6eafc 39px, #bcdaf7 600px);
+    linear-gradient(180deg, transparent 39px, #d6eafc 39px, #bcdaf7 300px);
 }
 
 /* ───────────── Agua honda: azul marino de arriba abajo, con olas arriba del color del agua de la parte de antes ───────────── */
 .diseno-c > section:is([data-seccion="c-problema"], [data-seccion="c-historias"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-testimonios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"]) {
-  /* Gotas de agua muy suaves (dueño, 10-dic-2026: gotas, nunca burbujas). */
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220' viewBox='0 0 260 220'%3E%3Cg fill='%23ffffff' fill-opacity='0.07'%3E%3Cpath transform='translate(30 24) scale(1)' d='M10 0C10 0 2 10 2 15a8 8 0 0 0 16 0C18 10 10 0 10 0Z'/%3E%3Cpath transform='translate(150 70) scale(0.6)' d='M10 0C10 0 2 10 2 15a8 8 0 0 0 16 0C18 10 10 0 10 0Z'/%3E%3Cpath transform='translate(210 150) scale(1.3)' d='M10 0C10 0 2 10 2 15a8 8 0 0 0 16 0C18 10 10 0 10 0Z'/%3E%3Cpath transform='translate(70 160) scale(0.7)' d='M10 0C10 0 2 10 2 15a8 8 0 0 0 16 0C18 10 10 0 10 0Z'/%3E%3C/g%3E%3C/svg%3E") top left / 260px 220px repeat, linear-gradient(180deg, #0d3466 0%, #06182f 100%);
+  background: linear-gradient(180deg, #0d3466 0%, #06182f 100%);
   color: #dfe9f5;
   --c-titulo: #ffffff;
   --c-acento: #9fd2fb;
@@ -127,6 +127,22 @@
 }
 .diseno-c:not(:has(+ .diseno-c > section[data-seccion]:not([data-seccion="c-problema"], [data-seccion="c-historias"], [data-seccion="c-objeciones"], [data-seccion="c-premios"], [data-seccion="c-testimonios"], [data-seccion="c-beneficios"], [data-seccion="c-detalles"], [data-seccion="c-tapon"]))) > section[data-seccion] > div:last-child {
   margin-bottom: 0;
+}
+
+/* Antes del pie y de los consejos del blog (dueño, 10-dic-2026: ninguna unión con corte recto). La última parte de la
+   página y la parte de consejos terminan con sus dos olas, la de adelante del azul marino del pie; en la portada, la
+   última parte termina en las olas claras porque abajo siguen los consejos. */
+.diseno-c:is(main > :last-child) > section[data-seccion]::before,
+.diseno-c > section[data-seccion="tips-blog"]::before {
+  display: block !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 56' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C100 54 200 54 300 30 S500 6 600 30 V56 H0Z' fill='%23041122'/%3E%3C/svg%3E") bottom left / 600px 56px repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 56' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C87 2 173 2 260 20 S433 38 520 20 V56 H0Z' fill='%236f9fd6'/%3E%3C/svg%3E") bottom left / 520px 56px repeat-x;
+}
+.diseno-c:is(main > :last-child) > section[data-seccion] > div:last-child,
+.diseno-c > section[data-seccion="tips-blog"] > div:last-child {
+  margin-bottom: 24px !important;
+}
+body:has([data-seccion="tips-blog"]) .diseno-c:is(main > :last-child) > section[data-seccion]::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 56' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C100 54 200 54 300 30 S500 6 600 30 V56 H0Z' fill='%23f6fafe'/%3E%3C/svg%3E") bottom left / 600px 56px repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 56' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C87 2 173 2 260 20 S433 38 520 20 V56 H0Z' fill='%23e8f2fc'/%3E%3C/svg%3E") bottom left / 520px 56px repeat-x;
 }
 
 /* Los logos de las empresas corren despacio de lado (dos vueltas iguales, la segunda escondida para el lector). Quieto

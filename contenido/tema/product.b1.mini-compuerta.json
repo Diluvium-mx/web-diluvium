@@ -24,7 +24,7 @@
     "missing_text": "Primero elija su tamaño.",
     "other_text": "¿Necesita detener más agua?",
     "other_link": "/products/compuerta-anti-inundaciones",
-    "other_link_text": "Vea la compuerta estándar (50 cm)",
+    "other_link_text": "Elija la estándar de 50 cm",
     "whatsapp_link": "https://api.whatsapp.com/send?phone=526682419579",
     "whatsapp_message": "Hola, me interesa la Mini Compuerta, ¿me ayudan con una duda antes de comprarla?",
     "whatsapp_text": "Pregúntenos por WhatsApp"
@@ -367,7 +367,7 @@
     "fondo": "blanco",
     "heading": "Otros productos",
     "from_text": "Desde",
-    "button_text": "Ver producto"
+    "button_text": "Comprar"
    },
    "bloques": [
     {

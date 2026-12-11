@@ -35,7 +35,7 @@ export function ProblemaE({ seccion }: PropsSeccion) {
       {foto && (
         <>
           <FotosProblemaE fotos={[{ src: foto, alt: texto(a, "alt"), estilo: estiloFoto(a), marca: marcaEditar(seccion.id, "", "image") }, ...MAS_FOTOS.filter((f) => f.src !== foto)]} />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-[#0b2545]/70 via-[#0b2545]/85 to-[#0b2545]/95 lg:bg-linear-to-r lg:from-[#0b2545]/95 lg:via-[#0b2545]/80 lg:to-[#0b2545]/30" />
+          <div aria-hidden="true" className="e-foto-funde absolute inset-0 -z-10 bg-linear-to-b from-[#0b2545]/70 via-[#0b2545]/85 to-[#0b2545]/95 lg:bg-linear-to-r lg:from-[#0b2545]/95 lg:via-[#0b2545]/80 lg:to-[#0b2545]/30" />
         </>
       )}
       <div className="marco-version relative grid gap-8 pt-24 pb-16 md:pt-32 md:pb-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end">

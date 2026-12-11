@@ -23,9 +23,9 @@ export function CierreE({ seccion }: PropsSeccion) {
     <section data-seccion={seccion.tipo} aria-labelledby={`titulo-${seccion.id}`} className="fondo-oscuro relative bg-[#0b2545] text-white">
       {foto && (
         <>
-          <Image src={foto} alt={texto(a, "alt")} fill sizes="100vw" className="-z-10 object-cover [mask-image:linear-gradient(180deg,transparent,#000_22%,#000_78%,transparent)]" style={estiloFoto(a)} {...marcaEditar(seccion.id, "", "image")} />
+          <Image src={foto} alt={texto(a, "alt")} fill sizes="100vw" className="e-foto-funde -z-10 object-cover" style={estiloFoto(a)} {...marcaEditar(seccion.id, "", "image")} />
           {/* La foto se desvanece arriba y abajo en el azul del fondo: sin corte con lo de arriba y lo de abajo (dueño, 10-dic-2026). */}
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#0b2545]/70 [mask-image:linear-gradient(180deg,transparent,#000_22%,#000_78%,transparent)]" />
+          <div aria-hidden="true" className="e-foto-funde absolute inset-0 -z-10 bg-[#0b2545]/70" />
         </>
       )}
       <div className="marco-version relative flex flex-col items-center pt-24 pb-16 text-center md:pt-32 md:pb-24">

@@ -3,6 +3,7 @@
 
 import { avisoMensaje, avisoPedidoNuevo } from "./aviso-tienda";
 import { SITIO, type Correo, type PedidoCorreo } from "./comun";
+import { confirmacionBoletin } from "./confirmacion-boletin";
 import { confirmacionEnvio } from "./confirmacion-envio";
 import { confirmacionPedido } from "./confirmacion-pedido";
 import { pagoAbandonado } from "./pago-abandonado";
@@ -52,6 +53,7 @@ export const TIPOS_CORREO = [
   { tipo: "confirmacion-envio", nombre: "Confirmación de envío", para: "Cliente" },
   { tipo: "pedido-entregado", nombre: "Pedido entregado + reseña", para: "Cliente" },
   { tipo: "pago-abandonado", nombre: "Recordatorio de pago abandonado", para: "Cliente" },
+  { tipo: "confirmacion-boletin", nombre: "Confirmar boletín", para: "Cliente" },
   { tipo: "pedido-nuevo", nombre: "Pedido nuevo", para: "Tienda" },
   { tipo: "mensaje-nuevo", nombre: "Mensaje nuevo (formularios)", para: "Tienda" },
 ] as const;
@@ -70,6 +72,8 @@ export function correoMuestra(tipo: string, sitio = SITIO): Correo | null {
       return pedidoEntregado(p, sitio);
     case "pago-abandonado":
       return pagoAbandonado({ nombre: p.nombre, lineas: p.lineas }, sitio);
+    case "confirmacion-boletin":
+      return confirmacionBoletin(`${sitio}/boletin/confirmar?s=0&f=${"0".repeat(32)}`, sitio);
     case "pedido-nuevo":
       return avisoPedidoNuevo(p, null, sitio);
     case "mensaje-nuevo":

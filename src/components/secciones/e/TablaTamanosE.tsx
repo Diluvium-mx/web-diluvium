@@ -74,7 +74,7 @@ export function TablaTamanosE({ filas }: { filas: FilaTamano[] }) {
                 {fila.desde == null ? "Su compuerta se hace a la medida de su entrada" : `Su compuerta es la ${fila.nombre}`}
               </p>
               <a href={fila.enlace} data-evento="tamano_portada" className={`${BOTON_E} w-full sm:w-auto sm:min-w-[260px]`}>
-                Ver mi compuerta
+                {fila.desde == null ? "Pedirla a la medida" : `Elegir la ${fila.nombre}`}
               </a>
             </div>
           )}

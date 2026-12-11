@@ -5,7 +5,7 @@
 // navegador pida un pedazo. Chrome lo reproduce igual, pero Safari del iPhone (y el navegador de Facebook e Instagram
 // en iPhone) pide pedazos y, si no los recibe, puede no reproducir el video (18-nov-2026).
 //
-// Cuesta muy poco procesador (el plan gratis da 10 ms por visita): el video se recibe, se mide y se corta el pedazo.
+// Cuesta muy poco procesador (el plan gratis da 10 ms por visita): el pedazo pedido se corta mientras se lee.
 // wrangler manda aquí /media/videos/* («run_worker_first»).
 // Va en JavaScript (no TypeScript) para que la revisión de tipos de Next no lo lea: depende de .open-next/, que solo
 // existe al construir.
@@ -45,11 +45,25 @@ function cortarPedazo(desde, hasta) {
   });
 }
 
+/** «/media/videos/a%20b.mp4» → «/media/videos/a b.mp4». Una dirección mal escrita da null (antes tronaba con error 500). */
+function rutaDecodificada(pathname) {
+  try {
+    return decodeURIComponent(pathname);
+  } catch {
+    return null;
+  }
+}
+
 async function videoPorPartes(request, env) {
+  const { pathname } = new URL(request.url);
+  const ruta = rutaDecodificada(pathname);
+  if (ruta === null) return new Response("Dirección no válida", { status: 400 });
   const completo = await env.ASSETS.fetch(new Request(request.url, { method: "GET" }));
   if (!completo.ok) return completo;
-  const { pathname } = new URL(request.url);
-  const conocido = TAMANOS[decodeURIComponent(pathname)];
+  // Peso del video: el de la lista o, si no está en ella, el que trae el propio archivo. Así el video nunca se carga
+  // completo en la memoria del Worker (revisión de seguridad del 10-dic-2026, P8).
+  const delArchivo = completo.headers.has("content-encoding") ? NaN : Number(completo.headers.get("content-length"));
+  const conocido = TAMANOS[ruta] ?? (Number.isSafeInteger(delArchivo) && delArchivo > 0 ? delArchivo : null);
 
   // Rápido (21-nov-2026): si se sabe cuánto pesa, el pedazo se manda mientras se lee (el primer byte sale en cuanto
   // llega). Antes se esperaba a tener los 6 MB completos en cada pedazo: el video tardaba hasta 1 s más en empezar.
@@ -69,19 +83,11 @@ async function videoPorPartes(request, env) {
     return new Response(readable, { status: 206, headers: cabeceras });
   }
 
-  // Video que no está en la lista: se recibe completo, se mide y se corta el pedazo (como antes).
-  const datos = await completo.arrayBuffer();
-  const total = datos.byteLength;
-  const partes = rango(request.headers.get("range") ?? "", total);
-  if (!partes) return new Response(null, { status: 416, headers: { "content-range": `bytes */${total}` } });
-  const [inicio, fin] = partes;
-
+  // Sin peso conocido (caso raro: un video nuevo que no está en la lista y llega comprimido): el video completo (200),
+  // pasando mientras se lee, sin cargarlo en la memoria.
   const cabeceras = new Headers(completo.headers);
-  cabeceras.set("content-range", `bytes ${inicio}-${fin}/${total}`);
-  cabeceras.set("content-length", String(fin - inicio + 1));
-  cabeceras.set("accept-ranges", "bytes");
-  cabeceras.delete("content-encoding");
-  return new Response(request.method === "HEAD" ? null : datos.slice(inicio, fin + 1), { status: 206, headers: cabeceras });
+  cabeceras.set("accept-ranges", "none");
+  return new Response(request.method === "HEAD" ? null : completo.body, { status: 200, headers: cabeceras });
 }
 
 const worker = {

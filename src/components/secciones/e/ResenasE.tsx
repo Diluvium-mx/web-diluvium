@@ -1,5 +1,5 @@
 // Sección «e-resenas»: todas las reseñas en la ficha (investigación, producto › 10). Arriba, un recuadro blanco con la
-// calificación, las 5 estrellas debajo y un texto («summary_text», hoy «+2,000 compuertas vendidas»; {n} = cuántas
+// calificación, las 5 estrellas debajo y un texto («summary_text», hoy «Más de 2,000 compuertas vendidas»; {n} = cuántas
 // reseñas tiene); el dueño quitó las barras por estrella y el «Reseñas de clientes» el 1-dic-2026. Debajo, desde el
 // 4-dic-2026 (dueño, «C1-P5 como A1-P4»), el sistema de reseñas de C (ListaResenasC): botones con lo que más dicen los
 // clientes y cuántos lo dicen, y la lista de 5 al abrir y de 10 en 10, que se abre en grande. Los temas son piezas
@@ -13,6 +13,8 @@
 // apareciendo ahí mismo de 10 en 10. Regla del dueño (9-dic-2026): nunca la cifra exacta de reseñas, ni en botones ni
 // en el visor ni en los filtros; si hace falta, «más de 200 reseñas». Desde el 9-dic-2026 (dueño, S8 de docs/cro.md),
 // si la sección trae piezas «video», debajo de la calificación corren los videos de clientes (cd/CarruselVideosCD).
+// Dueño, 11-dic-2026 (las 3 versiones): sin «topics_text», los temas van deslizándose justo debajo de la calificación,
+// sin el título «Lo que más dicen»; en la ficha las reseñas van justo después de la caja de compra.
 
 import type { CSSProperties } from "react";
 import type { PropsSeccion } from "../registro";
@@ -92,16 +94,17 @@ export function ResenasE({ seccion }: PropsSeccion) {
           </div>
         )}
         {lista.length > 0 && (
-          <div className="mt-6" style={PALETA_E}>
+          <div className={texto(a, "topics_text") ? "mt-6" : "mt-4"} style={PALETA_E}>
             <ListaResenasC
               resenas={lista}
               temas={temas.map(({ id, nombre }) => ({ id, nombre }))}
               alAbrir={typeof a.open_count === "number" && a.open_count > 0 ? a.open_count : undefined}
               primerBoton={texto(a, "first_button") ? textoVersion(a, "first_button") : undefined}
+              sinTituloTemas={!texto(a, "topics_text")}
               textos={{
                 temas: texto(a, "topics_text"),
                 todas: tx(a, "all_text", "Todas"),
-                verMas: tx(a, "more_button", "Ver 10 reseñas más"),
+                verMas: tx(a, "more_button", "Ver más reseñas"),
                 leer: tx(a, "read_more_text", "Ver más"),
                 resena: tx(a, "viewer_title", "Reseña {n}"),
                 anterior: tx(a, "prev_button", "Anterior"),

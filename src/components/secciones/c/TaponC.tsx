@@ -49,7 +49,7 @@ export function TaponC({ seccion }: PropsSeccion) {
             </p>
           )}
           <a href={venta?.enlace ?? `/products/${nombre}`} data-evento="boton_tapon" className={`${BOTON_C_SEC} mt-4 sm:w-full`}>
-            {tx(a, "button_text", "Ver el tapón")}
+            {tx(a, "button_text", "Proteger también la coladera")}
           </a>
         </div>
       </div>

@@ -532,7 +532,7 @@
     "compact": true,
     "total_text": "más de 200 reseñas",
     "more_button": "Ver más reseñas",
-    "next_button": "Ver {n} reseñas más",
+    "next_button": "Ver más reseñas",
     "close_text": "Cerrar las reseñas",
     "read_more_text": "Leer completa",
     "read_less_text": "Leer menos"
@@ -644,11 +644,8 @@
    "tipo": "d-categorias",
    "ajustes": {
     "fondo": "blanco",
-    "heading": "¿Su entrada es estándar o amplia?",
-    "text": "Tenemos un modelo para cada tamaño de entrada.",
-    "video": "/media/videos/1a729650f70648fc8472e67884478410.HD-720p-1.6Mbps-47678359.mp4",
-    "video_poster": "/media/files/1a729650f70648fc8472e67884478410.thumbnail.0000000000_small.jpg",
-    "video_alt": "Video de una entrada estándar y una entrada amplia con su compuerta"
+    "heading": "¿Cómo es su entrada?",
+    "text": "Tenemos un modelo para cada entrada."
    },
    "bloques": [
     {
@@ -656,11 +653,18 @@
      "tipo": "category",
      "ajustes": {
       "heading": "Entrada estándar",
-      "image": "/media/files/bueno_2.jpg",
-      "mobile_image": "/media/files/Frame_623.jpg",
-      "alt": "Compuerta Diluvium colocada en una entrada estándar",
-      "button_text": "Ver la compuerta",
-      "link": "/products/compuerta-anti-inundaciones"
+      "text": "De 69 a 120 cm de ancho",
+      "image_sin": "/media/arcads/aprobadas/e1-categorias-estandar-sin-compuerta.webp",
+      "focal_sin": "82% 50%",
+      "image_con": "/media/arcads/aprobadas/g20b-b1-portada79-despues-compuerta.webp",
+      "focal_con": "82% 50%",
+      "alt_con": "La misma entrada con la Compuerta Diluvium colocada",
+      "video_hosted": "/media/videos/entrada-estandar-corte.mp4",
+      "poster": "/media/files/entrada-estandar-corte.jpg",
+      "button_text": "Mi entrada es estándar",
+      "link": "/products/compuerta-anti-inundaciones",
+      "alt_video": "Video de la compuerta estándar colocada en una entrada estándar",
+      "alt_sin": "Entrada de una casa con puerta de aluminio, sin compuerta"
      }
     },
     {
@@ -668,11 +672,30 @@
      "tipo": "category",
      "ajustes": {
       "heading": "Entrada amplia",
-      "image": "/media/files/bueno_horizontal.jpg",
-      "mobile_image": "/media/files/Frame_624.jpg",
-      "alt": "Compuerta Diluvium XXL hecha a la medida en una entrada amplia",
-      "button_text": "Ver la XXL a la medida",
-      "link": "/products/compuerta-anti-inundaciones-hecha-a-la-medida"
+      "text": "Más de 120 cm, hasta 2.5 m de ancho",
+      "image_sin": "/media/arcads/aprobadas/m1-categorias-amplia-sin-compuerta.webp",
+      "image_con": "/media/arcads/aprobadas/m2-categorias-amplia-con-compuerta-real.webp",
+      "alt_con": "Entrada amplia de dos hojas con la compuerta hecha a la medida colocada",
+      "video_hosted": "/media/videos/entrada-amplia-corte.mp4",
+      "poster": "/media/files/entrada-amplia-corte.jpg",
+      "button_text": "Mi entrada es amplia",
+      "link": "/products/compuerta-anti-inundaciones-hecha-a-la-medida",
+      "alt_video": "Video de la compuerta hecha a la medida colocada en una entrada amplia",
+      "alt_sin": "Entrada amplia de dos hojas de madera, sin compuerta"
+     }
+    },
+    {
+     "id": "category_mini",
+     "tipo": "category",
+     "ajustes": {
+      "heading": "Filtraciones ligeras",
+      "text": "Hasta 20 cm de agua",
+      "video_hosted": "/media/videos/filtraciones-puerta.mp4",
+      "poster": "/media/files/filtraciones-puerta.jpg",
+      "alt_video": "Video del agua con lodo que entra por debajo de la puerta y se extiende por el piso de la casa",
+      "focal_video": "50% 30%",
+      "button_text": "Mi entrada se filtra",
+      "link": "/products/mini-compuerta"
      }
     }
    ]
@@ -901,12 +924,12 @@
    "ajustes": {
     "fondo": "gris",
     "heading": "¡Hola! Le avisamos antes de que llueva",
-    "text": "Deje su correo y le mandamos gratis una guía para proteger su casa, ofertas de temporada y avisos cuando se acerquen las lluvias.",
+    "text": "Deje su correo y le escribimos antes de que empiecen las lluvias en su zona.",
     "image": "/media/arcads/aprobadas/g24-empleado-40-b-lentes-sin-fondo.png",
-    "alt": "Empleado de Diluvium con su teléfono, listo para ayudarle",
+    "alt": "Empleado de Diluvium con polo azul atendiendo por WhatsApp desde su celular",
     "email_label": "Su correo electrónico",
     "email_placeholder": "nombre@correo.com",
-    "button_text": "Quiero mi guía gratis",
+    "button_text": "Avísenme",
     "unsubscribe_text": "Puede darse de baja cuando quiera.",
     "privacy_text": "Vea nuestra",
     "privacy_link_text": "Política de privacidad",
@@ -914,7 +937,8 @@
     "popup": true,
     "popup_heading": "Su regalo de Diluvium",
     "popup_text": "Deje su correo y se lo mandamos gratis",
-    "close_text": "Cerrar"
+    "close_text": "Cerrar",
+    "nota": false
    },
    "bloques": [
     {

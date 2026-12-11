@@ -145,7 +145,8 @@ function LineaD({ linea, cerrar }: { linea: LineaCompleta; cerrar: () => void })
 }
 
 /** KD1: el carrito completo, desde la derecha. */
-export function PanelCarritoD({ cerrar }: { cerrar: () => void }) {
+/** textoVacio: el botón del carrito vacío (B «Proteger ahora»; C pasa el suyo, «Evite inundaciones»). */
+export function PanelCarritoD({ cerrar, textoVacio = "Proteger ahora" }: { cerrar: () => void; textoVacio?: string }) {
   const visible = useAparecer();
   const { lineas, piezas, total } = useCarrito();
   const router = useRouter();
@@ -171,7 +172,7 @@ export function PanelCarritoD({ cerrar }: { cerrar: () => void }) {
         className={`absolute inset-y-0 right-0 flex w-[88%] max-w-[440px] flex-col bg-white pb-[env(safe-area-inset-bottom)] text-[#1f2a37] shadow-[-12px_0_40px_-12px_rgba(11,37,69,0.5)] transition-transform duration-300 ease-[cubic-bezier(0.2,0.7,0.1,1)] will-change-transform ${visible ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex items-center gap-2 py-2 pr-2 pl-4 text-white" style={{ background: NAVY }}>
-          <p className="m-0 flex-1 font-titulo text-[20px] font-semibold">Tu carrito{piezas > 0 ? ` (${piezas})` : ""}</p>
+          <p className="m-0 flex-1 font-titulo text-[20px] font-semibold">Su carrito{piezas > 0 ? ` (${piezas})` : ""}</p>
           <button ref={equis} type="button" onClick={cerrar} aria-label="Cerrar el carrito" className="flex size-11 cursor-pointer items-center justify-center rounded-full hover:bg-white/10">
             <IconoTache className="size-6" />
           </button>
@@ -189,7 +190,7 @@ export function PanelCarritoD({ cerrar }: { cerrar: () => void }) {
             <p className="m-0 text-[17px]">Su carrito está vacío.</p>
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- EnlacesVersion le pone la dirección de la versión */}
             <a href="/products/compuerta-anti-inundaciones" onClick={cerrar} className={BOTON_D}>
-              Ver la compuerta
+              {textoVacio}
             </a>
           </div>
         ) : (

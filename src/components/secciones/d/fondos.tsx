@@ -19,15 +19,15 @@ const BASE = "relative isolate overflow-clip";
 const DEGRADADO: Record<TipoFondo, string> = {
   claro: "bg-[linear-gradient(180deg,#eaf4fc_0%,#f6fbff_45%,#eaf4fc_100%)]",
   ola: "bg-[linear-gradient(180deg,#eaf4fc_0%,#d3e9f8_32%,#d8ebf9_68%,#eaf4fc_100%)]",
-  profundo: "bg-[linear-gradient(180deg,#eaf4fc_0px,#0d5a8f_80px,#062744_40%,#0a3d66_calc(100%-80px),#eaf4fc_100%)]",
+  profundo: "bg-[linear-gradient(180deg,#eaf4fc_0px,#b4d3ea_45px,#4a8cc0_100px,#0d5a8f_150px,#062744_40%,#0a3d66_calc(100%-150px),#4a8cc0_calc(100%-100px),#b4d3ea_calc(100%-45px),#eaf4fc_100%)]",
 };
 
-// El azul hondo necesita lugar para entrar y salir despacio: un espacio extra arriba y abajo (antes y después del
+// El azul hondo necesita lugar para entrar y salir despacio (150 px, en pasos suaves para que no se vea una línea): un espacio extra arriba y abajo (antes y después del
 // contenido), para que los títulos blancos siempre queden sobre azul oscuro.
 const TEXTO: Record<TipoFondo, string> = {
   claro: "text-[#1f2a37]",
   ola: "text-[#1f2a37]",
-  profundo: "text-white before:block before:h-12 before:content-[''] after:block after:h-12 after:content-['']",
+  profundo: "text-white before:block before:h-24 before:content-[''] after:block after:h-24 after:content-['']",
 };
 
 /** Qué fondo con diseño toca a un fondo de la plantilla. */
@@ -44,7 +44,7 @@ export function fondoD(fondo: unknown): string {
 /** Clase para la <section> de una pieza compartida que va dentro de D (DisenoD.tsx): el mismo fondo, desde afuera. */
 export function fondoDesdeAfueraD(fondo: unknown): string {
   const t = tipoFondoD(fondo);
-  if (t === "profundo") return "[&>section]:relative [&>section]:isolate [&>section]:overflow-clip [&>section]:bg-[linear-gradient(180deg,#eaf4fc_0px,#0d5a8f_80px,#062744_40%,#0a3d66_calc(100%-80px),#eaf4fc_100%)]";
+  if (t === "profundo") return "[&>section]:relative [&>section]:isolate [&>section]:overflow-clip [&>section]:bg-[linear-gradient(180deg,#eaf4fc_0px,#b4d3ea_45px,#4a8cc0_100px,#0d5a8f_150px,#062744_40%,#0a3d66_calc(100%-150px),#4a8cc0_calc(100%-100px),#b4d3ea_calc(100%-45px),#eaf4fc_100%)]";
   if (t === "ola") return "[&>section]:relative [&>section]:isolate [&>section]:overflow-clip [&>section]:bg-[linear-gradient(180deg,#eaf4fc_0%,#d3e9f8_32%,#d8ebf9_68%,#eaf4fc_100%)]";
   return "[&>section]:relative [&>section]:isolate [&>section]:overflow-clip [&>section]:bg-[linear-gradient(180deg,#eaf4fc_0%,#f6fbff_45%,#eaf4fc_100%)]";
 }
@@ -110,12 +110,19 @@ function Claro({ lado }: { lado: "derecha" | "izquierda" }) {
 export function AdornoD({ a, lado = "derecha", base = "blanco" }: { a: Record<string, unknown>; lado?: "derecha" | "izquierda"; base?: string }) {
   const t = tipoFondoD(texto(a, "fondo") || base);
   const otro = lado === "derecha" ? "izquierda" : "derecha";
-  if (t === "claro") return <Claro lado={lado} />;
   return (
-    <>
-      {t === "profundo" && <span aria-hidden="true" className={`${ATRAS} top-1/4 size-96 rounded-full bg-[#2f8fd8]/25 blur-3xl ${lado === "derecha" ? "-right-24" : "-left-24"}`} />}
-      <Rayas claro={t === "profundo"} lado={lado} />
-      <Gotas claro={t === "profundo"} lado={otro} />
-    </>
+    // Dueño, 10-dic-2026: ningún corte entre partes. Las manchas de luz difuminadas se cortaban en seco en la orilla de
+    // la parte (overflow-clip) y dibujaban una línea recta. Todo el adorno se desvanece en los primeros y últimos 120 px.
+    <div aria-hidden="true" className={`${ATRAS} inset-0 [mask-image:linear-gradient(180deg,transparent_0,#000_120px,#000_calc(100%-120px),transparent_100%)]`}>
+      {t === "claro" ? (
+        <Claro lado={lado} />
+      ) : (
+        <>
+          {t === "profundo" && <span aria-hidden="true" className={`${ATRAS} top-1/4 size-96 rounded-full bg-[#2f8fd8]/25 blur-3xl ${lado === "derecha" ? "-right-24" : "-left-24"}`} />}
+          <Rayas claro={t === "profundo"} lado={lado} />
+          <Gotas claro={t === "profundo"} lado={otro} />
+        </>
+      )}
+    </div>
   );
 }

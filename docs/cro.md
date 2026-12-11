@@ -162,7 +162,7 @@ agregan cuando se retomen. Falta la guía de regalo en PDF antes de que la venta
 | S6 | Foto de antes y después de la compuerta | Real, en la misma entrada. |
 | S7 | Tabla de comparación | La de A1-I6 (compuerta contra sacos de arena y tablas de madera), **rediseñada** con todos sus datos: las fotos de los sacos y de las tablas se amplían al tocarlas, color nuevo y el logo de Diluvium bien visible dentro de la tabla. **Elegida por el dueño el 9-dic-2026: T4 «Noche»**, ya en A. Fondo azul marino, la columna de Diluvium como tarjeta blanca con el logo, las fotos de los sacos y de las tablas grandes, sin nombre escrito y con lupa chica, y lo que se compara en su columna de la izquierda. La base es la pieza compartida `cd/TablaComparacionCD.tsx`. B y C la toman con su estilo. |
 | S8 | Videos de reseñas de clientes | Como en A (debajo del Mapa 487). Avanzan solos y además se deslizan con el dedo, con flechas de atrás y adelante siempre a la vista. |
-| S9 | Formulario para correos y ventana que lo invita | El formulario de la tienda de hoy («¡Hola!», casi al final de la portada 0), con la foto del empleado de unos 40 años aprobado (G21, G22 o G24), nunca la de hoy. En A va en la parte de la foto del Mapa 78 (A1-I9). Sirve para el email marketing. Además, una ventana que aparece con animación e invita a dejar el correo para recibir una guía de regalo en PDF, descuentos y ofertas de temporada, avisos de lluvia y más guías. Al enviar dice que puede darse de baja cuando quiera y enlaza la Política de privacidad. Los correos se guardan en el administrador. Mandarlos necesita un servicio de correo (paso 3, con OK del dueño). **Elegida el 10-dic:** R2 «Toque y ábralo», aviso chico sin tache y tira animada de regalos (A historias, B y C cajas), con la temporada de lluvias de su estado, «¿No es su estado? Cámbielo» con los 32 estados y versión general si no se sabe dónde está. Código en `cd/regalo/` y `CorreoCD.tsx`. Falta para publicar: encabezados de ubicación de Cloudflare, las 5 guías en PDF, las ofertas y el pronóstico del SMN (paso 3). Los números de lluvia de ejemplo solo se ven en esta Mac. |
+| S9 | Formulario para correos y ventana que lo invita | El formulario de la tienda de hoy («¡Hola!», casi al final de la portada 0), con la foto del empleado de unos 40 años aprobado (G21, G22 o G24), nunca la de hoy. En A va en la parte de la foto del Mapa 78 (A1-I9). Sirve para el email marketing. Además, una ventana que aparece con animación e invita a dejar el correo para recibir una guía de regalo en PDF, descuentos y ofertas de temporada, avisos de lluvia y más guías. Al enviar dice que puede darse de baja cuando quiera y enlaza la Política de privacidad. Los correos se guardan en el administrador. Mandarlos necesita un servicio de correo (paso 3, con OK del dueño). **Elegida el 10-dic:** R2 «Toque y ábralo», aviso chico sin tache y tira animada de regalos (A historias, B y C cajas), con la temporada de lluvias de su estado. Código en `cd/regalo/` y `CorreoCD.tsx`. **Cambios del dueño (11-dic):** sale la ciudad o el estado de quien visita (Cloudflare con la zona horaria; la ciudad solo si es de ese estado) y nada más. Solo si no se sabe dónde vive (otro país, red privada o sin datos) sale «Lluvias en México» con «¿En qué estado vive? Elíjalo», que abre una lista propia con el diseño de cada versión y buscador, nunca la del teléfono. En esta Mac la ubicación de prueba es Los Mochis, Sinaloa, para verla como la verá la gente. «Guías gratuitas» sin número, cada una con su portada en chico (hechas en Arcads, `public/media/regalo/guia-N.webp`; originales en `docs/imagenes/regalo/`) que se toca para verla. Las lluvias salen del pronóstico diario por municipio de Conagua (hoy, mañana y pasado; `/pronostico`, gratis y sin llave); sin zona horaria, o sin estado, sale la versión general «Lluvias en México». Tercer recuadro de ofertas «Avisos anticipados de lluvia». «Ofertas de temporada» sin fechas ni cuenta regresiva. **Cuándo sale (dueño, 11-dic):** al llegar a la sección del formulario de correo (`#correo`, cuando se ve un 30 % de ella), nunca antes. En la página publicada sale una sola vez por persona, nunca si ya dejó su correo, nunca dentro de otra página ni con `?mapa`, y en el celular nunca tapa la página. En esta Mac sale cada vez que se llega al formulario, sin guardar nada, y también en la vista del editor (`?publico` la hace portarse como la publicada, `?regalo` la saca de una vez). Falta para publicar: encabezados de ubicación de Cloudflare (país, estado y ciudad), las 5 guías en PDF, las ofertas y el pronóstico del SMN (paso 3). Los números de lluvia de ejemplo solo se ven en esta Mac. |
 | S10 | Tips de prevención del blog, hasta abajo | Las notas del blog (hoy 3; si hay más, las 3 más nuevas) con foto, título y botón al artículo, sin más texto, y «Ver todos» al blog. Sirven para Google y para los chats de IA (eso se llama GEO, `docs/seo-y-chats-ia.md`). |
 
 Respuestas del dueño (9-dic-2026):
@@ -172,6 +172,20 @@ Respuestas del dueño (9-dic-2026):
   3 pasos» en C. **Cambio del 10-dic (dueño):** el paso 2 de «Lista en 3 pasos» de C lleva una tabla de tamaños que se
   toca, despliega la compuerta y lleva a la ficha con ese tamaño ya elegido (`e/TablaTamanosE.tsx`). **Va solo en C**;
   A y B no la llevan.
+- **Textos de los botones (dueño, 10-dic en la noche).** «Ver la compuerta» y sus parecidos no se entienden si no
+  se conoce a Diluvium. Cada botón dice la acción, de usted, y si antes hay una pregunta la contesta.
+
+  | Dónde | A | B | C |
+  |---|---|---|---|
+  | Portada, tarjetas de tipo de entrada | «Proteja su entrada estándar» / «Proteja su entrada amplia» | «Mi entrada es estándar» / «Mi entrada es amplia» | «Proteger mi entrada estándar» / «Proteger mi entrada amplia» |
+  | Tabla de tamaños del paso 2 (solo C) | — | — | «Elegir la {tamaño}»; fila a la medida «Pedirla a la medida» |
+  | Carrito vacío | «Proteja su entrada» | «Proteger ahora» | «Evite inundaciones» |
+  | Fichas de repuestos, «¿Aún no tiene la compuerta?» | — | «Pídala aquí» | «Pídala aquí» |
+  | Fichas de repuestos, cierre «La temporada de lluvias no espera» | — | «Proteger ahora» | «Evite inundaciones» |
+  | Ficha de la mini, «¿Necesita detener más agua?» | — | «Elija la estándar de 50 cm» | «Elija la estándar de 50 cm» |
+  | Ayuda para medir, entrada más ancha / más angosta | «Pedirla a la medida» / «Elegir la Mini Compuerta» | igual | igual |
+  | Parte del tapón en la ficha | «Proteger también la coladera» | igual | igual |
+  | Tarjetas de productos | «Comprar» | «Comprar» | «Comprar» |
 - **Ventana del correo** a los 20 segundos o a media página, lo que pase primero, una sola vez por persona. En el
   celular sale como tarjeta desde abajo, sin tapar la página (Google castiga en celular las ventanas que tapan todo).
 - **La guía de regalo en PDF** se hará después, ya con la página en vivo. Por ahora la ventana la menciona y queda
@@ -182,13 +196,13 @@ Respuestas del dueño (9-dic-2026):
   blog (S10, desde `contenido/blog.json`). Las categorías (S4) las hace cada versión con su estilo, con el video y las
   fotos de la portada 0 (`index.json`, sección `content-collage`).
 
-## Portada (trabajo: que confíe en Diluvium y toque «Ver la compuerta»)
+## Portada (trabajo: que confíe en Diluvium y toque su botón principal)
 
 | # | Prioridad | Qué debe tener |
 |---|---|---|
 | I1 | 1 | Barra de arriba con logo, menú, WhatsApp y carrito. Sin «Comprar» en la barra. |
 | I2 | 1 | Barra delgada con la oferta real (envío gratis a todo México, hasta 6 meses sin intereses). |
-| I3 | 1 | Primera pantalla con la promesa en una frase, una línea de cómo se cumple, foto o video real de la compuerta deteniendo agua, estrellas con el número de reseñas, sello de Shark Tank (abre su video) y un botón principal «Ver la compuerta». En el celular se asoma la parte siguiente. |
+| I3 | 1 | Primera pantalla con la promesa en una frase, una línea de cómo se cumple, foto o video real de la compuerta deteniendo agua, estrellas con el número de reseñas, sello de Shark Tank (abre su video) y un botón principal que se entienda sin conocer a Diluvium (A «Proteja su entrada», B «Proteger ahora», C «Evite inundaciones»; dueño, 10-dic; nunca «Ver la compuerta»). En el celular se asoma la parte siguiente. |
 | I4 | 1 | Un solo botón principal por pantalla, siempre a la ficha. Los demás enlaces se ven secundarios. |
 | I5 | 1 | Prueba social cerca de arriba: 3 reseñas cortas con foto y «Ver las N reseñas» (abre más ahí mismo o lleva a la ficha). |
 | I6 | 1 | Contacto con una persona a la vista: WhatsApp y teléfono, con horario. |
@@ -200,7 +214,7 @@ Respuestas del dueño (9-dic-2026):
 | I12 | 2 | De 3 a 5 preguntas de «¿funciona?» y un cierre con la temporada de lluvias y el botón a la ficha. |
 | I13 | 3 | Dónde se usa (casa, cochera, negocio) con fotos que informen. |
 | I14 | 3 | Carga rápida en celular: la primera foto o video pesa poco y no salta nada al cargar. |
-| I15 | 3 | Cada botón lleva su `data-evento` para Clarity (ver `docs/administrador.md` › Medición). |
+| I15 | 3 | Cada botón lleva su `data-evento` para Clarity y el medidor propio (`docs/medicion.md`; ver `docs/administrador.md` › Medición). |
 | I16 | 2 | Cada parte con fondo diseñado y letras que se vean profesionales, nunca solo texto sobre blanco. |
 
 ## Ficha (trabajo: que elija su tamaño y compre hoy, o pregunte por WhatsApp)

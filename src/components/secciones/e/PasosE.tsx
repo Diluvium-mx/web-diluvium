@@ -7,6 +7,8 @@
 // ahora como tabla que se toca (TablaTamanosE): al elegir uno se despliega la compuerta chica de ese tamaño y el botón a
 // la ficha con ese tamaño ya elegido. Debajo, el video corto de cómo se pone
 // («video», video automático) con su pie («caption»).
+// Dueño, 11-dic-2026 (como A en Mapa 28-32-36-40): una luz amarilla corre por la línea de un paso al siguiente siguiendo
+// al dedo y cada número se enciende al alcanzarlo (PasosLuzE).
 
 import Image from "next/image";
 import type { PropsSeccion } from "../registro";
@@ -18,6 +20,7 @@ import { formatoE as formato } from "./formatoE";
 import { VideoAutomatico } from "../landing/VideoAutomatico";
 import { claseFondoE, rellenarE, TituloE } from "./comun";
 import { TablaTamanosE, type FilaTamano } from "./TablaTamanosE";
+import { PasosLuzE } from "./PasosLuzE";
 
 /** La compuerta hecha a la medida, para «Más de 120 cm». */
 const A_LA_MEDIDA = "/products/compuerta-anti-inundaciones-hecha-a-la-medida";
@@ -43,15 +46,26 @@ export function PasosE({ seccion }: PropsSeccion) {
     <section data-seccion={seccion.tipo} id={seccion.id} aria-labelledby={`titulo-${seccion.id}`} className={`${claseFondoE(texto(a, "fondo") || "gris")} py-12 md:py-20`}>
       <div className="marco-version">
         <TituloE id={`titulo-${seccion.id}`}>{formato(t("heading"))}</TituloE>
-        <ol className="m-0 mt-8 grid list-none gap-0 p-0 lg:grid-cols-3 lg:gap-8">
+        <PasosLuzE>
+        <ol className="m-0 grid list-none gap-0 p-0 lg:grid-cols-3 lg:gap-8">
           {pasos.map((p, i) => {
             const foto = texto(p.ajustes, "image");
             const ultimo = i === pasos.length - 1;
             return (
               <li key={p.id} data-pieza={p.id} className="relative grid grid-cols-[56px_minmax(0,1fr)] gap-x-4 pb-8 lg:block lg:pb-0">
                 {/* La línea que une un paso con el siguiente. */}
-                {!ultimo && <span aria-hidden="true" className="absolute top-14 bottom-0 left-[27px] w-[3px] rounded bg-[#0b2545]/20 lg:top-[27px] lg:right-[-2rem] lg:bottom-auto lg:left-14 lg:h-[3px] lg:w-auto" />}
-                <span className="relative z-10 flex size-14 items-center justify-center rounded-full bg-[#0b2545] font-titulo text-[24px] font-extrabold text-[#ffc83d] ring-[6px] ring-[#ffc83d]/35">{i + 1}</span>
+                {!ultimo && (
+                  <span aria-hidden="true" className="absolute top-14 bottom-0 left-[26px] w-[5px] overflow-hidden rounded-full bg-[#0b2545]/15 lg:top-[26px] lg:right-[-2rem] lg:bottom-auto lg:left-14 lg:h-[5px] lg:w-auto">
+                    {/* La luz: se llena siguiendo al dedo (PasosLuzE). */}
+                    <span data-paso-tramo="" className="absolute inset-0 origin-top bg-linear-to-b from-[#ffc83d] to-[#f5a300] shadow-[0_0_12px_#ffc83d] lg:origin-left lg:bg-linear-to-r" style={{ transform: "scaleY(0)" }} />
+                  </span>
+                )}
+                <span
+                  data-paso-numero=""
+                  className="relative z-10 flex size-14 items-center justify-center rounded-full bg-[#0b2545] font-titulo text-[24px] font-extrabold text-[#ffc83d] ring-[6px] ring-[#0b2545]/15 transition-[background-color,color,transform,box-shadow] duration-300 data-encendido:scale-110 data-encendido:bg-[#ffc83d] data-encendido:text-[#0b2545] data-encendido:shadow-[0_0_0_6px_rgba(255,200,61,0.35),0_0_24px_rgba(255,200,61,0.8)] data-encendido:ring-0 motion-reduce:transition-none"
+                >
+                  {i + 1}
+                </span>
                 <div className="lg:mt-5">
                   <h3 className="titulo-version m-0 pt-3 text-[22px] leading-[1.25] text-[#0b2545] lg:pt-0 lg:text-[24px]">{formato(rellenarE(texto(p.ajustes, "heading")))}</h3>
                   {i === 1 && filas.length > 1 ? (
@@ -66,6 +80,7 @@ export function PasosE({ seccion }: PropsSeccion) {
             );
           })}
         </ol>
+        </PasosLuzE>
         {video && (
           <figure className="mx-auto mt-6 mb-0 max-w-[760px] rounded-3xl bg-[#0b2545] p-2.5 shadow-[0_24px_50px_-30px_rgba(11,37,69,0.7)] md:mt-12 md:p-3.5">
             <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">

@@ -4,10 +4,11 @@
 // «Qué viene en la caja» hasta que el dueño confirme la lista (decisión del 1-dic-2026). La ficha técnica es larga:
 // mientras se ven los renglones con «jump» (peso, grosor, marco) aparece la flecha flotante de B que lleva a lo que
 // sigue después de la tabla (SaltarFicha; dueño, 4-dic-2026, en lugar de la flecha al final de la tabla).
-// Ficha técnica T1 (dueño, 10-dic-2026, en las tres versiones): el pliegue con «content» = «ficha» ya no se pliega. Va
-// arriba, siempre abierto, como una tabla de dos columnas en una tarjeta blanca: ícono y dato a la izquierda, valor a la
+// Ficha técnica T1 (dueño, 10-dic-2026, en las tres versiones): el pliegue con «content» = «ficha» va
+// arriba, como una tabla de dos columnas en una tarjeta blanca: ícono y dato a la izquierda, valor a la
 // derecha, un renglón por dato (en el celular el valor va debajo del dato). El ícono sale del nombre del dato
-// (ICONO_FICHA), sin campo nuevo en el administrador.
+// (ICONO_FICHA), sin campo nuevo en el administrador. Desde el 11-dic-2026 (dueño, las tres versiones) se contrae: va
+// cerrada al abrir la página, con el mismo botón redondo que «¿Qué trae la compuerta…?» (PilaE, Mapa 336).
 
 import type { PropsSeccion } from "../registro";
 import { texto } from "@/lib/contenido";
@@ -58,13 +59,21 @@ export function PlegablesE({ seccion, producto }: PropsSeccion) {
       <div className="marco-version max-w-[900px]">
         <TituloE id={`titulo-${seccion.id}`}>{formato(t("heading"))}</TituloE>
         {ficha && (
-          <div id={`pliegue-${ficha.id}`} data-pieza={ficha.id} className="mt-7">
-            <h3 className="font-titulo text-[22px] leading-snug font-extrabold text-[#0b2545] md:text-[24px]">
-              {formato(rellenarE(texto(ficha.ajustes, "heading"), venta))}
-            </h3>
-            {texto(ficha.ajustes, "description") && <TextoRico html={rellenarE(texto(ficha.ajustes, "description"), venta)} className="mt-2 text-[18px] leading-[1.6] text-[#1f2a37]" />}
+          <div id={`pliegue-${ficha.id}`} data-pieza={ficha.id} className="mt-7 overflow-hidden rounded-xl border-2 border-[#0b2545] bg-white">
+            <details className="group/ficha">
+            <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-4 md:px-6 [&::-webkit-details-marker]:hidden">
+              <h3 className="m-0 flex-1 font-titulo text-[22px] leading-snug font-extrabold text-[#0b2545] md:text-[24px]">
+                {formato(rellenarE(texto(ficha.ajustes, "heading"), venta))}
+              </h3>
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#0b2545] text-white transition-transform group-open/ficha:rotate-180" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </span>
+            </summary>
+            {texto(ficha.ajustes, "description") && <TextoRico html={rellenarE(texto(ficha.ajustes, "description"), venta)} className="border-t border-[#dde2e8] px-4 pt-4 text-[18px] leading-[1.6] text-[#1f2a37] md:px-6" />}
             {datos.length > 0 && (
-              <dl className="m-0 mt-4 divide-y divide-[#e3e9f0] overflow-hidden rounded-2xl bg-white shadow-[0_18px_40px_-24px_rgba(11,37,69,.45)] ring-1 ring-[#dde2e8]">
+              <dl className="m-0 divide-y divide-[#e3e9f0] border-t border-[#dde2e8]">
                 {datos.map((b) => (
                   <div key={b.id} data-pieza={b.id} data-saltar={b.ajustes.jump === true ? "" : undefined} className="grid gap-1 px-4 py-4 md:grid-cols-[36%_1fr] md:gap-6 md:px-6">
                     <dt className="flex items-center gap-2.5 font-titulo text-[18px] font-bold text-[#0b2545]">
@@ -76,6 +85,7 @@ export function PlegablesE({ seccion, producto }: PropsSeccion) {
                 ))}
               </dl>
             )}
+            </details>
             {datos.some((b) => b.ajustes.jump === true) && (
               <SaltarFicha destino={otros[0] ? `pliegue-${otros[0].id}` : `fin-${seccion.id}`} etiqueta={tx(a, "skip_label", "Ir a lo que sigue (dejar de ver la ficha técnica)")} />
             )}

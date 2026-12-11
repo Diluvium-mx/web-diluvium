@@ -52,12 +52,10 @@
    Dueño, 10-dic-2026: sin cortes duros entre partes, en la portada y en la ficha; el fondo pasa de una parte a la otra.
    Por eso cada fondo claro empieza y termina en el mismo azul muy claro (--e-orilla) y cambia solo por en medio, y las
    partes oscuras se funden con la de arriba y la de abajo por una franja degradada. Ya no lleva el corte en diagonal ni
-   la raya azul. Encima, gotas de agua sueltas y suaves con la punta larga y afilada, para que se lean como gotas y nunca como
-   burbujas (Coordinación, 10-dic-2026: en el celular las grandes parecían burbujas). */
+   la raya azul. Dueño, 10-dic-2026 en la noche: sin las gotas de agua (son solo de B); C se queda con sus brillos azules
+   suaves mientras elige sus propios dibujos de fondo (propuestas en /editor/propuestas-c-fondos). */
 .diseno-e {
   --e-orilla: #edf3f9;
-  --e-gotas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='%231d6fbf'%3E%3Cpath opacity='.11' d='M40 23.4C43.15 34.2 49 38.25 49 45A9 9 0 0 1 31 45C31 38.25 36.85 34.2 40 23.4z'/%3E%3Cpath opacity='.085' d='M190 75.6C192.1 82.8 196 85.5 196 90A6 6 0 0 1 184 90C184 85.5 187.9 82.8 190 75.6z'/%3E%3Cpath opacity='.1' d='M120 163.6C123.85 176.8 131 181.75 131 190A11 11 0 0 1 109 190C109 181.75 116.15 176.8 120 163.6z'/%3E%3Cpath opacity='.075' d='M225 213C226.75 219 230 221.25 230 225A5 5 0 0 1 220 225C220 221.25 223.25 219 225 213z'/%3E%3C/g%3E%3C/svg%3E");
-  --e-gotas-oscuro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='%238ec5ff'%3E%3Cpath opacity='.11' d='M40 23.4C43.15 34.2 49 38.25 49 45A9 9 0 0 1 31 45C31 38.25 36.85 34.2 40 23.4z'/%3E%3Cpath opacity='.085' d='M190 75.6C192.1 82.8 196 85.5 196 90A6 6 0 0 1 184 90C184 85.5 187.9 82.8 190 75.6z'/%3E%3Cpath opacity='.1' d='M120 163.6C123.85 176.8 131 181.75 131 190A11 11 0 0 1 109 190C109 181.75 116.15 176.8 120 163.6z'/%3E%3Cpath opacity='.075' d='M225 213C226.75 219 230 221.25 230 225A5 5 0 0 1 220 225C220 221.25 223.25 219 225 213z'/%3E%3C/g%3E%3C/svg%3E");
   --e-funde: clamp(36px, 6vw, 72px);
 }
 .diseno-e-fondo section[data-seccion] {
@@ -67,13 +65,11 @@
 }
 .diseno-e-fondo section[data-seccion].bg-white {
   background:
-    var(--e-gotas) 0 0 / 260px 260px repeat,
     radial-gradient(55% 38% at 100% 50%, #d6e5f5 0%, rgba(214, 229, 245, 0) 100%),
     linear-gradient(180deg, var(--e-orilla) 0%, #f8fbfe 28%, #f4f8fc 72%, var(--e-orilla) 100%);
 }
 .diseno-e-fondo section[data-seccion][class*="bg-[#f4f6f8]"] {
   background:
-    var(--e-gotas) 130px 60px / 260px 260px repeat,
     radial-gradient(55% 38% at 0% 50%, #c3d6eb 0%, rgba(195, 214, 235, 0) 100%),
     linear-gradient(180deg, var(--e-orilla) 0%, #e0eaf5 30%, #dae6f2 70%, var(--e-orilla) 100%);
 }
@@ -81,18 +77,28 @@
 .diseno-e-fondo section[data-seccion="e-entrada"].bg-white,
 .diseno-e-fondo section[data-seccion="e-ficha"].bg-white {
   background:
-    var(--e-gotas) 0 0 / 260px 260px repeat,
     radial-gradient(55% 38% at 100% 50%, #d6e5f5 0%, rgba(214, 229, 245, 0) 100%),
     linear-gradient(180deg, #ffffff 0%, #f8fbfe 28%, #f4f8fc 72%, var(--e-orilla) 100%);
 }
-/* Las oscuras se funden con lo claro de arriba y de abajo dentro de una orilla transparente del alto de --e-funde (el
-   borde empuja el contenido, así nada queda sobre el degradado). */
+/* Las oscuras se funden con lo claro de arriba y de abajo. El borde transparente (--e-funde) empuja el contenido, y el
+   degradado sigue más allá, hasta --e-largo, con pasos suaves, así no queda una raya donde termina (dueño, 10-dic-2026
+   en la noche: en el celular 36 px se veían como corte). El brillo azul va en su propio recuadro, debajo de la orilla, y
+   se apaga antes de sus bordes. Las fotos de fondo de estas partes se desvanecen igual (.e-foto-funde). */
+.diseno-e {
+  --e-largo: calc(var(--e-funde) * 2.4);
+}
 .diseno-e-fondo section[data-seccion][class*="bg-[#0b2545]"] {
   border-block: var(--e-funde) solid transparent;
   background:
-    var(--e-gotas-oscuro) 40px 20px / 260px 260px repeat padding-box,
-    radial-gradient(90% 70% at 12% 0%, #1f5a96 0%, rgba(31, 90, 150, 0) 62%) padding-box,
-    linear-gradient(180deg, var(--e-orilla) 0%, #0b2545 var(--e-funde), #06172d calc(100% - var(--e-funde)), var(--e-orilla) 100%) border-box;
+    radial-gradient(closest-side, rgba(31, 90, 150, 0.95), rgba(31, 90, 150, 0)) -20% var(--e-largo) / 90% 70% no-repeat border-box,
+    linear-gradient(180deg, var(--e-orilla) 0, #dfe7f0 calc(var(--e-largo) * 0.14), #b7c5d5 calc(var(--e-largo) * 0.34),
+      #7189a4 calc(var(--e-largo) * 0.55), #2d4969 calc(var(--e-largo) * 0.78), #0b2545 var(--e-largo),
+      #06172d calc(100% - var(--e-largo)), #2a4360 calc(100% - var(--e-largo) * 0.78), #6e849e calc(100% - var(--e-largo) * 0.55),
+      #b5c3d3 calc(100% - var(--e-largo) * 0.34), #dfe7f0 calc(100% - var(--e-largo) * 0.14), var(--e-orilla) 100%) border-box;
+}
+.diseno-e-fondo .e-foto-funde {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 calc(var(--e-largo) * 1.1), #000 calc(100% - var(--e-largo) * 1.1), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 calc(var(--e-largo) * 1.1), #000 calc(100% - var(--e-largo) * 1.1), transparent 100%);
 }
 
 /* Palabras con letras que bajan de la línea (g, j, p, q, y). Dueño, 8-dic-2026 (Mapa 50): la raya derecha se corta con
@@ -146,6 +152,6 @@
 .diseno-e .pie-e {
   border-top: var(--e-funde) solid transparent;
   background:
-    var(--e-gotas-oscuro) 0 30px / 260px 260px repeat padding-box,
-    linear-gradient(180deg, var(--e-orilla) 0%, #071a33 var(--e-funde), #071a33 100%) border-box;
+    linear-gradient(180deg, var(--e-orilla) 0, #dfe7f0 calc(var(--e-largo) * 0.14), #b5c2d1 calc(var(--e-largo) * 0.34),
+      #6c829c calc(var(--e-largo) * 0.55), #284360 calc(var(--e-largo) * 0.78), #071a33 var(--e-largo), #071a33 100%) border-box;
 }

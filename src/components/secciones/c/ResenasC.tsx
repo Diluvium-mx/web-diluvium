@@ -9,6 +9,8 @@
 // 9-dic-2026: nunca la cifra exacta de reseñas; arriba siempre «más de 200 reseñas»).
 // Con piezas «video» (dueño, 9-dic-2026, revisión de ventas: A1-I8 y A1-I9 juntos en la portada), debajo de
 // la calificación corren los videos de clientes (TestimoniosVideosC). Los logos pasaron a la primera pantalla (9-dic-2026).
+// Dueño, 11-dic-2026: con «show_count», debajo de «Ver más reseñas» va «17 de 237» en letra chica; con
+// «hide_topics_title», los temas van sin «Lo que más dicen», justo debajo de la calificación.
 
 import resenas from "@contenido/resenas.json";
 import type { PropsSeccion } from "../registro";
@@ -22,6 +24,8 @@ import { TestimoniosVideosC } from "./TestimoniosVideosC";
 type Resena = { nombre: string; calificacion: number | string; texto: string; fotos: string[]; producto?: { url?: string } | null };
 
 const MINIMO_ESTRELLAS = 2;
+/** Interruptor de la plantilla: el administrador lo guarda como texto («true»). */
+const si = (v: unknown) => v === true || v === "true";
 const sinAcentos = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 export function ResenasC({ seccion }: PropsSeccion) {
@@ -92,12 +96,14 @@ export function ResenasC({ seccion }: PropsSeccion) {
             videos={videos.map((b) => ({ id: b.id, video: texto(b.ajustes, "video"), poster: texto(b.ajustes, "poster"), duracion: texto(b.ajustes, "duration") }))}
           />
         )}
-        <div className="mt-6">
+        <div className={si(a.hide_topics_title) ? "mt-4" : "mt-6"}>
           <ListaResenasC
             resenas={lista}
             temas={temas.map(({ id, nombre }) => ({ id, nombre }))}
             haciaAbajo
             botonFino
+            contador={si(a.show_count)}
+            sinTituloTemas={si(a.hide_topics_title)}
             textos={{
               temas: tx(a, "topics_text", "Lo que más dicen"),
               todas: tx(a, "all_text", "Todas"),

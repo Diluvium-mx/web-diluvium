@@ -52,7 +52,7 @@ export function DespuesE({ seccion, producto }: PropsSeccion) {
               <span className="font-titulo text-[28px] font-bold text-[#0b2545]">{pesos(venta.precio)}</span>
             </p>
             <a href={venta.enlace} data-evento="ver_complemento" className={`${BOTON_E_MARINO} mt-4`}>
-              {tx(a, "button_text", "Ver el tapón")}
+              {tx(a, "button_text", "Proteger también la coladera")}
             </a>
           </div>
         </div>

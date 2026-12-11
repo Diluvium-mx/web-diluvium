@@ -28,7 +28,7 @@
     "wider_link": "https://api.whatsapp.com/send?phone=526682419579&text=Hola%2C%20mi%20entrada%20mide%20m%C3%A1s%20de%20124%20cm%2C%20%C2%BFqu%C3%A9%20compuerta%20me%20recomiendan%3F",
     "other_text": "¿Necesita detener más agua?",
     "other_link": "/products/compuerta-anti-inundaciones",
-    "other_link_text": "Vea la compuerta estándar (50 cm)",
+    "other_link_text": "Elija la estándar de 50 cm",
     "helper_text": "¿Cuánto mide su entrada?",
     "measure_text": "¿Cómo medir?",
     "measure_placeholder": "Ej. 95",
@@ -36,10 +36,10 @@
     "fit_detail": "De {medidas}.",
     "wider_result": "Su entrada necesita una compuerta hecha a su medida",
     "wider_detail": "Su entrada es más ancha que los tamaños estándar.",
-    "wider_link_text": "Ver la hecha a la medida",
+    "wider_link_text": "Pedirla a la medida",
     "mini_text": "Para su entrada, la Mini Compuerta",
     "mini_detail": "Su entrada es más angosta que la estándar. La Mini mide 30 cm de alto.",
-    "mini_link_text": "Ver la Mini Compuerta",
+    "mini_link_text": "Elegir la Mini Compuerta",
     "narrower_text": "¿Su entrada mide {cm} cm?",
     "narrower_detail": "Es más angosta que nuestra compuerta más chica.",
     "narrower_link_text": "Revisar mi caso por WhatsApp",
@@ -357,7 +357,7 @@
     "fondo": "blanco",
     "heading": "Otros productos",
     "from_text": "Desde",
-    "button_text": "Ver producto"
+    "button_text": "Comprar"
    },
    "bloques": [
     {

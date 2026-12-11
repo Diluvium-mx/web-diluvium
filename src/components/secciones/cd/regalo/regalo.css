@@ -169,9 +169,7 @@
 .regalo > * { transition: bottom 0.35s ease; }
 
 /* ───────────── El aviso chico y la tarjeta ───────────── */
-/* El aviso se esconde mientras el formulario de correo de la portada está a la vista. */
-.regalo .r-aviso { transition: bottom 0.35s ease, opacity 0.3s ease, transform 0.3s ease; }
-.regalo .r-aviso[data-tapado="true"] { opacity: 0; transform: translateY(18px); pointer-events: none; }
+.regalo .r-aviso { transition: bottom 0.35s ease; }
 .regalo .r-sale { animation: r-sale 0.28s ease-in forwards !important; }
 @keyframes r-sale { to { opacity: 0; transform: translateY(24px) scale(0.97); } }
 
@@ -229,9 +227,28 @@
 /* La temporada: el mar que le toca a su estado se marca. */
 .regalo .v-mar[data-suyo="true"] { box-shadow: 0 0 0 2px var(--r-luz); }
 
-/* Portadas de las guías: la que se está leyendo sube y se marca. */
+/* Portadas de las guías (se tocan para verlas): la que se está leyendo sube y se marca; con el ratón encima, se asoma. */
 .regalo .v-portada { box-shadow: 0 5px 10px -5px rgb(0 0 0 / 0.55); transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1), box-shadow 0.35s ease; }
-.regalo .v-portada[data-activa="true"] { transform: translateY(-5px) scale(1.12); box-shadow: 0 0 0 3px var(--r-luz), 0 12px 18px -8px rgb(0 0 0 / 0.65); }
+.regalo .v-portada[data-activa="true"] { transform: translateY(-6px) scale(1.12); box-shadow: 0 0 0 3px var(--r-luz), 0 12px 18px -8px rgb(0 0 0 / 0.65); }
+.regalo .v-fila-guias { scrollbar-width: none; }
+.regalo .v-fila-guias::-webkit-scrollbar { display: none; }
+@media (hover: hover) { .regalo button:hover > .v-portada[data-activa="false"] { transform: translateY(-3px) rotate(-3deg); } }
+
+/* La lista de estados (ListaEstados.tsx): cubre la tarjeta, con los colores y la letra de la versión. */
+.regalo .r-lista { animation: r-lista-entra 0.25s ease both; }
+@keyframes r-lista-entra { from { opacity: 0; transform: translateY(10px); } }
+.regalo .r-estado {
+  display: flex; width: 100%; min-height: 48px; cursor: pointer; align-items: center; justify-content: space-between; gap: 8px;
+  border-radius: var(--r-radio-chico); border: 2px solid var(--r-linea); background: #fff; padding: 6px 14px;
+  text-align: left; font-size: 17px; font-weight: 600; line-height: 1.2; color: var(--r-texto);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.regalo .r-estado:hover { border-color: var(--r-acento); background: var(--r-claro-2); }
+.regalo .r-estado[aria-current="true"] { border-color: var(--r-acento); background: var(--r-claro-2); color: var(--r-titulo); }
+.regalo .r-estado[aria-current="true"]::after {
+  content: ""; width: 18px; height: 18px; flex-shrink: 0; background: var(--r-acento);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 
 /* La oferta que viene: al salir, el regalo se mece, brillan dos estrellitas y pasa un reflejo, unas cuantas veces. */
 .regalo .v-panel[data-pos="ahora"] .v-mece { animation: v-mece 1.8s ease-in-out 0.4s 2; }
