@@ -431,16 +431,19 @@ function BotonConFlecha({ texto: t }: { texto: string }) {
 /** Las tres imágenes del ciclo de una entrada (cd/CicloEntradaCD, como visualesDe de c/CategoriasC): sin compuerta
  *  («image_sin»), con su compuerta («image_con»; si falta, la foto de antes, «mobile_image» o «image») y el video
  *  («video_hosted», «poster» y su encuadre «focal_video»). Las vacías se saltan: una tarjeta con solo el video (la de
- *  «Filtraciones ligeras», dueño 11-dic-2026) muestra solo el video, sin ciclo. */
+ *  «Filtraciones ligeras», dueño 11-dic-2026) muestra solo el video, sin ciclo. Con «orden»: «video-primero» el
+ *  video va primero y luego la foto con compuerta y la sin compuerta. */
 function visualesEntradaD(seccionId: string, b: { id: string; ajustes: Record<string, unknown> }): VisualEntrada[] {
   const t = b.ajustes;
   const titulo = texto(t, "heading").replace(/==/g, "");
   const con = texto(t, "image_con") || texto(t, "mobile_image") || texto(t, "image");
-  return [
+  const lista: VisualEntrada[] = [
     { tipo: "foto", src: texto(t, "image_sin"), alt: texto(t, "alt_sin") || `${titulo}, sin compuerta`, estilo: estiloFoto(t, "image_sin"), marca: marcaEditar(seccionId, b.id, "image_sin") },
     { tipo: "foto", src: con, alt: texto(t, "alt_con") || texto(t, "alt") || `${titulo}, con su compuerta Diluvium`, estilo: estiloFoto(t, "image_con"), marca: marcaEditar(seccionId, b.id, "image_con") },
     { tipo: "video", src: texto(t, "video_hosted"), poster: texto(t, "poster"), alt: texto(t, "alt_video") || `Video de ${titulo.toLowerCase()}`, estilo: estiloFoto(t, "video"), marca: marcaEditar(seccionId, b.id, "video_hosted") },
   ];
+  // «orden»: «video-primero» (dueño 11-dic-2026, «Filtraciones ligeras»): video, con compuerta y sin compuerta.
+  return texto(t, "orden") === "video-primero" ? [lista[2], lista[1], lista[0]] : lista;
 }
 
 /**

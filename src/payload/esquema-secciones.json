@@ -13045,6 +13045,12 @@
        "diseno": false
       },
       {
+       "clave": "focal_con",
+       "tipo": "texto",
+       "etiqueta": "Focal con",
+       "diseno": false
+      },
+      {
        "clave": "alt_con",
        "tipo": "texto",
        "etiqueta": "Alt con",
@@ -13084,6 +13090,18 @@
        "clave": "alt_sin",
        "tipo": "texto",
        "etiqueta": "Alt sin",
+       "diseno": false
+      },
+      {
+       "clave": "orden",
+       "tipo": "texto",
+       "etiqueta": "Orden",
+       "diseno": false
+      },
+      {
+       "clave": "focal_sin",
+       "tipo": "texto",
+       "etiqueta": "Focal sin",
        "diseno": false
       },
       {
@@ -16603,9 +16621,21 @@
        "diseno": false
       },
       {
+       "clave": "text",
+       "tipo": "texto",
+       "etiqueta": "Texto",
+       "diseno": false
+      },
+      {
        "clave": "image_sin",
        "tipo": "imagen",
        "etiqueta": "Imagen sin",
+       "diseno": false
+      },
+      {
+       "clave": "focal_sin",
+       "tipo": "texto",
+       "etiqueta": "Focal sin",
        "diseno": false
       },
       {
@@ -16646,7 +16676,7 @@
       },
       {
        "clave": "alt_sin",
-       "tipo": "texto",
+       "tipo": "textoLargo",
        "etiqueta": "Alt sin",
        "diseno": false
       },
@@ -16663,9 +16693,9 @@
        "diseno": false
       },
       {
-       "clave": "text",
+       "clave": "orden",
        "tipo": "texto",
-       "etiqueta": "Texto",
+       "etiqueta": "Orden",
        "diseno": false
       },
       {
@@ -16786,6 +16816,12 @@
        "clave": "alt_sin",
        "tipo": "texto",
        "etiqueta": "Alt sin",
+       "diseno": false
+      },
+      {
+       "clave": "orden",
+       "tipo": "texto",
+       "etiqueta": "Orden",
        "diseno": false
       },
       {

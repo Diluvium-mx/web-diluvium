@@ -6835,6 +6835,7 @@ export interface Plantilla {
                     | null;
                   image_sin?: (number | null) | Medio;
                   image_con?: (number | null) | Medio;
+                  focal_con?: string | null;
                   alt_con?: string | null;
                   video_hosted?: (number | null) | Medio;
                   poster?: (number | null) | Medio;
@@ -6842,6 +6843,8 @@ export interface Plantilla {
                   text?: string | null;
                   alt_video?: string | null;
                   alt_sin?: string | null;
+                  orden?: string | null;
+                  focal_sin?: string | null;
                   focal_video?: string | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -8575,7 +8578,9 @@ export interface Plantilla {
                     | boolean
                     | null;
                   heading?: string | null;
+                  text?: string | null;
                   image_sin?: (number | null) | Medio;
+                  focal_sin?: string | null;
                   image_con?: (number | null) | Medio;
                   video_hosted?: (number | null) | Medio;
                   poster?: (number | null) | Medio;
@@ -8585,7 +8590,7 @@ export interface Plantilla {
                   alt_sin?: string | null;
                   alt_con?: string | null;
                   focal_con?: string | null;
-                  text?: string | null;
+                  orden?: string | null;
                   focal_video?: string | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -8635,6 +8640,7 @@ export interface Plantilla {
                   link?: string | null;
                   alt_video?: string | null;
                   alt_sin?: string | null;
+                  orden?: string | null;
                   focal_video?: string | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -13835,6 +13841,7 @@ export interface PlantillasSelect<T extends boolean = true> {
                           claves?: T;
                           image_sin?: T;
                           image_con?: T;
+                          focal_con?: T;
                           alt_con?: T;
                           video_hosted?: T;
                           poster?: T;
@@ -13842,6 +13849,8 @@ export interface PlantillasSelect<T extends boolean = true> {
                           text?: T;
                           alt_video?: T;
                           alt_sin?: T;
+                          orden?: T;
+                          focal_sin?: T;
                           focal_video?: T;
                           id?: T;
                           blockName?: T;
@@ -15067,7 +15076,9 @@ export interface PlantillasSelect<T extends boolean = true> {
                           idTema?: T;
                           claves?: T;
                           heading?: T;
+                          text?: T;
                           image_sin?: T;
+                          focal_sin?: T;
                           image_con?: T;
                           video_hosted?: T;
                           poster?: T;
@@ -15077,7 +15088,7 @@ export interface PlantillasSelect<T extends boolean = true> {
                           alt_sin?: T;
                           alt_con?: T;
                           focal_con?: T;
-                          text?: T;
+                          orden?: T;
                           focal_video?: T;
                           id?: T;
                           blockName?: T;
@@ -15115,6 +15126,7 @@ export interface PlantillasSelect<T extends boolean = true> {
                           link?: T;
                           alt_video?: T;
                           alt_sin?: T;
+                          orden?: T;
                           focal_video?: T;
                           id?: T;
                           blockName?: T;

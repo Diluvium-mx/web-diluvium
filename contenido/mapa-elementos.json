@@ -10279,7 +10279,7 @@
    },
    "c_problema_portada||Texto@div1>div2>div1>div2>p1": {
     "n": 614,
-    "nombre": "Texto «1 de 4»",
+    "nombre": "Texto «3 de 4»",
     "parte": "A1-I3 · A: el problema (lo que está en juego)",
     "visto": "2026-12-11"
    },
@@ -35096,7 +35096,7 @@
    },
    "e_problema||foto:|image": {
     "n": 43,
-    "nombre": "Foto «g10-nosotros-despues-inundacion.webp · Sala y comedor de una casa desp»",
+    "nombre": "Foto «g10-nosotros-despues-inundacion.webp»",
     "parte": "C1-I4 · C: lo que está en juego",
     "visto": "2026-12-11"
    },
@@ -36644,7 +36644,7 @@
    },
    "e_problema||Foto@div1>img4": {
     "n": 307,
-    "nombre": "Foto «g11-blog-calle-inundada.webp»",
+    "nombre": "Foto «g11-blog-calle-inundada.webp · Calle inundada frente a unas casas desp»",
     "parte": "C1-I4 · C: lo que está en juego",
     "visto": "2026-12-11"
    },
@@ -40732,239 +40732,149 @@
   }
  },
  "product.c1.mini-compuerta": {
-  "siguiente": 88,
+  "siguiente": 128,
   "elementos": {
    "e_ficha_mini|foto_1|foto:foto_1|image": {
     "n": 1,
     "nombre": "Foto «IMG1.jpg · Mini Compuerta Anti-Inundaciones (30cm altura)»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini|foto_2|foto:foto_2|image": {
     "n": 2,
     "nombre": "Foto «IMG2.jpg · Mini Compuerta Anti-Inundaciones (30cm altura)»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini|foto_3|foto:foto_3|image": {
     "n": 3,
     "nombre": "Foto «IMG3.jpg · Mini Compuerta Anti-Inundaciones (30cm altura)»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini|foto_4|foto:foto_4|image": {
     "n": 4,
     "nombre": "Foto «IMG4.jpg · Mini Compuerta Anti-Inundaciones (30cm altura)»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini|foto_5|foto:foto_5|image": {
     "n": 5,
     "nombre": "Foto «mini-prueba-lodo-6738.jpg · Mini Compuerta deteniendo agua de lodo en »",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini|foto_6|foto:foto_6|image": {
     "n": 6,
     "nombre": "Foto «IMG6.jpg · Mini Compuerta Anti-Inundaciones (30cm altura)»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini|foto_7|foto:foto_7|image": {
     "n": 7,
     "nombre": "Foto «IMG8.jpg · Mini Compuerta Anti-Inundaciones (30cm altura)»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini|foto_8|foto:foto_8|image": {
     "n": 8,
     "nombre": "Foto «IMG9.jpg · Mini Compuerta Anti-Inundaciones (30cm altura)»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Botón@div1>div1>div1>div1>button1": {
     "n": 9,
     "nombre": "Botón «Foto anterior»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Botón@div1>div1>div1>div1>button2": {
     "n": 10,
     "nombre": "Botón «Foto siguiente»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Texto@div1>div1>div1>div1>span1": {
     "n": 11,
-    "nombre": "Texto «5 / 8»",
+    "nombre": "Texto «1 / 8»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Botón@div1>div1>div1>ul1>li1>button1": {
     "n": 12,
     "nombre": "Botón «Ver foto 1»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Botón@div1>div1>div1>ul1>li2>button1": {
     "n": 13,
     "nombre": "Botón «Ver foto 2»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Botón@div1>div1>div1>ul1>li3>button1": {
     "n": 14,
     "nombre": "Botón «Ver foto 3»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Botón@div1>div1>div1>ul1>li4>button1": {
     "n": 15,
     "nombre": "Botón «Ver foto 4»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Botón@div1>div1>div1>ul1>li5>button1": {
     "n": 16,
     "nombre": "Botón «Ver foto 5»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Botón@div1>div1>div1>ul1>li6>button1": {
     "n": 17,
     "nombre": "Botón «Ver foto 6»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Botón@div1>div1>div1>ul1>li7>button1": {
     "n": 18,
     "nombre": "Botón «Ver foto 7»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Botón@div1>div1>div1>ul1>li8>button1": {
     "n": 19,
     "nombre": "Botón «Ver foto 8»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Título@div1>div2>h11": {
     "n": 20,
     "nombre": "Título «Mini Compuerta Anti-Inundaciones (30cm altura)»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Texto@div1>div2>div2>p1": {
     "n": 21,
     "nombre": "Texto «$3,000$3,499-14%»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Texto@div1>div2>div2>p2": {
-    "n": 22,
-    "nombre": "Texto «Envío gratis, llega en 3 a 5 días hábiles»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Texto@div1>div2>p1": {
     "n": 23,
     "nombre": "Texto «No toda filtración de agua es una inundación. La Mini Compu…»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Texto@div1>div2>div3>div1>div1>div1>p1": {
     "n": 24,
-    "nombre": "Texto «¿Qué tan ancha es su entrada?»",
+    "nombre": "Texto «1¿Cuánto mide su entrada?»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div1>button1": {
-    "n": 25,
-    "nombre": "Botón «¿Cómo medir?»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Título@div1>div2>div3>div1>div1>div1>dialog1>div1>h21": {
-    "n": 26,
-    "nombre": "Título «¿Cómo medir su entrada?»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div1>dialog1>div1>button1": {
-    "n": 27,
-    "nombre": "Botón «Cerrar»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Video@div1>div2>div3>div1>div1>div1>dialog1>div2>div1>div1>video1": {
-    "n": 28,
-    "nombre": "Video «Video de dónde medir su entrada para elegir el tamaño de la…»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div1>dialog1>div2>button1": {
-    "n": 29,
-    "nombre": "Botón «Ver pasos clave»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Texto@div1>div2>div3>div1>div1>div2>label1": {
     "n": 30,
     "nombre": "Texto «¿Cuánto mide su entrada?»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Campo@div1>div2>div3>div1>div1>div2>div1>input1": {
-    "n": 31,
-    "nombre": "Campo «Ej. 95»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Texto@div1>div2>div3>div1>div1>div2>div1>span1": {
-    "n": 32,
-    "nombre": "Texto «cm»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div3>div1>button1": {
-    "n": 33,
-    "nombre": "Botón «62–70 cmAgotado»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div3>div1>button2": {
-    "n": 34,
-    "nombre": "Botón «71–79 cmAgotado»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div3>div1>button3": {
-    "n": 35,
-    "nombre": "Botón «80–88 cmAgotado»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div3>div1>button4": {
-    "n": 36,
-    "nombre": "Botón «89–97 cmAgotado»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div3>div1>button5": {
-    "n": 37,
-    "nombre": "Botón «98–106 cmAgotado»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div3>div1>button6": {
-    "n": 38,
-    "nombre": "Botón «107–115 cmF»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div3>div1>button7": {
-    "n": 39,
-    "nombre": "Botón «116–124 cmAgotado»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
     "visto": "2026-12-04"
    },
@@ -40978,67 +40888,43 @@
     "n": 41,
     "nombre": "Botón «Añadir al carrito»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini|guarantee_1|Texto@": {
     "n": 42,
     "nombre": "Texto «1 año de garantía por defectos de fábrica»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini|guarantee_2|Texto@": {
     "n": 43,
     "nombre": "Texto «Pago seguro con tarjeta o PayPal»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Enlace@div1>div2>div3>div1>a1": {
     "n": 44,
     "nombre": "Enlace «Ver la política de devoluciones»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Enlace@div1>div2>div3>div1>a2": {
     "n": 45,
     "nombre": "Enlace «Pregúntenos por WhatsApp»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Texto@div1>div2>div3>div1>div3>div1>p1>span1": {
-    "n": 46,
-    "nombre": "Texto «$3,000»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Texto@div1>div2>div3>div1>div3>div1>p1>span2": {
-    "n": 47,
-    "nombre": "Texto «antes $3,499»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
-   },
-   "e_ficha_mini||Botón@div1>div2>div3>div1>div3>div1>button1": {
-    "n": 48,
-    "nombre": "Botón «Elegir mi tamaño»",
-    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_ficha_mini||Texto@div1>div2>p2": {
     "n": 49,
-    "nombre": "Texto «¿Necesita detener más agua? Vea la compuerta estándar (50 c…»",
+    "nombre": "Texto «¿Necesita detener más agua? Elija la estándar de 50 cm»",
     "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_plegables_mini||Título@div1>h21": {
     "n": 50,
     "nombre": "Título «Medidas y materiales»",
     "parte": "C1-M2 · C: secciones plegables",
-    "visto": "2026-12-04"
-   },
-   "e_plegables_mini|fold_ficha|Botón@summary1": {
-    "n": 51,
-    "nombre": "Botón «Ficha técnica»",
-    "parte": "C1-M2 · C: secciones plegables",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_plegables_mini|fold_ficha|Tabla@div1>table1": {
     "n": 52,
@@ -41050,115 +40936,103 @@
     "n": 53,
     "nombre": "Botón «Qué viene en la caja»",
     "parte": "C1-M2 · C: secciones plegables",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_plegables_mini|fold_caja|Texto@div1>div1>p1": {
     "n": 54,
     "nombre": "Texto «La Mini Compuerta de acero expandible, su funda hecha a la …»",
     "parte": "C1-M2 · C: secciones plegables",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_plegables_mini|fold_envio|Botón@summary1": {
     "n": 55,
     "nombre": "Botón «Envío y devoluciones»",
     "parte": "C1-M2 · C: secciones plegables",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_plegables_mini|fold_envio|Texto@div1>div1>p1": {
     "n": 56,
     "nombre": "Texto «El envío es gratis a todo México y llega en 3 a 5 días hábi…»",
     "parte": "C1-M2 · C: secciones plegables",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_plegables_mini|fold_envio|Texto@div1>div1>p2": {
     "n": 57,
     "nombre": "Texto «Si su compra llega con defecto de fábrica o dañada en el en…»",
     "parte": "C1-M2 · C: secciones plegables",
-    "visto": "2026-12-04"
-   },
-   "e_dudas_mini||Título@div1>h21": {
-    "n": 58,
-    "nombre": "Título «Las 6 dudas más comunes»",
-    "parte": "C1-M3 · C: preguntas",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_dudas_mini|question_1|Botón@summary1": {
     "n": 59,
     "nombre": "Botón «¿La instalación es permanente o puedo retirarla cuando quie…»",
     "parte": "C1-M3 · C: preguntas",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_dudas_mini|question_1|Texto@div1>p1": {
     "n": 60,
     "nombre": "Texto «La instalación es muy simple, tarda alrededor de 10 minutos…»",
     "parte": "C1-M3 · C: preguntas",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_dudas_mini|question_2|Botón@summary1": {
     "n": 61,
-    "nombre": "Botón «¿Qué incluye?+−»",
+    "nombre": "Botón «¿Qué incluye?»",
     "parte": "C1-M3 · C: preguntas",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_dudas_mini|question_2|Texto@div1>p1": {
     "n": 62,
     "nombre": "Texto «Todo lo necesario para instalarla. La Mini Compuerta de ace…»",
     "parte": "C1-M3 · C: preguntas",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_dudas_mini|question_3|Botón@summary1": {
     "n": 63,
     "nombre": "Botón «¿Qué pasa si mi puerta tiene un marco irregular o desnivele…»",
     "parte": "C1-M3 · C: preguntas",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_dudas_mini|question_3|Texto@div1>p1": {
     "n": 64,
     "nombre": "Texto «La tira de hule que va al contorno de la compuerta absorbe …»",
     "parte": "C1-M3 · C: preguntas",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_dudas_mini|question_4|Botón@summary1": {
     "n": 65,
-    "nombre": "Botón «¿Necesito hacer perforaciones o modificar mi puerta?+−»",
+    "nombre": "Botón «¿Necesito hacer perforaciones o modificar mi puerta?»",
     "parte": "C1-M3 · C: preguntas",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_dudas_mini|question_4|Texto@div1>p1": {
     "n": 66,
     "nombre": "Texto «No es necesario, la entrada puede quedarse tal y como está.…»",
     "parte": "C1-M3 · C: preguntas",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_dudas_mini|question_5|Botón@summary1": {
     "n": 67,
-    "nombre": "Botón «¿De qué material está hecha?+−»",
+    "nombre": "Botón «¿De qué material está hecha?»",
     "parte": "C1-M3 · C: preguntas",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_dudas_mini|question_5|Texto@div1>p1": {
     "n": 68,
     "nombre": "Texto «Está hecha de acero, lleva una tira de hule y una funda de …»",
     "parte": "C1-M3 · C: preguntas",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_dudas_mini|question_6|Botón@summary1": {
     "n": 69,
-    "nombre": "Botón «¿Qué garantía tiene?+−»",
+    "nombre": "Botón «¿Qué garantía tiene?»",
     "parte": "C1-M3 · C: preguntas",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_dudas_mini|question_6|Texto@div1>p1": {
     "n": 70,
     "nombre": "Texto «1 año de garantía por defectos de fabricación. Su vida útil…»",
     "parte": "C1-M3 · C: preguntas",
-    "visto": "2026-12-04"
-   },
-   "e_dudas_mini||Texto@div1>div2>div1>p1": {
-    "n": 71,
-    "nombre": "Texto «¿No está su duda?»",
-    "parte": "C1-M3 · C: preguntas",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_dudas_mini||Texto@div1>div2>div1>p2": {
     "n": 72,
@@ -41166,95 +41040,461 @@
     "parte": "C1-M3 · C: preguntas",
     "visto": "2026-12-04"
    },
-   "e_dudas_mini||Enlace@div1>div2>a1": {
-    "n": 73,
-    "nombre": "Enlace «Preguntar por WhatsApp»",
-    "parte": "C1-M3 · C: preguntas",
-    "visto": "2026-12-04"
-   },
    "e_otros_mini||Título@div1>h21": {
     "n": 74,
     "nombre": "Título «Otros productos»",
     "parte": "C1-M4 · C: otros productos",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_otros_mini|product_1|Enlace@a1": {
     "n": 75,
-    "nombre": "Enlace «Compuerta anti-inundaciones $5,500Ver producto»",
+    "nombre": "Enlace «Compuerta anti-inundaciones $5,500$5,999Comprar»",
     "parte": "C1-M4 · C: otros productos",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_otros_mini|product_3|Enlace@a1": {
     "n": 76,
-    "nombre": "Enlace «Compuerta XXL a su medida $7,000Ver producto»",
+    "nombre": "Enlace «Compuerta XXL a su medida $7,000Comprar»",
     "parte": "C1-M4 · C: otros productos",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_otros_mini|product_4|Enlace@a1": {
     "n": 77,
-    "nombre": "Enlace «Tapón para coladeraDesde$749Ver producto»",
+    "nombre": "Enlace «Tapón para coladeraDesde$749Comprar»",
     "parte": "C1-M4 · C: otros productos",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_otros_mini|product_5|Enlace@a1": {
     "n": 78,
-    "nombre": "Enlace «Funda de repuesto $699Ver producto»",
+    "nombre": "Enlace «Funda de repuesto $699$999Comprar»",
     "parte": "C1-M4 · C: otros productos",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_otros_mini|product_6|Enlace@a1": {
     "n": 79,
-    "nombre": "Enlace «Tira de hule de repuesto $559Ver producto»",
+    "nombre": "Enlace «Tira de hule de repuesto $559$599Comprar»",
     "parte": "C1-M4 · C: otros productos",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_otros_mini|product_7|Enlace@a1": {
     "n": 80,
-    "nombre": "Enlace «Plastilina de secado rápido $49Ver producto»",
+    "nombre": "Enlace «Plastilina de secado rápido $49Comprar»",
     "parte": "C1-M4 · C: otros productos",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_cierre_mini||Título@div1>div1>h21": {
     "n": 81,
     "nombre": "Título «La temporada de lluvias no espera»",
     "parte": "C1-M5 · C: cierre",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
    "e_cierre_mini||Texto@div1>div1>p1": {
     "n": 82,
     "nombre": "Texto «Proteja su entrada antes de la próxima tormenta.»",
     "parte": "C1-M5 · C: cierre",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
-   "e_cierre_mini|chip_1|Texto@": {
+   "e_ficha_mini||Ícono@div1>div2>div2>ul1>li1>span1>svg1": {
+    "n": 88,
+    "nombre": "Ícono «adorno»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Texto@div1>div2>div2>ul1>li1>span2": {
+    "n": 22,
+    "nombre": "Texto «Envío gratis, llega en 3 a 5 días hábiles»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Campo@div1>div2>div3>div1>div1>div2>div1>div1>input1": {
+    "n": 31,
+    "nombre": "Campo «Ej. 95»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Texto@div1>div2>div3>div1>div1>div2>div1>div1>span1": {
+    "n": 32,
+    "nombre": "Texto «cm»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div2>div1>button1": {
+    "n": 25,
+    "nombre": "Botón «¿Cómo medir?»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Título@div1>div2>div3>div1>div1>div2>div1>dialog1>div1>h21": {
+    "n": 26,
+    "nombre": "Título «¿Cómo medir su entrada?»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div2>div1>dialog1>div1>button1": {
+    "n": 27,
+    "nombre": "Botón «Cerrar»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Video@div1>div2>div3>div1>div1>div2>div1>dialog1>div2>div1>div1>video1": {
+    "n": 28,
+    "nombre": "Video «Video de dónde medir su entrada para elegir el tamaño de la…»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div2>div1>dialog1>div2>button1": {
+    "n": 29,
+    "nombre": "Botón «Ver pasos clave»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Texto@div1>div2>div3>div1>div1>div3>div1>p1": {
+    "n": 89,
+    "nombre": "Texto «2¿Qué tan ancha es su entrada?»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div4>button1": {
+    "n": 33,
+    "nombre": "Botón «62–70 cmAgotado»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div4>button2": {
+    "n": 34,
+    "nombre": "Botón «71–79 cmAgotado»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div4>button3": {
+    "n": 35,
+    "nombre": "Botón «80–88 cmAgotado»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div4>button4": {
+    "n": 36,
+    "nombre": "Botón «89–97 cmAgotado»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div4>button5": {
+    "n": 37,
+    "nombre": "Botón «98–106 cmAgotado»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div4>button6": {
+    "n": 38,
+    "nombre": "Botón «107–115 cmF»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>div4>button7": {
+    "n": 39,
+    "nombre": "Botón «116–124 cmAgotado»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Botón@div1>div2>div3>div1>div1>button1": {
+    "n": 90,
+    "nombre": "Botón «Más de 124 cmEscríbanos y vemos su caso»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Ícono@div1>div2>div3>div1>ul2>li1>svg1": {
+    "n": 91,
+    "nombre": "Ícono «Visa»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Ícono@div1>div2>div3>div1>ul2>li2>svg1": {
+    "n": 92,
+    "nombre": "Ícono «Mastercard»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Ícono@div1>div2>div3>div1>ul2>li3>svg1": {
+    "n": 93,
+    "nombre": "Ícono «American Express»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Ícono@div1>div2>div3>div1>ul2>li4>svg1": {
+    "n": 94,
+    "nombre": "Ícono «Mercado Pago»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Ícono@div1>div2>div3>div1>ul2>li5>svg1": {
+    "n": 95,
+    "nombre": "Ícono «OXXO»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Ícono@div1>div2>div3>div1>ul2>li6>span1": {
+    "n": 96,
+    "nombre": "Ícono «PayPal»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Texto@div1>div2>div3>div1>div2>div1>p1>span1": {
+    "n": 46,
+    "nombre": "Texto «$3,000»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Texto@div1>div2>div3>div1>div2>div1>p1>span2": {
+    "n": 47,
+    "nombre": "Texto «antes $3,499»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_ficha_mini||Botón@div1>div2>div3>div1>div2>div1>button1": {
+    "n": 48,
+    "nombre": "Botón «Elegir mi tamaño»",
+    "parte": "C1-M1 · C: ficha del producto (precio, tamaños y compra)",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|fold_ficha|Botón@details1>summary1": {
+    "n": 51,
+    "nombre": "Botón «Ficha técnica»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_1|Texto@dt1": {
+    "n": 97,
+    "nombre": "Texto «Para entradas de»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_1|Texto@dd1": {
+    "n": 98,
+    "nombre": "Texto «62 a 124 cm de ancho, en 7 tamaños»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_9|Texto@dt1": {
+    "n": 99,
+    "nombre": "Texto «Detiene»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_9|Texto@dd1": {
+    "n": 100,
+    "nombre": "Texto «Hasta 20 cm de agua»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_2|Texto@dt1": {
+    "n": 101,
+    "nombre": "Texto «Alto»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_2|Texto@dd1": {
+    "n": 102,
+    "nombre": "Texto «30 cm»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_3|Texto@dt1": {
+    "n": 103,
+    "nombre": "Texto «Para qué sirve»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_3|Texto@dd1": {
+    "n": 104,
+    "nombre": "Texto «Encharcamientos y filtraciones ligeras de agua»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_10|Texto@dt1": {
+    "n": 105,
+    "nombre": "Texto «Estructura»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_10|Texto@dd1": {
+    "n": 106,
+    "nombre": "Texto «Acero expandible»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_11|Texto@dt1": {
+    "n": 107,
+    "nombre": "Texto «Funda»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_11|Texto@dd1": {
+    "n": 108,
+    "nombre": "Texto «Neopreno impermeable, hecha a la medida»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_12|Texto@dt1": {
+    "n": 109,
+    "nombre": "Texto «Sello»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_12|Texto@dd1": {
+    "n": 110,
+    "nombre": "Texto «Tira de hule en el contorno»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_5|Texto@dt1": {
+    "n": 111,
+    "nombre": "Texto «Marco que necesita»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_5|Texto@dd1": {
+    "n": 112,
+    "nombre": "Texto «De 4 cm; su entrada queda tal como está»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_6|Texto@dt1": {
+    "n": 113,
+    "nombre": "Texto «Colocación»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_6|Texto@dd1": {
+    "n": 114,
+    "nombre": "Texto «En unos 10 minutos; la quita cuando quiera o la deja coloca…»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_7|Texto@dt1": {
+    "n": 115,
+    "nombre": "Texto «Vida útil»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_7|Texto@dd1": {
+    "n": 116,
+    "nombre": "Texto «De 5 a 7 años, reutilizable»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_8|Texto@dt1": {
+    "n": 117,
+    "nombre": "Texto «Garantía»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_8|Texto@dd1": {
+    "n": 118,
+    "nombre": "Texto «1 año por defectos de fabricación»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_13|Texto@dt1": {
+    "n": 119,
+    "nombre": "Texto «Caja»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_13|Texto@dd1": {
+    "n": 120,
+    "nombre": "Texto «Unos 35 cm de alto y 14 cm de ancho, de 80 a 120 cm de larg…»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_14|Texto@dt1": {
+    "n": 121,
+    "nombre": "Texto «Peso con caja»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_plegables_mini|spec_14|Texto@dd1": {
+    "n": 122,
+    "nombre": "Texto «De 10 a 15 kg, según el tamaño»",
+    "parte": "C1-M2 · C: secciones plegables",
+    "visto": "2026-12-11"
+   },
+   "e_dudas_mini||Título@div1>div1>h21": {
+    "n": 58,
+    "nombre": "Título «Las 6 dudas más comunes»",
+    "parte": "C1-M3 · C: preguntas",
+    "visto": "2026-12-11"
+   },
+   "e_dudas_mini||Texto@div1>div1>div1>div1>p1": {
+    "n": 71,
+    "nombre": "Texto «¿No está su duda?»",
+    "parte": "C1-M3 · C: preguntas",
+    "visto": "2026-12-11"
+   },
+   "e_dudas_mini||Enlace@div1>div1>div1>div1>a1": {
+    "n": 73,
+    "nombre": "Enlace «Preguntar por WhatsApp»",
+    "parte": "C1-M3 · C: preguntas",
+    "visto": "2026-12-11"
+   },
+   "e_dudas_mini||Texto@div1>div2>div2>div1>p1": {
+    "n": 123,
+    "nombre": "Texto «¿No está su duda?»",
+    "parte": "C1-M3 · C: preguntas",
+    "visto": "2026-12-11"
+   },
+   "e_dudas_mini||Enlace@div1>div2>div2>div1>a1": {
+    "n": 124,
+    "nombre": "Enlace «Preguntar por WhatsApp»",
+    "parte": "C1-M3 · C: preguntas",
+    "visto": "2026-12-11"
+   },
+   "e_cierre_mini|chip_1|Ícono@svg1": {
+    "n": 125,
+    "nombre": "Ícono «junto a \"Para filtraciones ligeras\"»",
+    "parte": "C1-M5 · C: cierre",
+    "visto": "2026-12-11"
+   },
+   "e_cierre_mini|chip_1|Texto@span1": {
     "n": 83,
     "nombre": "Texto «Para filtraciones ligeras»",
     "parte": "C1-M5 · C: cierre",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
-   "e_cierre_mini|chip_2|Texto@": {
+   "e_cierre_mini|chip_2|Ícono@svg1": {
+    "n": 126,
+    "nombre": "Ícono «junto a \"Lista en 10 minutos, a presión\"»",
+    "parte": "C1-M5 · C: cierre",
+    "visto": "2026-12-11"
+   },
+   "e_cierre_mini|chip_2|Texto@span1": {
     "n": 84,
     "nombre": "Texto «Lista en 10 minutos, a presión»",
     "parte": "C1-M5 · C: cierre",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
-   "e_cierre_mini|chip_3|Texto@": {
+   "e_cierre_mini|chip_3|Ícono@svg1": {
+    "n": 127,
+    "nombre": "Ícono «junto a \"Garantía de 1 año\"»",
+    "parte": "C1-M5 · C: cierre",
+    "visto": "2026-12-11"
+   },
+   "e_cierre_mini|chip_3|Texto@span1": {
     "n": 85,
     "nombre": "Texto «Garantía de 1 año»",
     "parte": "C1-M5 · C: cierre",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
-   "e_cierre_mini||Enlace@div1>div1>div1>a1": {
+   "e_cierre_mini||Enlace@div1>div2>a1": {
     "n": 86,
     "nombre": "Enlace «Elegir mi tamaño»",
     "parte": "C1-M5 · C: cierre",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    },
-   "e_cierre_mini||Enlace@div1>div1>div1>a2": {
+   "e_cierre_mini||Enlace@div1>div2>a2": {
     "n": 87,
     "nombre": "Enlace «Pregúntenos por WhatsApp»",
     "parte": "C1-M5 · C: cierre",
-    "visto": "2026-12-04"
+    "visto": "2026-12-11"
    }
   }
  },

@@ -30,11 +30,14 @@ import { CicloEntradaCD, type VisualEntrada } from "../cd/CicloEntradaCD";
 /** Lo que pasa en cada tarjeta, en orden: sin compuerta, con su compuerta y el video (mismos campos que A). */
 function visualesE(seccionId: string, b: { id: string; ajustes: Record<string, unknown> }): VisualEntrada[] {
   const titulo = texto(b.ajustes, "heading");
-  return [
+  const [sin, con, video]: VisualEntrada[] = [
     { tipo: "foto", src: texto(b.ajustes, "image_sin"), alt: texto(b.ajustes, "alt_sin") || `${titulo}, sin compuerta`, estilo: estiloFoto(b.ajustes, "image_sin"), marca: marcaEditar(seccionId, b.id, "image_sin") },
     { tipo: "foto", src: texto(b.ajustes, "image_con") || texto(b.ajustes, "image"), alt: texto(b.ajustes, "alt_con") || `${titulo}, con su compuerta Diluvium`, estilo: estiloFoto(b.ajustes, "image_con"), marca: marcaEditar(seccionId, b.id, "image_con") },
     { tipo: "video", src: texto(b.ajustes, "video_hosted"), poster: texto(b.ajustes, "poster"), alt: texto(b.ajustes, "alt_video") || `Video de ${titulo.toLowerCase()}`, estilo: estiloFoto(b.ajustes, "video"), marca: marcaEditar(seccionId, b.id, "video_hosted") },
   ];
+  // «orden»: «video-primero» (dueño, 11-dic-2026, «Filtraciones ligeras»): primero el video, luego la foto con la
+  // compuerta y al final la de sin compuerta. Sin el campo, el orden de siempre.
+  return texto(b.ajustes, "orden") === "video-primero" ? [video, con, sin] : [sin, con, video];
 }
 
 const VIDEO_CATEGORIAS = {

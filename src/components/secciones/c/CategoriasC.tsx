@@ -42,11 +42,14 @@ function visualesDe(seccionId: string, b: { id: string; ajustes: Record<string, 
   const con = texto(b.ajustes, "image_con") || texto(b.ajustes, "mobile_image") || texto(b.ajustes, "desktop_image");
   const video = texto(b.ajustes, "video_hosted");
   const titulo = texto(b.ajustes, "heading").replace(/==/g, "");
-  return [
+  const [fotoSin, fotoCon, videoE]: VisualEntrada[] = [
     { tipo: "foto" as const, src: sin, alt: texto(b.ajustes, "alt_sin") || `${titulo}, sin compuerta`, estilo: estiloFoto(b.ajustes, "image_sin"), marca: marcaEditar(seccionId, b.id, "image_sin") },
     { tipo: "foto" as const, src: con, alt: texto(b.ajustes, "alt_con") || `${titulo}, con su compuerta Diluvium`, estilo: estiloFoto(b.ajustes, "image_con"), marca: marcaEditar(seccionId, b.id, "image_con") },
     { tipo: "video" as const, src: video, poster: texto(b.ajustes, "poster"), alt: texto(b.ajustes, "alt_video") || `Video de ${titulo.toLowerCase()}`, estilo: estiloFoto(b.ajustes, "video"), marca: marcaEditar(seccionId, b.id, "video_hosted") },
   ];
+  // «orden» del bloque (Coordinación, 11-dic-2026): «video-primero» da video, con compuerta y sin compuerta (Filtraciones ligeras, igual que C); sin él,
+  // sin compuerta, con compuerta y el video.
+  return texto(b.ajustes, "orden") === "video-primero" ? [videoE, fotoCon, fotoSin] : [fotoSin, fotoCon, videoE];
 }
 
 export function CategoriasC({ seccion }: PropsSeccion) {

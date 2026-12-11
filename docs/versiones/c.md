@@ -74,6 +74,13 @@ Revisar contra `docs/cro.md`. En la revisión del 7-dic la portada y la ficha sa
 `docs/versiones/notas/version-e-entrega-2026-12-01.md`.
 
 ## Bitácora (la más nueva arriba)
+- 11-dic-2026 noche (dueño): «Filtraciones ligeras» vuelve a llevar 3 piezas, en este orden: video de la filtración,
+  N2 (Mini colocada, prueba con lodo, encuadre «50% 85%») y N1 (botas en el agua, «50% 68%»). Campo nuevo del bloque
+  «orden» = «video-primero» en `e/UsosE.tsx`; estándar y amplia siguen igual. Archivos `e/UsosE.tsx`, `index.c1`.
+  Capturas 91.
+- 11-dic-2026 noche: estándar con fotos reales (E1 sin compuerta, E2 con compuerta; Coordinación). E2 es cuadrada:
+  encuadre «50% 100%» para que el fundido solo cubra el escalón y la compuerta se vea entera. Archivo `index.c1`.
+  Capturas 90.
 - 11-dic-2026: el dueño aprobó como definitiva la ventana del regalo (cd/regalo, común a A, B y C) con la ubicación,
   el pronóstico de Conagua, las 5 guías y las ofertas sin fechas. C ya la tiene por la pieza común; nada propio cambió.
 - 11-dic-2026 noche (dueño): en las categorías ya no hay corte recto entre la imagen y el azul; un fundido corto al azul

@@ -65,3 +65,4 @@ alternativo, y cada uno la pone en su versión. Catálogo: `docs/imagenes/catalo
 - **11-dic** Categorías de la portada (A, B y C): el dueño aprobó la lista. E1 pasó al segundo intento (zona retocada pegada sobre la foto real) y M2 es un cuadro real del video 45c60d93; los dos aprobados. N1 falló dos veces (agua de IA) y espera decisión del dueño. Falta M1.
 - **11-dic** M1 (amplia sin compuerta) aprobada, retoque del cuadro real M2. Quedan E1, E2, M1, M2 y N2; falta N1.
 - **11-dic** N1 (Mini sin compuerta) aprobada: cuadro real del video 97ace9cb en lugar de IA. Las seis fotos de categorías quedan aprobadas.
+- **11-dic** Categorías, solo fotos reales (el dueño notó que G20b era Mini): E1 y E2 nuevas, cuadros reales de e0b1071e y 1a729650. Filtraciones se queda como estaba (N2b descartada).
