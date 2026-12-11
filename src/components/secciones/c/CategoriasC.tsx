@@ -26,6 +26,7 @@ import { textoVersion } from "../landing/datos";
 import { formato } from "../landing/formato";
 import { VideoAutomatico } from "../landing/VideoAutomatico";
 import { CicloEntradaCD, type VisualEntrada } from "../cd/CicloEntradaCD";
+import { visualesMedios } from "../cd/medios-entrada";
 import { claseFondoC, Etiqueta, TITULO_C } from "./comun";
 
 function Flecha({ className = "size-6" }: { className?: string }) {
@@ -38,6 +39,9 @@ function Flecha({ className = "size-6" }: { className?: string }) {
 
 /** Las imágenes del ciclo de una tarjeta: sin compuerta, con compuerta y el video. Si no las trae, la foto de antes. */
 function visualesDe(seccionId: string, b: { id: string; ajustes: Record<string, unknown> }): VisualEntrada[] {
+  // La lista de piezas del editor de entradas (cd/medios-entrada.ts), si la tarjeta ya la trae.
+  const medios = visualesMedios(seccionId, b);
+  if (medios) return medios;
   const sin = texto(b.ajustes, "image_sin");
   const con = texto(b.ajustes, "image_con") || texto(b.ajustes, "mobile_image") || texto(b.ajustes, "desktop_image");
   const video = texto(b.ajustes, "video_hosted");

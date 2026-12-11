@@ -57,6 +57,23 @@ export function CicloEntradaCD({
   const [visible, setVisible] = useState(false);
   const empezo = useRef(false);
   const cuantas = lista.length;
+  // Editor de entradas (/editor/entradas, dueño 11-dic-2026): la página dentro del editor recibe qué pieza está
+  // acomodando el dueño («data-editar» de esa foto o video) y la deja fija, sin pasar a la siguiente ni acercarse.
+  // Solo dentro de un marco (iframe) de la misma página; la página publicada nunca está así.
+  const [fija, setFija] = useState<number | null>(null);
+  const marcas = lista.map((v) => v.marca?.["data-editar"] ?? "").join("\n");
+  useEffect(() => {
+    if (window.self === window.top) return;
+    const lasMarcas = marcas.split("\n");
+    const alRecibir = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin || (e.data as { tipo?: string } | null)?.tipo !== "fijar-entrada") return;
+      const k = lasMarcas.indexOf(String((e.data as { marca?: unknown }).marca ?? ""));
+      setFija(k >= 0 ? k : null);
+      if (k >= 0) setActual(k);
+    };
+    window.addEventListener("message", alRecibir);
+    return () => window.removeEventListener("message", alRecibir);
+  }, [marcas]);
   const tipoActual = lista[actual]?.tipo;
 
   // Solo corre mientras al menos un tercio del cuadro está en la pantalla.
@@ -70,7 +87,7 @@ export function CicloEntradaCD({
 
   // Pasa a la siguiente cuando se cumple el tiempo de la que se ve.
   useEffect(() => {
-    if (!visible || cuantas < 2) return;
+    if (!visible || cuantas < 2 || fija !== null) return;
     const espera = (tipoActual === "video" ? tiempoVideo : tiempoFoto) + (empezo.current ? 0 : retraso);
     const t = window.setTimeout(() => {
       empezo.current = true;
@@ -78,12 +95,16 @@ export function CicloEntradaCD({
       setPaso((p) => p + 1);
     }, espera);
     return () => window.clearTimeout(t);
-  }, [visible, actual, cuantas, tipoActual, tiempoFoto, tiempoVideo, retraso]);
+  }, [visible, actual, cuantas, tipoActual, tiempoFoto, tiempoVideo, retraso, fija]);
 
   // El acercamiento de la foto que entra: una se acerca y la siguiente se aleja. Sigue durante el fundido de salida.
   useEffect(() => {
     const capa = capas.current[actual];
     if (!capa || tipoActual !== "foto" || !visible) return;
+    if (fija !== null) {
+      capa.style.transform = "";
+      return;
+    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const acerca = paso % 2 === 0;
     const desde = `scale(${acerca ? 1 : acercamiento})`;
@@ -96,7 +117,7 @@ export function CicloEntradaCD({
       animacion.cancel();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- se reinicia solo al cambiar de imagen o de paso
-  }, [actual, paso, visible]);
+  }, [actual, paso, visible, fija]);
 
   if (!lista.length) return null;
   return (

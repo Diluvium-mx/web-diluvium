@@ -13033,42 +13033,6 @@
      "etiqueta": "Lugar donde se usa (foto, título y texto)",
      "campos": [
       {
-       "clave": "image_sin",
-       "tipo": "imagen",
-       "etiqueta": "Imagen sin",
-       "diseno": false
-      },
-      {
-       "clave": "image_con",
-       "tipo": "imagen",
-       "etiqueta": "Imagen con",
-       "diseno": false
-      },
-      {
-       "clave": "focal_con",
-       "tipo": "texto",
-       "etiqueta": "Focal con",
-       "diseno": false
-      },
-      {
-       "clave": "alt_con",
-       "tipo": "texto",
-       "etiqueta": "Alt con",
-       "diseno": false
-      },
-      {
-       "clave": "video_hosted",
-       "tipo": "video",
-       "etiqueta": "Video propio",
-       "diseno": false
-      },
-      {
-       "clave": "poster",
-       "tipo": "imagen",
-       "etiqueta": "Foto antes de reproducir",
-       "diseno": false
-      },
-      {
        "clave": "heading",
        "tipo": "texto",
        "etiqueta": "Título",
@@ -13081,33 +13045,183 @@
        "diseno": false
       },
       {
-       "clave": "alt_video",
+       "clave": "medio_1",
+       "tipo": "texto",
+       "etiqueta": "Medio 1",
+       "diseno": false
+      },
+      {
+       "clave": "alt_medio_1",
        "tipo": "textoLargo",
-       "etiqueta": "Alt video",
+       "etiqueta": "Alt medio 1",
        "diseno": false
       },
       {
-       "clave": "alt_sin",
-       "tipo": "texto",
-       "etiqueta": "Alt sin",
+       "clave": "medio_2",
+       "tipo": "imagen",
+       "etiqueta": "Medio 2",
        "diseno": false
       },
       {
-       "clave": "orden",
+       "clave": "alt_medio_2",
        "tipo": "texto",
-       "etiqueta": "Orden",
+       "etiqueta": "Alt medio 2",
        "diseno": false
       },
       {
-       "clave": "focal_sin",
+       "clave": "focal_medio_2",
        "tipo": "texto",
-       "etiqueta": "Focal sin",
+       "etiqueta": "Focal medio 2",
        "diseno": false
       },
       {
-       "clave": "focal_video",
+       "clave": "medio_3",
        "tipo": "texto",
-       "etiqueta": "Focal video",
+       "etiqueta": "Medio 3",
+       "diseno": false
+      },
+      {
+       "clave": "alt_medio_3",
+       "tipo": "texto",
+       "etiqueta": "Alt medio 3",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_3",
+       "tipo": "imagen",
+       "etiqueta": "Poster medio 3",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_1",
+       "tipo": "imagen",
+       "etiqueta": "Poster medio 1",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_1",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 1",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_3",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 3",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_1",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 1",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_2",
+       "tipo": "texto",
+       "etiqueta": "Poster medio 2",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_2",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 2",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_3",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 3",
+       "diseno": false
+      },
+      {
+       "clave": "medio_4",
+       "tipo": "texto",
+       "etiqueta": "Medio 4",
+       "diseno": false
+      },
+      {
+       "clave": "alt_medio_4",
+       "tipo": "texto",
+       "etiqueta": "Alt medio 4",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_4",
+       "tipo": "texto",
+       "etiqueta": "Poster medio 4",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_4",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 4",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_4",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 4",
+       "diseno": false
+      },
+      {
+       "clave": "medio_5",
+       "tipo": "texto",
+       "etiqueta": "Medio 5",
+       "diseno": false
+      },
+      {
+       "clave": "alt_medio_5",
+       "tipo": "texto",
+       "etiqueta": "Alt medio 5",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_5",
+       "tipo": "texto",
+       "etiqueta": "Poster medio 5",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_5",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 5",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_5",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 5",
+       "diseno": false
+      },
+      {
+       "clave": "medio_6",
+       "tipo": "texto",
+       "etiqueta": "Medio 6",
+       "diseno": false
+      },
+      {
+       "clave": "alt_medio_6",
+       "tipo": "texto",
+       "etiqueta": "Alt medio 6",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_6",
+       "tipo": "texto",
+       "etiqueta": "Poster medio 6",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_6",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 6",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_6",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 6",
        "diseno": false
       }
      ]
@@ -16627,36 +16741,6 @@
        "diseno": false
       },
       {
-       "clave": "image_sin",
-       "tipo": "imagen",
-       "etiqueta": "Imagen sin",
-       "diseno": false
-      },
-      {
-       "clave": "focal_sin",
-       "tipo": "texto",
-       "etiqueta": "Focal sin",
-       "diseno": false
-      },
-      {
-       "clave": "image_con",
-       "tipo": "imagen",
-       "etiqueta": "Imagen con",
-       "diseno": false
-      },
-      {
-       "clave": "video_hosted",
-       "tipo": "video",
-       "etiqueta": "Video propio",
-       "diseno": false
-      },
-      {
-       "clave": "poster",
-       "tipo": "imagen",
-       "etiqueta": "Foto antes de reproducir",
-       "diseno": false
-      },
-      {
        "clave": "button_label",
        "tipo": "texto",
        "etiqueta": "Texto del botón",
@@ -16669,39 +16753,183 @@
        "diseno": false
       },
       {
-       "clave": "alt_video",
+       "clave": "medio_1",
+       "tipo": "texto",
+       "etiqueta": "Medio 1",
+       "diseno": false
+      },
+      {
+       "clave": "alt_medio_1",
        "tipo": "textoLargo",
-       "etiqueta": "Alt video",
+       "etiqueta": "Alt medio 1",
        "diseno": false
       },
       {
-       "clave": "alt_sin",
-       "tipo": "textoLargo",
-       "etiqueta": "Alt sin",
-       "diseno": false
-      },
-      {
-       "clave": "alt_con",
+       "clave": "focal_medio_1",
        "tipo": "texto",
-       "etiqueta": "Alt con",
+       "etiqueta": "Focal medio 1",
        "diseno": false
       },
       {
-       "clave": "focal_con",
-       "tipo": "texto",
-       "etiqueta": "Focal con",
+       "clave": "medio_2",
+       "tipo": "imagen",
+       "etiqueta": "Medio 2",
        "diseno": false
       },
       {
-       "clave": "orden",
+       "clave": "alt_medio_2",
        "tipo": "texto",
-       "etiqueta": "Orden",
+       "etiqueta": "Alt medio 2",
        "diseno": false
       },
       {
-       "clave": "focal_video",
+       "clave": "medio_3",
        "tipo": "texto",
-       "etiqueta": "Focal video",
+       "etiqueta": "Medio 3",
+       "diseno": false
+      },
+      {
+       "clave": "alt_medio_3",
+       "tipo": "texto",
+       "etiqueta": "Alt medio 3",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_3",
+       "tipo": "imagen",
+       "etiqueta": "Poster medio 3",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_2",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 2",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_1",
+       "tipo": "imagen",
+       "etiqueta": "Poster medio 1",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_1",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 1",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_2",
+       "tipo": "texto",
+       "etiqueta": "Poster medio 2",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_2",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 2",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_3",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 3",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_3",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 3",
+       "diseno": false
+      },
+      {
+       "clave": "medio_4",
+       "tipo": "texto",
+       "etiqueta": "Medio 4",
+       "diseno": false
+      },
+      {
+       "clave": "alt_medio_4",
+       "tipo": "texto",
+       "etiqueta": "Alt medio 4",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_4",
+       "tipo": "texto",
+       "etiqueta": "Poster medio 4",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_4",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 4",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_4",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 4",
+       "diseno": false
+      },
+      {
+       "clave": "medio_5",
+       "tipo": "texto",
+       "etiqueta": "Medio 5",
+       "diseno": false
+      },
+      {
+       "clave": "alt_medio_5",
+       "tipo": "texto",
+       "etiqueta": "Alt medio 5",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_5",
+       "tipo": "texto",
+       "etiqueta": "Poster medio 5",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_5",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 5",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_5",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 5",
+       "diseno": false
+      },
+      {
+       "clave": "medio_6",
+       "tipo": "texto",
+       "etiqueta": "Medio 6",
+       "diseno": false
+      },
+      {
+       "clave": "alt_medio_6",
+       "tipo": "texto",
+       "etiqueta": "Alt medio 6",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_6",
+       "tipo": "texto",
+       "etiqueta": "Poster medio 6",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_6",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 6",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_6",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 6",
        "diseno": false
       }
      ]
@@ -16753,48 +16981,6 @@
        "diseno": false
       },
       {
-       "clave": "image_sin",
-       "tipo": "imagen",
-       "etiqueta": "Imagen sin",
-       "diseno": false
-      },
-      {
-       "clave": "focal_sin",
-       "tipo": "texto",
-       "etiqueta": "Focal sin",
-       "diseno": false
-      },
-      {
-       "clave": "image_con",
-       "tipo": "imagen",
-       "etiqueta": "Imagen con",
-       "diseno": false
-      },
-      {
-       "clave": "focal_con",
-       "tipo": "texto",
-       "etiqueta": "Focal con",
-       "diseno": false
-      },
-      {
-       "clave": "alt_con",
-       "tipo": "texto",
-       "etiqueta": "Alt con",
-       "diseno": false
-      },
-      {
-       "clave": "video_hosted",
-       "tipo": "video",
-       "etiqueta": "Video propio",
-       "diseno": false
-      },
-      {
-       "clave": "poster",
-       "tipo": "imagen",
-       "etiqueta": "Foto antes de reproducir",
-       "diseno": false
-      },
-      {
        "clave": "button_text",
        "tipo": "texto",
        "etiqueta": "Texto del botón",
@@ -16807,27 +16993,183 @@
        "diseno": false
       },
       {
-       "clave": "alt_video",
+       "clave": "medio_1",
+       "tipo": "texto",
+       "etiqueta": "Medio 1",
+       "diseno": false
+      },
+      {
+       "clave": "alt_medio_1",
        "tipo": "textoLargo",
-       "etiqueta": "Alt video",
+       "etiqueta": "Alt medio 1",
        "diseno": false
       },
       {
-       "clave": "alt_sin",
+       "clave": "focal_medio_1",
        "tipo": "texto",
-       "etiqueta": "Alt sin",
+       "etiqueta": "Focal medio 1",
        "diseno": false
       },
       {
-       "clave": "orden",
-       "tipo": "texto",
-       "etiqueta": "Orden",
+       "clave": "medio_2",
+       "tipo": "imagen",
+       "etiqueta": "Medio 2",
        "diseno": false
       },
       {
-       "clave": "focal_video",
+       "clave": "alt_medio_2",
        "tipo": "texto",
-       "etiqueta": "Focal video",
+       "etiqueta": "Alt medio 2",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_2",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 2",
+       "diseno": false
+      },
+      {
+       "clave": "medio_3",
+       "tipo": "texto",
+       "etiqueta": "Medio 3",
+       "diseno": false
+      },
+      {
+       "clave": "alt_medio_3",
+       "tipo": "texto",
+       "etiqueta": "Alt medio 3",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_3",
+       "tipo": "imagen",
+       "etiqueta": "Poster medio 3",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_1",
+       "tipo": "imagen",
+       "etiqueta": "Poster medio 1",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_3",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 3",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_1",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 1",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_2",
+       "tipo": "texto",
+       "etiqueta": "Poster medio 2",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_2",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 2",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_3",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 3",
+       "diseno": false
+      },
+      {
+       "clave": "medio_4",
+       "tipo": "texto",
+       "etiqueta": "Medio 4",
+       "diseno": false
+      },
+      {
+       "clave": "alt_medio_4",
+       "tipo": "texto",
+       "etiqueta": "Alt medio 4",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_4",
+       "tipo": "texto",
+       "etiqueta": "Poster medio 4",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_4",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 4",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_4",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 4",
+       "diseno": false
+      },
+      {
+       "clave": "medio_5",
+       "tipo": "texto",
+       "etiqueta": "Medio 5",
+       "diseno": false
+      },
+      {
+       "clave": "alt_medio_5",
+       "tipo": "texto",
+       "etiqueta": "Alt medio 5",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_5",
+       "tipo": "texto",
+       "etiqueta": "Poster medio 5",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_5",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 5",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_5",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 5",
+       "diseno": false
+      },
+      {
+       "clave": "medio_6",
+       "tipo": "texto",
+       "etiqueta": "Medio 6",
+       "diseno": false
+      },
+      {
+       "clave": "alt_medio_6",
+       "tipo": "texto",
+       "etiqueta": "Alt medio 6",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_6",
+       "tipo": "texto",
+       "etiqueta": "Poster medio 6",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_6",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 6",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_medio_6",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 6",
        "diseno": false
       }
      ]

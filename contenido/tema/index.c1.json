@@ -436,31 +436,31 @@
      "id": "place_estandar",
      "tipo": "place",
      "ajustes": {
-      "image_sin": "/media/arcads/aprobadas/e1-categorias-estandar-sin-compuerta-real.webp",
-      "image_con": "/media/arcads/aprobadas/e2-categorias-estandar-con-compuerta-real.webp",
-      "focal_con": "50% 100%",
-      "alt_con": "Puerta roja con la Compuerta Diluvium estándar colocada",
-      "video_hosted": "/media/videos/entrada-estandar-corte.mp4",
-      "poster": "/media/files/entrada-estandar-corte.jpg",
       "heading": "Entradas estándar",
       "text": "De 69 a 120 cm de ancho",
-      "alt_video": "Video de la compuerta estándar colocada en una entrada estándar",
-      "alt_sin": "Entrada de cantera con puerta de madera, sin compuerta"
+      "medio_1": "/media/arcads/aprobadas/e1-categorias-estandar-sin-compuerta-real.webp",
+      "alt_medio_1": "Entrada de cantera con puerta de madera, sin compuerta",
+      "medio_2": "/media/arcads/aprobadas/e2-categorias-estandar-con-compuerta-real.webp",
+      "alt_medio_2": "Puerta roja con la Compuerta Diluvium estándar colocada",
+      "focal_medio_2": "50% 100%",
+      "medio_3": "/media/videos/entrada-estandar-corte.mp4",
+      "alt_medio_3": "Video de la compuerta estándar colocada en una entrada estándar",
+      "poster_medio_3": "/media/files/entrada-estandar-corte.jpg"
      }
     },
     {
      "id": "place_amplia",
      "tipo": "place",
      "ajustes": {
-      "image_sin": "/media/arcads/aprobadas/m1-categorias-amplia-sin-compuerta.webp",
-      "image_con": "/media/arcads/aprobadas/m2-categorias-amplia-con-compuerta-real.webp",
-      "alt_con": "Entrada amplia de dos hojas con la compuerta hecha a la medida colocada",
-      "video_hosted": "/media/videos/entrada-amplia-corte.mp4",
-      "poster": "/media/files/entrada-amplia-corte.jpg",
       "heading": "Entradas amplias",
       "text": "De 121 a 250 cm de ancho",
-      "alt_video": "Video de la compuerta hecha a la medida colocada en una entrada amplia",
-      "alt_sin": "Entrada amplia de dos hojas de madera, sin compuerta"
+      "medio_1": "/media/arcads/aprobadas/m1-categorias-amplia-sin-compuerta.webp",
+      "alt_medio_1": "Entrada amplia de dos hojas de madera, sin compuerta",
+      "medio_2": "/media/arcads/aprobadas/m2-categorias-amplia-con-compuerta-real.webp",
+      "alt_medio_2": "Entrada amplia de dos hojas con la compuerta hecha a la medida colocada",
+      "medio_3": "/media/videos/entrada-amplia-corte.mp4",
+      "alt_medio_3": "Video de la compuerta hecha a la medida colocada en una entrada amplia",
+      "poster_medio_3": "/media/files/entrada-amplia-corte.jpg"
      }
     },
     {
@@ -469,17 +469,16 @@
      "ajustes": {
       "heading": "Filtraciones ligeras",
       "text": "Hasta 20 cm de agua",
-      "orden": "video-primero",
-      "image_con": "/media/files/mini-prueba-lodo-6738.jpg",
-      "alt_con": "Mini Compuerta colocada deteniendo agua con lodo que llega a media bota",
-      "focal_con": "50% 85%",
-      "image_sin": "/media/arcads/aprobadas/n1-categorias-mini-sin-compuerta-real.webp",
-      "alt_sin": "Botas dentro de agua con hojas que entró a la casa",
-      "focal_sin": "50% 68%",
-      "video_hosted": "/media/videos/filtraciones-puerta.mp4",
-      "poster": "/media/files/filtraciones-puerta.jpg",
-      "alt_video": "Video del agua con lodo que entra por debajo de la puerta y se extiende por el piso de la casa",
-      "focal_video": "50% 30%"
+      "medio_1": "/media/videos/filtraciones-puerta.mp4",
+      "alt_medio_1": "Video del agua con lodo que entra por debajo de la puerta y se extiende por el piso de la casa",
+      "poster_medio_1": "/media/files/filtraciones-puerta.jpg",
+      "focal_medio_1": "50% 30%",
+      "medio_2": "/media/files/mini-prueba-lodo-6738.jpg",
+      "alt_medio_2": "Mini Compuerta colocada deteniendo agua con lodo que llega a media bota",
+      "focal_medio_2": "50% 85%",
+      "medio_3": "/media/arcads/aprobadas/n1-categorias-mini-sin-compuerta-real.webp",
+      "alt_medio_3": "Botas dentro de agua con hojas que entró a la casa",
+      "focal_medio_3": "50% 68%"
      }
     }
    ]

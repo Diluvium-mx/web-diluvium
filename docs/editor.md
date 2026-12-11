@@ -57,6 +57,17 @@ página de otra versión, sale el aviso «Estás viendo otra página». Los núm
 B1-P9… En A y B, el encabezado, el pie y la barra o botón de WhatsApp de las páginas secundarias son los de su
 portada: se cambian ahí (en las demás páginas no se dejan tocar).
 
+### Editor de las tarjetas de entradas (11-dic-2026)
+`http://localhost:3100/editor/entradas`: solo las 3 tarjetas «Compuertas para cada tipo de entrada» de la portada de A,
+B y C (pedido del dueño: «compartan una estructura»). Arriba se elige la versión. A la izquierda, cada tarjeta con su
+lista de hasta 6 fotos o videos, que pasan uno tras otro en ese orden: **+ Agregar foto**, **+ Agregar video**
+(biblioteca o «Subir desde la computadora»), ▲ ▼ para cambiar el orden, y al tocar una pieza: **Acercar**,
+izquierda ↔ derecha, arriba ↕ abajo, el texto para quien no ve la imagen, **Centrar**, **Cambiar** y **Quitar**. A la
+derecha la portada de verdad en un celular y en una computadora: la pieza elegida se queda fija con un **marco rojo**
+y se acomoda arrastrándola ahí mismo (en cualquiera de las dos). Todo se guarda solo, en la portada y en el
+administrador. El diseño de la tarjeta (tamaño, texto, botón) no se cambia aquí: está en el código de cada versión.
+Campos de cada pieza: `src/components/secciones/cd/medios-entrada.ts` (medio_1…6, alt_, poster_, focal_ y zoom_).
+
 ## Qué se puede hacer
 Arriba: **Portada / Producto** de B1 (un punto • avisa que hay cambios sin guardar) y **Fotos / Mapa / Textos** (en ese
 orden, pedido del dueño el 21-nov-2026). Las tres pestañas usan **la misma página de en medio**: cambiar de pestaña no

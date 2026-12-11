@@ -498,6 +498,16 @@ def main() -> None:
                 for k, v in b["ajustes"].items():
                     blq.setdefault(k, []).append(v)
 
+    # Editor de entradas (dueño, 11-dic-2026): una pieza que ya usa la lista de fotos y videos («medio_1») tiene sus 6
+    # lugares en el administrador, aunque todavía no se usen todos (src/components/secciones/cd/medios-entrada.ts).
+    for sec in secciones.values():
+        for blq in sec["bloques"].values():
+            if "medio_1" in blq:
+                for n in range(1, 7):
+                    for k in (f"medio_{n}", f"alt_medio_{n}", f"poster_medio_{n}", f"focal_medio_{n}"):
+                        blq.setdefault(k, [""])
+                    blq.setdefault(f"zoom_medio_{n}", [1.0])
+
     # Números estables: cada tipo de sección y de pieza conserva el número que ya tenía (las piezas guardadas en el
     # administrador se reconocen por él, «s05-b02»). Los tipos nuevos toman el siguiente número libre, al final.
     previos: dict[str, int] = {}

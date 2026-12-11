@@ -26,9 +26,13 @@ import { formatoE as formato } from "./formatoE";
 import { claseFondoE, rellenarE, TituloE } from "./comun";
 import { VideoAutomatico } from "../landing/VideoAutomatico";
 import { CicloEntradaCD, type VisualEntrada } from "../cd/CicloEntradaCD";
+import { visualesMedios } from "../cd/medios-entrada";
 
 /** Lo que pasa en cada tarjeta, en orden: sin compuerta, con su compuerta y el video (mismos campos que A). */
 function visualesE(seccionId: string, b: { id: string; ajustes: Record<string, unknown> }): VisualEntrada[] {
+  // La lista de piezas del editor de entradas (cd/medios-entrada.ts), si la tarjeta ya la trae.
+  const medios = visualesMedios(seccionId, b);
+  if (medios) return medios;
   const titulo = texto(b.ajustes, "heading");
   const [sin, con, video]: VisualEntrada[] = [
     { tipo: "foto", src: texto(b.ajustes, "image_sin"), alt: texto(b.ajustes, "alt_sin") || `${titulo}, sin compuerta`, estilo: estiloFoto(b.ajustes, "image_sin"), marca: marcaEditar(seccionId, b.id, "image_sin") },

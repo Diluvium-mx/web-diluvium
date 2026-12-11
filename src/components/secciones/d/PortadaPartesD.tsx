@@ -15,6 +15,7 @@ import { medidasImagen } from "../ImagenBanner";
 import { BOTON_D, BOTON_D_CONTORNO, BOTON_D_WHATSAPP, IconoD, TARJETA_D, TituloD } from "./comun";
 import { PasosLuzD } from "./PasosLuzD";
 import { CicloEntradaCD, type VisualEntrada } from "../cd/CicloEntradaCD";
+import { visualesMedios } from "../cd/medios-entrada";
 import { AdornoD, fondoD, tipoFondoD } from "./fondos";
 import { AvisoFestivo, FechaPaso, TiraSaleHoy } from "./FechasAcompanaD";
 
@@ -434,6 +435,9 @@ function BotonConFlecha({ texto: t }: { texto: string }) {
  *  «Filtraciones ligeras», dueño 11-dic-2026) muestra solo el video, sin ciclo. Con «orden»: «video-primero» el
  *  video va primero y luego la foto con compuerta y la sin compuerta. */
 function visualesEntradaD(seccionId: string, b: { id: string; ajustes: Record<string, unknown> }): VisualEntrada[] {
+  // La lista de piezas del editor de entradas (cd/medios-entrada.ts), si la tarjeta ya la trae.
+  const medios = visualesMedios(seccionId, b);
+  if (medios) return medios;
   const t = b.ajustes;
   const titulo = texto(t, "heading").replace(/==/g, "");
   const con = texto(t, "image_con") || texto(t, "mobile_image") || texto(t, "image");
