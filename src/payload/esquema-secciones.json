@@ -7268,6 +7268,44 @@
        "diseno": false
       }
      ]
+    },
+    {
+     "tipo": "video",
+     "slug": "s60-b03",
+     "dbName": "s60b03",
+     "etiqueta": "Video",
+     "campos": [
+      {
+       "clave": "video",
+       "tipo": "video",
+       "etiqueta": "Video",
+       "diseno": false
+      },
+      {
+       "clave": "poster",
+       "tipo": "imagen",
+       "etiqueta": "Foto antes de reproducir",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "diseno": false
+      },
+      {
+       "clave": "focal_video",
+       "tipo": "texto",
+       "etiqueta": "Focal video",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_video",
+       "tipo": "numero",
+       "etiqueta": "Zoom video",
+       "diseno": false
+      }
+     ]
     }
    ]
   },
@@ -9769,6 +9807,44 @@
        "clave": "text",
        "tipo": "texto",
        "etiqueta": "Texto",
+       "diseno": false
+      }
+     ]
+    },
+    {
+     "tipo": "video",
+     "slug": "s90-b05",
+     "dbName": "s90b05",
+     "etiqueta": "Video",
+     "campos": [
+      {
+       "clave": "video",
+       "tipo": "video",
+       "etiqueta": "Video",
+       "diseno": false
+      },
+      {
+       "clave": "poster",
+       "tipo": "imagen",
+       "etiqueta": "Foto antes de reproducir",
+       "diseno": false
+      },
+      {
+       "clave": "alt",
+       "tipo": "texto",
+       "etiqueta": "Texto alternativo (para quien no ve la foto)",
+       "diseno": false
+      },
+      {
+       "clave": "focal_video",
+       "tipo": "texto",
+       "etiqueta": "Focal video",
+       "diseno": false
+      },
+      {
+       "clave": "zoom_video",
+       "tipo": "numero",
+       "etiqueta": "Zoom video",
        "diseno": false
       }
      ]
@@ -13058,7 +13134,7 @@
       },
       {
        "clave": "medio_2",
-       "tipo": "imagen",
+       "tipo": "texto",
        "etiqueta": "Medio 2",
        "diseno": false
       },
@@ -13069,9 +13145,15 @@
        "diseno": false
       },
       {
-       "clave": "focal_medio_2",
+       "clave": "focal_medio_1",
        "tipo": "texto",
-       "etiqueta": "Focal medio 2",
+       "etiqueta": "Focal medio 1",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_2",
+       "tipo": "imagen",
+       "etiqueta": "Poster medio 2",
        "diseno": false
       },
       {
@@ -13099,15 +13181,9 @@
        "diseno": false
       },
       {
-       "clave": "focal_medio_1",
+       "clave": "focal_medio_2",
        "tipo": "texto",
-       "etiqueta": "Focal medio 1",
-       "diseno": false
-      },
-      {
-       "clave": "focal_medio_3",
-       "tipo": "texto",
-       "etiqueta": "Focal medio 3",
+       "etiqueta": "Focal medio 2",
        "diseno": false
       },
       {
@@ -13117,15 +13193,15 @@
        "diseno": false
       },
       {
-       "clave": "poster_medio_2",
-       "tipo": "texto",
-       "etiqueta": "Poster medio 2",
-       "diseno": false
-      },
-      {
        "clave": "zoom_medio_2",
        "tipo": "numero",
        "etiqueta": "Zoom medio 2",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_3",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 3",
        "diseno": false
       },
       {
@@ -16765,14 +16841,8 @@
        "diseno": false
       },
       {
-       "clave": "focal_medio_1",
-       "tipo": "texto",
-       "etiqueta": "Focal medio 1",
-       "diseno": false
-      },
-      {
        "clave": "medio_2",
-       "tipo": "imagen",
+       "tipo": "texto",
        "etiqueta": "Medio 2",
        "diseno": false
       },
@@ -16780,6 +16850,18 @@
        "clave": "alt_medio_2",
        "tipo": "texto",
        "etiqueta": "Alt medio 2",
+       "diseno": false
+      },
+      {
+       "clave": "poster_medio_2",
+       "tipo": "imagen",
+       "etiqueta": "Poster medio 2",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_2",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 2",
        "diseno": false
       },
       {
@@ -16801,27 +16883,21 @@
        "diseno": false
       },
       {
-       "clave": "focal_medio_2",
-       "tipo": "texto",
-       "etiqueta": "Focal medio 2",
-       "diseno": false
-      },
-      {
        "clave": "poster_medio_1",
        "tipo": "imagen",
        "etiqueta": "Poster medio 1",
        "diseno": false
       },
       {
-       "clave": "zoom_medio_1",
-       "tipo": "numero",
-       "etiqueta": "Zoom medio 1",
+       "clave": "focal_medio_1",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 1",
        "diseno": false
       },
       {
-       "clave": "poster_medio_2",
-       "tipo": "texto",
-       "etiqueta": "Poster medio 2",
+       "clave": "zoom_medio_1",
+       "tipo": "numero",
+       "etiqueta": "Zoom medio 1",
        "diseno": false
       },
       {
@@ -17012,7 +17088,7 @@
       },
       {
        "clave": "medio_2",
-       "tipo": "imagen",
+       "tipo": "texto",
        "etiqueta": "Medio 2",
        "diseno": false
       },
@@ -17023,9 +17099,9 @@
        "diseno": false
       },
       {
-       "clave": "focal_medio_2",
-       "tipo": "texto",
-       "etiqueta": "Focal medio 2",
+       "clave": "poster_medio_2",
+       "tipo": "imagen",
+       "etiqueta": "Poster medio 2",
        "diseno": false
       },
       {
@@ -17053,9 +17129,9 @@
        "diseno": false
       },
       {
-       "clave": "focal_medio_3",
+       "clave": "focal_medio_2",
        "tipo": "texto",
-       "etiqueta": "Focal medio 3",
+       "etiqueta": "Focal medio 2",
        "diseno": false
       },
       {
@@ -17065,15 +17141,15 @@
        "diseno": false
       },
       {
-       "clave": "poster_medio_2",
-       "tipo": "texto",
-       "etiqueta": "Poster medio 2",
-       "diseno": false
-      },
-      {
        "clave": "zoom_medio_2",
        "tipo": "numero",
        "etiqueta": "Zoom medio 2",
+       "diseno": false
+      },
+      {
+       "clave": "focal_medio_3",
+       "tipo": "texto",
+       "etiqueta": "Focal medio 3",
        "diseno": false
       },
       {

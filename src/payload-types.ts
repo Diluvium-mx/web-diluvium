@@ -4109,6 +4109,26 @@ export interface Plantilla {
                       blockName?: string | null;
                       blockType: 's60-b02';
                     }
+                  | {
+                      idTema?: string | null;
+                      claves?:
+                        | {
+                            [k: string]: unknown;
+                          }
+                        | unknown[]
+                        | string
+                        | number
+                        | boolean
+                        | null;
+                      video?: (number | null) | Medio;
+                      poster?: (number | null) | Medio;
+                      alt?: string | null;
+                      focal_video?: string | null;
+                      zoom_video?: number | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 's60-b03';
+                    }
                 )[]
               | null;
             id?: string | null;
@@ -5298,6 +5318,26 @@ export interface Plantilla {
                       id?: string | null;
                       blockName?: string | null;
                       blockType: 's90-b04';
+                    }
+                  | {
+                      idTema?: string | null;
+                      claves?:
+                        | {
+                            [k: string]: unknown;
+                          }
+                        | unknown[]
+                        | string
+                        | number
+                        | boolean
+                        | null;
+                      video?: (number | null) | Medio;
+                      poster?: (number | null) | Medio;
+                      alt?: string | null;
+                      focal_video?: string | null;
+                      zoom_video?: number | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 's90-b05';
                     }
                 )[]
               | null;
@@ -6837,18 +6877,18 @@ export interface Plantilla {
                   text?: string | null;
                   medio_1?: string | null;
                   alt_medio_1?: string | null;
-                  medio_2?: (number | null) | Medio;
+                  medio_2?: string | null;
                   alt_medio_2?: string | null;
-                  focal_medio_2?: string | null;
+                  focal_medio_1?: string | null;
+                  poster_medio_2?: (number | null) | Medio;
                   medio_3?: string | null;
                   alt_medio_3?: string | null;
                   poster_medio_3?: (number | null) | Medio;
                   poster_medio_1?: (number | null) | Medio;
-                  focal_medio_1?: string | null;
-                  focal_medio_3?: string | null;
+                  focal_medio_2?: string | null;
                   zoom_medio_1?: number | null;
-                  poster_medio_2?: string | null;
                   zoom_medio_2?: number | null;
+                  focal_medio_3?: string | null;
                   zoom_medio_3?: number | null;
                   medio_4?: string | null;
                   alt_medio_4?: string | null;
@@ -8602,16 +8642,16 @@ export interface Plantilla {
                   button_link?: string | null;
                   medio_1?: string | null;
                   alt_medio_1?: string | null;
-                  focal_medio_1?: string | null;
-                  medio_2?: (number | null) | Medio;
+                  medio_2?: string | null;
                   alt_medio_2?: string | null;
+                  poster_medio_2?: (number | null) | Medio;
+                  focal_medio_2?: string | null;
                   medio_3?: string | null;
                   alt_medio_3?: string | null;
                   poster_medio_3?: (number | null) | Medio;
-                  focal_medio_2?: string | null;
                   poster_medio_1?: (number | null) | Medio;
+                  focal_medio_1?: string | null;
                   zoom_medio_1?: number | null;
-                  poster_medio_2?: string | null;
                   zoom_medio_2?: number | null;
                   focal_medio_3?: string | null;
                   zoom_medio_3?: number | null;
@@ -8672,17 +8712,17 @@ export interface Plantilla {
                   medio_1?: string | null;
                   alt_medio_1?: string | null;
                   focal_medio_1?: string | null;
-                  medio_2?: (number | null) | Medio;
+                  medio_2?: string | null;
                   alt_medio_2?: string | null;
-                  focal_medio_2?: string | null;
+                  poster_medio_2?: (number | null) | Medio;
                   medio_3?: string | null;
                   alt_medio_3?: string | null;
                   poster_medio_3?: (number | null) | Medio;
                   poster_medio_1?: (number | null) | Medio;
-                  focal_medio_3?: string | null;
+                  focal_medio_2?: string | null;
                   zoom_medio_1?: number | null;
-                  poster_medio_2?: string | null;
                   zoom_medio_2?: number | null;
+                  focal_medio_3?: string | null;
                   zoom_medio_3?: number | null;
                   medio_4?: string | null;
                   alt_medio_4?: string | null;
@@ -11957,6 +11997,19 @@ export interface PlantillasSelect<T extends boolean = true> {
                           id?: T;
                           blockName?: T;
                         };
+                    's60-b03'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          video?: T;
+                          poster?: T;
+                          alt?: T;
+                          focal_video?: T;
+                          zoom_video?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
                   };
               id?: T;
               blockName?: T;
@@ -12801,6 +12854,19 @@ export interface PlantillasSelect<T extends boolean = true> {
                           claves?: T;
                           icon?: T;
                           text?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    's90-b05'?:
+                      | T
+                      | {
+                          idTema?: T;
+                          claves?: T;
+                          video?: T;
+                          poster?: T;
+                          alt?: T;
+                          focal_video?: T;
+                          zoom_video?: T;
                           id?: T;
                           blockName?: T;
                         };
@@ -13902,16 +13968,16 @@ export interface PlantillasSelect<T extends boolean = true> {
                           alt_medio_1?: T;
                           medio_2?: T;
                           alt_medio_2?: T;
-                          focal_medio_2?: T;
+                          focal_medio_1?: T;
+                          poster_medio_2?: T;
                           medio_3?: T;
                           alt_medio_3?: T;
                           poster_medio_3?: T;
                           poster_medio_1?: T;
-                          focal_medio_1?: T;
-                          focal_medio_3?: T;
+                          focal_medio_2?: T;
                           zoom_medio_1?: T;
-                          poster_medio_2?: T;
                           zoom_medio_2?: T;
+                          focal_medio_3?: T;
                           zoom_medio_3?: T;
                           medio_4?: T;
                           alt_medio_4?: T;
@@ -15157,16 +15223,16 @@ export interface PlantillasSelect<T extends boolean = true> {
                           button_link?: T;
                           medio_1?: T;
                           alt_medio_1?: T;
-                          focal_medio_1?: T;
                           medio_2?: T;
                           alt_medio_2?: T;
+                          poster_medio_2?: T;
+                          focal_medio_2?: T;
                           medio_3?: T;
                           alt_medio_3?: T;
                           poster_medio_3?: T;
-                          focal_medio_2?: T;
                           poster_medio_1?: T;
+                          focal_medio_1?: T;
                           zoom_medio_1?: T;
-                          poster_medio_2?: T;
                           zoom_medio_2?: T;
                           focal_medio_3?: T;
                           zoom_medio_3?: T;
@@ -15217,15 +15283,15 @@ export interface PlantillasSelect<T extends boolean = true> {
                           focal_medio_1?: T;
                           medio_2?: T;
                           alt_medio_2?: T;
-                          focal_medio_2?: T;
+                          poster_medio_2?: T;
                           medio_3?: T;
                           alt_medio_3?: T;
                           poster_medio_3?: T;
                           poster_medio_1?: T;
-                          focal_medio_3?: T;
+                          focal_medio_2?: T;
                           zoom_medio_1?: T;
-                          poster_medio_2?: T;
                           zoom_medio_2?: T;
+                          focal_medio_3?: T;
                           zoom_medio_3?: T;
                           medio_4?: T;
                           alt_medio_4?: T;

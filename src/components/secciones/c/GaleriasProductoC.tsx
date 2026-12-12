@@ -14,6 +14,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Funda3D } from "../landing/Funda3D";
+import { VideoGaleria } from "../landing/VideoGaleria";
 import { IconoTache } from "../landing/piezas";
 
 export type FotoProducto = {
@@ -23,6 +24,8 @@ export type FotoProducto = {
   marca?: Record<string, string>;
   /** Funda que gira con el dedo: carpeta de los cuadros y cuántos son (la foto queda de respaldo). */
   giro?: { carpeta: string; cuadros: number };
+  /** Video (dueño, 11-dic-2026: las mismas fotos y videos en A, B y C); «src» es entonces su primer cuadro. */
+  video?: { src: string; sinSonido?: boolean };
 };
 
 /** Mano que señala con el dedo (A1-P 276; dueño, 3-dic-2026: en lugar de la flechita). */
@@ -81,8 +84,12 @@ function FotoEnGrande({ fotos, inicio, cerrar }: { fotos: FotoProducto[]; inicio
           if (Math.abs(d) > 50) ir(d < 0 ? k + 1 : k - 1);
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- la foto en grande se baja solo al abrirla */}
-        <img src={f.src} alt={f.alt} className="block h-auto max-h-[74dvh] w-full rounded-2xl object-contain select-none" draggable={false} />
+        {f.video ? (
+          <video key={f.video.src} src={f.video.src} poster={f.src} aria-label={f.alt} controls autoPlay muted playsInline className="block h-auto max-h-[74dvh] w-full rounded-2xl object-contain" />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element -- la foto en grande se baja solo al abrirla
+          <img src={f.src} alt={f.alt} className="block h-auto max-h-[74dvh] w-full rounded-2xl object-contain select-none" draggable={false} />
+        )}
       </div>
       {fotos.length > 1 && (
         <div className="mt-3 flex items-center justify-between gap-3">
@@ -221,6 +228,7 @@ export function GaleriaProductoC({ fotos }: { fotos: FotoProducto[] }) {
                 className={`relative aspect-square w-full shrink-0 cursor-pointer overflow-hidden rounded-xl border-[3px] bg-(--c-fondo) ${k === i ? "border-(--c-acento)" : "border-transparent opacity-80 hover:opacity-100"}`}
               >
                 <Image src={f.src} alt="" fill sizes="(min-width: 1024px) 92px, 68px" className="object-cover" style={f.estilo} />
+                {f.video && <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center"><span className="flex size-7 items-center justify-center rounded-full bg-black/60"><svg viewBox="0 0 24 24" className="ml-0.5 size-4" fill="white"><path d="M8 5v14l11-7z" /></svg></span></span>}
               </button>
             ))}
           </div>
@@ -239,6 +247,8 @@ export function GaleriaProductoC({ fotos }: { fotos: FotoProducto[] }) {
       <div className="relative aspect-square min-w-0 flex-1 lg:aspect-[4/5] overflow-hidden rounded-3xl bg-(--c-fondo)">
         {actual.giro ? (
           <Funda3D key={actual.src} carpeta={actual.giro.carpeta} cuadros={actual.giro.cuadros} alt={actual.alt} marca={actual.marca} />
+        ) : actual.video ? (
+          <VideoGaleria key={actual.video.src} src={actual.video.src} poster={actual.src} alt={actual.alt} activo estilo={actual.estilo} marca={actual.marca} sinSonido={actual.video.sinSonido} />
         ) : (
           <Image key={actual.src} src={actual.src} alt={actual.alt} fill sizes="(min-width: 1024px) 560px, 80vw" priority={i === 0} className="object-cover" style={actual.estilo} {...actual.marca} />
         )}

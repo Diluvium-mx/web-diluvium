@@ -223,7 +223,7 @@ Mucha gente entra directo a la ficha desde Google o desde anuncios. La ficha tie
 
 | # | Prioridad | Qué debe tener |
 |---|---|---|
-| P1 | 1 | Galería que abre con la compuerta puesta en una puerta real. Incluye una foto con referencia de tamaño y un video. |
+| P1 | 1 | Galería que abre con la compuerta puesta en una puerta real. Incluye una foto con referencia de tamaño y un video. **Dueño, 11-dic-2026: las mismas 6 piezas, en el mismo orden, en A, B y C:** 1 foto de la compuerta puesta con la calle inundada (Frame697) · 2 video de la prueba con agua · 3 foto del contraste, un pie seco y otro en el agua (g07) · 4 video del hombre que la carga (tamaño) · 5 foto de las partes (b1-producto35-partes) · 6 la compuerta sola de frente (1.Compuertarecta). Sin fotos repetidas. Convert (2026): las 2 primeras son las que más se tocan, de la 2 a la 5 se revisan los detalles; Baymard: la foto sola sobre fondo claro es la que más informa y las demás la complementan. |
 | P2 | 1 | Título, estrellas con el número de reseñas (al tocarlas baja a las reseñas) y sello de Shark Tank. |
 | P3 | 1 | Precio grande pegado a la foto, con el de antes tachado, el porcentaje, los meses sin intereses con su cantidad y «Envío gratis, llega en 3 a 5 días hábiles». |
 | P4 | 1 | Tamaños con botones grandes y «¿Cómo medir?» al lado (abre la guía o el video con controles). |

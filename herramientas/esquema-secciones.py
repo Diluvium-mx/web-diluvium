@@ -456,6 +456,10 @@ def etiqueta(clave: str) -> str:
 
 
 def tipo_campo(clave: str, valores: list) -> str:
+    # Lista de fotos y videos del editor de entradas (dueño, 11-dic-2026): cada lugar puede llevar foto o video, así
+    # que es texto aunque hoy solo tenga fotos.
+    if re.fullmatch(r"medio_\d+", clave):
+        return "texto"
     if all(isinstance(v, bool) for v in valores):
         return "siNo"
     if all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in valores):

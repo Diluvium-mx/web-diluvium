@@ -17,6 +17,7 @@ import { texto, type Ajustes } from "@/lib/contenido";
 import { limpiarHtml } from "@/components/comunes/Texto";
 import { resenas } from "@/components/producto/catalogo";
 import { estiloFoto, marcaEditar } from "@/lib/mapa";
+import { tieneSonido } from "@/lib/videos";
 import { calificacionTienda } from "@/components/resenas/calificaciones";
 import { calificacion, datosVenta, PRODUCTO_PRINCIPAL, textoVersion, tx } from "../landing/datos";
 import { formato } from "../landing/formato";
@@ -86,8 +87,15 @@ export function FichaC({ seccion, producto }: PropsSeccion) {
   const venta = datosVenta(nombre);
   const fotos = esPropio
     ? seccion.bloques
-        .filter((b) => b.tipo === "image" && texto(b.ajustes, "image"))
-        .map((b) => ({
+        .filter((b) => (b.tipo === "image" && texto(b.ajustes, "image")) || (b.tipo === "video" && texto(b.ajustes, "video")))
+        .map((b) => b.tipo === "video" ? {
+          // Dueño, 11-dic-2026: las mismas fotos y videos, en el mismo orden, en A, B y C.
+          src: texto(b.ajustes, "poster"),
+          alt: texto(b.ajustes, "alt") || venta?.nombre || "",
+          estilo: estiloFoto(b.ajustes, "video"),
+          marca: marcaEditar(seccion.id, b.id, "video"),
+          video: { src: texto(b.ajustes, "video"), sinSonido: !tieneSonido(texto(b.ajustes, "video")) },
+        } : ({
           src: texto(b.ajustes, "image"),
           alt: texto(b.ajustes, "alt") || venta?.nombre || "",
           estilo: estiloFoto(b.ajustes),

@@ -110,15 +110,6 @@
      "id": "foto_4",
      "tipo": "image",
      "ajustes": {
-      "image": "/media/arcads/aprobadas/x2-real-manos-poniendola-puerta-roja.webp",
-      "alt": "Una persona coloca la compuerta Diluvium desde adentro de la puerta",
-      "focal": "50% 50%"
-     }
-    },
-    {
-     "id": "foto_5",
-     "tipo": "image",
-     "ajustes": {
       "image": "/media/files/1.Compuertarecta.jpg",
       "alt": "Compuerta anti-inundaciones de frente",
       "focal": "50% 50%",

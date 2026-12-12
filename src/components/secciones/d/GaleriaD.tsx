@@ -12,9 +12,10 @@
 import Image from "next/image";
 import { useRef, useState, type CSSProperties, type UIEvent } from "react";
 import { Funda3D } from "../landing/Funda3D";
+import { VideoGaleria } from "../landing/VideoGaleria";
 import { IconoTache } from "../landing/piezas";
 
-type Foto = { src: string; alt: string; estilo?: CSSProperties; marca?: Record<string, string>; giro?: { carpeta: string; cuadros: number } };
+type Foto = { src: string; alt: string; estilo?: CSSProperties; marca?: Record<string, string>; giro?: { carpeta: string; cuadros: number }; video?: { src: string; sinSonido?: boolean } };
 
 function Flecha({ lado, etiqueta, alTocar, oculta, grande = false }: { lado: "izq" | "der"; etiqueta: string; alTocar: () => void; oculta: boolean; grande?: boolean }) {
   return (
@@ -84,6 +85,9 @@ export function GaleriaD({ fotos, textos }: { fotos: Foto[]; textos: { contador:
             <div key={f.src + i} className="relative aspect-square w-full shrink-0 snap-start overflow-hidden bg-[#f4f6f8]">
               {f.giro ? (
                 <Funda3D carpeta={f.giro.carpeta} cuadros={f.giro.cuadros} alt={f.alt} marca={f.marca} />
+              ) : f.video ? (
+                // Dueño, 11-dic-2026: las mismas fotos y videos en A, B y C. Corre solo al llegar a él.
+                <VideoGaleria src={f.video.src} poster={f.src} alt={f.alt} activo={i === actual} estilo={f.estilo} marca={f.marca} sinSonido={f.video.sinSonido} />
               ) : (
                 <Image src={f.src} alt={f.alt} fill sizes="(min-width: 1024px) 620px, 100vw" preload={i === 0} loading={i < 2 ? "eager" : "lazy"} className="object-cover" style={f.estilo} {...f.marca} />
               )}
@@ -103,7 +107,7 @@ export function GaleriaD({ fotos, textos }: { fotos: Foto[]; textos: { contador:
           type="button"
           onClick={ampliar}
           // En la funda que gira, «Ampliar» se esconde: taparía «Frente» y «Atrás» (y ahí no hace falta).
-          className={`absolute right-3 bottom-3 flex min-h-12 cursor-pointer items-center gap-2 rounded-xl bg-white px-4 text-[17px] font-semibold text-[#0b2545] shadow-[0_6px_18px_rgba(11,37,69,0.3)] ${fotos[actual]?.giro ? "hidden" : ""}`}
+          className={`absolute right-3 bottom-3 flex min-h-12 cursor-pointer items-center gap-2 rounded-xl bg-white px-4 text-[17px] font-semibold text-[#0b2545] shadow-[0_6px_18px_rgba(11,37,69,0.3)] ${fotos[actual]?.giro || fotos[actual]?.video ? "hidden" : ""}`}
         >
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
             <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
@@ -123,6 +127,7 @@ export function GaleriaD({ fotos, textos }: { fotos: Foto[]; textos: { contador:
               className={`relative size-[68px] shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 ${i === actual ? "border-[#0b2545]" : "border-transparent opacity-75"}`}
             >
               <Image src={f.src} alt="" fill sizes="68px" className="object-cover" />
+              {f.video && <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center"><span className="flex size-7 items-center justify-center rounded-full bg-black/60"><svg viewBox="0 0 24 24" className="ml-0.5 size-4" fill="white"><path d="M8 5v14l11-7z" /></svg></span></span>}
             </button>
           ))}
         </div>
@@ -145,6 +150,8 @@ export function GaleriaD({ fotos, textos }: { fotos: Foto[]; textos: { contador:
               <div key={f.src + i} className="relative h-full w-full shrink-0 snap-center">
                 {f.giro ? (
                   <Funda3D carpeta={f.giro.carpeta} cuadros={f.giro.cuadros} alt={f.alt} />
+                ) : f.video ? (
+                  <Image src={f.src} alt={f.alt} fill sizes="100vw" loading="lazy" className="object-contain p-2" />
                 ) : (
                   <Image src={f.src} alt={f.alt} fill sizes="100vw" loading={Math.abs(i - actual) <= 1 ? "eager" : "lazy"} className="object-contain p-2" />
                 )}
